@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.1';
+const APP_VERSION = '1.5.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -119,17 +119,33 @@ function authError(text) {
 $('btn-register').addEventListener('click', async () => {
   const name = $('auth-name').value.trim();
   const phone = $('auth-phone').value.trim();
+  const email = $('auth-email').value.trim();
   authError('');
   if (!name || !phone) return authError('Ekri non ou ak nimewo telefòn ou.');
+  if (!email) return authError('Ekri email ou — se la kòd konfimasyon an ap rive.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return authError('Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).');
+  }
   const btn = $('btn-register');
   btn.disabled = true; btn.textContent = 'Ap voye kòd la…';
   try {
-    await api('/register', { method: 'POST', body: { name, phone } });
+    const data = await api('/register', { method: 'POST', body: { name, phone, email } });
     pendingPhone = phone;
     $('auth-step-register').classList.add('hidden');
     $('auth-step-code').classList.remove('hidden');
     $('auth-code').focus();
-    toast('Kòd la voye sou ' + phone);
+    if (data.channel === 'email') {
+      $('auth-code-note').textContent =
+        'Nou voye kòd la nan email ou a (' + email + '). ' +
+        'Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :';
+      toast('Kòd la voye nan email ou a 📧');
+    } else {
+      // Sèvè a poko branche email la : kòd manyèl (mòd tès).
+      $('auth-code-note').textContent =
+        'Antre kòd 6 chif la isit la. Si w poko resevwa l, ' +
+        'mande administratè a ba w kòd la.';
+      toast('Kòd la voye sou ' + phone);
+    }
   } catch (e) { authError(e.message); }
   btn.disabled = false; btn.textContent = 'Voye kòd konfimasyon an';
 });
