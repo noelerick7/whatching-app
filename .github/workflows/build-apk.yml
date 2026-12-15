@@ -35,10 +35,62 @@ jobs:
           PY
       - name: Sync web app into Android project
         run: npx cap sync android
-      - name: Build debug APK
-        run: cd android && ./gradlew assembleDebug
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Whatching.apk
+      - name: Check signing secrets
+        env:
+          WHATCHING_KEYSTORE_B64: ${{ secrets.WHATCHING_KEYSTORE_B64 }}
+          WHATCHING_KEYSTORE_PASSWORD: ${{ secrets.WHATCHING_KEYSTORE_PASSWORD }}
+          WHATCHING_KEY_ALIAS: ${{ secrets.WHATCHING_KEY_ALIAS }}
+          WHATCHING_KEY_PASSWORD: ${{ secrets.WHATCHING_KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$WHATCHING_KEYSTORE_B64" ] && missing="$missing WHATCHING_KEYSTORE_B64"
+          [ -z "$WHATCHING_KEYSTORE_PASSWORD" ] && missing="$missing WHATCHING_KEYSTORE_PASSWORD"
+          [ -z "$WHATCHING_KEY_ALIAS" ] && missing="$missing WHATCHING_KEY_ALIAS"
+          [ -z "$WHATCHING_KEY_PASSWORD" ] && missing="$missing WHATCHING_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Sekrè siyati ki manke :$missing — ajoute yo nan Settings > Secrets and variables > Actions. Build la kanpe pou nou pa pwodwi yon APK ki siyen ak yon lòt kle."
+            exit 1
+          fi
+          echo "$WHATCHING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/whatching-release.keystore"
+          ls -l "$RUNNER_TEMP/whatching-release.keystore"
+      - name: Configure release signing and version
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('android/app/build.gradle')
+          s = p.read_text()
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 10501', s)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5.1"', s)
+          signing = '''
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("WHATCHING_KEYSTORE_PATH"))
+                      storePassword System.getenv("WHATCHING_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("WHATCHING_KEY_ALIAS")
+                      keyPassword System.getenv("WHATCHING_KEY_PASSWORD")
+                  }
+              }
+          '''
+          assert 'buildTypes {' in s, 'buildTypes block not found'
+          s = s.replace('buildTypes {', signing + '    buildTypes {', 1)
+          s2 = re.sub(r'(release\s*\{)', r'\1\n            signingConfig signingConfigs.release', s, count=1)
+          assert s2 != s, 'release buildType not found'
+          p.write_text(s2)
+          print(s2)
+          PY
+      - name: Build signed release APK
+        env:
+          WHATCHING_KEYSTORE_PATH: ${{ runner.temp }}/whatching-release.keystore
+          WHATCHING_KEYSTORE_PASSWORD: ${{ secrets.WHATCHING_KEYSTORE_PASSWORD }}
+          WHATCHING_KEY_ALIAS: ${{ secrets.WHATCHING_KEY_ALIAS }}
+          WHATCHING_KEY_PASSWORD: ${{ secrets.WHATCHING_KEY_PASSWORD }}
+        run: cd android && ./gradlew assembleRelease
+      - name: Verify APK signature
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK"
+          cp "$APK" Whatching.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -48,5 +100,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.5.0 --yes --cleanup-tag || true
-          gh release create v1.5.0 Whatching.apk --title "Whatching 1.5.0" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android."
+          gh release delete v1.5.1 --yes --cleanup-tag || true
+          gh release create v1.5.1 Whatching.apk --title "Whatching 1.5.1" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
