@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.0';
+const APP_VERSION = '1.5.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -1015,27 +1015,79 @@ $('btn-logout').addEventListener('click', () => {
   toast('Ou dekonekte.');
 });
 
-/* Aktalizasyon : li /app-info sou sèvè a */
-async function checkUpdate() {
+/* Aktalizasyon : konpare vèsyon app la ak /app-info sou sèvè a.
+   Lè gen yon nouvo vèsyon, itilizatè a telechaje nouvo APK a epi
+   li enstale l sou ansyen an : kont li ak done li rete. */
+function compareVersions(a, b) {
+  const pa = String(a || '0').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '0').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d !== 0) return d < 0 ? -1 : 1;
+  }
+  return 0;
+}
+function apkDownloadUrl(version) {
+  return 'https://github.com/noelerick7/whatching-app/releases/download/v' +
+    version + '/Whatching.apk';
+}
+let updateDismissed = false;   // « Pita » : kache l pou sesyon sa a
+let latestVersion = null;
+function showUpdateDialog(data) {
+  latestVersion = data.version;
+  $('update-dialog-title').textContent =
+    '🆕 Nouvo vèsyon ' + data.version + ' disponib';
+  const list = $('update-dialog-changelog');
+  list.innerHTML = '';
+  for (const line of data.changelog || []) {
+    const li = document.createElement('li');
+    li.textContent = line;
+    list.appendChild(li);
+  }
+  $('update-overlay').classList.remove('hidden');
+}
+$('btn-update-now').addEventListener('click', () => {
+  const url = apkDownloadUrl(latestVersion || APP_VERSION);
+  toast('Telechajman nouvo vèsyon an ap kòmanse…');
+  // _system : louvri nan navigatè telefòn nan pou telechajman an fèt
+  const win = window.open(url, '_system');
+  if (!win) location.href = url;
+});
+$('btn-update-later').addEventListener('click', () => {
+  updateDismissed = true;
+  $('update-overlay').classList.add('hidden');
+});
+async function checkUpdate(manual) {
   const info = $('update-info');
   const list = $('update-changelog');
-  info.textContent = 'Ap verifye…';
-  list.innerHTML = '';
+  if (manual) { info.textContent = 'Ap verifye…'; list.innerHTML = ''; }
   try {
     const data = await api('/app-info');
-    info.innerHTML = 'Vèsyon <strong>' + escapeHtml(data.version) + '</strong>' +
+    const newer = compareVersions(APP_VERSION, data.version) < 0;
+    info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION + '</strong>' +
+      '<br>Dènye vèsyon an : <strong>' + escapeHtml(data.version) + '</strong>' +
       ' · Dènye modifikasyon : ' + escapeHtml(data.updatedAt) +
-      '<br>Ou gen dènye vèsyon an.';
+      (newer
+        ? '<br>🆕 Gen yon nouvo vèsyon ! Peze « Verifye aktyalizasyon » pou mete ajou.'
+        : '<br>Ou gen dènye vèsyon an ✅');
+    list.innerHTML = '';
     for (const line of data.changelog || []) {
       const li = document.createElement('li');
       li.textContent = line;
       list.appendChild(li);
     }
+    if (newer && (manual || !updateDismissed)) showUpdateDialog(data);
+    else if (manual && !newer) toast('Ou gen dènye vèsyon an (' + APP_VERSION + ') ✅');
+    return data;
   } catch (e) {
-    info.textContent = 'Pa ka verifye aktyalizasyon an : ' + e.message;
+    if (manual) {
+      info.textContent = 'Pa ka verifye aktyalizasyon an : ' + e.message;
+      toast('Pa ka verifye aktyalizasyon an : ' + e.message);
+    }
+    return null;
   }
 }
-$('btn-check-update').addEventListener('click', checkUpdate);
+$('btn-check-update').addEventListener('click', () => checkUpdate(true));
 
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {
@@ -1045,6 +1097,7 @@ async function enterApp() {
   try { await loadContacts(); }
   catch (e) { toast(e.message); }
   if (state.settings.syncContacts) syncPhoneContacts({ silent: true });
+  checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
 }
 (async function boot() {
   if (state.token && state.me) {
