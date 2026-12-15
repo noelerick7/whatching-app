@@ -73,7 +73,7 @@ jobs:
           '''
           assert 'buildTypes {' in s, 'buildTypes block not found'
           s = s.replace('buildTypes {', signing + '    buildTypes {', 1)
-          s2 = re.sub(r'(release\s*\{)', r'\1\n            signingConfig signingConfigs.release', s, count=1)
+          s2 = re.sub(r'(buildTypes\s*\{\s*release\s*\{)', r'\1\n            signingConfig signingConfigs.release', s, count=1)
           assert s2 != s, 'release buildType not found'
           p.write_text(s2)
           print(s2)
