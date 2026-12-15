@@ -27,7 +27,7 @@ jobs:
           import pathlib
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           s = p.read_text()
-          perms = ['android.permission.INTERNET','android.permission.RECORD_AUDIO','android.permission.CAMERA','android.permission.VIBRATE','android.permission.MODIFY_AUDIO_SETTINGS']
+          perms = ['android.permission.INTERNET','android.permission.RECORD_AUDIO','android.permission.CAMERA','android.permission.VIBRATE','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.READ_CONTACTS']
           add = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in perms if x not in s)
           s = s.replace('</manifest>', add + '</manifest>')
           p.write_text(s)
@@ -48,5 +48,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.4.0 --yes --cleanup-tag || true
-          gh release create v1.4.0 Whatching.apk --title "Whatching 1.4.0" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android."
+          gh release delete v1.5.0 --yes --cleanup-tag || true
+          gh release create v1.5.0 Whatching.apk --title "Whatching 1.5.0" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android."
