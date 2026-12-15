@@ -54,7 +54,11 @@
     </div>
     <button id="btn-open-settings" class="icon-btn" title="Anviwònman" aria-label="Anviwònman">⚙️</button>
   </header>
+  <div class="search-bar">
+    <input id="contacts-search" type="search" placeholder="🔍 Chèche kontak (non oswa nimewo)…">
+  </div>
   <div id="contacts-list" class="contacts-list"></div>
+  <button id="btn-new-message" class="fab" title="Nouvo mesaj">✏️ Nouvo mesaj</button>
   <p id="contacts-empty" class="empty-note hidden">
     Poko gen lòt moun enskri. Envite zanmi w yo enstale Whatching epi enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.
   </p>
@@ -115,6 +119,15 @@
       <input type="checkbox" id="set-autodelete" class="switch">
     </label>
 
+    <h2>Kontak</h2>
+    <label class="switch-row">
+      <span>Sinkronize kontak telefòn mwen
+        <small>Lè w aktive l, app la ap chèche nan kontak telefòn ou yo moun ki deja gen kont Whatching, epi y ap parèt nan lis kontak yo ak non ou sove pou yo a.</small>
+      </span>
+      <input type="checkbox" id="set-sync-contacts" class="switch">
+    </label>
+    <p id="sync-status" class="settings-note"></p>
+
     <h2>Son apèl</h2>
     <label class="switch-row">
       <span>Soneri apèl
@@ -142,12 +155,47 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      Whatching — pale an tan reyèl ak moun ki gen menm app la.
+      Whatching vèsyon 1.5.0 — pale an tan reyèl ak moun ki gen menm app la.
       Apèl vwa ak videyo yo pase dirèkteman ant telefòn yo (WebRTC) ;
       sèvè a jis ede yo jwenn youn lòt.
     </p>
   </div>
 </section>
+
+<!-- ============ NOUVO MESAJ : CHWAZI KONTAK ============ -->
+<div id="picker-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div class="modal-title">Nouvo mesaj</div>
+      <button id="btn-close-picker" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <div class="search-bar in-modal">
+      <input id="picker-search" type="search" placeholder="🔍 Chèche kontak (non oswa nimewo)…">
+    </div>
+    <button id="btn-open-add-contact" class="add-contact-row">➕ Ajoute kontak</button>
+    <div id="picker-list" class="picker-list"></div>
+    <p id="picker-empty" class="empty-note hidden">Pa gen kontak ki koresponn ak rechèch la.</p>
+  </div>
+</div>
+
+<!-- ============ AJOUTE KONTAK ============ -->
+<div id="add-contact-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">Ajoute kontak</div>
+      <button id="btn-close-add-contact" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <label>Non moun nan
+      <input id="add-contact-name" type="text" placeholder="Egzanp : Marie">
+    </label>
+    <label>Nimewo telefòn li
+      <input id="add-contact-phone" type="tel" placeholder="Egzanp : +509 3456 7890">
+    </label>
+    <button id="btn-add-contact" class="btn-primary">Ajoute kontak la</button>
+    <p id="add-contact-msg" class="settings-note hidden"></p>
+    <button id="btn-share-app" class="btn-secondary hidden">📤 Pataje lyen telechajman an</button>
+  </div>
+</div>
 
 <!-- ============ APÈL K AP ANTRE ============ -->
 <div id="incoming-call" class="call-overlay hidden">

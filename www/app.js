@@ -10,6 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
+const APP_VERSION = '1.5.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -39,9 +41,13 @@ const state = {
   typingTimer: null,
   peerTypingTimer: null,
   call: null,                            // eta apèl la (gade seksyon Apèl)
+  myContacts: store.get('myContacts', []),      // [{ name, phone }] ajoute manyèlman
+  phoneMatches: store.get('phoneMatches', []),  // [{ name, phone }] kontak telefòn ki gen Whatching
+  contactsQuery: '',
   settings: {
     ringtone: store.get('ringtone', true),
     vibrate: store.get('vibrate', true),
+    syncContacts: store.get('syncContacts', false),
   },
 };
 
@@ -164,25 +170,282 @@ async function loadContacts() {
   state.contacts = data.contacts;
   renderContacts();
 }
+/* Nimewo telefòn : konpare dènye 8 chif yo (pou +509 elatriye) */
+function digitsOnly(phone) { return String(phone || '').replace(/\D/g, ''); }
+function phoneKey(phone) { return digitsOnly(phone).slice(-8); }
+function samePhone(a, b) {
+  const ka = phoneKey(a), kb = phoneKey(b);
+  return ka.length >= 8 && ka === kb;
+}
+function findAccountByPhone(phone) {
+  return state.contacts.find((c) => samePhone(c.phone, phone)) || null;
+}
+function matchesQuery(contact, query) {
+  const q = (query || '').trim().toLowerCase();
+  if (!q) return true;
+  if ((contact.name || '').toLowerCase().includes(q)) return true;
+  const qd = digitsOnly(q);
+  return qd.length > 0 && digitsOnly(contact.phone).includes(qd);
+}
+/* Kontak pou montre : non lokal la + enfòmasyon kont la (an liy, dènye fwa) */
+function resolveContact(saved) {
+  const account = findAccountByPhone(saved.phone);
+  return account
+    ? { ...account, name: saved.name || account.name }
+    : { phone: saved.phone, name: saved.name, online: false, lastSeen: null };
+}
+function contactRow(contact, options = {}) {
+  const row = document.createElement('div');
+  row.className = 'contact-row';
+  row.setAttribute('role', 'button');
+  row.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">' + escapeHtml(initials(contact.name)) +
+    '</span><span class="presence-dot' + (contact.online ? ' online' : '') + '"></span></span>' +
+    '<span class="contact-main"><span class="contact-name">' + escapeHtml(contact.name) +
+    '</span><div class="contact-status' + (contact.online ? ' online' : '') + '">' +
+    (contact.online ? 'An liy' : escapeHtml(fmtLastSeen(contact.lastSeen))) +
+    ' · ' + escapeHtml(contact.phone) + '</div></span>';
+  row.addEventListener('click', () => {
+    if (options.onPick) options.onPick(contact);
+    else openChat(contact);
+  });
+  if (options.onRemove) {
+    const btn = document.createElement('button');
+    btn.className = 'contact-remove';
+    btn.textContent = '✕';
+    btn.title = 'Retire kontak la';
+    btn.setAttribute('aria-label', 'Retire ' + contact.name);
+    btn.addEventListener('click', (e) => { e.stopPropagation(); options.onRemove(contact); });
+    row.appendChild(btn);
+  }
+  return row;
+}
+function sectionTitle(text) {
+  const h = document.createElement('div');
+  h.className = 'contacts-section-title';
+  h.textContent = text;
+  return h;
+}
 function renderContacts() {
   const list = $('contacts-list');
   list.innerHTML = '';
-  $('contacts-empty').classList.toggle('hidden', state.contacts.length > 0);
-  for (const c of state.contacts) {
-    const row = document.createElement('button');
-    row.className = 'contact-row';
-    row.innerHTML =
-      '<span class="avatar-wrap"><span class="avatar">' + escapeHtml(initials(c.name)) +
-      '</span><span class="presence-dot' + (c.online ? ' online' : '') + '"></span></span>' +
-      '<span class="contact-main"><span class="contact-name">' + escapeHtml(c.name) +
-      '</span><div class="contact-status' + (c.online ? ' online' : '') + '">' +
-      (c.online ? 'An liy' : escapeHtml(fmtLastSeen(c.lastSeen))) + '</div></span>';
-    row.addEventListener('click', () => openChat(c));
-    list.appendChild(row);
+  const q = state.contactsQuery;
+  const mine = state.myContacts.map(resolveContact).filter((c) => matchesQuery(c, q));
+  const phone = (state.settings.syncContacts ? state.phoneMatches : [])
+    .map(resolveContact).filter((c) => matchesQuery(c, q));
+  const all = state.contacts.filter((c) => matchesQuery(c, q));
+
+  if (mine.length) {
+    list.appendChild(sectionTitle('Kontak mwen yo'));
+    for (const c of mine) {
+      list.appendChild(contactRow(c, { onRemove: removeMyContact }));
+    }
+  }
+  if (phone.length) {
+    list.appendChild(sectionTitle('Kontak telefòn mwen'));
+    for (const c of phone) list.appendChild(contactRow(c));
+  }
+  if (all.length) {
+    list.appendChild(sectionTitle('Tout itilizatè Whatching'));
+    for (const c of all) list.appendChild(contactRow(c));
+  }
+  const nothing = !mine.length && !phone.length && !all.length;
+  const empty = $('contacts-empty');
+  empty.classList.toggle('hidden', !nothing);
+  if (nothing) {
+    empty.textContent = q
+      ? 'Pa gen kontak ki koresponn ak rechèch la.'
+      : 'Poko gen lòt moun enskri. Envite zanmi w yo enstale Whatching epi ' +
+        'enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.';
   }
   if (state.currentPeer) {
     const fresh = state.contacts.find((c) => c.phone === state.currentPeer.phone);
-    if (fresh) { state.currentPeer = fresh; renderChatHeader(); }
+    if (fresh) {
+      state.currentPeer = { ...fresh, name: state.currentPeer.name };
+      renderChatHeader();
+    }
+  }
+}
+$('contacts-search').addEventListener('input', (e) => {
+  state.contactsQuery = e.target.value;
+  renderContacts();
+});
+
+/* ---------------- Nouvo mesaj (chwazi kontak) ---------------- */
+function renderPicker() {
+  const q = $('picker-search').value;
+  const list = $('picker-list');
+  list.innerHTML = '';
+  const seen = new Set();
+  const entries = [];
+  for (const saved of [...state.myContacts,
+      ...(state.settings.syncContacts ? state.phoneMatches : [])]) {
+    const c = resolveContact(saved);
+    if (!seen.has(phoneKey(c.phone))) { seen.add(phoneKey(c.phone)); entries.push(c); }
+  }
+  for (const c of state.contacts) {
+    if (!seen.has(phoneKey(c.phone))) { seen.add(phoneKey(c.phone)); entries.push(c); }
+  }
+  const shown = entries.filter((c) => matchesQuery(c, q));
+  for (const c of shown) {
+    list.appendChild(contactRow(c, {
+      onPick: (contact) => { closePicker(); openChat(contact); },
+    }));
+  }
+  $('picker-empty').classList.toggle('hidden', shown.length > 0);
+}
+function openPicker() {
+  $('picker-search').value = '';
+  renderPicker();
+  $('picker-overlay').classList.remove('hidden');
+}
+function closePicker() { $('picker-overlay').classList.add('hidden'); }
+$('btn-new-message').addEventListener('click', openPicker);
+$('btn-close-picker').addEventListener('click', closePicker);
+$('picker-search').addEventListener('input', renderPicker);
+$('picker-overlay').addEventListener('click', (e) => {
+  if (e.target === $('picker-overlay')) closePicker();
+});
+
+/* ---------------- Ajoute kontak ---------------- */
+function openAddContact() {
+  $('add-contact-msg').classList.add('hidden');
+  $('btn-share-app').classList.add('hidden');
+  $('add-contact-overlay').classList.remove('hidden');
+}
+function closeAddContact() { $('add-contact-overlay').classList.add('hidden'); }
+$('btn-open-add-contact').addEventListener('click', () => {
+  closePicker();
+  openAddContact();
+});
+$('btn-close-add-contact').addEventListener('click', closeAddContact);
+$('add-contact-overlay').addEventListener('click', (e) => {
+  if (e.target === $('add-contact-overlay')) closeAddContact();
+});
+function removeMyContact(contact) {
+  state.myContacts = state.myContacts.filter((c) => !samePhone(c.phone, contact.phone));
+  store.set('myContacts', state.myContacts);
+  renderContacts();
+  toast(contact.name + ' retire nan kontak ou yo.');
+}
+$('btn-add-contact').addEventListener('click', async () => {
+  const name = $('add-contact-name').value.trim();
+  const phone = $('add-contact-phone').value.trim();
+  const msg = $('add-contact-msg');
+  msg.classList.add('hidden');
+  $('btn-share-app').classList.add('hidden');
+  if (!name || digitsOnly(phone).length < 8) {
+    msg.textContent = 'Ekri non moun nan ak yon nimewo telefòn ki valab.';
+    msg.classList.remove('hidden');
+    return;
+  }
+  if (state.me && samePhone(phone, state.me.phone)) {
+    msg.textContent = 'Se nimewo pa w sa a — ou pa bezwen ajoute tèt ou.';
+    msg.classList.remove('hidden');
+    return;
+  }
+  const btn = $('btn-add-contact');
+  btn.disabled = true; btn.textContent = 'Ap verifye…';
+  try { await loadContacts(); } catch {}
+  btn.disabled = false; btn.textContent = 'Ajoute kontak la';
+  const account = findAccountByPhone(phone);
+  if (!account) {
+    msg.textContent = name + ' poko gen kont Whatching ak nimewo sa a. ' +
+      'Voye lyen telechajman an ba li pou l enstale app la epi enskri : ' + DOWNLOAD_LINK;
+    msg.classList.remove('hidden');
+    $('btn-share-app').classList.remove('hidden');
+    return;
+  }
+  if (!state.myContacts.some((c) => samePhone(c.phone, account.phone))) {
+    state.myContacts.push({ name, phone: account.phone });
+    store.set('myContacts', state.myContacts);
+  }
+  $('add-contact-name').value = '';
+  $('add-contact-phone').value = '';
+  closeAddContact();
+  renderContacts();
+  toast(name + ' ajoute nan kontak ou yo ✅');
+  openChat({ ...account, name });
+});
+$('btn-share-app').addEventListener('click', async () => {
+  const text = 'Enstale Whatching pou nou ka pale an tan reyèl : ' + DOWNLOAD_LINK;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Whatching', text, url: DOWNLOAD_LINK }); return; }
+    catch {}
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Lyen an kopye — kole l nan yon mesaj pou voye l.');
+  } catch {
+    toast('Lyen telechajman an : ' + DOWNLOAD_LINK);
+  }
+});
+
+/* ---------------- Sinkronizasyon kontak telefòn ---------------- */
+function contactsPlugin() {
+  const cap = window.Capacitor;
+  return (cap && cap.Plugins && cap.Plugins.Contacts) || null;
+}
+async function syncPhoneContacts(options = {}) {
+  const plugin = contactsPlugin();
+  if (!plugin) {
+    if (!options.silent) {
+      toast('Sinkronizasyon kontak la mache sèlman nan app Android la, ' +
+        'pa nan navigatè a. Enstale APK Whatching la pou w itilize l.');
+    }
+    return false;
+  }
+  try {
+    let perm = await plugin.checkPermissions();
+    if (perm.contacts !== 'granted') perm = await plugin.requestPermissions();
+    if (perm.contacts !== 'granted') {
+      if (!options.silent) {
+        toast('Ou refize pèmisyon kontak yo. Pou sinkronize, bay Whatching ' +
+          'pèmisyon li kontak telefòn ou yo lè l mande w.');
+      }
+      return false;
+    }
+    try { await loadContacts(); } catch {}
+    const result = await plugin.getContacts({
+      projection: { name: true, phones: true },
+    });
+    const matches = [];
+    const seen = new Set();
+    for (const entry of result.contacts || []) {
+      const displayName = (entry.name && (entry.name.display ||
+        [entry.name.given, entry.name.family].filter(Boolean).join(' '))) || '';
+      for (const ph of entry.phones || []) {
+        const number = ph && ph.number;
+        if (!number) continue;
+        const account = findAccountByPhone(number);
+        if (account && !seen.has(phoneKey(account.phone))) {
+          seen.add(phoneKey(account.phone));
+          matches.push({ name: displayName || account.name, phone: account.phone });
+        }
+      }
+    }
+    state.phoneMatches = matches;
+    store.set('phoneMatches', matches);
+    renderContacts();
+    const status = $('sync-status');
+    if (status) {
+      status.textContent = matches.length
+        ? matches.length + ' kontak telefòn ou gen kont Whatching deja — ' +
+          'yo nan seksyon « Kontak telefòn mwen » an.'
+        : 'Okenn kontak telefòn ou poko gen kont Whatching. ' +
+          'Envite yo enstale app la !';
+    }
+    if (!options.silent) {
+      toast(matches.length
+        ? 'Sinkronizasyon fini : ' + matches.length + ' kontak jwenn sou Whatching.'
+        : 'Sinkronizasyon fini : okenn kontak ou poko sou Whatching.');
+    }
+    return true;
+  } catch (e) {
+    if (!options.silent) {
+      toast('Sinkronizasyon an pa mache : ' + (e.message || e));
+    }
+    return false;
   }
 }
 
@@ -662,6 +925,10 @@ function openSettings(returnTo) {
   $('settings-me').textContent = state.me
     ? state.me.name + ' · ' + state.me.phone
     : 'Ou poko konekte.';
+  $('set-sync-contacts').checked = state.settings.syncContacts;
+  $('sync-status').textContent = state.settings.syncContacts
+    ? state.phoneMatches.length + ' kontak telefòn ou sou Whatching.'
+    : '';
   $('set-ringtone').checked = state.settings.ringtone;
   $('set-vibrate').checked = state.settings.vibrate;
   $('set-server-url').value = store.get('serverUrl', '') || DEFAULT_SERVER_URL;
@@ -689,6 +956,23 @@ $('set-autodelete').addEventListener('change', async (e) => {
     e.target.checked = !e.target.checked;
     toast(err.message);
   }
+});
+$('set-sync-contacts').addEventListener('change', async (e) => {
+  if (!e.target.checked) {
+    state.settings.syncContacts = false;
+    store.set('syncContacts', false);
+    $('sync-status').textContent = '';
+    renderContacts();
+    toast('Sinkronizasyon kontak la dezaktive.');
+    return;
+  }
+  e.target.disabled = true;
+  const ok = await syncPhoneContacts();
+  e.target.disabled = false;
+  state.settings.syncContacts = ok;
+  store.set('syncContacts', ok);
+  e.target.checked = ok;
+  renderContacts();
 });
 $('set-ringtone').addEventListener('change', (e) => {
   state.settings.ringtone = e.target.checked;
@@ -760,6 +1044,7 @@ async function enterApp() {
   connectWs();
   try { await loadContacts(); }
   catch (e) { toast(e.message); }
+  if (state.settings.syncContacts) syncPhoneContacts({ silent: true });
 }
 (async function boot() {
   if (state.token && state.me) {
