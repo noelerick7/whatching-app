@@ -1,0 +1,12 @@
+{
+  "appId": "com.ricks.whatching",
+  "appName": "Whatching",
+  "webDir": "www",
+  "backgroundColor": "#0b1e5b",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
