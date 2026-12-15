@@ -61,6 +61,13 @@
   <div class="search-bar">
     <input id="contacts-search" type="search" placeholder="🔍 Chèche kontak (non oswa nimewo)…">
   </div>
+  <button id="btn-open-status" class="status-entry">
+    <span class="status-entry-ring">⭕</span>
+    <span class="status-entry-main">Estati
+      <small>Wè epi pibliye estati tèks, audio oswa videyo — yo disparèt apre 24 èdtan</small>
+    </span>
+    <span class="status-entry-arrow">›</span>
+  </button>
   <div id="contacts-list" class="contacts-list"></div>
   <button id="btn-new-message" class="fab" title="Nouvo mesaj">✏️ Nouvo mesaj</button>
   <p id="contacts-empty" class="empty-note hidden">
@@ -111,6 +118,18 @@
   </header>
   <div class="settings-body">
 
+    <h2>Profil mwen</h2>
+    <div class="profile-row">
+      <span class="avatar-wrap"><span id="profile-avatar" class="avatar avatar-large">?</span></span>
+      <div class="profile-main">
+        <p id="profile-name" class="settings-line"></p>
+        <p class="settings-note">Foto profil ou parèt bò non ou nan kontak yo, nan konvèsasyon yo ak nan estati yo. Ou ka chanje l lè w vle.</p>
+      </div>
+    </div>
+    <button id="btn-change-avatar" class="btn-secondary">📷 Chanje foto profil</button>
+    <button id="btn-remove-avatar" class="btn-danger hidden">Retire foto a</button>
+    <input id="avatar-input" type="file" class="hidden" accept="image/*">
+
     <h2>Kont mwen an</h2>
     <p id="settings-me" class="settings-line"></p>
     <button id="btn-logout" class="btn-danger">Dekonekte</button>
@@ -159,7 +178,7 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      Whatching vèsyon 1.5.2 — pale an tan reyèl ak moun ki gen menm app la.
+      Whatching vèsyon 1.5.3 — pale an tan reyèl ak moun ki gen menm app la.
       Apèl vwa ak videyo yo pase dirèkteman ant telefòn yo (WebRTC) ;
       sèvè a jis ede yo jwenn youn lòt.
     </p>
@@ -212,6 +231,97 @@
     <button id="btn-add-contact" class="btn-primary">Ajoute kontak la</button>
     <p id="add-contact-msg" class="settings-note hidden"></p>
     <button id="btn-share-app" class="btn-secondary hidden">📤 Pataje lyen telechajman an</button>
+  </div>
+</div>
+
+<!-- ============ EKRAN ESTATI ============ -->
+<section id="screen-status" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-status" class="icon-btn" aria-label="Retounen">←</button>
+    <div>
+      <div class="topbar-title">Estati</div>
+      <div class="topbar-sub">Yo disparèt apre 24 èdtan</div>
+    </div>
+  </header>
+  <div class="status-body">
+    <h2 class="status-add-title">Ajoute estati</h2>
+    <div class="status-add-row">
+      <button id="btn-status-text" class="status-add-btn">✏️<span>Tèks</span></button>
+      <button id="btn-status-audio" class="status-add-btn">🎤<span>Audio</span></button>
+      <button id="btn-status-video" class="status-add-btn">🎬<span>Videyo</span></button>
+    </div>
+    <p class="settings-note">Pibliye yon estati tèks, audio oswa videyo (nan galri a). Tout moun ki gen Whatching ap wè l, epi l ap disparèt otomatikman apre 24 èdtan.</p>
+    <input id="status-video-input" type="file" class="hidden" accept="video/*">
+    <div id="status-list" class="status-list"></div>
+    <p id="status-empty" class="empty-note hidden">Poko gen estati. Pibliye premye estati pa w la !</p>
+    <p id="status-loading" class="empty-note hidden">Ap chaje estati yo…</p>
+  </div>
+</section>
+
+<!-- ============ ESTATI TÈKS ============ -->
+<div id="status-text-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">✏️ Estati tèks</div>
+      <button id="btn-close-status-text" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <label>Sa w vle di a
+      <textarea id="status-text-input" rows="4" maxlength="500"
+        placeholder="Ekri estati ou a isit la…"></textarea>
+    </label>
+    <p id="status-text-count" class="settings-note">0 / 500</p>
+    <button id="btn-publish-status-text" class="btn-primary">Pibliye estati a</button>
+  </div>
+</div>
+
+<!-- ============ ESTATI AUDIO ============ -->
+<div id="status-audio-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🎤 Estati audio</div>
+      <button id="btn-close-status-audio" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p id="status-audio-note" class="settings-note">Peze bouton an pou w anrejistre vwa w. Ou ka koute l anvan w pibliye l.</p>
+    <div id="status-rec-bar" class="recording-bar in-modal hidden">
+      <span class="rec-dot"></span> <span id="status-rec-time">0:00</span> — ap anrejistre…
+    </div>
+    <audio id="status-audio-preview" controls class="hidden status-preview"></audio>
+    <button id="btn-status-rec" class="btn-primary">🔴 Kòmanse anrejistre</button>
+    <button id="btn-publish-status-audio" class="btn-primary hidden">Pibliye estati a</button>
+    <button id="btn-cancel-status-audio" class="btn-secondary">Anile</button>
+  </div>
+</div>
+
+<!-- ============ ESTATI VIDEYO (galri) ============ -->
+<div id="status-video-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🎬 Estati videyo</div>
+      <button id="btn-close-status-video" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p class="settings-note">Videyo a soti nan galri telefòn ou (limit ~8 Mo). Gade l anvan w pibliye l.</p>
+    <video id="status-video-preview" controls playsinline class="status-preview"></video>
+    <button id="btn-publish-status-video" class="btn-primary">Pibliye estati a</button>
+    <button id="btn-cancel-status-video" class="btn-secondary">Anile</button>
+  </div>
+</div>
+
+<!-- ============ GADE YON ESTATI ============ -->
+<div id="status-viewer" class="status-viewer hidden">
+  <div class="status-viewer-head">
+    <span class="avatar-wrap"><span id="viewer-avatar" class="avatar">?</span></span>
+    <div class="status-viewer-who">
+      <div id="viewer-name" class="status-viewer-name"></div>
+      <div id="viewer-time" class="status-viewer-time"></div>
+    </div>
+    <button id="btn-viewer-delete" class="icon-btn hidden" title="Efase estati a" aria-label="Efase estati a">🗑️</button>
+    <button id="btn-viewer-close" class="icon-btn" aria-label="Fèmen">✕</button>
+  </div>
+  <div id="viewer-content" class="status-viewer-content"></div>
+  <div class="status-viewer-nav">
+    <button id="btn-viewer-prev" class="btn-secondary">‹ Anvan</button>
+    <span id="viewer-count" class="status-viewer-time"></span>
+    <button id="btn-viewer-next" class="btn-secondary">Apre ›</button>
   </div>
 </div>
 

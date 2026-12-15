@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.2';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.2';
+const APP_VERSION = '1.5.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -32,8 +32,9 @@ function wsUrl() {
 
 const state = {
   token: store.get('token', null),
-  me: store.get('me', null),            // { name, phone }
-  contacts: [],                          // [{ phone, name, online, lastSeen }]
+  me: store.get('me', null),            // { name, phone, avatar }
+  contacts: [],                          // [{ phone, name, avatar, online, lastSeen }]
+  statuses: [],                          // [{ id, phone, name, avatar, type, content, createdAt }]
   currentPeer: null,                     // kontak konvèsasyon ki louvri a
   messages: [],                          // mesaj konvèsasyon ki louvri a
   ws: null,
@@ -61,7 +62,7 @@ function toast(text) {
   toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
 }
 function showScreen(name) {
-  for (const s of ['auth', 'contacts', 'chat', 'settings']) {
+  for (const s of ['auth', 'contacts', 'chat', 'settings', 'status']) {
     $('screen-' + s).classList.toggle('hidden', s !== name);
   }
 }
@@ -84,6 +85,26 @@ function fmtLastSeen(ts) {
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+/* Foto profil la si moun nan genyen, sinon inisyal non li */
+function avatarInner(person) {
+  if (person && person.avatar) {
+    return '<img alt="" src="' + person.avatar + '">';
+  }
+  return escapeHtml(initials(person ? person.name : '?'));
+}
+function setAvatarEl(el, person) {
+  el.innerHTML = avatarInner(person);
+}
+/* « gen 5 minit », « gen 2 èdtan » … */
+function fmtTimeAgo(ts) {
+  const diff = Date.now() - ts;
+  if (diff < 60 * 1000) return 'kounye a';
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 60) return 'gen ' + minutes + ' minit';
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return 'gen ' + hours + ' èdtan';
+  return fmtLastSeen(ts).replace('Dènye fwa li te la : ', '');
 }
 
 /* ---------------- API sèvè a ---------------- */
@@ -167,7 +188,7 @@ $('btn-verify').addEventListener('click', async () => {
       method: 'POST', body: { phone: pendingPhone, code },
     });
     state.token = data.token;
-    state.me = { name: data.name, phone: data.phone };
+    state.me = { name: data.name, phone: data.phone, avatar: data.avatar || null };
     store.set('token', state.token);
     store.set('me', state.me);
     toast('Byenveni sou Whatching, ' + data.name + ' !');
@@ -215,7 +236,7 @@ function contactRow(contact, options = {}) {
   row.className = 'contact-row';
   row.setAttribute('role', 'button');
   row.innerHTML =
-    '<span class="avatar-wrap"><span class="avatar">' + escapeHtml(initials(contact.name)) +
+    '<span class="avatar-wrap"><span class="avatar">' + avatarInner(contact) +
     '</span><span class="presence-dot' + (contact.online ? ' online' : '') + '"></span></span>' +
     '<span class="contact-main"><span class="contact-name">' + escapeHtml(contact.name) +
     '</span><div class="contact-status' + (contact.online ? ' online' : '') + '">' +
@@ -482,7 +503,7 @@ async function openChat(contact) {
 function renderChatHeader() {
   const c = state.currentPeer;
   if (!c) return;
-  $('chat-avatar').textContent = initials(c.name);
+  setAvatarEl($('chat-avatar'), c);
   $('chat-name').textContent = c.name;
   $('chat-presence-dot').className = 'presence-dot' + (c.online ? ' online' : '');
   if (!$('typing-bubble').classList.contains('hidden')) return; // « ap ekri… » rete
@@ -698,6 +719,14 @@ function connectWs() {
           if (m.from === state.me.phone && !m.readAt) m.readAt = msg.at;
         }
         renderMessages();
+      }
+    } else if (msg.kind === 'profile') {
+      // Yon kontak chanje foto profil li : rafrechi lis la
+      loadContacts().catch(() => {});
+    } else if (msg.kind === 'status') {
+      // Nouvo estati (oswa estati efase) : rafrechi si ekran an louvri
+      if (!$('screen-status').classList.contains('hidden')) {
+        loadStatuses().catch(() => {});
       }
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
@@ -934,6 +963,382 @@ $('btn-camera').addEventListener('click', () => {
 $('btn-call-voice').addEventListener('click', () => startCall(false));
 $('btn-call-video').addEventListener('click', () => startCall(true));
 
+/* ---------------- Profil mwen (foto profil) ---------------- */
+function renderProfile() {
+  setAvatarEl($('profile-avatar'), state.me);
+  $('profile-name').textContent = state.me
+    ? state.me.name + ' · ' + state.me.phone
+    : 'Ou poko konekte.';
+  $('btn-remove-avatar').classList.toggle('hidden', !(state.me && state.me.avatar));
+}
+async function saveAvatar(avatar) {
+  const data = await api('/profile/avatar', { method: 'POST', body: { avatar } });
+  if (state.me) {
+    state.me.avatar = data.avatar || null;
+    store.set('me', state.me);
+  }
+  renderProfile();
+  renderContacts();
+}
+$('btn-change-avatar').addEventListener('click', () => {
+  if (!state.token) return toast('Konekte anvan pou w chanje foto profil ou.');
+  $('avatar-input').click();
+});
+$('avatar-input').addEventListener('change', () => {
+  const file = $('avatar-input').files[0];
+  $('avatar-input').value = '';
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    return toast('Chwazi yon foto (imaj) pou foto profil la.');
+  }
+  // Redwi foto a : kare 256x256 maksimòm, JPEG, anvan n voye l
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = async () => {
+    URL.revokeObjectURL(url);
+    try {
+      const size = Math.min(img.naturalWidth, img.naturalHeight);
+      const side = Math.min(256, size);
+      const canvas = document.createElement('canvas');
+      canvas.width = side; canvas.height = side;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,
+        (img.naturalWidth - size) / 2, (img.naturalHeight - size) / 2,
+        size, size, 0, 0, side, side);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      const btn = $('btn-change-avatar');
+      btn.disabled = true; btn.textContent = 'Ap anrejistre foto a…';
+      await saveAvatar(dataUrl);
+      btn.disabled = false; btn.textContent = '📷 Chanje foto profil';
+      toast('Foto profil ou chanje ✅ Tout kontak ou yo ap wè l.');
+    } catch (e) {
+      $('btn-change-avatar').disabled = false;
+      $('btn-change-avatar').textContent = '📷 Chanje foto profil';
+      toast(e.message);
+    }
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    toast('Foto sa a pa ka li. Chwazi yon lòt foto.');
+  };
+  img.src = url;
+});
+$('btn-remove-avatar').addEventListener('click', async () => {
+  try {
+    await saveAvatar(null);
+    toast('Foto profil la retire.');
+  } catch (e) { toast(e.message); }
+});
+
+/* ---------------- Estati (tèks / audio / videyo, 24 èdtan) ---------------- */
+async function loadStatuses() {
+  const data = await api('/statuses');
+  state.statuses = data.statuses || [];
+  renderStatuses();
+}
+function openStatusScreen() {
+  showScreen('status');
+  $('status-loading').classList.remove('hidden');
+  loadStatuses()
+    .catch((e) => toast(e.message))
+    .finally(() => $('status-loading').classList.add('hidden'));
+}
+$('btn-open-status').addEventListener('click', openStatusScreen);
+$('btn-back-status').addEventListener('click', () => showScreen('contacts'));
+
+/* Gwoupe estati yo pa moun : pa m yo anvan, apre sa moun ki gen
+   estati ki pi resan an anvan. */
+function groupedStatuses() {
+  const groups = new Map();
+  for (const s of state.statuses) { // sèvè a voye yo nouvo anvan
+    if (!groups.has(s.phone)) {
+      groups.set(s.phone, {
+        phone: s.phone, name: s.name, avatar: s.avatar,
+        latest: s.createdAt, items: [],
+      });
+    }
+    groups.get(s.phone).items.push(s);
+  }
+  const list = [...groups.values()];
+  for (const g of list) g.items.sort((a, b) => a.createdAt - b.createdAt);
+  list.sort((a, b) => {
+    const aMine = state.me && a.phone === state.me.phone;
+    const bMine = state.me && b.phone === state.me.phone;
+    if (aMine !== bMine) return aMine ? -1 : 1;
+    return b.latest - a.latest;
+  });
+  return list;
+}
+const STATUS_TYPE_LABEL = { text: '✏️ Tèks', audio: '🎤 Audio', video: '🎬 Videyo' };
+function renderStatuses() {
+  const list = $('status-list');
+  list.innerHTML = '';
+  const groups = groupedStatuses();
+  for (const g of groups) {
+    const mine = state.me && g.phone === state.me.phone;
+    const types = [...new Set(g.items.map((s) => STATUS_TYPE_LABEL[s.type]))].join(' · ');
+    const row = document.createElement('button');
+    row.className = 'status-row';
+    row.innerHTML =
+      '<span class="status-ring"><span class="avatar">' + avatarInner(g) + '</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' +
+      escapeHtml(mine ? 'Estati mwen' : g.name) + '</span>' +
+      '<div class="contact-status">' + g.items.length + ' estati · ' +
+      escapeHtml(types) + ' · ' + escapeHtml(fmtTimeAgo(g.latest)) + '</div></span>' +
+      '<span class="status-entry-arrow">›</span>';
+    row.addEventListener('click', () => openStatusViewer(g));
+    list.appendChild(row);
+  }
+  $('status-empty').classList.toggle('hidden', groups.length > 0);
+}
+async function publishStatus(type, content, btn, btnLabel) {
+  if (btn) { btn.disabled = true; btn.textContent = 'Ap pibliye…'; }
+  try {
+    await api('/status', { method: 'POST', body: { type, content } });
+    toast('Estati ou a pibliye ✅ Li ap disparèt apre 24 èdtan.');
+    await loadStatuses();
+    return true;
+  } catch (e) {
+    toast(e.message);
+    return false;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
+  }
+}
+
+/* Estati tèks */
+function closeStatusText() { $('status-text-overlay').classList.add('hidden'); }
+$('btn-status-text').addEventListener('click', () => {
+  $('status-text-input').value = '';
+  $('status-text-count').textContent = '0 / 500';
+  $('status-text-overlay').classList.remove('hidden');
+  $('status-text-input').focus();
+});
+$('status-text-input').addEventListener('input', (e) => {
+  $('status-text-count').textContent = e.target.value.length + ' / 500';
+});
+$('btn-close-status-text').addEventListener('click', closeStatusText);
+$('status-text-overlay').addEventListener('click', (e) => {
+  if (e.target === $('status-text-overlay')) closeStatusText();
+});
+$('btn-publish-status-text').addEventListener('click', async () => {
+  const text = $('status-text-input').value.trim();
+  if (!text) return toast('Ekri yon tèks pou estati a anvan.');
+  const ok = await publishStatus('text', text,
+    $('btn-publish-status-text'), 'Pibliye estati a');
+  if (ok) closeStatusText();
+});
+
+/* Estati audio (anrejistre ak mikwo a, menm jan ak mesaj vokal) */
+let statusRecorder = null, statusRecChunks = [], statusRecStartedAt = 0;
+let statusRecTimer = null, statusAudioData = null;
+function resetStatusAudio() {
+  clearInterval(statusRecTimer);
+  if (statusRecorder && statusRecorder.state !== 'inactive') {
+    statusRecorder.onstop = () => {
+      statusRecorder.stream.getTracks().forEach((t) => t.stop());
+    };
+    try { statusRecorder.stop(); } catch {}
+  }
+  statusRecorder = null;
+  statusAudioData = null;
+  $('status-rec-bar').classList.add('hidden');
+  $('status-audio-preview').classList.add('hidden');
+  $('status-audio-preview').removeAttribute('src');
+  $('btn-publish-status-audio').classList.add('hidden');
+  $('btn-status-rec').classList.remove('hidden');
+  $('btn-status-rec').textContent = '🔴 Kòmanse anrejistre';
+  $('status-audio-note').textContent =
+    'Peze bouton an pou w anrejistre vwa w. Ou ka koute l anvan w pibliye l.';
+}
+function closeStatusAudio() {
+  resetStatusAudio();
+  $('status-audio-overlay').classList.add('hidden');
+}
+$('btn-status-audio').addEventListener('click', () => {
+  resetStatusAudio();
+  $('status-audio-overlay').classList.remove('hidden');
+});
+$('btn-close-status-audio').addEventListener('click', closeStatusAudio);
+$('btn-cancel-status-audio').addEventListener('click', closeStatusAudio);
+$('status-audio-overlay').addEventListener('click', (e) => {
+  if (e.target === $('status-audio-overlay')) closeStatusAudio();
+});
+$('btn-status-rec').addEventListener('click', async () => {
+  if (statusRecorder) { // ap anrejistre : sispann
+    clearInterval(statusRecTimer);
+    $('status-rec-bar').classList.add('hidden');
+    const rec = statusRecorder; statusRecorder = null;
+    rec.onstop = () => {
+      rec.stream.getTracks().forEach((t) => t.stop());
+      if (!statusRecChunks.length) {
+        resetStatusAudio();
+        return toast('Anrejistreman an vid. Eseye ankò.');
+      }
+      const blob = new Blob(statusRecChunks, { type: rec.mimeType || 'audio/webm' });
+      if (blob.size > 2 * 1024 * 1024) {
+        resetStatusAudio();
+        return toast('Estati audio a twò long (limit ~2 Mo). Anrejistre yon pi kout.');
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        statusAudioData = reader.result;
+        const preview = $('status-audio-preview');
+        preview.src = statusAudioData;
+        preview.classList.remove('hidden');
+        $('btn-status-rec').classList.add('hidden');
+        $('btn-publish-status-audio').classList.remove('hidden');
+        $('status-audio-note').textContent =
+          'Koute anrejistreman an, epi peze « Pibliye estati a » si l bon.';
+      };
+      reader.readAsDataURL(blob);
+    };
+    rec.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    statusRecChunks = [];
+    statusRecorder = new MediaRecorder(stream);
+    statusRecorder.ondataavailable = (e) => {
+      if (e.data.size) statusRecChunks.push(e.data);
+    };
+    statusRecorder.start();
+    statusRecStartedAt = Date.now();
+    $('status-rec-bar').classList.remove('hidden');
+    $('btn-status-rec').textContent = '⏹️ Sispann anrejistreman an';
+    statusRecTimer = setInterval(() => {
+      const s = Math.floor((Date.now() - statusRecStartedAt) / 1000);
+      $('status-rec-time').textContent =
+        Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      if (s >= 120) $('btn-status-rec').click(); // 2 minit maksimòm
+    }, 250);
+  } catch {
+    $('status-audio-note').textContent =
+      'Mikwo a pa disponib. Bay app la pèmisyon mikwo a nan paramèt telefòn ou, epi eseye ankò.';
+    toast('Mikwo a pa disponib. Bay app la pèmisyon mikwo a.');
+  }
+});
+$('btn-publish-status-audio').addEventListener('click', async () => {
+  if (!statusAudioData) return toast('Anrejistre vwa w anvan.');
+  const ok = await publishStatus('audio', statusAudioData,
+    $('btn-publish-status-audio'), 'Pibliye estati a');
+  if (ok) closeStatusAudio();
+});
+
+/* Estati videyo (chwazi nan galri a) */
+let statusVideoFile = null;
+function closeStatusVideo() {
+  statusVideoFile = null;
+  const preview = $('status-video-preview');
+  preview.pause();
+  preview.removeAttribute('src');
+  $('status-video-overlay').classList.add('hidden');
+}
+$('btn-status-video').addEventListener('click', () => {
+  $('status-video-input').click();
+});
+$('status-video-input').addEventListener('change', () => {
+  const file = $('status-video-input').files[0];
+  $('status-video-input').value = '';
+  if (!file) return;
+  if (!file.type.startsWith('video/')) {
+    return toast('Chwazi yon fichye videyo nan galri a.');
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    return toast('Videyo a twò gwo (limit ~8 Mo). Chwazi yon pi kout.');
+  }
+  statusVideoFile = file;
+  $('status-video-preview').src = URL.createObjectURL(file);
+  $('status-video-overlay').classList.remove('hidden');
+});
+$('btn-close-status-video').addEventListener('click', closeStatusVideo);
+$('btn-cancel-status-video').addEventListener('click', closeStatusVideo);
+$('status-video-overlay').addEventListener('click', (e) => {
+  if (e.target === $('status-video-overlay')) closeStatusVideo();
+});
+$('btn-publish-status-video').addEventListener('click', () => {
+  if (!statusVideoFile) return toast('Chwazi yon videyo anvan.');
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const ok = await publishStatus('video', reader.result,
+      $('btn-publish-status-video'), 'Pibliye estati a');
+    if (ok) closeStatusVideo();
+  };
+  reader.onerror = () => toast('Videyo a pa ka li. Chwazi yon lòt videyo.');
+  reader.readAsDataURL(statusVideoFile);
+});
+
+/* Gade estati yon moun */
+let viewerGroup = null, viewerIndex = 0;
+function openStatusViewer(group) {
+  viewerGroup = group;
+  viewerIndex = 0;
+  renderStatusViewer();
+  $('status-viewer').classList.remove('hidden');
+}
+function closeStatusViewer() {
+  $('viewer-content').innerHTML = ''; // sispann audio/videyo a
+  $('status-viewer').classList.add('hidden');
+  viewerGroup = null;
+}
+function renderStatusViewer() {
+  if (!viewerGroup) return;
+  const s = viewerGroup.items[viewerIndex];
+  const mine = state.me && s.phone === state.me.phone;
+  setAvatarEl($('viewer-avatar'), viewerGroup);
+  $('viewer-name').textContent = mine ? 'Estati mwen' : s.name;
+  $('viewer-time').textContent =
+    STATUS_TYPE_LABEL[s.type] + ' · ' + fmtTimeAgo(s.createdAt);
+  $('viewer-count').textContent =
+    (viewerIndex + 1) + ' / ' + viewerGroup.items.length;
+  $('btn-viewer-delete').classList.toggle('hidden', !mine);
+  $('btn-viewer-prev').disabled = viewerIndex === 0;
+  $('btn-viewer-next').disabled = viewerIndex >= viewerGroup.items.length - 1;
+  const box = $('viewer-content');
+  box.innerHTML = '';
+  if (s.type === 'text') {
+    const card = document.createElement('div');
+    card.className = 'status-text-card';
+    card.textContent = s.content;
+    box.appendChild(card);
+  } else if (s.type === 'audio') {
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.src = s.content;
+    box.appendChild(audio);
+  } else {
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.src = s.content;
+    box.appendChild(video);
+  }
+}
+$('btn-viewer-close').addEventListener('click', closeStatusViewer);
+$('btn-viewer-prev').addEventListener('click', () => {
+  if (viewerIndex > 0) { viewerIndex--; renderStatusViewer(); }
+});
+$('btn-viewer-next').addEventListener('click', () => {
+  if (viewerGroup && viewerIndex < viewerGroup.items.length - 1) {
+    viewerIndex++; renderStatusViewer();
+  }
+});
+$('btn-viewer-delete').addEventListener('click', async () => {
+  if (!viewerGroup) return;
+  const s = viewerGroup.items[viewerIndex];
+  try {
+    await api('/status/' + s.id, { method: 'DELETE' });
+    toast('Estati a efase.');
+    await loadStatuses();
+    const fresh = groupedStatuses().find((g) => g.phone === s.phone);
+    if (!fresh) return closeStatusViewer();
+    viewerGroup = fresh;
+    viewerIndex = Math.min(viewerIndex, fresh.items.length - 1);
+    renderStatusViewer();
+  } catch (e) { toast(e.message); }
+});
+
 /* ---------------- Anviwònman ---------------- */
 let settingsReturnTo = 'contacts';
 function openSettings(returnTo) {
@@ -948,10 +1353,18 @@ function openSettings(returnTo) {
   $('set-ringtone').checked = state.settings.ringtone;
   $('set-vibrate').checked = state.settings.vibrate;
   $('set-server-url').value = store.get('serverUrl', '') || DEFAULT_SERVER_URL;
+  renderProfile();
   showScreen('settings');
   if (state.token) {
     api('/settings')
-      .then((d) => { $('set-autodelete').checked = d.autoDelete24h; })
+      .then((d) => {
+        $('set-autodelete').checked = d.autoDelete24h;
+        if (state.me && 'avatar' in d) {
+          state.me.avatar = d.avatar || null;
+          store.set('me', state.me);
+          renderProfile();
+        }
+      })
       .catch(() => {});
   }
   checkUpdate();
@@ -1026,6 +1439,7 @@ $('btn-logout').addEventListener('click', () => {
   endCall(false);
   if (state.ws) { state.ws.onclose = null; state.ws.close(); }
   state.token = null; state.me = null; state.contacts = []; state.currentPeer = null;
+  state.statuses = [];
   store.del('token'); store.del('me');
   showScreen('auth');
   toast('Ou dekonekte.');
@@ -1112,6 +1526,13 @@ async function enterApp() {
   connectWs();
   try { await loadContacts(); }
   catch (e) { toast(e.message); }
+  // Senkronize foto profil mwen an ak sa sèvè a genyen an
+  api('/settings').then((d) => {
+    if (state.me && 'avatar' in d) {
+      state.me.avatar = d.avatar || null;
+      store.set('me', state.me);
+    }
+  }).catch(() => {});
   if (state.settings.syncContacts) syncPhoneContacts({ silent: true });
   checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
 }
