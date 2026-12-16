@@ -112,6 +112,9 @@
   <button id="menu-channels" role="menuitem">📢 Chèn</button>
   <button id="menu-new-channel" role="menuitem">➕ Nouvo chèn</button>
   <button id="menu-status" role="menuitem">⭕ Estati</button>
+  <button id="menu-live" role="menuitem">🔴 Live</button>
+  <button id="menu-followers" role="menuitem">👥 Abòne m yo</button>
+  <button id="menu-following" role="menuitem">➡️ Moun m ap swiv</button>
   <button id="menu-contacts" role="menuitem">👥 Kontak</button>
   <button id="menu-profile" role="menuitem">📷 Profil mwen</button>
   <button id="menu-settings" role="menuitem">⚙️ Anviwònman<span id="menu-settings-update-dot" class="update-dot-inline hidden"></span></button>
@@ -157,6 +160,9 @@
   </header>
   <div id="chat-menu" class="overflow-menu chat-menu hidden" role="menu">
     <button id="chat-menu-group-info" role="menuitem" class="hidden">👥 Enfòmasyon gwoup</button>
+    <button id="chat-menu-profile" role="menuitem">👤 Profil kontak la</button>
+    <button id="chat-menu-ringtone" role="menuitem">🔔 Sonri kontak sa a</button>
+    <button id="chat-menu-lock" role="menuitem">🔒 Verouye konvèsasyon</button>
     <button id="chat-menu-wallpaper" role="menuitem">🖼️ Chanje fond ekran</button>
   </div>
 
@@ -231,6 +237,32 @@
       <input type="checkbox" id="set-vibrate" class="switch" checked>
     </label>
     <button id="btn-test-ringtone" class="btn-secondary">Teste son an</button>
+    <p id="ringtone-default-label" class="settings-line">Sonri pa defo : Klasik</p>
+    <button id="btn-ringtone-default" class="btn-secondary">🔔 Chwazi sonri pa defo a</button>
+    <p class="settings-note">Ou ka mete yon sonri espesyal pou chak kontak tou : louvri konvèsasyon an, peze ⋮, epi « 🔔 Sonri kontak sa a ».</p>
+
+    <h2>Abòne</h2>
+    <button id="btn-my-followers" class="btn-secondary btn-block">👥 Abòne m yo</button>
+    <button id="btn-my-following" class="btn-secondary btn-block">➡️ Moun m ap swiv</button>
+    <button id="btn-open-live-settings" class="btn-secondary btn-block">🔴 Live</button>
+
+    <h2>🔒 Verouye konvèsasyon</h2>
+    <p id="lock-settings-label" class="settings-line">Ou poko mete PIN.</p>
+    <p class="settings-note">PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Diskisyon an ; ou bezwen PIN lan pou w wè yo.</p>
+    <button id="btn-lock-set-pin" class="btn-secondary btn-block">🔒 Mete PIN</button>
+    <button id="btn-lock-remove-pin" class="btn-danger btn-block hidden">Retire PIN lan</button>
+
+    <h2>🔴 Live YouTube / Facebook</h2>
+    <p class="settings-note">Live YouTube/Facebook la fèt nan app YouTube oswa Facebook la. NEVIATALK sèvi pou w anonse l epi pataje lyen an ak abòne w yo (nan chèn ou a ak nan estati w).</p>
+    <label>Lyen live YouTube mwen
+      <input id="set-live-youtube" type="url" placeholder="https://youtube.com/live/…">
+    </label>
+    <label>Lyen live Facebook mwen
+      <input id="set-live-facebook" type="url" placeholder="https://facebook.com/…/videos/…">
+    </label>
+    <button id="btn-save-live-links" class="btn-secondary btn-block">Anrejistre lyen yo</button>
+    <button id="btn-share-live-youtube" class="btn-secondary btn-block">📤 Pataje live YouTube mwen</button>
+    <button id="btn-share-live-facebook" class="btn-secondary btn-block">📤 Pataje live Facebook mwen</button>
 
     <h2>Fond ekran</h2>
     <p id="wallpaper-current" class="settings-line">Fond ekran : pa defo</p>
@@ -255,9 +287,11 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 1.6.1 — pale an tan reyèl ak moun ki gen menm app la.
+      NEVIATALK vèsyon 1.7.0 — pale an tan reyèl ak moun ki gen menm app la.
       Apèl vwa ak videyo yo pase dirèkteman ant telefòn yo (WebRTC) ;
       sèvè a jis ede yo jwenn youn lòt.
+      Nouvo nan 1.7.0 : sonri pa kontak, apèl gwoup (maksimòm 4 moun),
+      konvèsasyon verouye ak PIN, abòne, epi live (1000 abòne pou live NEVIATALK).
     </p>
   </div>
 </section>
@@ -307,6 +341,7 @@
     </div>
   </header>
   <div class="status-body">
+    <button id="btn-open-live-estati" class="btn-live-entry">🔴 Live — kòmanse oswa gade yon live</button>
     <h2 class="status-add-title">Ajoute estati</h2>
     <div class="status-add-row">
       <button id="btn-status-text" class="status-add-btn">✏️<span>Tèks</span></button>
@@ -457,6 +492,10 @@
     <h2>Manm yo</h2>
     <button id="btn-group-add-member" class="btn-secondary btn-block">➕ Ajoute manm</button>
     <div id="group-members-list" class="members-list"></div>
+    <h2>Apèl gwoup</h2>
+    <p class="settings-note">Apèl konferans ak manm gwoup la — maksimòm 4 moun.</p>
+    <button id="btn-group-call-voice" class="btn-secondary btn-block">📞 Apèl gwoup vwa (maksimòm 4 moun)</button>
+    <button id="btn-group-call-video" class="btn-secondary btn-block">📹 Apèl gwoup videyo (maksimòm 4 moun)</button>
     <h2>Kite gwoup la</h2>
     <button id="btn-group-leave" class="btn-danger btn-block">🚪 Kite gwoup la</button>
   </div>
@@ -644,6 +683,172 @@
   <div id="emoji-cats" class="emoji-cats"></div>
   <div id="emoji-grid" class="emoji-grid"></div>
 </div>
+
+<!-- ============ 1.7.0 : PROFIL YON ITILIZATÈ / ABÒNE ============ -->
+<section id="screen-user-profile" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-user-profile" class="icon-btn" aria-label="Retounen">←</button>
+    <div class="topbar-title">Profil</div>
+  </header>
+  <div class="settings-body">
+    <div class="profile-row">
+      <span class="avatar-wrap">
+        <span id="user-profile-avatar" class="avatar avatar-large">?</span>
+        <span id="user-profile-presence" class="presence-dot"></span>
+      </span>
+      <div class="profile-main">
+        <p id="user-profile-name" class="settings-line"></p>
+        <p id="user-profile-sub" class="settings-note"></p>
+      </div>
+    </div>
+    <div class="follow-counts">
+      <button id="btn-profile-followers" class="follow-count">
+        <strong id="user-profile-followers-count">0</strong><span>Abòne</span>
+      </button>
+      <button id="btn-profile-following" class="follow-count">
+        <strong id="user-profile-following-count">0</strong><span>L ap swiv</span>
+      </button>
+    </div>
+    <button id="btn-profile-follow" class="btn-primary">Suiv</button>
+    <button id="btn-profile-message" class="btn-secondary btn-block">💬 Voye mesaj</button>
+    <button id="btn-profile-ringtone" class="btn-secondary btn-block">🔔 Sonri kontak sa a</button>
+    <h2>Chèn li yo</h2>
+    <div id="user-profile-channels" class="channels-list"></div>
+    <p id="user-profile-channels-empty" class="empty-note hidden">Moun sa a poko gen chèn.</p>
+  </div>
+</section>
+
+<!-- ============ 1.7.0 : LIS ABÒNE / MOUN M AP SWIV ============ -->
+<section id="screen-follow-list" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-follow-list" class="icon-btn" aria-label="Retounen">←</button>
+    <div>
+      <div id="follow-list-title" class="topbar-title">Abòne</div>
+      <div id="follow-list-sub" class="topbar-sub"></div>
+    </div>
+  </header>
+  <div id="follow-list" class="contacts-list"></div>
+  <p id="follow-list-empty" class="empty-note hidden"></p>
+  <p id="follow-list-loading" class="empty-note hidden">Ap chaje…</p>
+</section>
+
+<!-- ============ 1.7.0 : KONVÈSASYON VEROUYE ============ -->
+<section id="screen-locked" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-locked" class="icon-btn" aria-label="Retounen">←</button>
+    <div>
+      <div class="topbar-title">🔒 Konvèsasyon verouye</div>
+      <div class="topbar-sub">Yo ap reverouye lè w fèmen app la</div>
+    </div>
+  </header>
+  <div id="locked-list" class="contacts-list"></div>
+  <p id="locked-empty" class="empty-note hidden">Pa gen konvèsasyon verouye.</p>
+</section>
+
+<!-- ============ 1.7.0 : LIVE ============ -->
+<section id="screen-live" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-live" class="icon-btn" aria-label="Retounen">←</button>
+    <div>
+      <div class="topbar-title">🔴 Live</div>
+      <div class="topbar-sub">Live NEVIATALK ak live moun w ap swiv yo</div>
+    </div>
+    <button id="btn-refresh-live" class="icon-btn" title="Rafrechi" aria-label="Rafrechi">↻</button>
+  </header>
+  <div class="settings-body">
+    <h2>Live pa m (NEVIATALK)</h2>
+    <p id="live-progress-label" class="settings-line">Ap verifye abòne w yo…</p>
+    <div class="live-progress"><div id="live-progress-bar" class="live-progress-bar"></div></div>
+    <p id="live-eligibility-note" class="settings-note"></p>
+    <label>Tit live la
+      <input id="live-title" type="text" maxlength="120" placeholder="Egzanp : Pale sou fanmi an">
+    </label>
+    <button id="btn-start-live" class="btn-live-start" disabled>🔴 Kòmanse live</button>
+    <p class="settings-note">Live NEVIATALK la pase dirèkteman depi telefòn ou (maksimòm 10 espektatè). Pou plis moun, fè live la sou YouTube/Facebook epi pataje lyen an isit la.</p>
+    <h2>Live k ap fèt kounye a</h2>
+    <div id="live-active-list" class="channels-list"></div>
+    <p id="live-active-empty" class="empty-note hidden">Pa gen live k ap fèt kounye a nan moun w ap swiv yo.</p>
+    <h2>🔴 Live YouTube / Facebook</h2>
+    <p class="settings-note">Live la fèt nan app YouTube oswa Facebook la ; NEVIATALK anonse l epi pataje lyen an ak abòne w yo.</p>
+    <button id="btn-live-share-youtube" class="btn-secondary btn-block">📤 Pataje live YouTube mwen</button>
+    <button id="btn-live-share-facebook" class="btn-secondary btn-block">📤 Pataje live Facebook mwen</button>
+    <button id="btn-live-links-settings" class="btn-secondary btn-block">⚙️ Mete lyen YouTube/Facebook mwen yo</button>
+  </div>
+</section>
+
+<!-- ============ 1.7.0 : CHWA SONRI ============ -->
+<div id="ringtone-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div id="ringtone-title" class="modal-title">🔔 Sonri</div>
+      <button id="btn-close-ringtone" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p id="ringtone-note" class="settings-note"></p>
+    <div id="ringtone-list" class="picker-list"></div>
+    <button id="btn-ringtone-custom" class="btn-secondary btn-block">🎵 Chwazi son pa m (fichye audio, 1 Mo maksimòm)</button>
+    <input id="ringtone-file-input" type="file" class="hidden" accept="audio/*">
+    <p class="settings-note">Son pèsonèl la sere sou telefòn sa a sèlman.</p>
+    <button id="btn-ringtone-save" class="btn-primary">Anrejistre sonri a</button>
+    <button id="btn-ringtone-remove" class="btn-danger btn-block">Retire sonri espesyal la</button>
+  </div>
+</div>
+
+<!-- ============ 1.7.0 : PIN (verouye konvèsasyon) ============ -->
+<div id="pin-overlay" class="modal-overlay hidden">
+  <div class="modal-card pin-card">
+    <div class="modal-head">
+      <div id="pin-title" class="modal-title">🔒 PIN</div>
+      <button id="btn-close-pin" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p id="pin-subtitle" class="settings-note pin-subtitle"></p>
+    <div id="pin-dots" class="pin-dots"><span></span><span></span><span></span><span></span></div>
+    <p id="pin-error" class="error pin-error hidden"></p>
+    <div class="pin-pad">
+      <button data-pin-key="1">1</button><button data-pin-key="2">2</button><button data-pin-key="3">3</button>
+      <button data-pin-key="4">4</button><button data-pin-key="5">5</button><button data-pin-key="6">6</button>
+      <button data-pin-key="7">7</button><button data-pin-key="8">8</button><button data-pin-key="9">9</button>
+      <span></span><button data-pin-key="0">0</button><button data-pin-key="back" aria-label="Efase">⌫</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1.7.0 : APÈL GWOUP K AP ANTRE ============ -->
+<div id="incoming-group-call" class="call-overlay hidden">
+  <img src="logo.png" alt="" class="call-logo">
+  <div id="incoming-group-name" class="call-name"></div>
+  <div id="incoming-group-type" class="call-status">Apèl gwoup ap antre…</div>
+  <div class="call-actions">
+    <button id="btn-decline-group" class="call-btn decline" aria-label="Refize">📞</button>
+    <button id="btn-accept-group" class="call-btn accept" aria-label="Reponn">📞</button>
+  </div>
+</div>
+
+<!-- ============ 1.7.0 : APÈL GWOUP (maksimòm 4 moun) ============ -->
+<div id="group-call-screen" class="call-overlay group-call-overlay hidden">
+  <div id="group-call-title" class="call-name">Apèl gwoup</div>
+  <div id="group-call-status" class="call-status">Maksimòm 4 moun</div>
+  <div id="group-call-grid" class="group-call-grid"></div>
+  <div id="group-call-participants" class="group-call-participants"></div>
+  <div class="call-actions">
+    <button id="btn-group-mute" class="call-btn neutral" aria-label="Koupe mikwo a">🎤</button>
+    <button id="btn-group-camera" class="call-btn neutral" aria-label="Koupe kamera a">📹</button>
+    <button id="btn-group-hangup" class="call-btn decline" aria-label="Kite apèl la">📞</button>
+  </div>
+</div>
+
+<!-- ============ 1.7.0 : LIVE (animatè / espektatè) ============ -->
+<div id="live-screen" class="call-overlay live-overlay hidden">
+  <video id="live-video" autoplay playsinline></video>
+  <div id="live-screen-title" class="call-name">🔴 Live</div>
+  <div id="live-screen-status" class="call-status"></div>
+  <div class="call-actions">
+    <button id="btn-live-end" class="call-btn decline" aria-label="Fini live la">📞</button>
+  </div>
+  <p id="live-screen-action-label" class="live-action-label">Fini live la</p>
+</div>
+
+<!-- ============ 1.7.0 : BANYÈ LIVE ============ -->
+<button id="live-banner" class="live-banner hidden"></button>
 
 <div id="toast" class="toast hidden"></div>
 

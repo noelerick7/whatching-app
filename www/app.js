@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.6.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.6.1';
+const APP_VERSION = '1.7.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.7.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -86,7 +86,7 @@ const TAB_SCREENS = {
   diskisyon: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel']) {
+  for (const s of ['auth', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked']) {
     $('screen-' + s).classList.toggle('hidden', s !== name);
   }
   const tab = Object.keys(TAB_SCREENS).find((t) => TAB_SCREENS[t] === name);
@@ -226,6 +226,9 @@ function sessionExpired(message) {
   if (sessionExpiryHandled) return;
   sessionExpiryHandled = true;
   endCall(false);
+  endGroupCall(false);
+  endLiveSession(false);
+  relockChats();
   if (state.ws) { state.ws.onclose = null; try { state.ws.close(); } catch {} state.ws = null; }
   state.token = null; state.me = null; state.contacts = [];
   state.conversations = []; state.statuses = []; state.currentPeer = null;
@@ -406,9 +409,29 @@ function renderChats() {
   if (!list) return;
   list.innerHTML = '';
   const q = state.chatsQuery;
-  const shown = state.conversations.filter((c) => matchesQuery(c, q));
+  // Konvèsasyon verouye yo pa parèt nan lis la (ni nan rechèch la) :
+  // yon sèl ran « 🔒 Konvèsasyon verouye (N) » ki mande PIN lan.
+  const lockedCount = lockedChatCount();
+  if (lockedCount > 0 && !q) {
+    const row = document.createElement('div');
+    row.className = 'contact-row locked-row';
+    row.setAttribute('role', 'button');
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">🔒</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' +
+      'Konvèsasyon verouye (' + lockedCount + ')</span>' +
+      '<div class="contact-status">' +
+      (lockedSessionUnlocked ? 'Deverouye pou sesyon sa a — peze pou w wè yo'
+        : 'Peze epi antre PIN ou pou w wè yo') + '</div></span>' +
+      '<span class="status-entry-arrow">›</span>';
+    row.addEventListener('click', openLockedChats);
+    list.appendChild(row);
+  }
+  const shown = state.conversations.filter((c) =>
+    matchesQuery(c, q) && !isLockedKey('c:' + c.phone));
   const shownGroups = (state.groups || []).filter((g) =>
-    !q || (g.name || '').toLowerCase().includes(q.trim().toLowerCase()));
+    !isLockedKey('g:' + g.id) &&
+    (!q || (g.name || '').toLowerCase().includes(q.trim().toLowerCase())));
   // Diskisyon 1-1 ak gwoup melanje, pi resan anvan
   const items = [
     ...shown.filter((c) => c.lastMessage)
@@ -425,7 +448,7 @@ function renderChats() {
     for (const c of others) list.appendChild(chatRow(c));
   }
   const empty = $('chats-empty');
-  const nothing = !items.length && !others.length;
+  const nothing = !items.length && !others.length && !(lockedCount > 0 && !q);
   empty.classList.toggle('hidden', !nothing);
   if (nothing) {
     empty.textContent = q
@@ -433,8 +456,12 @@ function renderChats() {
       : 'Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ' +
         'yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.';
   }
-  const totalUnread = state.conversations.reduce((n, c) => n + (c.unread || 0), 0) +
-    (state.groups || []).reduce((n, g) => n + (g.unread || 0), 0);
+  // Badj la pa konte mesaj konvèsasyon verouye yo (apèsi kache)
+  const totalUnread =
+    state.conversations.filter((c) => !isLockedKey('c:' + c.phone))
+      .reduce((n, c) => n + (c.unread || 0), 0) +
+    (state.groups || []).filter((g) => !isLockedKey('g:' + g.id))
+      .reduce((n, g) => n + (g.unread || 0), 0);
   const badge = $('nav-unread-badge');
   badge.textContent = totalUnread;
   badge.classList.toggle('hidden', totalUnread === 0);
@@ -524,6 +551,14 @@ function contactRow(contact, options = {}) {
     if (options.onPick) options.onPick(contact);
     else openChat(contact);
   });
+  const avatarEl = row.querySelector('.avatar-wrap');
+  if (avatarEl && contact.phone && !options.onPick) {
+    avatarEl.title = 'Wè profil ' + contact.name;
+    avatarEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openUserProfile(contact.phone);
+    });
+  }
   if (options.onRemove) {
     const btn = document.createElement('button');
     btn.className = 'contact-remove';
@@ -770,6 +805,8 @@ async function openChat(contact) {
   state.currentPeer = contact;
   $('btn-call-voice').classList.remove('hidden');
   $('btn-call-video').classList.remove('hidden');
+  $('btn-call-voice').title = 'Apèl vwa';
+  $('btn-call-video').title = 'Apèl videyo';
   $('chat-presence-dot').classList.remove('hidden');
   closeEmojiPanel();
   applyWallpaper();
@@ -1042,7 +1079,9 @@ function connectWs() {
         markRead();
       } else {
         const c = state.contacts.find((x) => x.phone === m.from);
-        toast('Nouvo mesaj' + (c ? ' de ' + c.name : ''));
+        const lockedHidden = isLockedKey('c:' + m.from) && !lockedSessionUnlocked;
+        toast(lockedHidden ? 'Nouvo mesaj 🔒'
+          : 'Nouvo mesaj' + (c ? ' de ' + c.name : ''));
         loadContacts().catch(() => {});
       }
       loadConversations().catch(() => {});
@@ -1071,7 +1110,9 @@ function connectWs() {
         markGroupRead(msg.groupId);
       } else {
         const g = (state.groups || []).find((x) => String(x.id) === String(msg.groupId));
-        toast('Nouvo mesaj' + (g ? ' nan gwoup ' + g.name : ' nan yon gwoup'));
+        const lockedHidden = isLockedKey('g:' + msg.groupId) && !lockedSessionUnlocked;
+        toast(lockedHidden ? 'Nouvo mesaj 🔒'
+          : 'Nouvo mesaj' + (g ? ' nan gwoup ' + g.name : ' nan yon gwoup'));
       }
       loadGroups().catch(() => {});
     } else if (msg.kind === 'group-typing') {
@@ -1111,6 +1152,24 @@ function connectWs() {
       if (state.messages.length !== before) renderMessages();
       loadConversations().catch(() => {});
       loadGroups().catch(() => {});
+    } else if (msg.kind === 'new-follower') {
+      handleNewFollower(msg);
+    } else if (msg.kind === 'live-started') {
+      handleLiveStarted(msg);
+    } else if (msg.kind === 'live-ended') {
+      handleLiveEnded(msg);
+    } else if (msg.kind === 'group-call-invite') {
+      handleGroupCallInvite(msg);
+    } else if (msg.kind === 'group-call-join') {
+      handleGroupCallJoin(msg);
+    } else if (msg.kind === 'group-call-leave') {
+      handleGroupCallLeave(msg);
+    } else if (msg.kind === 'group-call-signal') {
+      handleGroupCallSignal(msg);
+    } else if (msg.kind === 'group-call-full') {
+      handleGroupCallFull(msg);
+    } else if (msg.kind === 'live-signal') {
+      handleLiveSignal(msg);
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
     }
@@ -1132,49 +1191,135 @@ function sendSignal(to, data) {
   }
 }
 
-/* ---------------- Soneri (WebAudio) ---------------- */
+/* ---------------- Soneri (WebAudio) ----------------
+   1.7.0 : sonri pa kontak + sonri pa defo. Ton entegre yo se ti
+   melodi osiyatè WebAudio ; yon fichye audio pèsonèl (≤1 Mo) sere
+   kòm dataURL nan localStorage sou telefòn sa a sèlman.
+   Kle : whatching_ringtone_<nimewo>, whatching_ringtone_default. */
+const RINGTONE_TONES = [
+  { id: 'klasik', name: 'Klasik', pauseMs: 2400,
+    notes: [[440, 0, 1.6], [480, 0, 1.6]] },
+  { id: 'melodi', name: 'Melodi dous', pauseMs: 1200,
+    notes: [[659, 0, .24], [784, .26, .24], [880, .52, .34], [784, .9, .24], [659, 1.16, .4]] },
+  { id: 'kloch', name: 'Klòch', pauseMs: 1400,
+    notes: [[1046, 0, .3], [1318, .32, .3], [1568, .64, .5], [1318, 1.18, .3]] },
+  { id: 'ritm', name: 'Ritm', pauseMs: 1100,
+    notes: [[523, 0, .16], [523, .2, .16], [659, .4, .16], [523, .6, .16], [784, .82, .38]] },
+  { id: 'soley', name: 'Solèy leve', pauseMs: 1300,
+    notes: [[587, 0, .24], [740, .26, .24], [880, .52, .24], [1174, .78, .52]] },
+  { id: 'dans', name: 'Dans', pauseMs: 1000,
+    notes: [[392, 0, .2], [494, .22, .2], [587, .44, .2], [494, .66, .2], [659, .88, .2], [587, 1.1, .42]] },
+];
 let audioCtx = null, ringNodes = null, vibrateTimer = null;
-function startRingtone() {
+let ringAudioEl = null, ringPreviewTimer = null;
+function ringtoneToneById(id) {
+  return RINGTONE_TONES.find((t) => t.id === id) || RINGTONE_TONES[0];
+}
+function validRingtoneChoice(choice) {
+  if (!choice || typeof choice !== 'object') return null;
+  if (choice.type === 'custom' && typeof choice.data === 'string' &&
+      choice.data.startsWith('data:audio')) return choice;
+  if (choice.type === 'builtin' && choice.id) return choice;
+  return null;
+}
+function getRingtoneChoice(phone) {
+  if (phone) {
+    const perContact = validRingtoneChoice(store.get('ringtone_' + phone, null));
+    if (perContact) return perContact;
+  }
+  return validRingtoneChoice(store.get('ringtone_default', null)) ||
+    { type: 'builtin', id: 'klasik' };
+}
+function ringtoneChoiceLabel(choice) {
+  const c = validRingtoneChoice(choice);
+  if (!c) return 'Klasik (pa defo)';
+  if (c.type === 'custom') return '🎵 ' + (c.name || 'Son pa m');
+  return ringtoneToneById(c.id).name;
+}
+function ensureAudioCtx() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playToneMelody(tone, loop) {
+  const ctx = ensureAudioCtx();
+  const gain = ctx.createGain();
+  gain.gain.value = 0.12;
+  gain.connect(ctx.destination);
+  const oscs = [];
+  const cycle = () => {
+    if (!ringNodes) return;
+    const t0 = ctx.currentTime + 0.03;
+    let end = 0;
+    for (const [freq, at, dur] of tone.notes) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      g.gain.setValueAtTime(0.0001, t0 + at);
+      g.gain.exponentialRampToValueAtTime(0.9, t0 + at + 0.03);
+      g.gain.setValueAtTime(0.9, t0 + at + Math.max(0.04, dur - 0.05));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      osc.connect(g); g.connect(gain);
+      osc.start(t0 + at); osc.stop(t0 + at + dur + 0.05);
+      oscs.push(osc);
+      end = Math.max(end, at + dur);
+    }
+    if (loop) ringNodes.timer = setTimeout(cycle, end * 1000 + tone.pauseMs);
+  };
+  ringNodes = { gain, oscs, timer: null };
+  cycle();
+}
+function playRingtoneChoice(choice, loop) {
+  stopRingtoneSound();
+  const c = validRingtoneChoice(choice) || { type: 'builtin', id: 'klasik' };
+  try {
+    if (c.type === 'custom') {
+      ringAudioEl = new Audio(c.data);
+      ringAudioEl.loop = !!loop;
+      ringAudioEl.play().catch(() => {
+        // Fichye a pa ka jwe : retounen sou ton klasik la
+        ringAudioEl = null;
+        playToneMelody(RINGTONE_TONES[0], loop);
+      });
+    } else {
+      playToneMelody(ringtoneToneById(c.id), loop);
+    }
+  } catch {}
+}
+function stopRingtoneSound() {
+  clearTimeout(ringPreviewTimer); ringPreviewTimer = null;
+  if (ringAudioEl) {
+    try { ringAudioEl.pause(); ringAudioEl.src = ''; } catch {}
+    ringAudioEl = null;
+  }
+  if (ringNodes) {
+    clearTimeout(ringNodes.timer);
+    for (const osc of ringNodes.oscs || []) { try { osc.stop(); } catch {} }
+    try { ringNodes.gain.disconnect(); } catch {}
+    ringNodes = null;
+  }
+}
+/* Teste yon ton yon sèl fwa (bouton ▶ nan chwa sonri a) */
+function previewRingtone(choice) {
+  stopRingtone();
+  playRingtoneChoice(choice, false);
+  ringPreviewTimer = setTimeout(stopRingtoneSound, 6000);
+}
+/* phone = kontak k ap rele a (sonri pa li) ; san phone = sonri pa defo a */
+function startRingtone(phone) {
   stopRingtone();
   if (state.settings.vibrate && navigator.vibrate) {
     navigator.vibrate([600, 400, 600, 400]);
     vibrateTimer = setInterval(() => navigator.vibrate([600, 400, 600, 400]), 2000);
   }
   if (!state.settings.ringtone) return;
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const gain = audioCtx.createGain();
-    gain.gain.value = 0.0001;
-    gain.connect(audioCtx.destination);
-    const osc1 = audioCtx.createOscillator(); osc1.frequency.value = 440;
-    const osc2 = audioCtx.createOscillator(); osc2.frequency.value = 480;
-    osc1.connect(gain); osc2.connect(gain);
-    osc1.start(); osc2.start();
-    // Son klasik : 2 segonn son, 4 segonn silans (bouk)
-    const cycle = () => {
-      if (!ringNodes) return;
-      const t = audioCtx.currentTime;
-      gain.gain.cancelScheduledValues(t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
-      gain.gain.setValueAtTime(0.12, t + 1.9);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.0);
-      ringNodes.timer = setTimeout(cycle, 6000);
-    };
-    ringNodes = { gain, osc1, osc2, timer: null };
-    cycle();
-  } catch {}
+  playRingtoneChoice(getRingtoneChoice(phone || null), true);
 }
 function stopRingtone() {
   if (vibrateTimer) { clearInterval(vibrateTimer); vibrateTimer = null; }
   if (navigator.vibrate) navigator.vibrate(0);
-  if (ringNodes) {
-    clearTimeout(ringNodes.timer);
-    try { ringNodes.osc1.stop(); ringNodes.osc2.stop(); ringNodes.gain.disconnect(); }
-    catch {}
-    ringNodes = null;
-  }
+  stopRingtoneSound();
 }
 
 /* ---------------- Apèl vwa / videyo (WebRTC) ---------------- */
@@ -1222,7 +1367,7 @@ function showCallScreen(peerPhone, status) {
 }
 async function startCall(video) {
   const peer = state.currentPeer;
-  if (!peer || state.call) return;
+  if (!peer || groupCallBusy()) return;
   let stream;
   try { stream = await getLocalStream(video); }
   catch { return toast(video
@@ -1242,7 +1387,7 @@ async function startCall(video) {
 async function handleSignal(from, data) {
   if (!data || !data.type) return;
   if (data.type === 'offer') {
-    if (state.call) { // deja nan yon apèl : refize otomatikman
+    if (state.call || groupCall || liveSession) { // deja nan yon apèl/live : refize otomatikman
       sendSignal(from, { type: 'hangup', reason: 'busy' });
       return;
     }
@@ -1253,7 +1398,7 @@ async function handleSignal(from, data) {
     $('incoming-name').textContent = contactName(from);
     $('incoming-type').textContent = data.video ? 'Apèl videyo ap antre…' : 'Apèl vwa ap antre…';
     $('incoming-call').classList.remove('hidden');
-    startRingtone();
+    startRingtone(from);
   } else if (data.type === 'answer') {
     if (state.call && state.call.pc) {
       await state.call.pc.setRemoteDescription(data.sdp);
@@ -1343,8 +1488,10 @@ $('btn-camera').addEventListener('click', () => {
     toast(track.enabled ? 'Kamera a louvri.' : 'Kamera a koupe.');
   }
 });
-$('btn-call-voice').addEventListener('click', () => startCall(false));
-$('btn-call-video').addEventListener('click', () => startCall(true));
+$('btn-call-voice').addEventListener('click', () =>
+  state.currentGroup ? startGroupCall(false) : startCall(false));
+$('btn-call-video').addEventListener('click', () =>
+  state.currentGroup ? startGroupCall(true) : startCall(true));
 
 /* ---------------- Profil mwen (foto profil) ---------------- */
 function renderProfile() {
@@ -1795,6 +1942,7 @@ function openSettings(returnTo) {
   $('set-server-url').value = store.get('serverUrl', '') || DEFAULT_SERVER_URL;
   renderProfile();
   updateWallpaperSettingsLabel();
+  updateSettings170();
   showScreen('settings');
   if (state.token) {
     api('/settings')
@@ -1853,7 +2001,7 @@ $('set-vibrate').addEventListener('change', (e) => {
 });
 let testRingTimer = null;
 $('btn-test-ringtone').addEventListener('click', () => {
-  if (ringNodes || vibrateTimer) {
+  if (ringNodes || vibrateTimer || ringAudioEl) {
     stopRingtone();
     clearTimeout(testRingTimer);
     $('btn-test-ringtone').textContent = 'Teste son an';
@@ -1877,6 +2025,9 @@ $('btn-save-server').addEventListener('click', () => {
 });
 $('btn-logout').addEventListener('click', () => {
   endCall(false);
+  endGroupCall(false);
+  endLiveSession(false);
+  relockChats();
   if (state.ws) { state.ws.onclose = null; state.ws.close(); }
   state.token = null; state.me = null; state.contacts = []; state.currentPeer = null;
   state.statuses = []; state.conversations = [];
@@ -2527,6 +2678,7 @@ $('btn-wallpaper-remove-settings').addEventListener('click', () => {
 $('btn-chat-menu').addEventListener('click', (e) => {
   e.stopPropagation();
   $('chat-menu-group-info').classList.toggle('hidden', !state.currentGroup);
+  updateChatMenu170();
   $('chat-menu').classList.toggle('hidden');
 });
 document.addEventListener('click', (e) => {
@@ -2542,6 +2694,7 @@ $('chat-menu-group-info').addEventListener('click', () => {
 });
 $('chat-peer').addEventListener('click', () => {
   if (state.currentGroup) openGroupInfo();
+  else if (state.currentPeer) openUserProfile(state.currentPeer.phone, 'chat');
 });
 
 /* Redwi yon foto an kare 256x256 (foto gwoup / chèn) */
@@ -2587,8 +2740,10 @@ async function openGroupChat(group) {
   state.currentGroup = group;
   state.groupMembers = [];
   state.messages = [];
-  $('btn-call-voice').classList.add('hidden');
-  $('btn-call-video').classList.add('hidden');
+  $('btn-call-voice').classList.remove('hidden');
+  $('btn-call-video').classList.remove('hidden');
+  $('btn-call-voice').title = 'Apèl gwoup vwa (maksimòm 4 moun)';
+  $('btn-call-video').title = 'Apèl gwoup videyo (maksimòm 4 moun)';
   $('chat-presence-dot').classList.add('hidden');
   closeEmojiPanel();
   applyWallpaper();
@@ -2764,6 +2919,10 @@ function renderGroupInfo() {
       (m.online ? 'An liy' : escapeHtml(fmtLastSeen(m.lastSeen))) +
       ' · ' + escapeHtml(m.phone) + '</div></span>' +
       (m.role === 'admin' ? '<span class="admin-badge">Admin</span>' : '');
+    const memberAvatar = row.querySelector('.avatar-wrap');
+    if (memberAvatar && !mine) {
+      memberAvatar.addEventListener('click', () => openUserProfile(m.phone, 'group-info'));
+    }
     if (isAdmin && !mine) {
       const btn = document.createElement('button');
       btn.className = 'contact-remove';
@@ -3251,3 +3410,1606 @@ $('menu-channels').addEventListener('click', () => {
   showScreen('channels');
   loadChannels().catch((e) => toast(e.message));
 });
+
+/* ============================================================
+   1.7.0 : SONRI PA KONTAK, KONVÈSASYON VEROUYE, ABÒNE,
+   APÈL GWOUP (maksimòm 4), LIVE (1000 abòne)
+   ============================================================ */
+function sendWs(obj) {
+  if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+    state.ws.send(JSON.stringify(obj));
+    return true;
+  }
+  return false;
+}
+
+/* ---------------- Chwa sonri (pa kontak / pa defo) ---------------- */
+let ringtoneTargetPhone = null; // null = sonri pa defo a
+let ringtonePending = null;
+function openRingtonePicker(phone, name) {
+  ringtoneTargetPhone = phone || null;
+  ringtonePending = phone
+    ? (validRingtoneChoice(store.get('ringtone_' + phone, null)) ||
+       getRingtoneChoice(null))
+    : getRingtoneChoice(null);
+  $('ringtone-title').textContent = phone
+    ? '🔔 Sonri ' + (name || contactName(phone))
+    : '🔔 Sonri pa defo';
+  $('ringtone-note').textContent = phone
+    ? 'Son sa a ap sone lè ' + (name || contactName(phone)) +
+      ' rele w. Peze ▶ pou w teste yon son.'
+    : 'Son sa a ap sone pou tout apèl ki pa gen sonri espesyal. Peze ▶ pou w teste yon son.';
+  $('btn-ringtone-remove').textContent = phone
+    ? 'Retire sonri espesyal la (retounen sou pa defo a)'
+    : 'Retire chwa a (retounen sou Klasik)';
+  renderRingtoneList();
+  $('ringtone-overlay').classList.remove('hidden');
+}
+function closeRingtonePicker() {
+  stopRingtone();
+  $('ringtone-overlay').classList.add('hidden');
+}
+function ringtoneRow(choice, label, sub) {
+  const selected = ringtonePending &&
+    ((choice.type === 'builtin' && ringtonePending.type === 'builtin' &&
+      ringtonePending.id === choice.id) ||
+     (choice.type === 'custom' && ringtonePending.type === 'custom' &&
+      ringtonePending.data === choice.data));
+  const row = document.createElement('div');
+  row.className = 'ringtone-row' + (selected ? ' selected' : '');
+  row.setAttribute('role', 'button');
+  row.innerHTML =
+    '<span class="contact-main"><span class="contact-name">' +
+    escapeHtml(label) + '</span>' +
+    (sub ? '<div class="contact-status">' + escapeHtml(sub) + '</div>' : '') +
+    '</span><span class="pick-check">' + (selected ? '✓' : '') + '</span>';
+  const play = document.createElement('button');
+  play.className = 'ringtone-play';
+  play.textContent = '▶';
+  play.title = 'Teste son an';
+  play.setAttribute('aria-label', 'Teste ' + label);
+  play.addEventListener('click', (e) => {
+    e.stopPropagation();
+    previewRingtone(choice);
+  });
+  row.insertBefore(play, row.firstChild);
+  row.addEventListener('click', () => {
+    ringtonePending = choice;
+    renderRingtoneList();
+  });
+  return row;
+}
+function renderRingtoneList() {
+  const list = $('ringtone-list');
+  list.innerHTML = '';
+  for (const tone of RINGTONE_TONES) {
+    list.appendChild(ringtoneRow(
+      { type: 'builtin', id: tone.id }, '🔔 ' + tone.name, 'Son entegre NEVIATALK'));
+  }
+  const savedCustom = ringtoneTargetPhone
+    ? validRingtoneChoice(store.get('ringtone_' + ringtoneTargetPhone, null))
+    : validRingtoneChoice(store.get('ringtone_default', null));
+  const custom = (ringtonePending && ringtonePending.type === 'custom')
+    ? ringtonePending
+    : (savedCustom && savedCustom.type === 'custom' ? savedCustom : null);
+  if (custom) {
+    list.appendChild(ringtoneRow(custom, '🎵 ' + (custom.name || 'Son pa m'),
+      'Fichye pa w — sere sou telefòn sa a sèlman'));
+  }
+}
+$('btn-close-ringtone').addEventListener('click', closeRingtonePicker);
+$('ringtone-overlay').addEventListener('click', (e) => {
+  if (e.target === $('ringtone-overlay')) closeRingtonePicker();
+});
+$('btn-ringtone-custom').addEventListener('click', () =>
+  $('ringtone-file-input').click());
+$('ringtone-file-input').addEventListener('change', () => {
+  const file = $('ringtone-file-input').files[0];
+  $('ringtone-file-input').value = '';
+  if (!file) return;
+  if (file.size > 1024 * 1024) {
+    return toast('Fichye audio a twò gwo (limit 1 Mo). Chwazi yon son ki pi kout.');
+  }
+  if (file.type && !file.type.startsWith('audio/')) {
+    return toast('Chwazi yon fichye audio (mp3, ogg, wav…).');
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    ringtonePending = { type: 'custom', name: file.name, data: reader.result };
+    try {
+      // Verifye li ka sere nan localStorage anvan n pwomèt anyen
+      localStorage.setItem('whatching_ringtone_tmp', JSON.stringify(ringtonePending));
+      localStorage.removeItem('whatching_ringtone_tmp');
+    } catch {
+      ringtonePending = getRingtoneChoice(ringtoneTargetPhone);
+      return toast('Telefòn nan pa gen ase espas pou sere son sa a. Chwazi yon pi piti.');
+    }
+    renderRingtoneList();
+    previewRingtone(ringtonePending);
+    toast('Son an pare — peze « Anrejistre sonri a ». Li sere sou telefòn sa a sèlman.');
+  };
+  reader.readAsDataURL(file);
+});
+$('btn-ringtone-save').addEventListener('click', () => {
+  if (!ringtonePending) return;
+  const key = ringtoneTargetPhone
+    ? 'ringtone_' + ringtoneTargetPhone : 'ringtone_default';
+  try {
+    localStorage.setItem('whatching_' + key, JSON.stringify(ringtonePending));
+  } catch {
+    return toast('Pa ka sere sonri a sou telefòn nan (espas plen ?).');
+  }
+  const label = ringtoneChoiceLabel(ringtonePending);
+  closeRingtonePicker();
+  updateSettings170();
+  toast('Sonri a anrejistre : ' + label + ' 🔔');
+});
+$('btn-ringtone-remove').addEventListener('click', () => {
+  store.del(ringtoneTargetPhone
+    ? 'ringtone_' + ringtoneTargetPhone : 'ringtone_default');
+  closeRingtonePicker();
+  updateSettings170();
+  toast(ringtoneTargetPhone
+    ? 'Sonri espesyal la retire — apèl kontak sa a ap itilize sonri pa defo a.'
+    : 'Sonri pa defo a retounen sou Klasik.');
+});
+$('btn-ringtone-default').addEventListener('click', () =>
+  openRingtonePicker(null));
+
+/* ---------------- Konvèsasyon verouye (PIN lokal) ----------------
+   Kle : whatching_lock_pin_hash (SHA-256), whatching_locked_chats.
+   Tout bagay lokal sou telefòn sa a sèlman. */
+let lockedSessionUnlocked = false;
+function getLockedChats() {
+  const list = store.get('locked_chats', []);
+  return Array.isArray(list) ? list : [];
+}
+function isLockedKey(key) { return getLockedChats().includes(key); }
+function setLockedKey(key, locked) {
+  const list = getLockedChats().filter((k) => k !== key);
+  if (locked) list.push(key);
+  store.set('locked_chats', list);
+}
+function lockedChatCount() {
+  const locked = getLockedChats();
+  if (!locked.length) return 0;
+  return locked.length;
+}
+function currentChatLockKey() {
+  if (state.currentGroup) return 'g:' + state.currentGroup.id;
+  if (state.currentPeer) return 'c:' + state.currentPeer.phone;
+  return null;
+}
+function hasLockPin() { return !!store.get('lock_pin_hash', null); }
+async function hashPin(pin) {
+  if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) {
+    throw new Error('Telefòn/navigatè sa a pa sipòte PIN sekirize a.');
+  }
+  const bytes = new TextEncoder().encode('neviatalk-lock:' + pin);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function updateChatMenu170() {
+  const isGroup = !!state.currentGroup;
+  $('chat-menu-profile').classList.toggle('hidden', isGroup);
+  $('chat-menu-ringtone').classList.toggle('hidden', isGroup);
+  const key = currentChatLockKey();
+  $('chat-menu-lock').textContent = (key && isLockedKey(key))
+    ? '🔓 Deverouye konvèsasyon' : '🔒 Verouye konvèsasyon';
+}
+$('chat-menu-profile').addEventListener('click', () => {
+  $('chat-menu').classList.add('hidden');
+  if (state.currentPeer) openUserProfile(state.currentPeer.phone, 'chat');
+});
+$('chat-menu-ringtone').addEventListener('click', () => {
+  $('chat-menu').classList.add('hidden');
+  if (state.currentPeer) {
+    openRingtonePicker(state.currentPeer.phone, state.currentPeer.name);
+  }
+});
+$('chat-menu-lock').addEventListener('click', () => {
+  $('chat-menu').classList.add('hidden');
+  toggleLockCurrentChat();
+});
+function toggleLockCurrentChat() {
+  const key = currentChatLockKey();
+  if (!key) return;
+  const name = state.currentGroup
+    ? state.currentGroup.name : state.currentPeer.name;
+  if (isLockedKey(key)) {
+    const unlock = () => {
+      setLockedKey(key, false);
+      updateChatMenu170();
+      renderChats();
+      toast('Konvèsasyon « ' + name + ' » la deverouye 🔓');
+    };
+    if (lockedSessionUnlocked || !hasLockPin()) unlock();
+    else openPinFlow('verify', unlock);
+    return;
+  }
+  const lock = () => {
+    setLockedKey(key, true);
+    updateChatMenu170();
+    renderChats();
+    toast('Konvèsasyon « ' + name + ' » la verouye 🔒 Li pa ap parèt nan lis Diskisyon an.');
+    switchTab('diskisyon');
+  };
+  if (!hasLockPin()) {
+    toast('Mete yon PIN 4 chif anvan pou w ka verouye konvèsasyon.');
+    openPinFlow('set', lock);
+  } else if (lockedSessionUnlocked) {
+    lock();
+  } else {
+    openPinFlow('verify', lock);
+  }
+}
+function openLockedChats() {
+  if (!getLockedChats().length) return toast('Pa gen konvèsasyon verouye.');
+  if (!hasLockPin()) {
+    return toast('Ou poko mete PIN. Ale nan Anviwònman → 🔒 Verouye konvèsasyon.');
+  }
+  if (lockedSessionUnlocked) {
+    renderLockedChats();
+    showScreen('locked');
+    return;
+  }
+  openPinFlow('verify', () => {
+    lockedSessionUnlocked = true;
+    renderChats();
+    renderLockedChats();
+    showScreen('locked');
+  });
+}
+function renderLockedChats() {
+  const list = $('locked-list');
+  list.innerHTML = '';
+  let shown = 0;
+  for (const conv of state.conversations) {
+    if (!isLockedKey('c:' + conv.phone)) continue;
+    shown++;
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.setAttribute('role', 'button');
+    // Pa gen apèsi mesaj ni badj : non an sèlman, apre PIN lan
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + avatarInner(conv) +
+      '</span></span><span class="contact-main"><span class="contact-name">' +
+      escapeHtml(conv.name) + '</span>' +
+      '<div class="contact-status">🔒 Konvèsasyon verouye</div></span>';
+    row.addEventListener('click', () => openChat(conv));
+    const unlockBtn = document.createElement('button');
+    unlockBtn.className = 'apel-btn';
+    unlockBtn.textContent = '🔓';
+    unlockBtn.title = 'Deverouye konvèsasyon sa a';
+    unlockBtn.setAttribute('aria-label', 'Deverouye ' + conv.name);
+    unlockBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setLockedKey('c:' + conv.phone, false);
+      renderLockedChats(); renderChats();
+      toast('Konvèsasyon « ' + conv.name + ' » la deverouye 🔓');
+    });
+    row.appendChild(unlockBtn);
+    list.appendChild(row);
+  }
+  for (const group of state.groups || []) {
+    if (!isLockedKey('g:' + group.id)) continue;
+    shown++;
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.setAttribute('role', 'button');
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' +
+      entityAvatarInner(group, '👥') +
+      '</span></span><span class="contact-main"><span class="contact-name">' +
+      escapeHtml(group.name) + '</span>' +
+      '<div class="contact-status">🔒 Gwoup verouye</div></span>';
+    row.addEventListener('click', () => openGroupChat(group));
+    const unlockBtn = document.createElement('button');
+    unlockBtn.className = 'apel-btn';
+    unlockBtn.textContent = '🔓';
+    unlockBtn.title = 'Deverouye gwoup sa a';
+    unlockBtn.setAttribute('aria-label', 'Deverouye ' + group.name);
+    unlockBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setLockedKey('g:' + group.id, false);
+      renderLockedChats(); renderChats();
+      toast('Gwoup « ' + group.name + ' » la deverouye 🔓');
+    });
+    row.appendChild(unlockBtn);
+    list.appendChild(row);
+  }
+  $('locked-empty').classList.toggle('hidden', shown > 0);
+}
+$('btn-back-locked').addEventListener('click', () => switchTab('diskisyon'));
+function relockChats() {
+  const wasUnlocked = lockedSessionUnlocked;
+  lockedSessionUnlocked = false;
+  if (!$('screen-locked').classList.contains('hidden')) switchTab('diskisyon');
+  const key = currentChatLockKey();
+  if (key && isLockedKey(key) &&
+      !$('screen-chat').classList.contains('hidden')) {
+    state.currentPeer = null;
+    state.currentGroup = null;
+    switchTab('diskisyon');
+  }
+  if (wasUnlocked) renderChats();
+}
+/* Reverouye lè app la pase an aryèplan / fèmen */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) relockChats();
+});
+
+/* ---- Pad PIN lan ---- */
+let pinFlow = null; // { flow, stage, first, after }
+let pinEntered = '';
+let pinBusy = false;
+let pinLockTimer = null;
+function openPinFlow(flow, after) {
+  pinFlow = { flow, stage: flow === 'set' ? 'new' : 'current', first: '', after };
+  pinEntered = '';
+  $('pin-error').classList.add('hidden');
+  $('pin-overlay').classList.remove('hidden');
+  renderPinStep();
+}
+function closePinFlow() {
+  pinFlow = null;
+  pinEntered = '';
+  clearInterval(pinLockTimer); pinLockTimer = null;
+  $('pin-overlay').classList.add('hidden');
+}
+function renderPinStep() {
+  if (!pinFlow) return;
+  const titles = {
+    set: '🔒 Mete PIN', change: '🔒 Chanje PIN',
+    remove: '🔒 Retire PIN', verify: '🔒 Konvèsasyon verouye',
+  };
+  $('pin-title').textContent = titles[pinFlow.flow] || '🔒 PIN';
+  $('pin-subtitle').textContent = pinFlow.stage === 'current'
+    ? 'Antre PIN 4 chif ou a.'
+    : pinFlow.stage === 'new'
+      ? 'Chwazi yon PIN 4 chif. Li sere sou telefòn sa a sèlman.'
+      : 'Antre menm PIN lan ankò pou w konfime.';
+  renderPinDots();
+  updatePinLockoutUI();
+}
+function renderPinDots() {
+  const dots = $('pin-dots').children;
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.toggle('filled', i < pinEntered.length);
+  }
+}
+function pinError(text) {
+  const el = $('pin-error');
+  el.textContent = text;
+  el.classList.remove('hidden');
+  const dots = $('pin-dots');
+  dots.classList.remove('shake');
+  void dots.offsetWidth; // rekòmanse animasyon an
+  dots.classList.add('shake');
+  if (navigator.vibrate) navigator.vibrate(120);
+}
+function pinLockRemainingMs() {
+  return Math.max(0, (store.get('lock_until', 0) || 0) - Date.now());
+}
+function updatePinLockoutUI() {
+  const remaining = pinLockRemainingMs();
+  const locked = remaining > 0;
+  for (const btn of document.querySelectorAll('[data-pin-key]')) {
+    btn.disabled = locked;
+  }
+  clearInterval(pinLockTimer); pinLockTimer = null;
+  if (locked) {
+    const show = () => {
+      const secs = Math.ceil(pinLockRemainingMs() / 1000);
+      if (secs <= 0) {
+        clearInterval(pinLockTimer); pinLockTimer = null;
+        $('pin-error').classList.add('hidden');
+        for (const btn of document.querySelectorAll('[data-pin-key]')) {
+          btn.disabled = false;
+        }
+        return;
+      }
+      const el = $('pin-error');
+      el.textContent = 'Twòp PIN ki pa bon. Rete tann ' + secs + ' segonn.';
+      el.classList.remove('hidden');
+    };
+    show();
+    pinLockTimer = setInterval(show, 500);
+  }
+}
+async function submitPin(pin) {
+  if (!pinFlow || pinBusy) return;
+  pinBusy = true;
+  try {
+    if (pinFlow.stage === 'current') {
+      if (pinLockRemainingMs() > 0) { updatePinLockoutUI(); return; }
+      const hash = await hashPin(pin);
+      if (hash !== store.get('lock_pin_hash', null)) {
+        const fails = (store.get('lock_fail_count', 0) || 0) + 1;
+        store.set('lock_fail_count', fails);
+        pinEntered = ''; renderPinDots();
+        if (fails >= 5) {
+          const delaySec = Math.min(300, 30 * Math.pow(2, fails - 5));
+          store.set('lock_until', Date.now() + delaySec * 1000);
+          pinError('PIN lan pa bon. Rete tann ' + delaySec + ' segonn.');
+          updatePinLockoutUI();
+        } else {
+          pinError('PIN lan pa bon. Eseye ankò (' + fails + '/5).');
+        }
+        return;
+      }
+      store.set('lock_fail_count', 0);
+      store.set('lock_until', 0);
+      if (pinFlow.flow === 'verify') {
+        const after = pinFlow.after;
+        closePinFlow();
+        if (after) after();
+      } else if (pinFlow.flow === 'change') {
+        pinFlow.stage = 'new'; pinEntered = '';
+        $('pin-error').classList.add('hidden');
+        renderPinStep();
+      } else if (pinFlow.flow === 'remove') {
+        if (!confirm('Retire PIN lan ? Tout konvèsasyon verouye yo ap deverouye.')) {
+          closePinFlow();
+          return;
+        }
+        store.del('lock_pin_hash');
+        store.set('locked_chats', []);
+        lockedSessionUnlocked = false;
+        closePinFlow();
+        renderChats();
+        updateSettings170();
+        toast('PIN lan retire. Konvèsasyon yo pa verouye ankò.');
+      }
+      return;
+    }
+    if (pinFlow.stage === 'new') {
+      pinFlow.first = pin;
+      pinFlow.stage = 'confirm';
+      pinEntered = '';
+      $('pin-error').classList.add('hidden');
+      renderPinStep();
+      return;
+    }
+    // confirm
+    if (pin !== pinFlow.first) {
+      pinFlow.stage = 'new'; pinFlow.first = ''; pinEntered = '';
+      renderPinStep();
+      pinError('De PIN yo pa menm. Rekòmanse.');
+      return;
+    }
+    store.set('lock_pin_hash', await hashPin(pin));
+    store.set('lock_fail_count', 0);
+    store.set('lock_until', 0);
+    const after = pinFlow.after;
+    const wasSet = pinFlow.flow === 'set';
+    closePinFlow();
+    updateSettings170();
+    toast(wasSet ? 'PIN lan mete 🔒' : 'PIN lan chanje 🔒');
+    if (after) after();
+  } catch (e) {
+    pinEntered = ''; renderPinDots();
+    pinError(e.message);
+  } finally {
+    pinBusy = false;
+  }
+}
+for (const btn of document.querySelectorAll('[data-pin-key]')) {
+  btn.addEventListener('click', () => {
+    if (!pinFlow || pinBusy || pinLockRemainingMs() > 0) return;
+    const key = btn.dataset.pinKey;
+    if (key === 'back') pinEntered = pinEntered.slice(0, -1);
+    else if (pinEntered.length < 4) pinEntered += key;
+    renderPinDots();
+    if (pinEntered.length === 4) {
+      const pin = pinEntered;
+      setTimeout(() => submitPin(pin), 120);
+    }
+  });
+}
+$('btn-close-pin').addEventListener('click', closePinFlow);
+$('pin-overlay').addEventListener('click', (e) => {
+  if (e.target === $('pin-overlay')) closePinFlow();
+});
+$('btn-lock-set-pin').addEventListener('click', () =>
+  openPinFlow(hasLockPin() ? 'change' : 'set'));
+$('btn-lock-remove-pin').addEventListener('click', () => {
+  if (hasLockPin()) openPinFlow('remove');
+});
+
+/* ---------------- Profil itilizatè + abòne ---------------- */
+let currentProfile = null;
+let profileReturnTo = 'kontak';
+let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
+function visibleScreenName() {
+  for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status',
+      'channels', 'channel', 'locked', 'live', 'kontak', 'apel', 'contacts']) {
+    if (!$('screen-' + s).classList.contains('hidden')) return s;
+  }
+  return 'contacts';
+}
+async function openUserProfile(phone, returnTo) {
+  if (!phone) return;
+  profileReturnTo = returnTo || visibleScreenName();
+  if (profileReturnTo === 'user-profile') profileReturnTo = 'kontak';
+  const known = (state.me && samePhone(phone, state.me.phone))
+    ? state.me
+    : (state.contacts.find((c) => samePhone(c.phone, phone)) || { phone, name: contactName(phone) });
+  currentProfile = { ...known, phone, channels: [] };
+  renderUserProfile();
+  showScreen('user-profile');
+  try {
+    const data = await api('/profile/' + encodeURIComponent(phone));
+    const profile = data.profile || data;
+    currentProfile = { ...currentProfile, ...profile, phone: profile.phone || phone };
+    renderUserProfile();
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+  }
+}
+function isMyPhone(phone) {
+  return !!(state.me && phone && samePhone(phone, state.me.phone));
+}
+function renderUserProfile() {
+  const p = currentProfile;
+  if (!p) return;
+  setAvatarEl($('user-profile-avatar'), p);
+  $('user-profile-presence').className =
+    'presence-dot' + (p.online ? ' online' : '');
+  $('user-profile-name').textContent =
+    (p.name || p.phone) + (isMyPhone(p.phone) ? ' (ou)' : '');
+  $('user-profile-sub').textContent =
+    (p.online ? 'An liy' : fmtLastSeen(p.lastSeen)) + ' · ' + p.phone;
+  $('user-profile-followers-count').textContent = p.followersCount || 0;
+  $('user-profile-following-count').textContent = p.followingCount || 0;
+  const followBtn = $('btn-profile-follow');
+  const mine = isMyPhone(p.phone);
+  followBtn.classList.toggle('hidden', mine);
+  $('btn-profile-message').classList.toggle('hidden', mine);
+  $('btn-profile-ringtone').classList.toggle('hidden', mine);
+  if (!mine) {
+    followBtn.textContent = p.amIFollowing
+      ? 'Sispann suiv'
+      : (p.isFollowingMe ? 'Suiv an retou' : 'Suiv');
+    followBtn.classList.toggle('following', !!p.amIFollowing);
+  }
+  const list = $('user-profile-channels');
+  list.innerHTML = '';
+  const channels = p.channels || [];
+  for (const channel of channels) list.appendChild(channelRow(channel));
+  $('user-profile-channels-empty').classList.toggle('hidden', channels.length > 0);
+}
+async function toggleFollowUser(phone, following) {
+  if (following) {
+    await api('/follow/' + encodeURIComponent(phone), { method: 'DELETE' });
+    toast('Ou sispann suiv ' + contactName(phone) + '.');
+  } else {
+    await api('/follow/' + encodeURIComponent(phone), { method: 'POST' });
+    toast('Ou ap suiv ' + contactName(phone) + ' ✅');
+  }
+}
+$('btn-profile-follow').addEventListener('click', async () => {
+  const p = currentProfile;
+  if (!p || isMyPhone(p.phone)) return;
+  const btn = $('btn-profile-follow');
+  btn.disabled = true;
+  try {
+    await toggleFollowUser(p.phone, !!p.amIFollowing);
+    await openUserProfile(p.phone, profileReturnTo);
+  } catch (e) { toast(e.message); }
+  btn.disabled = false;
+});
+$('btn-profile-message').addEventListener('click', () => {
+  const p = currentProfile;
+  if (!p) return;
+  const contact = state.contacts.find((c) => samePhone(c.phone, p.phone)) ||
+    { phone: p.phone, name: p.name, avatar: p.avatar, online: p.online, lastSeen: p.lastSeen };
+  openChat(contact);
+});
+$('btn-profile-ringtone').addEventListener('click', () => {
+  if (currentProfile) {
+    openRingtonePicker(currentProfile.phone, currentProfile.name);
+  }
+});
+$('btn-profile-followers').addEventListener('click', () => {
+  if (currentProfile) {
+    openFollowList(currentProfile.phone, 'followers', 'user-profile', currentProfile.name);
+  }
+});
+$('btn-profile-following').addEventListener('click', () => {
+  if (currentProfile) {
+    openFollowList(currentProfile.phone, 'following', 'user-profile', currentProfile.name);
+  }
+});
+$('btn-back-user-profile').addEventListener('click', () => {
+  if (profileReturnTo === 'follow-list' && followListState) {
+    openFollowList(followListState.phone, followListState.kind,
+      followListState.returnTo, followListState.name);
+  } else {
+    showScreen(profileReturnTo);
+  }
+});
+async function openFollowList(phone, kind, returnTo, name) {
+  followListState = { phone, kind, returnTo: returnTo || 'contacts', name };
+  $('follow-list-title').textContent =
+    kind === 'followers' ? '👥 Abòne' : '➡️ Moun l ap swiv';
+  if (isMyPhone(phone)) {
+    $('follow-list-title').textContent =
+      kind === 'followers' ? '👥 Abòne m yo' : '➡️ Moun m ap swiv';
+  }
+  $('follow-list-sub').textContent = name || contactName(phone);
+  $('follow-list').innerHTML = '';
+  $('follow-list-empty').classList.add('hidden');
+  $('follow-list-loading').classList.remove('hidden');
+  showScreen('follow-list');
+  try {
+    const data = await api('/' + kind + '/' + encodeURIComponent(phone));
+    const people = data[kind] || data.users || data.list || [];
+    const count = (data.count != null) ? data.count : people.length;
+    $('follow-list-sub').textContent =
+      (name || contactName(phone)) + ' · ' + count +
+      (kind === 'followers' ? ' abòne' : ' moun l ap swiv');
+    renderFollowList(people, kind);
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+    renderFollowList([], kind);
+  } finally {
+    $('follow-list-loading').classList.add('hidden');
+  }
+}
+function renderFollowList(people, kind) {
+  const list = $('follow-list');
+  list.innerHTML = '';
+  for (const person of people) {
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.setAttribute('role', 'button');
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + avatarInner(person) +
+      '</span><span class="presence-dot' + (person.online ? ' online' : '') +
+      '"></span></span>' +
+      '<span class="contact-main"><span class="contact-name">' +
+      escapeHtml(person.name || person.phone) + '</span>' +
+      '<div class="contact-status' + (person.online ? ' online' : '') + '">' +
+      (person.online ? 'An liy' : escapeHtml(fmtLastSeen(person.lastSeen))) +
+      ' · ' + escapeHtml(person.phone) + '</div></span>';
+    row.addEventListener('click', () => openUserProfile(person.phone, 'follow-list'));
+    if (!isMyPhone(person.phone)) {
+      const btn = document.createElement('button');
+      const following = !!person.followedByMe;
+      btn.className = 'follow-btn-small' + (following ? ' following' : '');
+      btn.textContent = following
+        ? 'Sispann suiv'
+        : (person.followsMe ? 'Suiv an retou' : 'Suiv');
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        btn.disabled = true;
+        try {
+          await toggleFollowUser(person.phone, following);
+          if (followListState) {
+            openFollowList(followListState.phone, followListState.kind,
+              followListState.returnTo, followListState.name);
+          }
+        } catch (err) {
+          toast(err.message);
+          btn.disabled = false;
+        }
+      });
+      row.appendChild(btn);
+    }
+    list.appendChild(row);
+  }
+  const empty = $('follow-list-empty');
+  empty.classList.toggle('hidden', people.length > 0);
+  if (!people.length) {
+    empty.textContent = kind === 'followers'
+      ? 'Poko gen abòne. Pataje NEVIATALK ak zanmi w yo pou yo suiv ou !'
+      : 'Poko ap swiv pèsonn. Louvri profil yon kontak epi peze « Suiv ».';
+  }
+}
+$('btn-back-follow-list').addEventListener('click', () => {
+  const back = followListState ? followListState.returnTo : 'contacts';
+  if (back === 'user-profile' && currentProfile) {
+    openUserProfile(currentProfile.phone, profileReturnTo);
+  } else {
+    showScreen(back);
+  }
+});
+function openMyFollowList(kind, returnTo) {
+  if (!state.me) return toast('Konekte anvan.');
+  openFollowList(state.me.phone, kind, returnTo, state.me.name);
+}
+$('menu-followers').addEventListener('click', () => openMyFollowList('followers', 'contacts'));
+$('menu-following').addEventListener('click', () => openMyFollowList('following', 'contacts'));
+$('btn-my-followers').addEventListener('click', () => openMyFollowList('followers', 'settings'));
+$('btn-my-following').addEventListener('click', () => openMyFollowList('following', 'settings'));
+function handleNewFollower(msg) {
+  const phone = msg.from || msg.phone ||
+    (msg.follower && msg.follower.phone) || null;
+  const name = msg.name || msg.fromName ||
+    (msg.follower && msg.follower.name) ||
+    (phone ? contactName(phone) : 'Yon moun');
+  toast('👥 ' + name + ' kòmanse suiv ou !');
+  if (currentProfile && isMyPhone(currentProfile.phone) &&
+      !$('screen-user-profile').classList.contains('hidden')) {
+    openUserProfile(currentProfile.phone, profileReturnTo).catch(() => {});
+  }
+  if (followListState && isMyPhone(followListState.phone) &&
+      !$('screen-follow-list').classList.contains('hidden')) {
+    openFollowList(followListState.phone, followListState.kind,
+      followListState.returnTo, followListState.name).catch(() => {});
+  }
+}
+
+/* ---------------- Apèl gwoup / konferans (maksimòm 4 moun) ----------------
+   Mesh WebRTC : yon RTCPeerConnection pou chak patisipan.
+   Siyal WS :
+     { kind:'group-call-invite', groupId, groupName, video, participants }
+     { kind:'group-call-join',   groupId, video }
+     { kind:'group-call-leave',  groupId, declined? }
+     { kind:'group-call-signal', groupId, to, signal:{type:'offer'|'answer',sdp,video}
+                                                  | {type:'ice',candidate} }
+     { kind:'group-call-full',   groupId, to }
+   Sèvè a ajoute from = nimewo moun k ap voye a. */
+const GROUP_CALL_MAX = 4;
+let groupCall = null; // { groupId, groupName, video, stream, peers:Map, participants:Set }
+let pendingGroupInvite = null;
+let groupInviteTimer = null;
+function groupCallBusy() {
+  return !!(state.call || groupCall || liveSession);
+}
+function setupGroupCall(groupId, groupName, video, stream, seedParticipants) {
+  groupCall = {
+    groupId, groupName, video, stream,
+    peers: new Map(),
+    participants: new Set([
+      ...(state.me ? [state.me.phone] : []),
+      ...(seedParticipants || []),
+    ]),
+  };
+  $('btn-group-mute').classList.remove('off');
+  $('btn-group-camera').classList.remove('off');
+  $('btn-group-camera').classList.toggle('hidden', !video);
+  $('group-call-screen').classList.remove('hidden');
+  renderGroupCall();
+}
+function groupCallTile(phone, stream, isLocal) {
+  const tile = document.createElement('div');
+  tile.className = 'group-call-tile';
+  const person = isLocal
+    ? state.me
+    : (state.contacts.find((c) => c.phone === phone) ||
+       state.groupMembers.find((c) => c.phone === phone) ||
+       { phone, name: contactName(phone) });
+  const hasVideo = groupCall.video && stream &&
+    stream.getVideoTracks().length > 0;
+  if (hasVideo) {
+    const video = document.createElement('video');
+    video.autoplay = true;
+    video.playsInline = true;
+    video.muted = !!isLocal;
+    video.srcObject = stream;
+    tile.appendChild(video);
+  } else {
+    const avatar = document.createElement('span');
+    avatar.className = 'avatar tile-avatar';
+    avatar.innerHTML = avatarInner(person);
+    tile.appendChild(avatar);
+  }
+  const label = document.createElement('span');
+  label.className = 'tile-name';
+  label.textContent = (person.name || phone) + (isLocal ? ' (ou)' : '');
+  tile.appendChild(label);
+  return tile;
+}
+function renderGroupCall() {
+  if (!groupCall) return;
+  $('group-call-title').textContent =
+    (groupCall.video ? '📹 ' : '📞 ') + groupCall.groupName;
+  const count = groupCall.participants.size;
+  $('group-call-status').textContent =
+    count + ' / ' + GROUP_CALL_MAX + ' moun · maksimòm 4 moun' +
+    (count < 2 ? ' · ap tann lòt manm yo…' : '');
+  const grid = $('group-call-grid');
+  grid.innerHTML = '';
+  grid.appendChild(groupCallTile(
+    state.me ? state.me.phone : '', groupCall.stream, true));
+  for (const [phone, peer] of groupCall.peers) {
+    grid.appendChild(groupCallTile(phone, peer.stream, false));
+  }
+  const names = [...groupCall.participants].map((phone) =>
+    isMyPhone(phone) ? (state.me.name + ' (ou)') : contactName(phone));
+  $('group-call-participants').textContent =
+    'Patisipan : ' + names.join(', ');
+}
+async function startGroupCall(video) {
+  const group = state.currentGroup;
+  if (!group) return;
+  if (groupCallBusy()) return toast('Ou deja nan yon apèl oswa yon live.');
+  if (!state.groupMembers.length) {
+    try {
+      const detail = await api('/groups/' + encodeURIComponent(group.id));
+      if (detail.group) state.groupMembers = detail.group.members || [];
+    } catch {}
+  }
+  const others = state.groupMembers.filter((m) => !isMyPhone(m.phone));
+  if (state.groupMembers.length && !others.length) {
+    return toast('Pa gen lòt manm nan gwoup la pou w rele.');
+  }
+  let stream;
+  try { stream = await getLocalStream(video); }
+  catch {
+    return toast(video
+      ? 'Kamera/mikwo a pa disponib. Bay app la pèmisyon yo.'
+      : 'Mikwo a pa disponib. Bay app la pèmisyon mikwo a.');
+  }
+  setupGroupCall(group.id, group.name, video, stream);
+  sendWs({
+    kind: 'group-call-invite', groupId: group.id, groupName: group.name,
+    video, participants: [state.me.phone],
+  });
+  toast('Ap envite manm gwoup la… (maksimòm 4 moun)');
+}
+function createGroupPeer(phone) {
+  let peer = groupCall.peers.get(phone);
+  if (peer) return peer;
+  const pc = new RTCPeerConnection(RTC_CONFIG);
+  peer = { pc, stream: null, iceQueue: [] };
+  groupCall.peers.set(phone, peer);
+  groupCall.participants.add(phone);
+  if (groupCall.stream) {
+    groupCall.stream.getTracks().forEach((t) => pc.addTrack(t, groupCall.stream));
+  }
+  pc.onicecandidate = (e) => {
+    if (e.candidate) {
+      sendWs({
+        kind: 'group-call-signal', groupId: groupCall.groupId, to: phone,
+        signal: { type: 'ice', candidate: e.candidate.toJSON() },
+      });
+    }
+  };
+  pc.ontrack = (e) => {
+    peer.stream = e.streams[0];
+    renderGroupCall();
+  };
+  pc.onconnectionstatechange = () => {
+    if (!groupCall || groupCall.peers.get(phone) !== peer) return;
+    if (pc.connectionState === 'failed') {
+      removeGroupPeer(phone);
+      toast('Koneksyon ak ' + contactName(phone) + ' koupe.');
+    }
+  };
+  renderGroupCall();
+  return peer;
+}
+function removeGroupPeer(phone) {
+  if (!groupCall) return;
+  const peer = groupCall.peers.get(phone);
+  if (peer) {
+    try { peer.pc.close(); } catch {}
+    groupCall.peers.delete(phone);
+  }
+  groupCall.participants.delete(phone);
+  renderGroupCall();
+}
+function handleGroupCallInvite(msg) {
+  const from = msg.from;
+  if (!from || isMyPhone(from)) return;
+  if (groupCall && String(groupCall.groupId) === String(msg.groupId)) return;
+  if (pendingGroupInvite &&
+      String(pendingGroupInvite.groupId) === String(msg.groupId)) return;
+  if (groupCallBusy()) {
+    sendWs({ kind: 'group-call-leave', groupId: msg.groupId, to: from,
+      declined: true, reason: 'busy' });
+    return;
+  }
+  const participants = Array.isArray(msg.participants) ? msg.participants : [];
+  if (participants.length >= GROUP_CALL_MAX) {
+    return toast('Apèl gwoup la plen (maksimòm 4 moun).');
+  }
+  const group = (state.groups || [])
+    .find((g) => String(g.id) === String(msg.groupId));
+  pendingGroupInvite = {
+    groupId: msg.groupId,
+    groupName: msg.groupName || (group ? group.name : 'Gwoup'),
+    video: !!msg.video, from, participants,
+  };
+  $('incoming-group-name').textContent = pendingGroupInvite.groupName;
+  $('incoming-group-type').textContent =
+    contactName(from) + ' ap envite w nan yon apèl gwoup ' +
+    (msg.video ? 'videyo' : 'vwa') + ' (maksimòm 4 moun)…';
+  $('incoming-group-call').classList.remove('hidden');
+  startRingtone(from);
+  clearTimeout(groupInviteTimer);
+  groupInviteTimer = setTimeout(() => declineGroupInvite(false), 45000);
+}
+function clearGroupInvite() {
+  pendingGroupInvite = null;
+  clearTimeout(groupInviteTimer); groupInviteTimer = null;
+  $('incoming-group-call').classList.add('hidden');
+  stopRingtone();
+}
+function declineGroupInvite(notify = true) {
+  if (!pendingGroupInvite) return;
+  if (notify) {
+    sendWs({ kind: 'group-call-leave', groupId: pendingGroupInvite.groupId,
+      to: pendingGroupInvite.from, declined: true });
+  }
+  clearGroupInvite();
+}
+$('btn-decline-group').addEventListener('click', () => declineGroupInvite(true));
+$('btn-accept-group').addEventListener('click', async () => {
+  const invite = pendingGroupInvite;
+  if (!invite) return;
+  clearGroupInvite();
+  let stream;
+  try { stream = await getLocalStream(invite.video); }
+  catch {
+    toast('Kamera/mikwo a pa disponib.');
+    sendWs({ kind: 'group-call-leave', groupId: invite.groupId,
+      to: invite.from, declined: true, reason: 'no-media' });
+    return;
+  }
+  setupGroupCall(invite.groupId, invite.groupName, invite.video, stream,
+    [...(invite.participants || []), invite.from]);
+  // Patisipan ki deja la yo ap voye offer ba nou (group-call-signal)
+  sendWs({ kind: 'group-call-join', groupId: invite.groupId, video: invite.video });
+});
+async function handleGroupCallJoin(msg) {
+  if (!groupCall || String(groupCall.groupId) !== String(msg.groupId)) return;
+  const from = msg.from;
+  if (!from || isMyPhone(from) || groupCall.peers.has(from)) return;
+  if (groupCall.participants.size >= GROUP_CALL_MAX) {
+    sendWs({ kind: 'group-call-full', groupId: groupCall.groupId, to: from });
+    toast(contactName(from) + ' pa ka antre : apèl la plen (maksimòm 4 moun).');
+    return;
+  }
+  const peer = createGroupPeer(from);
+  toast(contactName(from) + ' antre nan apèl gwoup la.');
+  try {
+    const offer = await peer.pc.createOffer();
+    await peer.pc.setLocalDescription(offer);
+    sendWs({
+      kind: 'group-call-signal', groupId: groupCall.groupId, to: from,
+      signal: { type: 'offer', sdp: peer.pc.localDescription, video: groupCall.video },
+    });
+  } catch {}
+}
+async function flushGroupIce(peer) {
+  for (const candidate of peer.iceQueue) {
+    try { await peer.pc.addIceCandidate(candidate); } catch {}
+  }
+  peer.iceQueue = [];
+}
+async function handleGroupCallSignal(msg) {
+  const signal = msg.signal || msg.data;
+  const from = msg.from;
+  if (!signal || !signal.type || !from || isMyPhone(from)) return;
+  if (!groupCall || String(groupCall.groupId) !== String(msg.groupId)) return;
+  if (signal.type === 'offer') {
+    if (!groupCall.peers.has(from) &&
+        groupCall.participants.size >= GROUP_CALL_MAX) {
+      sendWs({ kind: 'group-call-full', groupId: groupCall.groupId, to: from });
+      return toast('Apèl gwoup la plen (maksimòm 4 moun).');
+    }
+    const peer = createGroupPeer(from);
+    try {
+      await peer.pc.setRemoteDescription(signal.sdp);
+      await flushGroupIce(peer);
+      const answer = await peer.pc.createAnswer();
+      await peer.pc.setLocalDescription(answer);
+      sendWs({
+        kind: 'group-call-signal', groupId: groupCall.groupId, to: from,
+        signal: { type: 'answer', sdp: peer.pc.localDescription },
+      });
+    } catch {}
+  } else if (signal.type === 'answer') {
+    const peer = groupCall.peers.get(from);
+    if (peer) {
+      try {
+        await peer.pc.setRemoteDescription(signal.sdp);
+        await flushGroupIce(peer);
+      } catch {}
+    }
+  } else if (signal.type === 'ice') {
+    const peer = groupCall.peers.get(from) || createGroupPeer(from);
+    if (peer.pc.remoteDescription) {
+      try { await peer.pc.addIceCandidate(signal.candidate); } catch {}
+    } else {
+      peer.iceQueue.push(signal.candidate);
+    }
+  }
+}
+function handleGroupCallLeave(msg) {
+  const from = msg.from;
+  if (!from || isMyPhone(from)) return;
+  if (pendingGroupInvite &&
+      String(pendingGroupInvite.groupId) === String(msg.groupId) &&
+      pendingGroupInvite.from === from && !msg.declined) {
+    clearGroupInvite();
+    toast('Apèl gwoup la anile.');
+    return;
+  }
+  if (!groupCall || String(groupCall.groupId) !== String(msg.groupId)) return;
+  if (msg.declined) {
+    toast(contactName(from) + ' refize apèl gwoup la.');
+    return;
+  }
+  if (groupCall.participants.has(from)) {
+    removeGroupPeer(from);
+    toast(contactName(from) + ' kite apèl gwoup la.');
+  }
+}
+function handleGroupCallFull(msg) {
+  toast('Apèl gwoup la plen (maksimòm 4 moun).');
+  if (pendingGroupInvite &&
+      String(pendingGroupInvite.groupId) === String(msg.groupId)) {
+    clearGroupInvite();
+  }
+  if (groupCall && String(groupCall.groupId) === String(msg.groupId) &&
+      groupCall.peers.size === 0) {
+    endGroupCall(true);
+  }
+}
+function endGroupCall(notify = true) {
+  if (pendingGroupInvite) clearGroupInvite();
+  $('group-call-screen').classList.add('hidden');
+  if (!groupCall) return;
+  if (notify) {
+    sendWs({ kind: 'group-call-leave', groupId: groupCall.groupId });
+  }
+  for (const peer of groupCall.peers.values()) {
+    try { peer.pc.close(); } catch {}
+  }
+  if (groupCall.stream) {
+    groupCall.stream.getTracks().forEach((t) => t.stop());
+  }
+  groupCall = null;
+  $('btn-group-mute').classList.remove('off');
+  $('btn-group-camera').classList.remove('off');
+}
+$('btn-group-hangup').addEventListener('click', () => {
+  endGroupCall(true);
+  toast('Ou kite apèl gwoup la.');
+});
+$('btn-group-mute').addEventListener('click', () => {
+  if (!groupCall || !groupCall.stream) return;
+  const track = groupCall.stream.getAudioTracks()[0];
+  if (track) {
+    track.enabled = !track.enabled;
+    $('btn-group-mute').classList.toggle('off', !track.enabled);
+    toast(track.enabled ? 'Mikwo a louvri.' : 'Mikwo a koupe.');
+  }
+});
+$('btn-group-camera').addEventListener('click', () => {
+  if (!groupCall || !groupCall.stream) return;
+  const track = groupCall.stream.getVideoTracks()[0];
+  if (track) {
+    track.enabled = !track.enabled;
+    $('btn-group-camera').classList.toggle('off', !track.enabled);
+    toast(track.enabled ? 'Kamera a louvri.' : 'Kamera a koupe.');
+  }
+});
+$('btn-group-call-voice').addEventListener('click', () => {
+  showScreen('chat');
+  startGroupCall(false);
+});
+$('btn-group-call-video').addEventListener('click', () => {
+  showScreen('chat');
+  startGroupCall(true);
+});
+
+/* ---------------- Live NEVIATALK (1000 abòne) + YouTube/Facebook ----------------
+   Siyal WS :
+     { kind:'live-signal', liveId, to, signal:{type:'join'|'leave'|'full'|'ended'}
+       | {type:'offer'|'answer',sdp} | {type:'ice',candidate} }
+     { kind:'live-started', live:{id,title,hostPhone,name,avatar,platform,link} }
+     { kind:'live-ended', liveId }
+   Animatè a kreye yon RTCPeerConnection pou chak espektatè
+   (maksimòm 10 espektatè). */
+const LIVE_MAX_VIEWERS = 10;
+let liveSession = null; // { role:'host'|'viewer', id, title, stream, peers:Map, pc, hostPhone, iceQueue }
+let liveEligibility = null;
+let activeLives = [];
+let liveBannerTimer = null;
+function openLiveScreen() {
+  showScreen('live');
+  refreshLiveScreen();
+}
+async function refreshLiveScreen() {
+  loadLiveEligibility().catch(() => {});
+  loadActiveLives().catch(() => {});
+}
+async function loadLiveEligibility() {
+  try {
+    const data = await api('/live/eligibility');
+    liveEligibility = {
+      followers: data.followers != null ? data.followers
+        : (data.followersCount || 0),
+      required: data.required || 1000,
+      eligible: !!data.eligible,
+    };
+  } catch (e) {
+    if (e.status === 401) throw e;
+    liveEligibility = null;
+  }
+  renderLiveEligibility();
+}
+function renderLiveEligibility() {
+  const label = $('live-progress-label');
+  const bar = $('live-progress-bar');
+  const note = $('live-eligibility-note');
+  const btn = $('btn-start-live');
+  if (!liveEligibility) {
+    label.textContent = 'Pa ka verifye abòne w yo kounye a.';
+    bar.style.width = '0%';
+    note.textContent = 'Verifye koneksyon w epi peze ↻ anlè a.';
+    btn.disabled = true;
+    return;
+  }
+  const { followers, required, eligible } = liveEligibility;
+  label.textContent = followers + ' / ' + required + ' abòne pou live NEVIATALK';
+  bar.style.width = Math.min(100, Math.round(followers * 100 / required)) + '%';
+  if (eligible) {
+    note.textContent = '✅ Ou ka fè live sou NEVIATALK ! Ekri yon tit epi peze « Kòmanse live ».';
+    btn.disabled = false;
+    btn.textContent = '🔴 Kòmanse live';
+  } else {
+    note.textContent = 'Ou bezwen ' + required + ' abòne pou w fè live dirèkteman ' +
+      'sou NEVIATALK. Ou manke ' + Math.max(0, required - followers) +
+      ' abòne. Antretan, ou ka fè live sou YouTube/Facebook epi pataje lyen an isit la.';
+    btn.disabled = true;
+    btn.textContent = '🔴 Kòmanse live (' + required + ' abòne obligatwa)';
+  }
+}
+function liveHostPhone(live) {
+  return live.hostPhone || live.phone || live.createdBy ||
+    (live.host && live.host.phone) || null;
+}
+function liveHostName(live) {
+  return live.name || live.hostName ||
+    (live.host && live.host.name) ||
+    (liveHostPhone(live) ? contactName(liveHostPhone(live)) : 'Yon moun');
+}
+async function loadActiveLives() {
+  try {
+    const data = await api('/live/active');
+    activeLives = data.lives || data.active || data.list || [];
+  } catch (e) {
+    if (e.status === 401) throw e;
+    activeLives = [];
+  }
+  renderActiveLives();
+}
+function renderActiveLives() {
+  const list = $('live-active-list');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const live of activeLives) {
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.setAttribute('role', 'button');
+    const platform = live.platform || 'neviatalk';
+    const platformLabel = platform === 'youtube' ? 'YouTube'
+      : platform === 'facebook' ? 'Facebook' : 'NEVIATALK';
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' +
+      avatarInner({ name: liveHostName(live), avatar: live.avatar ||
+        (live.host && live.host.avatar) }) + '</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' +
+      escapeHtml(live.title || 'Live') + '</span>' +
+      '<div class="contact-status">🔴 ' + escapeHtml(liveHostName(live)) +
+      ' · ' + platformLabel +
+      (live.viewerCount != null ? ' · ' + live.viewerCount + ' espektatè' : '') +
+      '</div></span><span class="live-row-badge">LIVE</span>';
+    const btn = document.createElement('button');
+    btn.className = 'follow-btn-small';
+    const mine = isMyPhone(liveHostPhone(live));
+    btn.textContent = mine ? 'Pa w' : (platform === 'neviatalk' ? 'Gade' : 'Ouvri');
+    btn.disabled = mine;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (platform === 'neviatalk') joinLive(live);
+      else if (live.link) window.open(live.link, '_system');
+    });
+    row.appendChild(btn);
+    row.addEventListener('click', () => {
+      if (!mine && platform === 'neviatalk') joinLive(live);
+      else if (!mine && live.link) window.open(live.link, '_system');
+    });
+    list.appendChild(row);
+  }
+  $('live-active-empty').classList.toggle('hidden', activeLives.length > 0);
+}
+function showLiveOverlay(title, status, actionLabel) {
+  $('live-screen-title').textContent = '🔴 ' + title;
+  $('live-screen-status').textContent = status;
+  $('live-screen-action-label').textContent = actionLabel;
+  $('live-screen').classList.remove('hidden');
+}
+function updateLiveHostStatus() {
+  if (!liveSession || liveSession.role !== 'host') return;
+  $('live-screen-status').textContent =
+    liveSession.peers.size + ' espektatè · maksimòm ' + LIVE_MAX_VIEWERS +
+    ' espektatè';
+}
+async function startLive() {
+  if (groupCallBusy()) return toast('Ou deja nan yon apèl oswa yon live.');
+  if (!liveEligibility || !liveEligibility.eligible) {
+    return toast('Ou bezwen 1000 abòne pou live NEVIATALK.');
+  }
+  const title = $('live-title').value.trim() || 'Live mwen';
+  let stream;
+  try { stream = await getLocalStream(true); }
+  catch {
+    return toast('Kamera/mikwo a pa disponib. Bay app la pèmisyon yo pou live la.');
+  }
+  const btn = $('btn-start-live');
+  btn.disabled = true; btn.textContent = 'Ap kòmanse live la…';
+  try {
+    const data = await api('/live/start', {
+      method: 'POST', body: { title, platform: 'neviatalk' },
+    });
+    const live = data.live || data;
+    liveSession = {
+      role: 'host', id: live.id, title: live.title || title,
+      stream, peers: new Map(), pc: null, hostPhone: state.me.phone,
+      iceQueue: [],
+    };
+    const video = $('live-video');
+    video.muted = true;
+    video.srcObject = stream;
+    showLiveOverlay(liveSession.title, '', 'Fini live la');
+    updateLiveHostStatus();
+    toast('Ou an live 🔴 Abòne w yo ap resevwa anons la.');
+  } catch (e) {
+    stream.getTracks().forEach((t) => t.stop());
+    toast(e.message);
+  }
+  btn.disabled = !(liveEligibility && liveEligibility.eligible);
+  renderLiveEligibility();
+}
+async function joinLive(live) {
+  if (groupCallBusy()) return toast('Ou deja nan yon apèl oswa yon live.');
+  const hostPhone = liveHostPhone(live);
+  liveSession = {
+    role: 'viewer', id: live.id, title: live.title || 'Live',
+    stream: null, peers: new Map(), pc: null, hostPhone, iceQueue: [],
+  };
+  try {
+    const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
+      { method: 'POST' });
+    const video = $('live-video');
+    video.muted = false;
+    video.srcObject = null;
+    showLiveOverlay(liveSession.title,
+      'Ap konekte ak live ' + liveHostName(live) + '…' +
+      (data.viewerCount != null ? ' · ' + data.viewerCount + ' espektatè' : ''),
+      'Kite live la');
+    if (hostPhone) {
+      sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
+        signal: { type: 'join' } });
+    }
+  } catch (e) {
+    cleanupLiveLocal();
+    toast(e.message);
+  }
+}
+function createLiveHostPeer(viewerPhone) {
+  let peer = liveSession.peers.get(viewerPhone);
+  if (peer) return peer;
+  const pc = new RTCPeerConnection(RTC_CONFIG);
+  peer = { pc, iceQueue: [] };
+  liveSession.peers.set(viewerPhone, peer);
+  if (liveSession.stream) {
+    liveSession.stream.getTracks()
+      .forEach((t) => pc.addTrack(t, liveSession.stream));
+  }
+  pc.onicecandidate = (e) => {
+    if (e.candidate) {
+      sendWs({ kind: 'live-signal', liveId: liveSession.id, to: viewerPhone,
+        signal: { type: 'ice', candidate: e.candidate.toJSON() } });
+    }
+  };
+  pc.onconnectionstatechange = () => {
+    if (!liveSession || liveSession.peers.get(viewerPhone) !== peer) return;
+    if (['failed', 'disconnected', 'closed'].includes(pc.connectionState)) {
+      try { pc.close(); } catch {}
+      liveSession.peers.delete(viewerPhone);
+      updateLiveHostStatus();
+    }
+  };
+  updateLiveHostStatus();
+  return peer;
+}
+async function flushLiveIce(peer) {
+  for (const candidate of peer.iceQueue) {
+    try { await peer.pc.addIceCandidate(candidate); } catch {}
+  }
+  peer.iceQueue = [];
+}
+async function handleLiveSignal(msg) {
+  const signal = msg.signal || msg.data;
+  const from = msg.from;
+  if (!signal || !signal.type || !from || isMyPhone(from)) return;
+  if (!liveSession || String(liveSession.id) !== String(msg.liveId)) return;
+  if (liveSession.role === 'host') {
+    if (signal.type === 'join') {
+      if (!liveSession.peers.has(from) &&
+          liveSession.peers.size >= LIVE_MAX_VIEWERS) {
+        sendWs({ kind: 'live-signal', liveId: liveSession.id, to: from,
+          signal: { type: 'full' } });
+        return toast('Live la plen (maksimòm ' + LIVE_MAX_VIEWERS + ' espektatè).');
+      }
+      const alreadyPeer = liveSession.peers.has(from);
+      const peer = createLiveHostPeer(from);
+      if (alreadyPeer && peer.pc.signalingState !== 'stable') return;
+      try {
+        const offer = await peer.pc.createOffer();
+        await peer.pc.setLocalDescription(offer);
+        sendWs({ kind: 'live-signal', liveId: liveSession.id, to: from,
+          signal: { type: 'offer', sdp: peer.pc.localDescription } });
+      } catch {}
+      toast(contactName(from) + ' antre nan live la 🔴');
+    } else if (signal.type === 'answer') {
+      const peer = liveSession.peers.get(from);
+      if (peer) {
+        try {
+          await peer.pc.setRemoteDescription(signal.sdp);
+          await flushLiveIce(peer);
+        } catch {}
+      }
+    } else if (signal.type === 'ice') {
+      const peer = liveSession.peers.get(from) || createLiveHostPeer(from);
+      if (peer.pc.remoteDescription) {
+        try { await peer.pc.addIceCandidate(signal.candidate); } catch {}
+      } else peer.iceQueue.push(signal.candidate);
+    } else if (signal.type === 'leave') {
+      const peer = liveSession.peers.get(from);
+      if (peer) {
+        try { peer.pc.close(); } catch {}
+        liveSession.peers.delete(from);
+        updateLiveHostStatus();
+      }
+    }
+    return;
+  }
+  // Espektatè
+  if (signal.type === 'offer') {
+    if (!liveSession.pc) {
+      const pc = new RTCPeerConnection(RTC_CONFIG);
+      liveSession.pc = pc;
+      pc.onicecandidate = (e) => {
+        if (e.candidate && liveSession && liveSession.hostPhone) {
+          sendWs({ kind: 'live-signal', liveId: liveSession.id,
+            to: liveSession.hostPhone,
+            signal: { type: 'ice', candidate: e.candidate.toJSON() } });
+        }
+      };
+      pc.ontrack = (e) => {
+        $('live-video').srcObject = e.streams[0];
+        $('live-screen-status').textContent =
+          '🔴 An dirèk — ' + liveSession.title;
+      };
+    }
+    try {
+      await liveSession.pc.setRemoteDescription(signal.sdp);
+      await flushLiveIce(liveSession);
+      const answer = await liveSession.pc.createAnswer();
+      await liveSession.pc.setLocalDescription(answer);
+      sendWs({ kind: 'live-signal', liveId: liveSession.id,
+        to: liveSession.hostPhone,
+        signal: { type: 'answer', sdp: liveSession.pc.localDescription } });
+    } catch {}
+  } else if (signal.type === 'ice') {
+    if (liveSession.pc && liveSession.pc.remoteDescription) {
+      try { await liveSession.pc.addIceCandidate(signal.candidate); } catch {}
+    } else liveSession.iceQueue.push(signal.candidate);
+  } else if (signal.type === 'full') {
+    toast('Live la plen (maksimòm ' + LIVE_MAX_VIEWERS + ' espektatè).');
+    endLiveSession(true);
+  } else if (signal.type === 'ended') {
+    toast('Live la fini.');
+    cleanupLiveLocal();
+    if (!$('screen-live').classList.contains('hidden')) loadActiveLives().catch(() => {});
+  }
+}
+function cleanupLiveLocal() {
+  $('live-screen').classList.add('hidden');
+  $('live-video').srcObject = null;
+  if (!liveSession) return;
+  for (const peer of liveSession.peers.values()) {
+    try { peer.pc.close(); } catch {}
+  }
+  if (liveSession.pc) { try { liveSession.pc.close(); } catch {} }
+  if (liveSession.stream) {
+    liveSession.stream.getTracks().forEach((t) => t.stop());
+  }
+  liveSession = null;
+}
+function endLiveSession(notify = true) {
+  if (!liveSession) { cleanupLiveLocal(); return; }
+  const session = liveSession;
+  if (notify && session.id) {
+    if (session.role === 'host') {
+      for (const viewerPhone of session.peers.keys()) {
+        sendWs({ kind: 'live-signal', liveId: session.id, to: viewerPhone,
+          signal: { type: 'ended' } });
+      }
+      api('/live/' + encodeURIComponent(session.id) + '/end',
+        { method: 'POST' }).catch(() => {});
+    } else {
+      if (session.hostPhone) {
+        sendWs({ kind: 'live-signal', liveId: session.id,
+          to: session.hostPhone, signal: { type: 'leave' } });
+      }
+      api('/live/' + encodeURIComponent(session.id) + '/join',
+        { method: 'DELETE' }).catch(() => {});
+    }
+  }
+  cleanupLiveLocal();
+  if (!$('screen-live').classList.contains('hidden')) {
+    loadActiveLives().catch(() => {});
+    loadLiveEligibility().catch(() => {});
+  }
+}
+$('btn-live-end').addEventListener('click', () => {
+  const wasHost = liveSession && liveSession.role === 'host';
+  endLiveSession(true);
+  toast(wasHost ? 'Live la fini.' : 'Ou kite live la.');
+});
+$('btn-start-live').addEventListener('click', startLive);
+$('btn-back-live').addEventListener('click', () => switchTab('diskisyon'));
+$('btn-refresh-live').addEventListener('click', refreshLiveScreen);
+$('menu-live').addEventListener('click', openLiveScreen);
+$('btn-open-live-estati').addEventListener('click', openLiveScreen);
+$('btn-open-live-settings').addEventListener('click', openLiveScreen);
+function handleLiveStarted(msg) {
+  const live = msg.live || msg;
+  if (isMyPhone(liveHostPhone(live))) return;
+  if (!$('screen-live').classList.contains('hidden')) {
+    loadActiveLives().catch(() => {});
+  }
+  // Pa deranje moun nan pandan yon apèl / live
+  if (groupCallBusy()) return;
+  const banner = $('live-banner');
+  banner.textContent = '🔴 ' + liveHostName(live) + ' ap fè live : ' +
+    (live.title || 'Live') + ' — peze pou w gade';
+  banner.classList.remove('hidden');
+  clearTimeout(liveBannerTimer);
+  liveBannerTimer = setTimeout(() => banner.classList.add('hidden'), 10000);
+}
+$('live-banner').addEventListener('click', () => {
+  $('live-banner').classList.add('hidden');
+  openLiveScreen();
+});
+function handleLiveEnded(msg) {
+  const liveId = msg.liveId || (msg.live && msg.live.id) || msg.id;
+  $('live-banner').classList.add('hidden');
+  if (liveSession && liveSession.role === 'viewer' &&
+      String(liveSession.id) === String(liveId)) {
+    toast('Live la fini.');
+    cleanupLiveLocal();
+  }
+  if (!$('screen-live').classList.contains('hidden')) {
+    loadActiveLives().catch(() => {});
+  }
+}
+
+/* ---- Live YouTube / Facebook : lyen + anons (streaming la fèt la-bas) ---- */
+function liveLinkKey(platform) {
+  return platform === 'youtube' ? 'live_youtube_link' : 'live_facebook_link';
+}
+function getLiveLink(platform) {
+  return store.get(liveLinkKey(platform), '') || '';
+}
+function validateLiveLink(platform, url) {
+  let parsed;
+  try { parsed = new URL(url); } catch { return false; }
+  if (!/^https?:$/.test(parsed.protocol)) return false;
+  const host = parsed.hostname.toLowerCase();
+  if (platform === 'youtube') {
+    return host === 'youtu.be' || host.endsWith('youtube.com');
+  }
+  return host === 'fb.watch' || host.endsWith('facebook.com');
+}
+function readLiveLinkInput(platform) {
+  const input = $(platform === 'youtube' ? 'set-live-youtube' : 'set-live-facebook');
+  const fromInput = input ? input.value.trim() : '';
+  return fromInput || getLiveLink(platform);
+}
+$('btn-save-live-links').addEventListener('click', () => {
+  const youtube = $('set-live-youtube').value.trim();
+  const facebook = $('set-live-facebook').value.trim();
+  if (youtube && !validateLiveLink('youtube', youtube)) {
+    return toast('Lyen YouTube la pa valab (egzanp : https://youtube.com/live/…).');
+  }
+  if (facebook && !validateLiveLink('facebook', facebook)) {
+    return toast('Lyen Facebook la pa valab (egzanp : https://facebook.com/…/videos/…).');
+  }
+  store.set('live_youtube_link', youtube);
+  store.set('live_facebook_link', facebook);
+  toast('Lyen live yo anrejistre ✅');
+});
+async function shareExternalLive(platform) {
+  const label = platform === 'youtube' ? 'YouTube' : 'Facebook';
+  const link = readLiveLinkInput(platform);
+  if (!link) {
+    toast('Mete lyen live ' + label + ' ou a anvan (Anviwònman → 🔴 Live YouTube/Facebook).');
+    if ($('screen-settings').classList.contains('hidden')) openSettings('live');
+    return;
+  }
+  if (!validateLiveLink(platform, link)) {
+    return toast('Lyen ' + label + ' la pa valab. Verifye l nan Anviwònman.');
+  }
+  store.set(liveLinkKey(platform), link);
+  const text = '🔴 Mwen an live sou ' + label + ' kounye a ! Vin gade : ' + link;
+  let shared = [];
+  // 1) Anons sou sèvè a (live ekstèn)
+  try {
+    await api('/live/start', {
+      method: 'POST',
+      body: { title: 'Live mwen sou ' + label, platform, link },
+    });
+    shared.push('anons live');
+  } catch {}
+  // 2) Piblikasyon nan chèn mwen an (si m genyen)
+  try {
+    await loadChannels();
+    const mine = (state.channels || []).find((c) => channelIsMine(c));
+    if (mine) {
+      await api('/channels/' + encodeURIComponent(mine.id) + '/posts', {
+        method: 'POST', body: { type: 'text', content: text },
+      });
+      shared.push('chèn ou a');
+    }
+  } catch {}
+  // 3) Estati tèks ak lyen an
+  try {
+    await api('/status', { method: 'POST', body: { type: 'text', content: text } });
+    shared.push('estati w');
+    loadStatuses().catch(() => {});
+  } catch {}
+  if (shared.length) {
+    toast('Live ' + label + ' ou a pataje (' + shared.join(' + ') +
+      ') ✅ Kòmanse live la nan app ' + label + ' la.');
+  } else {
+    toast('Pa ka pataje live la kounye a. Verifye koneksyon w.');
+  }
+}
+$('btn-share-live-youtube').addEventListener('click', () => shareExternalLive('youtube'));
+$('btn-share-live-facebook').addEventListener('click', () => shareExternalLive('facebook'));
+$('btn-live-share-youtube').addEventListener('click', () => shareExternalLive('youtube'));
+$('btn-live-share-facebook').addEventListener('click', () => shareExternalLive('facebook'));
+$('btn-live-links-settings').addEventListener('click', () => openSettings('live'));
+
+/* ---- Anviwònman 1.7.0 : rafrechi libele yo ---- */
+function updateSettings170() {
+  const ringLabel = $('ringtone-default-label');
+  if (ringLabel) {
+    ringLabel.textContent = 'Sonri pa defo : ' +
+      ringtoneChoiceLabel(getRingtoneChoice(null));
+  }
+  const lockLabel = $('lock-settings-label');
+  if (lockLabel) {
+    const count = getLockedChats().length;
+    lockLabel.textContent = hasLockPin()
+      ? 'PIN aktif · ' + count + ' konvèsasyon verouye (sou telefòn sa a sèlman).'
+      : 'Ou poko mete PIN.';
+  }
+  const setPinBtn = $('btn-lock-set-pin');
+  if (setPinBtn) {
+    setPinBtn.textContent = hasLockPin() ? '🔒 Chanje PIN' : '🔒 Mete PIN';
+  }
+  const removePinBtn = $('btn-lock-remove-pin');
+  if (removePinBtn) removePinBtn.classList.toggle('hidden', !hasLockPin());
+  const youtubeInput = $('set-live-youtube');
+  if (youtubeInput && document.activeElement !== youtubeInput) {
+    youtubeInput.value = getLiveLink('youtube');
+  }
+  const facebookInput = $('set-live-facebook');
+  if (facebookInput && document.activeElement !== facebookInput) {
+    facebookInput.value = getLiveLink('facebook');
+  }
+}
