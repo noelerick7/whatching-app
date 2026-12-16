@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.4.3';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.4.3';
+const APP_VERSION = '2.5.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.5.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -261,6 +261,18 @@ Object.assign(I18N_DICT.zh, {"Moun sa a poko aktive notifikasyon yo — apèl la
 Object.assign(I18N_DICT.ja, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "この人はまだ通知を有効にしていません。アプリが閉じていると着信が鳴らない場合があります。最新版をインストールして通知を許可するよう伝えてください。", "Teste notifikasyon an": "通知をテスト", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "テスト通知を送信しました ✅ スマホに表示されるか確認してください。", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "スマホがまだ通知に登録されていません。まず通知を有効にしてください。", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "テストに失敗しました。インターネット接続を確認して再試行してください。", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "状態：許可済み、トークンはサーバーに登録済み ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "状態：許可済みですが、トークンがまだサーバーに登録されていません ⚠️", "Eta : pèmisyon poko bay ⚠️": "状態：まだ許可されていません ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Android 14以降でロック画面に着信を表示するには：設定 → アプリ → NEVIATALK → 通知 →「フルスクリーン通知」をオンにしてください。"});
 Object.assign(I18N_DICT.ko, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "이 사람은 아직 알림을 켜지 않았어요. 앱이 닫혀 있으면 전화가 울리지 않을 수 있어요. 최신 버전을 설치하고 알림을 허용해 달라고 하세요.", "Teste notifikasyon an": "알림 테스트", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "테스트 알림을 보냈어요 ✅ 휴대폰에 나타나는지 확인하세요.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "휴대폰이 아직 알림에 등록되지 않았어요. 먼저 알림을 켜세요.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "테스트에 실패했어요. 인터넷 연결을 확인하고 다시 시도하세요.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "상태: 권한 허용됨, 토큰이 서버에 등록됨 ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "상태: 권한은 허용됐지만 토큰이 아직 서버에 등록되지 않았어요 ⚠️", "Eta : pèmisyon poko bay ⚠️": "상태: 아직 권한이 허용되지 않았어요 ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Android 14 이상에서 잠금 화면에 전화가 표시되려면: 설정 → 앱 → NEVIATALK → 알림 → “전체 화면 알림”을 켜세요."});
 Object.assign(I18N_DICT.ru, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Этот человек ещё не включил уведомления — звонок может не прозвенеть, если приложение закрыто. Попросите его установить последнюю версию и разрешить уведомления.", "Teste notifikasyon an": "Проверить уведомление", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Тестовое уведомление отправлено ✅ Проверьте, появилось ли оно на телефоне.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Ваш телефон ещё не зарегистрирован для уведомлений. Сначала включите уведомления.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Тест не удался. Проверьте подключение к Интернету и попробуйте снова.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Состояние: разрешение дано, токен зарегистрирован на сервере ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Состояние: разрешение дано, но токен ещё не зарегистрирован на сервере ⚠️", "Eta : pèmisyon poko bay ⚠️": "Состояние: разрешение ещё не дано ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "На Android 14+, чтобы звонок появлялся на экране блокировки: Настройки → Приложения → NEVIATALK → Уведомления → включите «Уведомления на весь экран»."});
+Object.assign(I18N_DICT.fr, {"🔒 Vi prive": "🔒 Confidentialité", "Kache lè m an liy": "Masquer ma présence en ligne", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Les autres ne verront pas si vous êtes en ligne, ni votre dernière visite.", "Kache lè m li mesaj yo": "Masquer mes confirmations de lecture", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Si vous masquez vos confirmations de lecture, vous ne verrez pas non plus quand les autres lisent vos messages.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Confidentialité enregistrée : les autres ne verront pas quand vous êtes en ligne ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Confidentialité enregistrée : les autres verront quand vous êtes en ligne ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Confidentialité enregistrée : vos confirmations de lecture sont masquées ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Confidentialité enregistrée : vos confirmations de lecture s'afficheront ✅", "🔊 Son mesaj": "🔊 Sons des messages", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Petits sons quand vous envoyez un message et quand un nouveau message arrive. Ils sont conservés sur ce téléphone uniquement.", "Son lè m voye mesaj": "Son à l'envoi d'un message", "Ti son kout la lè mesaj ou a pati byen.": "Le petit son quand votre message part correctement.", "Ton pou mesaj mwen voye": "Tonalité des messages envoyés", "▶ Teste son voye a": "▶ Tester le son d'envoi", "Son lè mesaj rive": "Son à la réception d'un message", "Son diferan an lè yon nouvo mesaj rive.": "Le son différent quand un nouveau message arrive.", "Ton pou mesaj k ap rive": "Tonalité des messages reçus", "▶ Teste son rive a": "▶ Tester le son de réception", "Dous": "Doux", "✓✓ Ti tchèk mesaj yo": "✓✓ Petites coches des messages", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Choisissez la couleur de la coche quand la personne lit votre message, et si elle est double ou simple. Conservé sur ce téléphone uniquement.", "Koulè tchèk la lè mesaj la li": "Couleur de la coche quand le message est lu", "Style tchèk la": "Style de la coche", "Doub": "Double", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ envoyé · ✓✓ reçu · ✓✓ coloré quand lu", "Senp": "Simple", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ envoyé · ✓✓ reçu · ✓ coloré quand lu", "Egzanp mesaj": "Exemple de message", "Apèl manke": "Appel manqué", "Apèl soti": "Appel sortant", "Apèl antre": "Appel entrant", " · refize": " · refusé", "Li pa ": "Lu par "});
+Object.assign(I18N_DICT.en, {"🔒 Vi prive": "🔒 Privacy", "Kache lè m an liy": "Hide when I'm online", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Other people won't see if you're online, or when you were last here.", "Kache lè m li mesaj yo": "Hide when I read messages", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "If you hide your read receipts, you also won't see when other people read your messages.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Privacy saved: other people won't see when you're online ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Privacy saved: other people will see when you're online ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Privacy saved: your read receipts are hidden ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Privacy saved: your read receipts will show ✅", "🔊 Son mesaj": "🔊 Message sounds", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Short sounds when you send a message and when a new message arrives. Stored on this phone only.", "Son lè m voye mesaj": "Sound when I send a message", "Ti son kout la lè mesaj ou a pati byen.": "The short sound when your message goes out successfully.", "Ton pou mesaj mwen voye": "Tone for messages I send", "▶ Teste son voye a": "▶ Test the sent sound", "Son lè mesaj rive": "Sound when a message arrives", "Son diferan an lè yon nouvo mesaj rive.": "The different sound when a new message arrives.", "Ton pou mesaj k ap rive": "Tone for incoming messages", "▶ Teste son rive a": "▶ Test the incoming sound", "Dous": "Soft", "✓✓ Ti tchèk mesaj yo": "✓✓ Message ticks", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Choose the tick color when the person reads your message, and whether it shows double or single. Stored on this phone only.", "Koulè tchèk la lè mesaj la li": "Tick color when the message is read", "Style tchèk la": "Tick style", "Doub": "Double", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ sent · ✓✓ delivered · ✓✓ colored when read", "Senp": "Single", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ sent · ✓✓ delivered · ✓ colored when read", "Egzanp mesaj": "Sample message", "Apèl manke": "Missed call", "Apèl soti": "Outgoing call", "Apèl antre": "Incoming call", " · refize": " · declined", "Li pa ": "Read by "});
+Object.assign(I18N_DICT.es, {"🔒 Vi prive": "🔒 Privacidad", "Kache lè m an liy": "Ocultar cuando estoy en línea", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Los demás no verán si estás en línea ni cuándo estuviste por última vez.", "Kache lè m li mesaj yo": "Ocultar cuando leo mensajes", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Si ocultas tus confirmaciones de lectura, tampoco verás cuándo los demás leen tus mensajes.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Privacidad guardada: los demás no verán cuándo estás en línea ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Privacidad guardada: los demás verán cuándo estás en línea ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Privacidad guardada: tus confirmaciones de lectura están ocultas ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Privacidad guardada: tus confirmaciones de lectura se mostrarán ✅", "🔊 Son mesaj": "🔊 Sonidos de mensajes", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Sonidos cortos cuando envías un mensaje y cuando llega uno nuevo. Se guardan solo en este teléfono.", "Son lè m voye mesaj": "Sonido al enviar un mensaje", "Ti son kout la lè mesaj ou a pati byen.": "El sonido corto cuando tu mensaje sale bien.", "Ton pou mesaj mwen voye": "Tono para mensajes que envío", "▶ Teste son voye a": "▶ Probar el sonido de envío", "Son lè mesaj rive": "Sonido cuando llega un mensaje", "Son diferan an lè yon nouvo mesaj rive.": "El sonido diferente cuando llega un mensaje nuevo.", "Ton pou mesaj k ap rive": "Tono para mensajes entrantes", "▶ Teste son rive a": "▶ Probar el sonido de llegada", "Dous": "Suave", "✓✓ Ti tchèk mesaj yo": "✓✓ Marcas de los mensajes", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Elige el color de la marca cuando la persona lee tu mensaje, y si se muestra doble o simple. Se guarda solo en este teléfono.", "Koulè tchèk la lè mesaj la li": "Color de la marca cuando el mensaje se lee", "Style tchèk la": "Estilo de la marca", "Doub": "Doble", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ enviado · ✓✓ entregado · ✓✓ de color al leerse", "Senp": "Simple", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ enviado · ✓✓ entregado · ✓ de color al leerse", "Egzanp mesaj": "Mensaje de ejemplo", "Apèl manke": "Llamada perdida", "Apèl soti": "Llamada saliente", "Apèl antre": "Llamada entrante", " · refize": " · rechazada", "Li pa ": "Leído por "});
+Object.assign(I18N_DICT.pt, {"🔒 Vi prive": "🔒 Privacidade", "Kache lè m an liy": "Ocultar quando estou online", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "As outras pessoas não verão se você está online nem quando esteve aqui pela última vez.", "Kache lè m li mesaj yo": "Ocultar quando leio mensagens", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Se você ocultar suas confirmações de leitura, também não verá quando os outros lerem suas mensagens.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Privacidade salva: os outros não verão quando você está online ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Privacidade salva: os outros verão quando você está online ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Privacidade salva: suas confirmações de leitura estão ocultas ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Privacidade salva: suas confirmações de leitura serão exibidas ✅", "🔊 Son mesaj": "🔊 Sons das mensagens", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Sons curtos quando você envia uma mensagem e quando uma nova chega. Guardados apenas neste telefone.", "Son lè m voye mesaj": "Som ao enviar uma mensagem", "Ti son kout la lè mesaj ou a pati byen.": "O som curto quando sua mensagem sai com sucesso.", "Ton pou mesaj mwen voye": "Toque para mensagens que envio", "▶ Teste son voye a": "▶ Testar o som de envio", "Son lè mesaj rive": "Som quando uma mensagem chega", "Son diferan an lè yon nouvo mesaj rive.": "O som diferente quando uma nova mensagem chega.", "Ton pou mesaj k ap rive": "Toque para mensagens recebidas", "▶ Teste son rive a": "▶ Testar o som de chegada", "Dous": "Suave", "✓✓ Ti tchèk mesaj yo": "✓✓ Marcadores das mensagens", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Escolha a cor do marcador quando a pessoa lê sua mensagem e se ele é duplo ou simples. Guardado apenas neste telefone.", "Koulè tchèk la lè mesaj la li": "Cor do marcador quando a mensagem é lida", "Style tchèk la": "Estilo do marcador", "Doub": "Duplo", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ enviado · ✓✓ entregue · ✓✓ colorido ao ler", "Senp": "Simples", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ enviado · ✓✓ entregue · ✓ colorido ao ler", "Egzanp mesaj": "Mensagem de exemplo", "Apèl manke": "Chamada perdida", "Apèl soti": "Chamada feita", "Apèl antre": "Chamada recebida", " · refize": " · recusada", "Li pa ": "Lido por "});
+Object.assign(I18N_DICT.de, {"🔒 Vi prive": "🔒 Privatsphäre", "Kache lè m an liy": "Verbergen, wenn ich online bin", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Andere sehen nicht, ob du online bist oder wann du zuletzt hier warst.", "Kache lè m li mesaj yo": "Verbergen, wenn ich Nachrichten lese", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Wenn du deine Lesebestätigungen verbirgst, siehst du auch nicht, wann andere deine Nachrichten lesen.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Privatsphäre gespeichert: Andere sehen nicht, wann du online bist ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Privatsphäre gespeichert: Andere sehen, wann du online bist ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Privatsphäre gespeichert: Deine Lesebestätigungen sind verborgen ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Privatsphäre gespeichert: Deine Lesebestätigungen werden angezeigt ✅", "🔊 Son mesaj": "🔊 Nachrichtentöne", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Kurze Töne, wenn du eine Nachricht sendest und wenn eine neue ankommt. Nur auf diesem Telefon gespeichert.", "Son lè m voye mesaj": "Ton beim Senden einer Nachricht", "Ti son kout la lè mesaj ou a pati byen.": "Der kurze Ton, wenn deine Nachricht erfolgreich rausgeht.", "Ton pou mesaj mwen voye": "Ton für gesendete Nachrichten", "▶ Teste son voye a": "▶ Sendeton testen", "Son lè mesaj rive": "Ton bei ankommender Nachricht", "Son diferan an lè yon nouvo mesaj rive.": "Der andere Ton, wenn eine neue Nachricht ankommt.", "Ton pou mesaj k ap rive": "Ton für ankommende Nachrichten", "▶ Teste son rive a": "▶ Ankunftston testen", "Dous": "Sanft", "✓✓ Ti tchèk mesaj yo": "✓✓ Nachrichtenhäkchen", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Wähle die Farbe des Häkchens, wenn die Person deine Nachricht liest, und ob es doppelt oder einfach ist. Nur auf diesem Telefon gespeichert.", "Koulè tchèk la lè mesaj la li": "Häkchenfarbe, wenn die Nachricht gelesen ist", "Style tchèk la": "Häkchenstil", "Doub": "Doppelt", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ gesendet · ✓✓ zugestellt · ✓✓ farbig bei gelesen", "Senp": "Einfach", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ gesendet · ✓✓ zugestellt · ✓ farbig bei gelesen", "Egzanp mesaj": "Beispielnachricht", "Apèl manke": "Verpasster Anruf", "Apèl soti": "Ausgehender Anruf", "Apèl antre": "Eingehender Anruf", " · refize": " · abgelehnt", "Li pa ": "Gelesen von "});
+Object.assign(I18N_DICT.it, {"🔒 Vi prive": "🔒 Privacy", "Kache lè m an liy": "Nascondi quando sono online", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Gli altri non vedranno se sei online né quando sei stato qui l'ultima volta.", "Kache lè m li mesaj yo": "Nascondi quando leggo i messaggi", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Se nascondi le conferme di lettura, non vedrai nemmeno quando gli altri leggono i tuoi messaggi.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Privacy salvata: gli altri non vedranno quando sei online ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Privacy salvata: gli altri vedranno quando sei online ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Privacy salvata: le tue conferme di lettura sono nascoste ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Privacy salvata: le tue conferme di lettura saranno mostrate ✅", "🔊 Son mesaj": "🔊 Suoni dei messaggi", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Suoni brevi quando invii un messaggio e quando ne arriva uno nuovo. Salvati solo su questo telefono.", "Son lè m voye mesaj": "Suono quando invio un messaggio", "Ti son kout la lè mesaj ou a pati byen.": "Il suono breve quando il tuo messaggio parte correttamente.", "Ton pou mesaj mwen voye": "Suoneria per i messaggi che invio", "▶ Teste son voye a": "▶ Prova il suono di invio", "Son lè mesaj rive": "Suono quando arriva un messaggio", "Son diferan an lè yon nouvo mesaj rive.": "Il suono diverso quando arriva un nuovo messaggio.", "Ton pou mesaj k ap rive": "Suoneria per i messaggi in arrivo", "▶ Teste son rive a": "▶ Prova il suono di arrivo", "Dous": "Delicato", "✓✓ Ti tchèk mesaj yo": "✓✓ Spunte dei messaggi", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Scegli il colore della spunta quando la persona legge il tuo messaggio e se è doppia o singola. Salvato solo su questo telefono.", "Koulè tchèk la lè mesaj la li": "Colore della spunta quando il messaggio è letto", "Style tchèk la": "Stile della spunta", "Doub": "Doppia", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ inviato · ✓✓ consegnato · ✓✓ colorata quando letto", "Senp": "Singola", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ inviato · ✓✓ consegnato · ✓ colorata quando letto", "Egzanp mesaj": "Messaggio di esempio", "Apèl manke": "Chiamata persa", "Apèl soti": "Chiamata in uscita", "Apèl antre": "Chiamata in arrivo", " · refize": " · rifiutata", "Li pa ": "Letto da "});
+Object.assign(I18N_DICT.nl, {"🔒 Vi prive": "🔒 Privacy", "Kache lè m an liy": "Verbergen wanneer ik online ben", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Anderen zien niet of je online bent of wanneer je er voor het laatst was.", "Kache lè m li mesaj yo": "Verbergen wanneer ik berichten lees", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Als je je leesbevestigingen verbergt, zie je ook niet wanneer anderen jouw berichten lezen.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Privacy opgeslagen: anderen zien niet wanneer je online bent ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Privacy opgeslagen: anderen zien wanneer je online bent ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Privacy opgeslagen: je leesbevestigingen zijn verborgen ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Privacy opgeslagen: je leesbevestigingen worden getoond ✅", "🔊 Son mesaj": "🔊 Berichtgeluiden", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Korte geluiden wanneer je een bericht verstuurt en wanneer er een nieuw bericht binnenkomt. Alleen op deze telefoon opgeslagen.", "Son lè m voye mesaj": "Geluid wanneer ik een bericht verstuur", "Ti son kout la lè mesaj ou a pati byen.": "Het korte geluid wanneer je bericht goed vertrekt.", "Ton pou mesaj mwen voye": "Toon voor berichten die ik verstuur", "▶ Teste son voye a": "▶ Verzendgeluid testen", "Son lè mesaj rive": "Geluid wanneer een bericht binnenkomt", "Son diferan an lè yon nouvo mesaj rive.": "Het andere geluid wanneer er een nieuw bericht binnenkomt.", "Ton pou mesaj k ap rive": "Toon voor binnenkomende berichten", "▶ Teste son rive a": "▶ Aankomstgeluid testen", "Dous": "Zacht", "✓✓ Ti tchèk mesaj yo": "✓✓ Berichtvinkjes", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Kies de kleur van het vinkje wanneer de persoon je bericht leest, en of het dubbel of enkel is. Alleen op deze telefoon opgeslagen.", "Koulè tchèk la lè mesaj la li": "Vinkjeskleur wanneer het bericht is gelezen", "Style tchèk la": "Vinkjesstijl", "Doub": "Dubbel", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ verzonden · ✓✓ afgeleverd · ✓✓ gekleurd bij gelezen", "Senp": "Enkel", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ verzonden · ✓✓ afgeleverd · ✓ gekleurd bij gelezen", "Egzanp mesaj": "Voorbeeldbericht", "Apèl manke": "Gemiste oproep", "Apèl soti": "Uitgaande oproep", "Apèl antre": "Inkomende oproep", " · refize": " · geweigerd", "Li pa ": "Gelezen door "});
+Object.assign(I18N_DICT.ar, {"🔒 Vi prive": "🔒 الخصوصية", "Kache lè m an liy": "إخفاء عندما أكون متصلًا", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "لن يرى الآخرون ما إذا كنت متصلًا أو آخر مرة كنت هنا.", "Kache lè m li mesaj yo": "إخفاء عندما أقرأ الرسائل", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "إذا أخفيت إيصالات القراءة، فلن ترى أيضًا متى يقرأ الآخرون رسائلك.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "تم حفظ الخصوصية: لن يرى الآخرون متى تكون متصلًا ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "تم حفظ الخصوصية: سيرى الآخرون متى تكون متصلًا ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "تم حفظ الخصوصية: إيصالات القراءة مخفية ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "تم حفظ الخصوصية: ستظهر إيصالات القراءة ✅", "🔊 Son mesaj": "🔊 أصوات الرسائل", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "أصوات قصيرة عند إرسال رسالة وعند وصول رسالة جديدة. تُحفظ على هذا الهاتف فقط.", "Son lè m voye mesaj": "الصوت عند إرسال رسالة", "Ti son kout la lè mesaj ou a pati byen.": "الصوت القصير عندما تخرج رسالتك بنجاح.", "Ton pou mesaj mwen voye": "نغمة الرسائل التي أرسلها", "▶ Teste son voye a": "▶ اختبار صوت الإرسال", "Son lè mesaj rive": "الصوت عند وصول رسالة", "Son diferan an lè yon nouvo mesaj rive.": "الصوت المختلف عند وصول رسالة جديدة.", "Ton pou mesaj k ap rive": "نغمة الرسائل الواردة", "▶ Teste son rive a": "▶ اختبار صوت الوصول", "Dous": "ناعم", "✓✓ Ti tchèk mesaj yo": "✓✓ علامات الرسائل", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "اختر لون العلامة عندما يقرأ الشخص رسالتك، وما إذا كانت مزدوجة أو مفردة. تُحفظ على هذا الهاتف فقط.", "Koulè tchèk la lè mesaj la li": "لون العلامة عند قراءة الرسالة", "Style tchèk la": "نمط العلامة", "Doub": "مزدوجة", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ أُرسلت · ✓✓ سُلّمت · ✓✓ ملونة عند القراءة", "Senp": "مفردة", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ أُرسلت · ✓✓ سُلّمت · ✓ ملونة عند القراءة", "Egzanp mesaj": "رسالة مثال", "Apèl manke": "مكالمة فائتة", "Apèl soti": "مكالمة صادرة", "Apèl antre": "مكالمة واردة", " · refize": " · مرفوضة", "Li pa ": "قرأها "});
+Object.assign(I18N_DICT.zh, {"🔒 Vi prive": "🔒 隐私", "Kache lè m an liy": "隐藏我的在线状态", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "其他人不会看到你是否在线，也不会看到你上次在这里的时间。", "Kache lè m li mesaj yo": "隐藏我的已读状态", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "如果你隐藏已读回执，你也不会看到别人什么时候读了你的消息。", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "隐私已保存：其他人不会看到你何时在线 ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "隐私已保存：其他人会看到你何时在线 ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "隐私已保存：你的已读回执已隐藏 ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "隐私已保存：你的已读回执将显示 ✅", "🔊 Son mesaj": "🔊 消息声音", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "发送消息和新消息到达时的短声音。仅保存在这部手机上。", "Son lè m voye mesaj": "我发送消息时的声音", "Ti son kout la lè mesaj ou a pati byen.": "你的消息成功发出时的短声音。", "Ton pou mesaj mwen voye": "我发送消息的音调", "▶ Teste son voye a": "▶ 测试发送声音", "Son lè mesaj rive": "消息到达时的声音", "Son diferan an lè yon nouvo mesaj rive.": "新消息到达时的不同声音。", "Ton pou mesaj k ap rive": "收到消息的音调", "▶ Teste son rive a": "▶ 测试到达声音", "Dous": "柔和", "✓✓ Ti tchèk mesaj yo": "✓✓ 消息对勾", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "选择对方读了你的消息时对勾的颜色，以及双勾还是单勾。仅保存在这部手机上。", "Koulè tchèk la lè mesaj la li": "消息已读时对勾的颜色", "Style tchèk la": "对勾样式", "Doub": "双勾", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ 已发送 · ✓✓ 已送达 · ✓✓ 已读时变色", "Senp": "单勾", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ 已发送 · ✓✓ 已送达 · ✓ 已读时变色", "Egzanp mesaj": "示例消息", "Apèl manke": "未接来电", "Apèl soti": "拨出电话", "Apèl antre": "来电", " · refize": " · 已拒绝", "Li pa ": "已读："});
+Object.assign(I18N_DICT.ja, {"🔒 Vi prive": "🔒 プライバシー", "Kache lè m an liy": "オンライン状態を隠す", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "他の人には、あなたがオンラインかどうかや最後にいた時刻は表示されません。", "Kache lè m li mesaj yo": "既読を隠す", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "既読を隠すと、他の人があなたのメッセージを読んだときも表示されません。", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "プライバシーを保存しました：オンライン状態は表示されません ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "プライバシーを保存しました：オンライン状態が表示されます ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "プライバシーを保存しました：既読は非表示です ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "プライバシーを保存しました：既読が表示されます ✅", "🔊 Son mesaj": "🔊 メッセージ音", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "メッセージを送信したときと新しいメッセージが届いたときの短い音。このスマホにのみ保存されます。", "Son lè m voye mesaj": "メッセージ送信時の音", "Ti son kout la lè mesaj ou a pati byen.": "メッセージが正常に送信されたときの短い音。", "Ton pou mesaj mwen voye": "送信メッセージのトーン", "▶ Teste son voye a": "▶ 送信音をテスト", "Son lè mesaj rive": "メッセージ受信時の音", "Son diferan an lè yon nouvo mesaj rive.": "新しいメッセージが届いたときの別の音。", "Ton pou mesaj k ap rive": "受信メッセージのトーン", "▶ Teste son rive a": "▶ 受信音をテスト", "Dous": "やわらかい", "✓✓ Ti tchèk mesaj yo": "✓✓ メッセージのチェック", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "相手がメッセージを読んだときのチェックの色と、ダブルかシングルかを選びます。このスマホにのみ保存されます。", "Koulè tchèk la lè mesaj la li": "メッセージが読まれたときのチェックの色", "Style tchèk la": "チェックのスタイル", "Doub": "ダブル", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ 送信済み · ✓✓ 配信済み · ✓✓ 既読で色付き", "Senp": "シングル", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ 送信済み · ✓✓ 配信済み · ✓ 既読で色付き", "Egzanp mesaj": "サンプルメッセージ", "Apèl manke": "不在着信", "Apèl soti": "発信", "Apèl antre": "着信", " · refize": " · 拒否", "Li pa ": "既読："});
+Object.assign(I18N_DICT.ko, {"🔒 Vi prive": "🔒 개인정보", "Kache lè m an liy": "온라인 상태 숨기기", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "다른 사람은 당신이 온라인인지, 마지막으로 언제 있었는지 볼 수 없습니다.", "Kache lè m li mesaj yo": "읽음 표시 숨기기", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "읽음 표시를 숨기면 다른 사람이 내 메시지를 읽은 것도 볼 수 없습니다.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "개인정보가 저장되었습니다: 온라인 상태가 보이지 않습니다 ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "개인정보가 저장되었습니다: 온라인 상태가 보입니다 ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "개인정보가 저장되었습니다: 읽음 표시가 숨겨졌습니다 ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "개인정보가 저장되었습니다: 읽음 표시가 나타납니다 ✅", "🔊 Son mesaj": "🔊 메시지 소리", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "메시지를 보낼 때와 새 메시지가 도착할 때의 짧은 소리. 이 휴대폰에만 저장됩니다.", "Son lè m voye mesaj": "메시지를 보낼 때 소리", "Ti son kout la lè mesaj ou a pati byen.": "메시지가 성공적으로 나갈 때의 짧은 소리.", "Ton pou mesaj mwen voye": "내가 보내는 메시지 톤", "▶ Teste son voye a": "▶ 전송 소리 테스트", "Son lè mesaj rive": "메시지가 도착할 때 소리", "Son diferan an lè yon nouvo mesaj rive.": "새 메시지가 도착할 때의 다른 소리.", "Ton pou mesaj k ap rive": "받는 메시지 톤", "▶ Teste son rive a": "▶ 도착 소리 테스트", "Dous": "부드러운", "✓✓ Ti tchèk mesaj yo": "✓✓ 메시지 체크", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "상대방이 메시지를 읽었을 때 체크 색상과 이중/단일 여부를 선택하세요. 이 휴대폰에만 저장됩니다.", "Koulè tchèk la lè mesaj la li": "메시지를 읽었을 때 체크 색상", "Style tchèk la": "체크 스타일", "Doub": "이중", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ 전송됨 · ✓✓ 전달됨 · ✓✓ 읽으면 색상", "Senp": "단일", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ 전송됨 · ✓✓ 전달됨 · ✓ 읽으면 색상", "Egzanp mesaj": "예시 메시지", "Apèl manke": "부재중 전화", "Apèl soti": "발신 전화", "Apèl antre": "수신 전화", " · refize": " · 거절됨", "Li pa ": "읽음: "});
+Object.assign(I18N_DICT.ru, {"🔒 Vi prive": "🔒 Конфиденциальность", "Kache lè m an liy": "Скрывать, когда я в сети", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Другие не увидят, в сети ли вы и когда были здесь в последний раз.", "Kache lè m li mesaj yo": "Скрывать, когда я читаю сообщения", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Если вы скроете уведомления о прочтении, вы также не увидите, когда другие читают ваши сообщения.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Конфиденциальность сохранена: другие не увидят, когда вы в сети ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Конфиденциальность сохранена: другие увидят, когда вы в сети ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Конфиденциальность сохранена: уведомления о прочтении скрыты ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Конфиденциальность сохранена: уведомления о прочтении будут показываться ✅", "🔊 Son mesaj": "🔊 Звуки сообщений", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Короткие звуки при отправке сообщения и при получении нового. Хранятся только на этом телефоне.", "Son lè m voye mesaj": "Звук при отправке сообщения", "Ti son kout la lè mesaj ou a pati byen.": "Короткий звук, когда ваше сообщение успешно уходит.", "Ton pou mesaj mwen voye": "Тон для отправляемых сообщений", "▶ Teste son voye a": "▶ Проверить звук отправки", "Son lè mesaj rive": "Звук при получении сообщения", "Son diferan an lè yon nouvo mesaj rive.": "Другой звук, когда приходит новое сообщение.", "Ton pou mesaj k ap rive": "Тон для входящих сообщений", "▶ Teste son rive a": "▶ Проверить звук получения", "Dous": "Мягкий", "✓✓ Ti tchèk mesaj yo": "✓✓ Галочки сообщений", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Выберите цвет галочки, когда человек прочитает ваше сообщение, и будет ли она двойной или одинарной. Хранится только на этом телефоне.", "Koulè tchèk la lè mesaj la li": "Цвет галочки при прочтении сообщения", "Style tchèk la": "Стиль галочки", "Doub": "Двойная", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ отправлено · ✓✓ доставлено · ✓✓ цветная при прочтении", "Senp": "Одинарная", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ отправлено · ✓✓ доставлено · ✓ цветная при прочтении", "Egzanp mesaj": "Пример сообщения", "Apèl manke": "Пропущенный звонок", "Apèl soti": "Исходящий звонок", "Apèl antre": "Входящий звонок", " · refize": " · отклонён", "Li pa ": "Прочитано: "});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -748,6 +760,8 @@ function sessionExpired(message) {
   isAdminUser = false; adminStats = null; adminUsers = []; adminContentItems = [];
   updateAdminVisibility();
   blockedList = []; statusPrivacy = { mode: 'all', phones: [] }; clearStatusMentions();
+  privacySettings = { hideOnline: false, hideReadReceipts: false };
+  resetCallLog(null);
   state.conversations = []; state.statuses = []; state.currentPeer = null;
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   store.del('token'); store.del('me'); store.del('lastActiveAt');
@@ -871,8 +885,7 @@ function chatRow(conv) {
   let previewHtml, timeHtml = '';
   if (last) {
     const ticks = last.mine
-      ? '<span class="ticks' + (last.read ? ' read' : '') + '">✓✓</span>'
-      : '';
+      ? tickHtmlForState(last.read ? 'read' : 'delivered') : '';
     const preview = last.type === 'text'
       ? escapeHtml(last.preview || '')
       : escapeHtml(PREVIEW_LABEL[last.type] || last.type);
@@ -902,7 +915,7 @@ function groupRow(group) {
   const last = group.lastMessage;
   let previewHtml, timeHtml = '';
   if (last) {
-    const ticks = last.mine ? '<span class="ticks">✓✓</span>' : '';
+    const ticks = last.mine ? tickHtmlForState('delivered') : '';
     const senderBlocked = !last.mine && last.from && isBlockedPhone(last.from);
     const sender = (!last.mine && !senderBlocked)
       ? escapeHtml(personName(last.fromName)) + ' : ' : '';
@@ -1385,10 +1398,12 @@ async function openChat(contact) {
   closeEmojiPanel();
   applyWallpaper();
   state.messages = [];
+  resetCallLog(contact.phone);
   renderChatHeader();
   renderMessages();
   applyChatGate(contact);
   showScreen('chat');
+  loadCallLog(contact.phone); // 2.5.0 : apèl yo nan fil la
   try {
     const data = await api('/messages/' + encodeURIComponent(contact.phone));
     state.messages = data.messages;
@@ -1426,9 +1441,10 @@ async function markRead() {
 }
 function ticksHtml(m) {
   if (m.from !== state.me.phone) return '';
-  if (m.readAt) return '<span class="ticks read" title="Li">✓✓</span>';
-  if (m.delivered) return '<span class="ticks" title="Rive">✓✓</span>';
-  return '<span class="ticks" title="Voye">✓</span>';
+  // readAt rete null si moun nan kache lè l li mesaj yo (2.5.0)
+  if (m.readAt) return tickHtmlForState('read');
+  if (m.delivered) return tickHtmlForState('delivered');
+  return tickHtmlForState('sent');
 }
 function messageBodyHtml(m) {
   if (m.type === 'image') {
@@ -1452,8 +1468,28 @@ function messageBodyHtml(m) {
 function renderMessages(scrollBottom) {
   const box = $('chat-messages');
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 160;
+  const prevScrollTop = box.scrollTop;
   box.innerHTML = '';
-  for (const m of state.messages) {
+  // 2.5.0 : nan konvèsasyon 1-1 a, apèl yo melanje ak mesaj yo
+  // nan lòd dat la (istorik apèl la chaje nan openChat / WebSocket).
+  const showCalls = !state.currentGroup && state.currentPeer &&
+    currentCallLogPhone &&
+    samePhone(currentCallLogPhone, state.currentPeer.phone);
+  const timeline = state.messages.map((m) => ({
+    ts: new Date(m.createdAt).getTime() || 0, message: m,
+  }));
+  if (showCalls) {
+    for (const entry of currentCallLog) {
+      timeline.push({ ts: callLogTime(entry), call: entry });
+    }
+    timeline.sort((a, b) => a.ts - b.ts);
+  }
+  for (const item of timeline) {
+    if (item.call) {
+      box.appendChild(callLogEntryEl(item.call));
+      continue;
+    }
+    const m = item.message;
     const mine = state.me && m.from === state.me.phone;
     if (state.currentGroup && !mine && isBlockedPhone(m.from)) {
       const hiddenDiv = document.createElement('div');
@@ -1468,8 +1504,8 @@ function renderMessages(scrollBottom) {
     if (state.currentGroup) {
       if (mine) {
         meta += (m.readCount > 0)
-          ? ' <span class="ticks read">✓✓</span> Li pa ' + m.readCount
-          : ' <span class="ticks">✓</span>';
+          ? ' ' + tickHtmlForState('read') + ' ' + trText('Li pa ') + m.readCount
+          : ' ' + tickHtmlForState('sent');
       }
     } else {
       meta += ticksHtml(m);
@@ -1489,6 +1525,7 @@ function renderMessages(scrollBottom) {
     box.appendChild(div);
   }
   if (scrollBottom || nearBottom) box.scrollTop = box.scrollHeight;
+  else box.scrollTop = prevScrollTop;
 }
 async function sendMessage(type, body) {
   if (state.currentGroup) return sendGroupMessage(type, body);
@@ -1512,6 +1549,7 @@ async function sendMessage(type, body) {
     const idx = state.messages.indexOf(temp);
     if (idx >= 0) state.messages[idx] = { ...data.message, delivered: true };
     renderMessages();
+    playMsgSound('sent'); // 2.5.0 : son voye a
     loadConversations().catch(() => {});
   } catch (e) {
     toast(e.message);
@@ -1662,6 +1700,11 @@ function connectWs() {
       }
     } else if (msg.kind === 'message') {
       const m = msg.message;
+      if (!isBlockedPhone(m.from)) {
+        maybePlayIncomingSound(m, !!(state.currentPeer &&
+          samePhone(m.from, state.currentPeer.phone) &&
+          chatScreenVisible()), 'c');
+      }
       if (isBlockedPhone(m.from)) {
         loadConversations().catch(() => {});
       } else if (state.currentPeer && m.from === state.currentPeer.phone) {
@@ -1679,7 +1722,9 @@ function connectWs() {
     } else if (msg.kind === 'read') {
       if (state.currentPeer && msg.by === state.currentPeer.phone) {
         for (const m of state.messages) {
-          if (m.from === state.me.phone && !m.readAt) m.readAt = msg.at;
+          if (m.from === state.me.phone && !m.readAt && msg.at) {
+            m.readAt = msg.at;
+          }
         }
         renderMessages();
       }
@@ -1693,6 +1738,11 @@ function connectWs() {
       loadStatuses().catch(() => {});
     } else if (msg.kind === 'group-message') {
       const m = msg.message;
+      if (!isBlockedPhone(m.from)) {
+        maybePlayIncomingSound(m, !!(state.currentGroup &&
+          String(state.currentGroup.id) === String(msg.groupId) &&
+          chatScreenVisible()), 'g' + msg.groupId);
+      }
       if (state.currentGroup && String(state.currentGroup.id) === String(msg.groupId)) {
         if (!state.messages.some((x) => String(x.id) === String(m.id))) {
           state.messages.push(m);
@@ -1784,6 +1834,8 @@ function connectWs() {
         toast(trText('📣 Anons NEVIATALK : ') + text, null, true);
       }
       loadStatuses().catch(() => {}); // estati anons la + pwen vèt la
+    } else if (msg.kind === 'call-log') {
+      handleCallLogWs(msg); // 2.5.0 : nouvo apèl nan fil la
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
     }
@@ -1952,6 +2004,500 @@ function stopRingtone() {
   if (navigator.vibrate) navigator.vibrate(0);
   stopRingtoneSound();
 }
+
+/* ============================================================
+   2.5.0 : SON MESAJ, APÈL NAN KONVÈSASYON AN, TI TCHÈK
+   PÈSONALIZE, VI PRIVE (an liy / li mesaj)
+   Tout UI a enjekte depi app.js sèlman (OTA, san chanjman
+   shell index.html). Son + tchèk yo sere sou telefòn sa a
+   sèlman ; vi prive a sere sou sèvè a (GET/POST /settings).
+   ============================================================ */
+
+/* ---- Son mesaj (WebAudio, ton entegre) ----
+   Voye : ti son kout k ap monte. Rive : de ton diferan.
+   Kle localStorage : whatching_msg_sound_sent_enabled,
+   whatching_msg_sound_incoming_enabled,
+   whatching_msg_sound_sent_tone, whatching_msg_sound_incoming_tone. */
+const MSG_SOUND_TONES = {
+  klasik: { name: 'Klasik', wave: 'sine',
+    sent: [[880, 0, .09], [1318, .07, .13]],
+    incoming: [[784, 0, .12], [1046, .15, .17]] },
+  dous: { name: 'Dous', wave: 'sine',
+    sent: [[659, 0, .13], [880, .1, .18]],
+    incoming: [[587, 0, .17], [740, .2, .22]] },
+  kloch: { name: 'Klòch', wave: 'triangle',
+    sent: [[1318, 0, .14], [1760, .08, .2]],
+    incoming: [[1046, 0, .18], [1568, .21, .27]] },
+  ritm: { name: 'Ritm', wave: 'square',
+    sent: [[740, 0, .07], [1108, .1, .12]],
+    incoming: [[880, 0, .09], [659, .12, .15]] },
+};
+function msgSoundEnabled(direction) {
+  return store.get('msg_sound_' + direction + '_enabled', true) !== false;
+}
+function msgSoundToneId(direction) {
+  const id = store.get('msg_sound_' + direction + '_tone', 'klasik');
+  return MSG_SOUND_TONES[id] ? id : 'klasik';
+}
+const lastMsgSoundAt = { sent: 0, incoming: 0 };
+const heardIncomingIds = new Set();
+function chatScreenVisible() {
+  const el = $('screen-chat');
+  return !!el && !el.classList.contains('hidden');
+}
+function playMsgSound(direction, options = {}) {
+  if (!options.force && !msgSoundEnabled(direction)) return;
+  const now = Date.now();
+  // Limite : yon rafale mesaj pa dwe fè yon rafale son.
+  const throttleMs = direction === 'incoming' ? 700 : 300;
+  if (!options.force && now - lastMsgSoundAt[direction] < throttleMs) return;
+  lastMsgSoundAt[direction] = now;
+  try {
+    const ctx = ensureAudioCtx();
+    if (ctx.state === 'suspended') {
+      const resumed = ctx.resume();
+      if (resumed && resumed.catch) resumed.catch(() => {});
+    }
+    const tone = MSG_SOUND_TONES[msgSoundToneId(direction)];
+    const base = direction === 'incoming' ? 0.11 : 0.075;
+    const volume = base * (options.softer ? 0.38 : 1);
+    const t0 = ctx.currentTime + 0.02;
+    for (const [freq, at, dur] of tone[direction]) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = tone.wave;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t0 + at);
+      gain.gain.exponentialRampToValueAtTime(volume, t0 + at + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0 + at);
+      osc.stop(t0 + at + dur + 0.05);
+    }
+  } catch {}
+}
+/* Son mesaj k ap rive (WebSocket) : pa pou mesaj pa m (echo),
+   pa pou moun bloke (moun k ap rele a verifye l), pa an
+   background (notifikasyon push la okipe l), pa pandan apèl.
+   Nan konvèsasyon an menm, son an pi dous. */
+function maybePlayIncomingSound(message, viewing, scope) {
+  if (!message) return;
+  if (state.me && samePhone(message.from, state.me.phone)) return;
+  if (document.hidden) return;
+  for (const id of ['call-screen', 'group-call-screen']) {
+    const el = $(id);
+    if (el && !el.classList.contains('hidden')) return;
+  }
+  if (message.id != null) {
+    const key = (scope || 'c') + ':' + message.id;
+    if (heardIncomingIds.has(key)) return; // menm mesaj la de fwa
+    heardIncomingIds.add(key);
+    if (heardIncomingIds.size > 300) {
+      heardIncomingIds.delete(heardIncomingIds.values().next().value);
+    }
+  }
+  playMsgSound('incoming', { softer: !!viewing });
+}
+
+/* ---- Ti tchèk mesaj yo (koulè + style) ----
+   Klasik : ✓ gri (voye), ✓✓ gri (rive), ✓✓ koulè (li).
+   Senp : menm bagay, men lè li li se yon sèl ✓ koulè.
+   Kle localStorage : whatching_tick_color, whatching_tick_style. */
+const TICK_COLORS = {
+  ble:   { name: 'Ble',   color: '#53bdeb' },
+  vet:   { name: 'Vèt',   color: '#25d366' },
+  mov:   { name: 'Mov',   color: '#c084fc' },
+  woz:   { name: 'Woz',   color: '#f472b6' },
+  oranj: { name: 'Oranj', color: '#fb923c' },
+};
+function tickColorId() {
+  const id = store.get('tick_color', 'ble');
+  return TICK_COLORS[id] ? id : 'ble';
+}
+function tickStyleId() {
+  return store.get('tick_style', 'doub') === 'senp' ? 'senp' : 'doub';
+}
+function tickHtmlForState(tickState) {
+  if (tickState === 'read') {
+    const marks = tickStyleId() === 'senp' ? '✓' : '✓✓';
+    return '<span class="ticks read" style="color:' +
+      TICK_COLORS[tickColorId()].color + '" title="Li">' + marks + '</span>';
+  }
+  if (tickState === 'delivered') {
+    return '<span class="ticks" title="Rive">✓✓</span>';
+  }
+  return '<span class="ticks" title="Voye">✓</span>';
+}
+function refreshTickViews() {
+  try { renderChats(); } catch {}
+  if (state.messages.length) renderMessages();
+}
+
+/* ---- Istorik apèl nan konvèsasyon 1-1 a ----
+   GET /calls/log/:phone lè konvèsasyon an louvri, epi
+   WebSocket { kind:'call-log', phone, entry } an dirèk. */
+let currentCallLog = [];
+let currentCallLogPhone = null;
+let callLogSeq = 0;
+function resetCallLog(phone) {
+  callLogSeq++;
+  currentCallLog = [];
+  currentCallLogPhone = phone || null;
+}
+async function loadCallLog(phone) {
+  const seq = ++callLogSeq;
+  currentCallLogPhone = phone;
+  try {
+    const data = await api('/calls/log/' + encodeURIComponent(phone));
+    if (seq !== callLogSeq || !state.currentPeer ||
+        !samePhone(state.currentPeer.phone, phone)) return;
+    const fetched = (data && Array.isArray(data.calls))
+      ? data.calls.filter((e) => e && typeof e === 'object') : [];
+    // Kenbe apèl WebSocket ki rive pandan chajman an si lis
+    // sèvè a poko gen yo ladan l.
+    const fetchedIds = new Set(fetched
+      .filter((e) => e.id != null).map((e) => String(e.id)));
+    currentCallLog = fetched.concat(currentCallLog.filter((e) =>
+      e.id != null && !fetchedIds.has(String(e.id))));
+    renderMessages();
+  } catch {
+    // Ansyen sèvè san /calls/log : konvèsasyon an mache kanmenm.
+  }
+}
+function handleCallLogWs(msg) {
+  const entry = msg && msg.entry;
+  const phone = msg && msg.phone;
+  if (!entry || typeof entry !== 'object' || !phone) return;
+  if (!state.currentPeer || state.currentGroup) return;
+  if (!samePhone(phone, state.currentPeer.phone)) return;
+  if (currentCallLogPhone && !samePhone(currentCallLogPhone, phone)) return;
+  currentCallLogPhone = phone;
+  const idx = entry.id != null
+    ? currentCallLog.findIndex((e) => String(e.id) === String(entry.id))
+    : -1;
+  if (idx >= 0) currentCallLog[idx] = { ...currentCallLog[idx], ...entry };
+  else currentCallLog.push(entry);
+  renderMessages();
+}
+function callLogTime(entry) {
+  const t = new Date(entry.startedAt || entry.answeredAt ||
+    entry.endedAt).getTime();
+  return Number.isFinite(t) ? t : 0;
+}
+function fmtCallDuration(entry) {
+  let sec = null;
+  const hasDuration = typeof entry.durationSec === 'number' &&
+    Number.isFinite(entry.durationSec);
+  if (entry.answeredAt || (hasDuration && entry.durationSec > 0)) {
+    if (hasDuration) sec = Math.max(0, Math.round(entry.durationSec));
+    else if (entry.endedAt) {
+      const diff = (new Date(entry.endedAt) -
+        new Date(entry.answeredAt)) / 1000;
+      if (Number.isFinite(diff) && diff >= 0) sec = Math.round(diff);
+    }
+  }
+  if (sec === null) return '';
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' +
+    String(sec % 60).padStart(2, '0');
+}
+function callLogEntryEl(entry) {
+  const status = String(entry.status || '').toLowerCase();
+  const missed = entry.direction === 'missed' ||
+    ['missed', 'no-answer', 'no_answer', 'unanswered'].includes(status);
+  const declined = ['declined', 'rejected', 'refused'].includes(status);
+  let label = missed ? 'Apèl manke'
+    : (entry.direction === 'outgoing' ? 'Apèl soti' : 'Apèl antre');
+  if (declined) label += ' · refize';
+  const icon = entry.callType === 'video' ? '📹' : '📞';
+  const duration = fmtCallDuration(entry);
+  const meta = fmtDateTime(entry.startedAt || entry.answeredAt ||
+    entry.endedAt) + (duration ? ' · ' + duration : '');
+  const div = document.createElement('div');
+  div.className = 'call-log-entry' + (missed ? ' missed' : '');
+  div.innerHTML = '<span class="call-log-main">' + icon + ' ' +
+    escapeHtml(label) + '</span>' +
+    (meta ? '<span class="call-log-meta">' + escapeHtml(meta) +
+      '</span>' : '');
+  return div;
+}
+
+/* ---- Vi prive (sèvè) : kache an liy / kache li mesaj ----
+   GET/POST /settings : hideOnline, hideReadReceipts.
+   Lè yon moun kache yo, presence li bay online=false,
+   lastSeen=null, epi readAt rete null : tchèk yo rete gri. */
+let privacySettings = { hideOnline: false, hideReadReceipts: false };
+function applyPrivacySettings(data) {
+  if (!data || typeof data !== 'object') return;
+  if ('hideOnline' in data) privacySettings.hideOnline = !!data.hideOnline;
+  if ('hideReadReceipts' in data) {
+    privacySettings.hideReadReceipts = !!data.hideReadReceipts;
+  }
+  updatePrivacySettingsUI();
+}
+async function savePrivacySetting(key, value, input) {
+  if (!state.token) {
+    input.checked = !value;
+    return toast('Konekte anvan.');
+  }
+  input.disabled = true;
+  try {
+    const data = await api('/settings', {
+      method: 'POST', body: { [key]: value },
+    });
+    privacySettings[key] = value;
+    if (data) applyPrivacySettings(data);
+    else updatePrivacySettingsUI();
+    if (key === 'hideOnline') {
+      toast(value
+        ? 'Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅'
+        : 'Vi prive anrejistre : lòt moun ap wè lè w an liy ✅');
+    } else {
+      toast(value
+        ? 'Vi prive anrejistre : lè w li mesaj yo kache ✅'
+        : 'Vi prive anrejistre : lè w li mesaj yo ap parèt ✅');
+    }
+  } catch (e) {
+    input.checked = !value;
+    toast(e.message);
+  }
+  input.disabled = false;
+}
+
+/* ---- UI Anviwònman 2.5.0 (enjekte, OTA) ---- */
+function settingsHeading250(text) {
+  const h = document.createElement('h2');
+  h.textContent = text;
+  return h;
+}
+function settingsNote250(text) {
+  const p = document.createElement('p');
+  p.className = 'settings-note';
+  p.textContent = text;
+  return p;
+}
+function settingsSubhead250(text) {
+  const p = document.createElement('p');
+  p.className = 'settings-subhead';
+  p.textContent = text;
+  return p;
+}
+function settingsSwitch250(id, label, small, onChange) {
+  const row = document.createElement('label');
+  row.className = 'switch-row';
+  const span = document.createElement('span');
+  span.innerHTML = escapeHtml(label) +
+    (small ? '<small>' + escapeHtml(small) + '</small>' : '');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = id;
+  input.className = 'switch';
+  input.addEventListener('change', () => onChange(input));
+  row.appendChild(span);
+  row.appendChild(input);
+  return row;
+}
+function settingsChoiceList250(id, options, onPick) {
+  const list = document.createElement('div');
+  list.id = id;
+  list.className = 'choice-list';
+  for (const option of options) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-row';
+    btn.dataset.value = option.value;
+    btn.innerHTML = '<span class="choice-main">' +
+      escapeHtml(option.label) +
+      (option.small ? '<small>' + escapeHtml(option.small) +
+        '</small>' : '') +
+      '</span><span class="choice-check">✓</span>';
+    btn.addEventListener('click', () => onPick(option.value));
+    list.appendChild(btn);
+  }
+  return list;
+}
+function markChoiceSelected250(listId, value) {
+  const list = $(listId);
+  if (!list) return;
+  for (const btn of list.querySelectorAll('.choice-row, .accent-swatch')) {
+    btn.classList.toggle('selected', btn.dataset.value === value);
+  }
+}
+function insertSettingsNodes250(nodes, anchorText) {
+  const body = document.querySelector('.settings-body');
+  if (!body) return false;
+  const anchor = [...body.querySelectorAll('h2')]
+    .find((h) => h.textContent.trim() === anchorText);
+  for (const node of nodes) {
+    if (anchor) body.insertBefore(node, anchor);
+    else body.appendChild(node);
+  }
+  return true;
+}
+function ensure250Settings() {
+  if ($('set-msg-sound-sent')) return;
+  if (!document.querySelector('.settings-body')) return;
+
+  /* 🔒 Vi prive — jis anvan seksyon Kontak la */
+  const statusVisibilityBtn = document.createElement('button');
+  statusVisibilityBtn.type = 'button';
+  statusVisibilityBtn.id = 'btn-privacy-status-visibility';
+  statusVisibilityBtn.className = 'btn-secondary btn-block';
+  const statusVisibilityLabel = document.createElement('span');
+  statusVisibilityLabel.id = 'privacy-status-label';
+  statusVisibilityLabel.textContent = '👁 Vi prive estati : Tout moun';
+  statusVisibilityBtn.appendChild(statusVisibilityLabel);
+  statusVisibilityBtn.addEventListener('click', () => {
+    if (!state.token) return toast('Konekte anvan.');
+    openStatusPrivacy();
+  });
+  insertSettingsNodes250([
+    settingsHeading250('🔒 Vi prive'),
+    settingsSwitch250('set-hide-online', 'Kache lè m an liy',
+      'Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.',
+      (input) => savePrivacySetting('hideOnline', input.checked, input)),
+    settingsSwitch250('set-hide-read-receipts',
+      'Kache lè m li mesaj yo',
+      'Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li ' +
+        'mesaj pa w yo nonplis.',
+      (input) => savePrivacySetting('hideReadReceipts',
+        input.checked, input)),
+    statusVisibilityBtn,
+  ], 'Kontak');
+
+  /* 🔊 Son mesaj + ✓✓ Ti tchèk — jis anvan seksyon Abòne a
+     (apre Son apèl ; seksyon Notifikasyon an vin apre yo). */
+  const toneOptions = Object.entries(MSG_SOUND_TONES)
+    .map(([value, tone]) => ({ value, label: tone.name }));
+  const testSentBtn = document.createElement('button');
+  testSentBtn.type = 'button';
+  testSentBtn.className = 'btn-secondary btn-block';
+  testSentBtn.textContent = '▶ Teste son voye a';
+  testSentBtn.addEventListener('click', () =>
+    playMsgSound('sent', { force: true }));
+  const testIncomingBtn = document.createElement('button');
+  testIncomingBtn.type = 'button';
+  testIncomingBtn.className = 'btn-secondary btn-block';
+  testIncomingBtn.textContent = '▶ Teste son rive a';
+  testIncomingBtn.addEventListener('click', () =>
+    playMsgSound('incoming', { force: true }));
+
+  const tickSwatches = document.createElement('div');
+  tickSwatches.id = 'tick-color-swatches';
+  tickSwatches.className = 'accent-swatches';
+  for (const [value, preset] of Object.entries(TICK_COLORS)) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'accent-swatch';
+    btn.dataset.value = value;
+    btn.innerHTML = '<span class="accent-dot" style="background:' +
+      preset.color + '"></span>' + escapeHtml(preset.name);
+    btn.addEventListener('click', () => {
+      store.set('tick_color', value);
+      updateTickSettingsUI();
+      refreshTickViews();
+    });
+    tickSwatches.appendChild(btn);
+  }
+  const tickPreview = document.createElement('div');
+  tickPreview.id = 'tick-preview';
+
+  insertSettingsNodes250([
+    settingsHeading250('🔊 Son mesaj'),
+    settingsNote250('Son kout lè w voye yon mesaj epi lè yon nouvo ' +
+      'mesaj rive. Yo sere sou telefòn sa a sèlman.'),
+    settingsSwitch250('set-msg-sound-sent', 'Son lè m voye mesaj',
+      'Ti son kout la lè mesaj ou a pati byen.',
+      (input) => {
+        store.set('msg_sound_sent_enabled', input.checked);
+        if (input.checked) playMsgSound('sent', { force: true });
+      }),
+    settingsSubhead250('Ton pou mesaj mwen voye'),
+    settingsChoiceList250('msg-sound-sent-tones', toneOptions, (value) => {
+      store.set('msg_sound_sent_tone', value);
+      updateMsgSoundSettingsUI();
+      playMsgSound('sent', { force: true });
+    }),
+    testSentBtn,
+    settingsSwitch250('set-msg-sound-incoming', 'Son lè mesaj rive',
+      'Son diferan an lè yon nouvo mesaj rive.',
+      (input) => {
+        store.set('msg_sound_incoming_enabled', input.checked);
+        if (input.checked) playMsgSound('incoming', { force: true });
+      }),
+    settingsSubhead250('Ton pou mesaj k ap rive'),
+    settingsChoiceList250('msg-sound-incoming-tones', toneOptions,
+      (value) => {
+        store.set('msg_sound_incoming_tone', value);
+        updateMsgSoundSettingsUI();
+        playMsgSound('incoming', { force: true });
+      }),
+    testIncomingBtn,
+
+    settingsHeading250('✓✓ Ti tchèk mesaj yo'),
+    settingsNote250('Chwazi koulè tchèk la lè moun nan li mesaj ' +
+      'ou a, epi si l parèt doub oswa senp. Li sere sou telefòn ' +
+      'sa a sèlman.'),
+    settingsSubhead250('Koulè tchèk la lè mesaj la li'),
+    tickSwatches,
+    settingsSubhead250('Style tchèk la'),
+    settingsChoiceList250('tick-style-list', [
+      { value: 'doub', label: 'Doub',
+        small: '✓ voye · ✓✓ rive · ✓✓ koulè lè li li' },
+      { value: 'senp', label: 'Senp',
+        small: '✓ voye · ✓✓ rive · ✓ koulè lè li li' },
+    ], (value) => {
+      store.set('tick_style', value);
+      updateTickSettingsUI();
+      refreshTickViews();
+    }),
+    tickPreview,
+  ], 'Abòne');
+
+  update250SettingsUI();
+}
+function updateMsgSoundSettingsUI() {
+  const sent = $('set-msg-sound-sent');
+  if (!sent) return;
+  sent.checked = msgSoundEnabled('sent');
+  $('set-msg-sound-incoming').checked = msgSoundEnabled('incoming');
+  markChoiceSelected250('msg-sound-sent-tones', msgSoundToneId('sent'));
+  markChoiceSelected250('msg-sound-incoming-tones',
+    msgSoundToneId('incoming'));
+}
+function updateTickSettingsUI() {
+  if (!$('tick-color-swatches')) return;
+  markChoiceSelected250('tick-color-swatches', tickColorId());
+  markChoiceSelected250('tick-style-list', tickStyleId());
+  const preview = $('tick-preview');
+  if (preview) {
+    preview.innerHTML =
+      '<div class="tick-preview-bubble">Egzanp mesaj' +
+        '<span class="tick-preview-meta">' + fmtTime(Date.now()) +
+        ' ' + tickHtmlForState('read') + '</span></div>' +
+      '<p class="settings-note tick-preview-legend">Voye ' +
+        tickHtmlForState('sent') + ' · Rive ' +
+        tickHtmlForState('delivered') + ' · Li ' +
+        tickHtmlForState('read') + '</p>';
+  }
+}
+function updatePrivacySettingsUI() {
+  const hideOnline = $('set-hide-online');
+  if (hideOnline) hideOnline.checked = privacySettings.hideOnline;
+  const hideRead = $('set-hide-read-receipts');
+  if (hideRead) hideRead.checked = privacySettings.hideReadReceipts;
+  const label = $('privacy-status-label');
+  if (label) {
+    label.textContent = '👁 Vi prive estati : ' + audienceLabel();
+  }
+}
+function update250SettingsUI() {
+  ensure250Settings();
+  updateMsgSoundSettingsUI();
+  updateTickSettingsUI();
+  updatePrivacySettingsUI();
+}
+ensure250Settings();
 
 /* ---------------- Apèl vwa / videyo (WebRTC) ---------------- */
 const RTC_CONFIG = {
@@ -3014,12 +3560,14 @@ function openSettings(returnTo) {
   updateAppearanceUI();
   updateBlockedSettingsLabel();
   updatePushSettingsUI(); // 2.3.0 : eta notifikasyon push yo
+  update250SettingsUI(); // 2.5.0 : son mesaj, tchèk, vi prive
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
   showScreen('settings');
   if (state.token) {
     api('/settings')
       .then((d) => {
         $('set-autodelete').checked = d.autoDelete24h;
+        applyPrivacySettings(d); // 2.5.0 : hideOnline/hideReadReceipts
         if (state.me && 'avatar' in d) {
           state.me.avatar = d.avatar || null;
           store.set('me', state.me);
@@ -3106,6 +3654,8 @@ $('btn-logout').addEventListener('click', () => {
   isAdminUser = false; adminStats = null; adminUsers = []; adminContentItems = [];
   updateAdminVisibility();
   blockedList = []; statusPrivacy = { mode: 'all', phones: [] }; clearStatusMentions();
+  privacySettings = { hideOnline: false, hideReadReceipts: false };
+  resetCallLog(null);
   state.statuses = []; state.conversations = [];
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   sessionExpiryHandled = false;
@@ -3433,6 +3983,7 @@ async function enterApp() {
   loadStatuses().catch(() => {}); // pou pwen vèt Estati a
   // Senkronize foto profil mwen an ak sa sèvè a genyen an
   api('/settings').then((d) => {
+    applyPrivacySettings(d); // 2.5.0 : vi prive
     if (state.me && 'avatar' in d) {
       state.me.avatar = d.avatar || null;
       store.set('me', state.me);
@@ -3758,6 +4309,7 @@ $('btn-forward-send').addEventListener('click', async () => {
     } catch { failed++; }
   }
   btn.disabled = false;
+  if (ok) playMsgSound('sent'); // 2.5.0 : son voye a (transfè)
   closeForward();
   loadConversations().catch(() => {});
   loadGroups().catch(() => {});
@@ -4042,6 +4594,7 @@ async function openGroupChat(group) {
   state.currentGroup = group;
   state.groupMembers = [];
   state.messages = [];
+  resetCallLog(null); // 2.5.0 : pa gen istorik apèl nan gwoup
   $('btn-call-voice').classList.remove('hidden');
   $('btn-call-video').classList.remove('hidden');
   $('btn-call-voice').title = 'Apèl gwoup vwa (maksimòm 4 moun)';
@@ -4107,6 +4660,7 @@ async function sendGroupMessage(type, body) {
     const idx = state.messages.indexOf(temp);
     if (idx >= 0 && data.message) state.messages[idx] = data.message;
     renderMessages();
+    playMsgSound('sent'); // 2.5.0 : son voye a (gwoup)
     loadGroups().catch(() => {});
   } catch (e) {
     toast(e.message);
@@ -6879,6 +7433,10 @@ function updateAudienceLabels() {
   const label = audienceLabel();
   const entry = $('btn-status-privacy');
   if (entry) entry.textContent = '👁 Vi prive estati : ' + label;
+  const privacyEntry = $('privacy-status-label'); // 2.5.0
+  if (privacyEntry) {
+    privacyEntry.textContent = '👁 Vi prive estati : ' + label;
+  }
   for (const id of ['btn-audience-text', 'btn-audience-photo',
       'btn-audience-video', 'btn-audience-audio']) {
     const btn = $(id);
