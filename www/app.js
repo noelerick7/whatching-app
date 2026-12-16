@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.4.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.4.1';
+const APP_VERSION = '2.4.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.4.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -234,6 +234,19 @@ Object.assign(I18N_DICT.zh, {"Dekouvri moun": "发现用户", "🔍 Dekouvri mou
 Object.assign(I18N_DICT.ja, {"Dekouvri moun": "ユーザーを探す", "🔍 Dekouvri moun": "🔍 ユーザーを探す", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "NEVIATALKの全ユーザーを見てフォローし、フォローバックされると友達になります。", "Zanmi 🤝": "友達 🤝", "M ap swiv": "フォロー中", "Zanmi m yo": "友達", "🤝 Zanmi m yo": "🤝 友達", " zanmi": " 人の友達", "Chèche yon moun…": "ユーザーを検索…", "Poko gen moun pou dekouvri.": "まだ見つかるユーザーはいません。", "Pa gen moun ki koresponn ak rechèch la.": "検索に一致するユーザーはいません。", "Chaje plis": "もっと読み込む", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "チャットする前に友達になる必要があります。相手をフォローし、フォローバックを待ってください。", " ak ou vin zanmi 🤝": " とあなたは友達になりました 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "まだ友達がいません。「ユーザーを探す」でフォローし、フォローバックされると友達になります 🤝", "Ap tann li follow ou an retou…": "フォローバックを待っています…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "すでにフォローされています。フォローバックして友達になりましょう 🤝", "Nou zanmi 🤝. Sispann suiv ": "友達です 🤝。フォローをやめる："});
 Object.assign(I18N_DICT.ko, {"Dekouvri moun": "사용자 찾기", "🔍 Dekouvri moun": "🔍 사용자 찾기", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "NEVIATALK의 모든 사람을 보고 팔로우하세요. 맞팔로우하면 친구가 됩니다.", "Zanmi 🤝": "친구 🤝", "M ap swiv": "팔로잉", "Zanmi m yo": "내 친구", "🤝 Zanmi m yo": "🤝 내 친구", " zanmi": "명의 친구", "Chèche yon moun…": "사용자 검색…", "Poko gen moun pou dekouvri.": "아직 찾을 사용자가 없어요.", "Pa gen moun ki koresponn ak rechèch la.": "검색과 일치하는 사용자가 없어요.", "Chaje plis": "더 불러오기", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "채팅하려면 먼저 친구가 되어야 해요. 상대를 팔로우하고 맞팔로우를 기다리세요.", " ak ou vin zanmi 🤝": "님과 친구가 되었어요 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "아직 친구가 없어요. 사용자 찾기에서 팔로우하고, 맞팔로우하면 친구가 됩니다 🤝", "Ap tann li follow ou an retou…": "맞팔로우를 기다리는 중…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "이미 팔로우했어요. 맞팔로우하면 친구가 됩니다 🤝", "Nou zanmi 🤝. Sispann suiv ": "친구예요 🤝. 팔로우 취소: "});
 Object.assign(I18N_DICT.ru, {"Dekouvri moun": "Найти людей", "🔍 Dekouvri moun": "🔍 Найти людей", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Смотрите всех пользователей NEVIATALK, подписывайтесь на них, и вы станете друзьями, когда они подпишутся в ответ.", "Zanmi 🤝": "Друзья 🤝", "M ap swiv": "Вы подписаны", "Zanmi m yo": "Мои друзья", "🤝 Zanmi m yo": "🤝 Мои друзья", " zanmi": " друзей", "Chèche yon moun…": "Поиск человека…", "Poko gen moun pou dekouvri.": "Пока некого найти.", "Pa gen moun ki koresponn ak rechèch la.": "Никто не соответствует поиску.", "Chaje plis": "Загрузить ещё", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Вы должны стать друзьями, прежде чем общаться: подпишитесь на человека и дождитесь ответной подписки.", " ak ou vin zanmi 🤝": " и вы теперь друзья 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Пока нет друзей. Откройте «Найти людей», подпишитесь на людей, и когда они подпишутся в ответ, вы станете друзьями 🤝", "Ap tann li follow ou an retou…": "Ожидание ответной подписки…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Этот человек уже подписан на вас — подпишитесь в ответ, чтобы стать друзьями 🤝", "Nou zanmi 🤝. Sispann suiv ": "Вы друзья 🤝. Отписаться от "});
+/* 2.4.2 : kantite + lis moun k ap gade live la */
+Object.assign(I18N_DICT.fr, {" moun ap gade": " personnes regardent", " moun ap gade · maksimòm ": " personnes regardent · maximum ", "Moun k ap gade live la": "Personnes qui regardent le live", "Poko gen moun k ap gade live la.": "Personne ne regarde encore le live.", "Gade live la": "Regarder le live", "🔴 An dirèk": "🔴 En direct"});
+Object.assign(I18N_DICT.en, {" moun ap gade": " people watching", " moun ap gade · maksimòm ": " people watching · maximum ", "Moun k ap gade live la": "People watching the live", "Poko gen moun k ap gade live la.": "No one is watching the live yet.", "Gade live la": "Watch the live", "🔴 An dirèk": "🔴 Live now"});
+Object.assign(I18N_DICT.es, {" moun ap gade": " personas mirando", " moun ap gade · maksimòm ": " personas mirando · máximo ", "Moun k ap gade live la": "Personas que miran el directo", "Poko gen moun k ap gade live la.": "Aún nadie mira el directo.", "Gade live la": "Mirar el directo", "🔴 An dirèk": "🔴 En directo"});
+Object.assign(I18N_DICT.pt, {" moun ap gade": " pessoas assistindo", " moun ap gade · maksimòm ": " pessoas assistindo · máximo ", "Moun k ap gade live la": "Pessoas assistindo à live", "Poko gen moun k ap gade live la.": "Ninguém está assistindo à live ainda.", "Gade live la": "Assistir à live", "🔴 An dirèk": "🔴 Ao vivo"});
+Object.assign(I18N_DICT.de, {" moun ap gade": " Zuschauer", " moun ap gade · maksimòm ": " Zuschauer · maximal ", "Moun k ap gade live la": "Zuschauer des Livestreams", "Poko gen moun k ap gade live la.": "Noch niemand schaut den Livestream.", "Gade live la": "Livestream ansehen", "🔴 An dirèk": "🔴 Live"});
+Object.assign(I18N_DICT.it, {" moun ap gade": " persone stanno guardando", " moun ap gade · maksimòm ": " persone stanno guardando · massimo ", "Moun k ap gade live la": "Persone che guardano la diretta", "Poko gen moun k ap gade live la.": "Nessuno sta ancora guardando la diretta.", "Gade live la": "Guarda la diretta", "🔴 An dirèk": "🔴 In diretta"});
+Object.assign(I18N_DICT.nl, {" moun ap gade": " mensen kijken", " moun ap gade · maksimòm ": " mensen kijken · maximaal ", "Moun k ap gade live la": "Mensen die de live bekijken", "Poko gen moun k ap gade live la.": "Nog niemand kijkt naar de live.", "Gade live la": "Bekijk de live", "🔴 An dirèk": "🔴 Live"});
+Object.assign(I18N_DICT.ar, {" moun ap gade": " يشاهدون", " moun ap gade · maksimòm ": " يشاهدون · بحد أقصى ", "Moun k ap gade live la": "من يشاهد البث المباشر", "Poko gen moun k ap gade live la.": "لا أحد يشاهد البث المباشر بعد.", "Gade live la": "مشاهدة البث المباشر", "🔴 An dirèk": "🔴 مباشر الآن"});
+Object.assign(I18N_DICT.zh, {" moun ap gade": " 人正在观看", " moun ap gade · maksimòm ": " 人正在观看 · 最多 ", "Moun k ap gade live la": "正在观看直播的人", "Poko gen moun k ap gade live la.": "还没有人观看直播。", "Gade live la": "观看直播", "🔴 An dirèk": "🔴 直播中"});
+Object.assign(I18N_DICT.ja, {" moun ap gade": " 人が視聴中", " moun ap gade · maksimòm ": " 人が視聴中 · 最大 ", "Moun k ap gade live la": "ライブ視聴者", "Poko gen moun k ap gade live la.": "まだ視聴者はいません。", "Gade live la": "ライブを見る", "🔴 An dirèk": "🔴 ライブ配信中"});
+Object.assign(I18N_DICT.ko, {" moun ap gade": "명이 시청 중", " moun ap gade · maksimòm ": "명 시청 중 · 최대 ", "Moun k ap gade live la": "라이브 시청자", "Poko gen moun k ap gade live la.": "아직 시청자가 없어요.", "Gade live la": "라이브 보기", "🔴 An dirèk": "🔴 라이브 중"});
+Object.assign(I18N_DICT.ru, {" moun ap gade": " смотрят", " moun ap gade · maksimòm ": " смотрят · максимум ", "Moun k ap gade live la": "Зрители эфира", "Poko gen moun k ap gade live la.": "Эфир пока никто не смотрит.", "Gade live la": "Смотреть эфир", "🔴 An dirèk": "🔴 Прямой эфир"});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -1727,6 +1740,9 @@ function connectWs() {
       handleLiveStarted(msg);
     } else if (msg.kind === 'live-ended') {
       handleLiveEnded(msg);
+    } else if (msg.kind === 'live-viewers' ||
+               msg.kind === 'live-viewer-joined') {
+      handleLiveViewers(msg);
     } else if (msg.kind === 'group-call-invite') {
       handleGroupCallInvite(msg);
     } else if (msg.kind === 'group-call-join') {
@@ -5256,6 +5272,22 @@ function renderUserProfile() {
         : (p.isFollowingMe ? 'Suiv an retou' : 'Suiv');
     followBtn.classList.toggle('following', !!p.amIFollowing);
   }
+  // 2.4.2 : badj live sou profil la ak kantite moun k ap gade.
+  let liveBadge = $('user-profile-live-badge');
+  if (!liveBadge) {
+    liveBadge = document.createElement('button');
+    liveBadge.id = 'user-profile-live-badge';
+    liveBadge.className = 'btn-live-entry profile-live-badge';
+    followBtn.parentNode.insertBefore(liveBadge, followBtn);
+  }
+  const activeLive = p.activeLive || null;
+  liveBadge.classList.toggle('hidden', !activeLive);
+  if (activeLive) {
+    liveBadge.textContent = '🔴 LIVE · ' +
+      liveCountLabel(liveViewerCount(activeLive)) +
+      (activeLive.title ? ' · ' + activeLive.title : '');
+    liveBadge.onclick = () => openLiveViewers(activeLive, { join: !mine });
+  }
   const list = $('user-profile-channels');
   list.innerHTML = '';
   const channels = p.channels || [];
@@ -5987,8 +6019,18 @@ function liveRow(live) {
     escapeHtml(live.title || 'Live') + '</span>' +
     '<div class="contact-status">🔴 ' + escapeHtml(liveHostName(live)) +
     ' · ' + platformLabel +
-    (live.viewerCount != null ? ' · ' + live.viewerCount + ' espektatè' : '') +
     '</div></span><span class="live-row-badge">LIVE</span>';
+  // 2.4.2 : 👁 kantite moun k ap gade — peze l pou w wè lis la.
+  if (platform === 'neviatalk') {
+    const countBtn = document.createElement('button');
+    countBtn.className = 'live-viewer-count-btn';
+    countBtn.textContent = liveCountLabel(liveViewerCount(live));
+    countBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLiveViewers(live, { join: !isMyPhone(liveHostPhone(live)) });
+    });
+    row.appendChild(countBtn);
+  }
   const btn = document.createElement('button');
   btn.className = 'follow-btn-small';
   const mine = isMyPhone(liveHostPhone(live));
@@ -6017,16 +6059,191 @@ function renderActiveLives() {
     $(emptyId).classList.toggle('hidden', activeLives.length > 0);
   }
 }
+
+/* ============================================================
+   2.4.2 : KANTITE MOUN K AP GADE LIVE LA
+   Kantite a = espektatè sèlman (animatè a pa konte), etikèt
+   « 👁 X moun ap gade ». Sèvè a difize { kind:'live-viewers' }
+   bay animatè + tout espektatè chak antre/soti/dekoneksyon,
+   epi /live/active + profil pote viewerCount + viewers
+   (non + foto sèlman, janm nimewo). Peze kantite a = lis la.
+   ============================================================ */
+function liveViewerCount(live) {
+  if (!live) return 0;
+  if (live.viewerCount != null) return Number(live.viewerCount) || 0;
+  return Array.isArray(live.viewers) ? live.viewers.length : 0;
+}
+function liveCountLabel(count) {
+  return '👁 ' + (Number(count) || 0) + ' moun ap gade';
+}
+let liveViewersModalLive = null; // live k ap montre nan modèl lis la
+function ensureLiveViewersModal() {
+  let overlay = $('live-viewers-overlay');
+  if (overlay) return overlay;
+  overlay = document.createElement('div');
+  overlay.id = 'live-viewers-overlay';
+  overlay.className = 'modal-overlay hidden';
+  overlay.innerHTML =
+    '<div class="modal-card modal-tall">' +
+    '<div class="modal-head">' +
+    '<div class="modal-title">👁 Moun k ap gade live la</div>' +
+    '<button id="btn-close-live-viewers" class="icon-btn" ' +
+    'aria-label="Fèmen">✕</button></div>' +
+    '<p id="live-viewers-count" class="settings-line"></p>' +
+    '<div id="live-viewers-list" class="picker-list"></div>' +
+    '<p id="live-viewers-empty" class="empty-note hidden">' +
+    'Poko gen moun k ap gade live la.</p>' +
+    '<button id="btn-live-viewers-join" class="btn-live-start hidden">' +
+    '🔴 Gade live la</button></div>';
+  document.body.appendChild(overlay);
+  $('btn-close-live-viewers').addEventListener('click', closeLiveViewers);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeLiveViewers();
+  });
+  $('btn-live-viewers-join').addEventListener('click', () => {
+    const live = liveViewersModalLive;
+    closeLiveViewers();
+    if (live) joinLive(live);
+  });
+  return overlay;
+}
+function closeLiveViewers() {
+  const overlay = $('live-viewers-overlay');
+  if (overlay) overlay.classList.add('hidden');
+  liveViewersModalLive = null;
+}
+function renderLiveViewersModal() {
+  const live = liveViewersModalLive;
+  if (!live) return;
+  const viewers = Array.isArray(live.viewers) ? live.viewers : [];
+  $('live-viewers-count').textContent =
+    liveCountLabel(liveViewerCount(live));
+  const list = $('live-viewers-list');
+  list.innerHTML = '';
+  for (const viewer of viewers) {
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' +
+      avatarInner(viewer) + '</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' +
+      escapeHtml(personName(viewer)) + '</span></span>';
+    list.appendChild(row);
+  }
+  $('live-viewers-empty').classList.toggle('hidden', viewers.length > 0);
+}
+async function openLiveViewers(live, opts) {
+  if (!live) return;
+  ensureLiveViewersModal();
+  liveViewersModalLive = live;
+  const joinBtn = $('btn-live-viewers-join');
+  joinBtn.classList.toggle('hidden',
+    !(opts && opts.join) || (live.platform && live.platform !== 'neviatalk'));
+  $('live-viewers-overlay').classList.remove('hidden');
+  renderLiveViewersModal();
+  // Rafrechi lis la depi sèvè a (kantite a ka chanje antretan).
+  try {
+    const data = await api('/live/' + encodeURIComponent(live.id));
+    if (liveViewersModalLive &&
+        String(liveViewersModalLive.id) === String(live.id) &&
+        data.live) {
+      liveViewersModalLive = { ...liveViewersModalLive, ...data.live };
+      renderLiveViewersModal();
+    }
+  } catch {}
+}
+function ensureLiveCountButton() {
+  let btn = $('live-viewer-count');
+  if (btn) return btn;
+  btn = document.createElement('button');
+  btn.id = 'live-viewer-count';
+  btn.className = 'live-viewer-count-big';
+  btn.textContent = liveCountLabel(0);
+  btn.addEventListener('click', () => {
+    if (!liveSession) return;
+    openLiveViewers({
+      id: liveSession.id, title: liveSession.title,
+      platform: 'neviatalk',
+      viewerCount: liveSession.viewerCount || 0,
+      viewers: liveSession.viewers || [],
+    }, { join: false });
+  });
+  const screen = $('live-screen');
+  screen.insertBefore(btn, screen.querySelector('.call-actions'));
+  return btn;
+}
+function updateLiveSessionViewers(count, viewers) {
+  if (!liveSession) return;
+  if (count != null) liveSession.viewerCount = Number(count) || 0;
+  if (Array.isArray(viewers)) {
+    liveSession.viewers = viewers;
+    if (count == null) liveSession.viewerCount = viewers.length;
+  }
+  ensureLiveCountButton().textContent =
+    liveCountLabel(liveSession.viewerCount || 0);
+  if (liveSession.role === 'host') updateLiveHostStatus();
+  else if (liveSession.connected) {
+    $('live-screen-status').textContent =
+      '🔴 An dirèk · ' + liveCountLabel(liveSession.viewerCount || 0);
+  }
+  // Si modèl lis la louvri sou live sa a, rafrechi l an dirèk.
+  if (liveViewersModalLive &&
+      String(liveViewersModalLive.id) === String(liveSession.id)) {
+    liveViewersModalLive = {
+      ...liveViewersModalLive,
+      viewerCount: liveSession.viewerCount || 0,
+      viewers: liveSession.viewers || [],
+    };
+    renderLiveViewersModal();
+  }
+}
+function handleLiveViewers(msg) {
+  const liveId = msg.liveId || (msg.live && msg.live.id);
+  if (liveId == null) return;
+  const count = msg.viewerCount != null ? Number(msg.viewerCount) || 0
+    : (Array.isArray(msg.viewers) ? msg.viewers.length : null);
+  const viewers = Array.isArray(msg.viewers) ? msg.viewers : null;
+  // Lis live aktif yo (Akèy + ekran Live)
+  const entry = activeLives.find((l) => String(l.id) === String(liveId));
+  if (entry) {
+    if (count != null) entry.viewerCount = count;
+    if (viewers) entry.viewers = viewers;
+    renderActiveLives();
+  }
+  // Badj sou profil animatè a si l louvri
+  if (currentProfile && currentProfile.activeLive &&
+      String(currentProfile.activeLive.id) === String(liveId)) {
+    if (count != null) currentProfile.activeLive.viewerCount = count;
+    if (viewers) currentProfile.activeLive.viewers = viewers;
+    if (!$('screen-user-profile').classList.contains('hidden')) {
+      renderUserProfile();
+    }
+  }
+  // Ekran live la (animatè oswa espektatè)
+  if (liveSession && String(liveSession.id) === String(liveId)) {
+    updateLiveSessionViewers(count, viewers);
+  } else if (liveViewersModalLive &&
+      String(liveViewersModalLive.id) === String(liveId)) {
+    if (count != null) liveViewersModalLive.viewerCount = count;
+    if (viewers) liveViewersModalLive.viewers = viewers;
+    renderLiveViewersModal();
+  }
+}
+
 function showLiveOverlay(title, status, actionLabel) {
   $('live-screen-title').textContent = '🔴 ' + title;
   $('live-screen-status').textContent = status;
+  ensureLiveCountButton().textContent =
+    liveCountLabel(liveSession ? (liveSession.viewerCount || 0) : 0);
   $('live-screen-action-label').textContent = actionLabel;
   $('live-screen').classList.remove('hidden');
 }
 function updateLiveHostStatus() {
   if (!liveSession || liveSession.role !== 'host') return;
+  const count = liveSession.viewerCount != null
+    ? liveSession.viewerCount : liveSession.peers.size;
   $('live-screen-status').textContent =
-    liveSession.peers.size + ' espektatè · maksimòm ' + LIVE_MAX_VIEWERS +
+    liveCountLabel(count) + ' · maksimòm ' + LIVE_MAX_VIEWERS +
     ' espektatè';
 }
 async function startLive() {
@@ -6050,7 +6267,8 @@ async function startLive() {
     liveSession = {
       role: 'host', id: live.id, title: live.title || title,
       stream, peers: new Map(), pc: null, hostPhone: state.me.phone,
-      iceQueue: [],
+      iceQueue: [], viewerCount: liveViewerCount(live),
+      viewers: live.viewers || [], connected: true,
     };
     const video = $('live-video');
     video.muted = true;
@@ -6071,6 +6289,8 @@ async function joinLive(live) {
   liveSession = {
     role: 'viewer', id: live.id, title: live.title || 'Live',
     stream: null, peers: new Map(), pc: null, hostPhone, iceQueue: [],
+    viewerCount: liveViewerCount(live), viewers: live.viewers || [],
+    connected: false,
   };
   try {
     const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
@@ -6078,9 +6298,16 @@ async function joinLive(live) {
     const video = $('live-video');
     video.muted = false;
     video.srcObject = null;
+    if (data.live) {
+      liveSession.viewerCount = liveViewerCount(data.live);
+      liveSession.viewers = data.live.viewers || liveSession.viewers;
+    } else if (data.viewerCount != null) {
+      liveSession.viewerCount = data.viewerCount;
+      if (data.viewers) liveSession.viewers = data.viewers;
+    }
     showLiveOverlay(liveSession.title,
-      'Ap konekte ak live ' + liveHostName(live) + '…' +
-      (data.viewerCount != null ? ' · ' + data.viewerCount + ' espektatè' : ''),
+      'Ap konekte ak live ' + liveHostName(live) + '… · ' +
+      liveCountLabel(liveSession.viewerCount || 0),
       'Kite live la');
     if (hostPhone) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
@@ -6184,8 +6411,9 @@ async function handleLiveSignal(msg) {
       };
       pc.ontrack = (e) => {
         $('live-video').srcObject = e.streams[0];
+        liveSession.connected = true;
         $('live-screen-status').textContent =
-          '🔴 An dirèk — ' + liveSession.title;
+          '🔴 An dirèk · ' + liveCountLabel(liveSession.viewerCount || 0);
       };
     }
     try {
@@ -6271,7 +6499,8 @@ function handleLiveStarted(msg) {
   if (groupCallBusy()) return;
   const banner = $('live-banner');
   banner.textContent = '🔴 ' + liveHostName(live) + ' ap fè live : ' +
-    (live.title || 'Live') + ' — peze pou w gade';
+    (live.title || 'Live') + ' · ' + liveCountLabel(liveViewerCount(live)) +
+    ' — peze pou w gade';
   banner.classList.remove('hidden');
   clearTimeout(liveBannerTimer);
   liveBannerTimer = setTimeout(() => banner.classList.add('hidden'), 10000);
@@ -7929,6 +8158,7 @@ function backDecision(ctx) {
 /* Fenèt/meni ki ka louvri, nan lòd pou fèmen yo (sa ki anlè an premye).
    Valè a = bouton fèmen ki deja egziste a, oswa null pou jis kache l. */
 const BACK_OVERLAYS = [
+  ['live-viewers-overlay', 'btn-close-live-viewers'],
   ['edit-message-overlay', 'btn-close-edit-message'],
   ['pick-multi-overlay', 'btn-close-pick-multi'],
   ['status-privacy-overlay', 'btn-close-status-privacy'],
