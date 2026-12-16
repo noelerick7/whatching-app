@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.1.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.1';
+const APP_VERSION = '2.1.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -157,6 +157,18 @@ Object.assign(I18N_DICT.zh, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w 
 Object.assign(I18N_DICT.ja, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "NEVIATALKへようこそ！🌍💬 世界中の家族や友だちと話そう。", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "ヒント：Chatで話し、ステータスで瞬間を共有し、大切な人をフォローしましょう。", "Estati ofisyèl NEVIATALK": "NEVIATALK公式ステータス"});
 Object.assign(I18N_DICT.ko, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "NEVIATALK에 오신 것을 환영합니다! 🌍💬 전 세계 가족, 친구들과 이야기하세요.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "팁: Chat에서 대화하고, 상태에서 순간을 공유하고, 사랑하는 사람들을 팔로우하세요.", "Estati ofisyèl NEVIATALK": "NEVIATALK 공식 상태"});
 Object.assign(I18N_DICT.ru, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Добро пожаловать в NEVIATALK! 🌍💬 Общайтесь с семьёй и друзьями по всему миру.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Совет: заходите в Chat, чтобы общаться, в «Статус», чтобы делиться моментами, и подписывайтесь на близких людей.", "Estati ofisyèl NEVIATALK": "Официальный статус NEVIATALK"});
+Object.assign(I18N_DICT.fr, {"Jodi a": "Aujourd’hui", "Ou deja sou dènye vèsyon an.": "Vous êtes déjà sur la dernière version.", "Ap verifye aktyalizasyon an an background…": "Vérification de la mise à jour en arrière-plan…", "Ap telechaje nouvo vèsyon an an background…": "Téléchargement de la nouvelle version en arrière-plan…", "Ap aplike nouvo vèsyon an…": "Application de la nouvelle version…", "Dènye aktyalizasyon : ": "Dernière mise à jour : ", "⬇️ Mete ajou an background": "⬇️ Mettre à jour en arrière-plan", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Mettre à jour en arrière-plan (version ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Grand changement Android : cette version nécessite une nouvelle installation, une seule fois. Ensuite, les mises à jour continueront en arrière-plan.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Télécharger la nouvelle version (installation requise)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Impossible de mettre à jour en arrière-plan pour le moment. Vérifiez votre connexion Internet et réessayez."});
+Object.assign(I18N_DICT.en, {"Jodi a": "Today", "Ou deja sou dènye vèsyon an.": "You are already on the latest version.", "Ap verifye aktyalizasyon an an background…": "Checking for updates in the background…", "Ap telechaje nouvo vèsyon an an background…": "Downloading the new version in the background…", "Ap aplike nouvo vèsyon an…": "Applying the new version…", "Dènye aktyalizasyon : ": "Last update: ", "⬇️ Mete ajou an background": "⬇️ Update in the background", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Update in the background (version ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Major Android change: this version needs a new install, just once. After that, updates will continue in the background.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Download the new version (install required)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Could not update in the background right now. Check your internet connection and try again."});
+Object.assign(I18N_DICT.es, {"Jodi a": "Hoy", "Ou deja sou dènye vèsyon an.": "Ya estás en la última versión.", "Ap verifye aktyalizasyon an an background…": "Buscando actualizaciones en segundo plano…", "Ap telechaje nouvo vèsyon an an background…": "Descargando la nueva versión en segundo plano…", "Ap aplike nouvo vèsyon an…": "Aplicando la nueva versión…", "Dènye aktyalizasyon : ": "Última actualización: ", "⬇️ Mete ajou an background": "⬇️ Actualizar en segundo plano", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Actualizar en segundo plano (versión ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Gran cambio de Android: esta versión necesita una nueva instalación, solo una vez. Después, las actualizaciones seguirán en segundo plano.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Descargar la nueva versión (instalación necesaria)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "No se pudo actualizar en segundo plano ahora. Revisa tu conexión a internet e inténtalo de nuevo."});
+Object.assign(I18N_DICT.pt, {"Jodi a": "Hoje", "Ou deja sou dènye vèsyon an.": "Você já está na versão mais recente.", "Ap verifye aktyalizasyon an an background…": "Verificando atualizações em segundo plano…", "Ap telechaje nouvo vèsyon an an background…": "Baixando a nova versão em segundo plano…", "Ap aplike nouvo vèsyon an…": "Aplicando a nova versão…", "Dènye aktyalizasyon : ": "Última atualização: ", "⬇️ Mete ajou an background": "⬇️ Atualizar em segundo plano", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Atualizar em segundo plano (versão ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Grande mudança no Android: esta versão precisa de uma nova instalação, só uma vez. Depois, as atualizações continuarão em segundo plano.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Baixar a nova versão (instalação necessária)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Não foi possível atualizar em segundo plano agora. Verifique sua conexão com a internet e tente novamente."});
+Object.assign(I18N_DICT.de, {"Jodi a": "Heute", "Ou deja sou dènye vèsyon an.": "Du hast bereits die neueste Version.", "Ap verifye aktyalizasyon an an background…": "Suche im Hintergrund nach Updates…", "Ap telechaje nouvo vèsyon an an background…": "Neue Version wird im Hintergrund heruntergeladen…", "Ap aplike nouvo vèsyon an…": "Neue Version wird angewendet…", "Dènye aktyalizasyon : ": "Letztes Update: ", "⬇️ Mete ajou an background": "⬇️ Im Hintergrund aktualisieren", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Im Hintergrund aktualisieren (Version ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Große Android-Änderung: Diese Version braucht einmalig eine Neuinstallation. Danach laufen Updates weiter im Hintergrund.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Neue Version herunterladen (Installation nötig)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Aktualisierung im Hintergrund gerade nicht möglich. Prüfe deine Internetverbindung und versuch es erneut."});
+Object.assign(I18N_DICT.it, {"Jodi a": "Oggi", "Ou deja sou dènye vèsyon an.": "Hai già l’ultima versione.", "Ap verifye aktyalizasyon an an background…": "Verifica aggiornamenti in background…", "Ap telechaje nouvo vèsyon an an background…": "Download della nuova versione in background…", "Ap aplike nouvo vèsyon an…": "Applicazione della nuova versione…", "Dènye aktyalizasyon : ": "Ultimo aggiornamento: ", "⬇️ Mete ajou an background": "⬇️ Aggiorna in background", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Aggiorna in background (versione ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Grande cambiamento Android: questa versione richiede una nuova installazione, una sola volta. Poi gli aggiornamenti continueranno in background.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Scarica la nuova versione (installazione richiesta)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Impossibile aggiornare in background ora. Controlla la connessione Internet e riprova."});
+Object.assign(I18N_DICT.nl, {"Jodi a": "Vandaag", "Ou deja sou dènye vèsyon an.": "Je hebt al de nieuwste versie.", "Ap verifye aktyalizasyon an an background…": "Controleren op updates op de achtergrond…", "Ap telechaje nouvo vèsyon an an background…": "Nieuwe versie downloaden op de achtergrond…", "Ap aplike nouvo vèsyon an…": "Nieuwe versie toepassen…", "Dènye aktyalizasyon : ": "Laatste update: ", "⬇️ Mete ajou an background": "⬇️ Bijwerken op de achtergrond", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Bijwerken op de achtergrond (versie ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Grote Android-wijziging: deze versie vereist eenmalig een nieuwe installatie. Daarna gaan updates verder op de achtergrond.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Nieuwe versie downloaden (installatie vereist)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Bijwerken op de achtergrond lukt nu niet. Controleer je internetverbinding en probeer opnieuw."});
+Object.assign(I18N_DICT.ar, {"Jodi a": "اليوم", "Ou deja sou dènye vèsyon an.": "أنت بالفعل على أحدث إصدار.", "Ap verifye aktyalizasyon an an background…": "جارٍ التحقق من التحديثات في الخلفية…", "Ap telechaje nouvo vèsyon an an background…": "جارٍ تنزيل الإصدار الجديد في الخلفية…", "Ap aplike nouvo vèsyon an…": "جارٍ تطبيق الإصدار الجديد…", "Dènye aktyalizasyon : ": "آخر تحديث: ", "⬇️ Mete ajou an background": "⬇️ التحديث في الخلفية", "⬇️ Mete ajou an background (vèsyon ": "⬇️ التحديث في الخلفية (الإصدار ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "تغيير كبير في أندرويد: يحتاج هذا الإصدار إلى تثبيت جديد مرة واحدة فقط. بعد ذلك ستستمر التحديثات في الخلفية.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ تنزيل الإصدار الجديد (التثبيت مطلوب)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "تعذر التحديث في الخلفية الآن. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."});
+Object.assign(I18N_DICT.zh, {"Jodi a": "今天", "Ou deja sou dènye vèsyon an.": "你已经是最新版本。", "Ap verifye aktyalizasyon an an background…": "正在后台检查更新…", "Ap telechaje nouvo vèsyon an an background…": "正在后台下载新版本…", "Ap aplike nouvo vèsyon an…": "正在应用新版本…", "Dènye aktyalizasyon : ": "上次更新：", "⬇️ Mete ajou an background": "⬇️ 在后台更新", "⬇️ Mete ajou an background (vèsyon ": "⬇️ 在后台更新（版本 ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Android 重大变更：此版本需要重新安装一次。之后更新将继续在后台进行。", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ 下载新版本（需要安装）", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "现在无法在后台更新。请检查网络连接后重试。"});
+Object.assign(I18N_DICT.ja, {"Jodi a": "今日", "Ou deja sou dènye vèsyon an.": "すでに最新バージョンです。", "Ap verifye aktyalizasyon an an background…": "バックグラウンドで更新を確認中…", "Ap telechaje nouvo vèsyon an an background…": "バックグラウンドで新バージョンをダウンロード中…", "Ap aplike nouvo vèsyon an…": "新バージョンを適用中…", "Dènye aktyalizasyon : ": "最終更新：", "⬇️ Mete ajou an background": "⬇️ バックグラウンドで更新", "⬇️ Mete ajou an background (vèsyon ": "⬇️ バックグラウンドで更新（バージョン ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Androidの大きな変更：このバージョンは一度だけ再インストールが必要です。その後はバックグラウンドで更新が続きます。", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ 新バージョンをダウンロード（インストールが必要）", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "現在バックグラウンドで更新できません。インターネット接続を確認して再試行してください。"});
+Object.assign(I18N_DICT.ko, {"Jodi a": "오늘", "Ou deja sou dènye vèsyon an.": "이미 최신 버전입니다.", "Ap verifye aktyalizasyon an an background…": "백그라운드에서 업데이트 확인 중…", "Ap telechaje nouvo vèsyon an an background…": "백그라운드에서 새 버전 다운로드 중…", "Ap aplike nouvo vèsyon an…": "새 버전 적용 중…", "Dènye aktyalizasyon : ": "마지막 업데이트: ", "⬇️ Mete ajou an background": "⬇️ 백그라운드에서 업데이트", "⬇️ Mete ajou an background (vèsyon ": "⬇️ 백그라운드에서 업데이트 (버전 ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Android의 큰 변경: 이 버전은 한 번만 새로 설치해야 합니다. 이후 업데이트는 백그라운드에서 계속됩니다.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ 새 버전 다운로드 (설치 필요)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "지금 백그라운드에서 업데이트할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."});
+Object.assign(I18N_DICT.ru, {"Jodi a": "Сегодня", "Ou deja sou dènye vèsyon an.": "У вас уже последняя версия.", "Ap verifye aktyalizasyon an an background…": "Проверка обновлений в фоне…", "Ap telechaje nouvo vèsyon an an background…": "Загрузка новой версии в фоне…", "Ap aplike nouvo vèsyon an…": "Применение новой версии…", "Dènye aktyalizasyon : ": "Последнее обновление: ", "⬇️ Mete ajou an background": "⬇️ Обновить в фоне", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Обновить в фоне (версия ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Крупное изменение Android: этой версии нужна одна переустановка. Затем обновления продолжатся в фоне.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Скачать новую версию (нужна установка)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Сейчас не удалось обновить в фоне. Проверьте подключение к интернету и попробуйте снова."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -515,7 +527,24 @@ function personName(person) {
 }
 function fmtTime(ts) {
   const d = new Date(ts);
-  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (isNaN(d.getTime())) return '';
+  return String(d.getHours()).padStart(2, '0') + ':' +
+    String(d.getMinutes()).padStart(2, '0');
+}
+/* 2.1.2 : dat + lè konplè pou chak mesaj : « Jodi a · 10:05 »,
+   « Yè · 10:05 », sinon « 16/12/2026 · 10:05 ». */
+function fmtDateTime(ts) {
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  const now = new Date();
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  let day;
+  if (d.toDateString() === now.toDateString()) day = trText('Jodi a');
+  else if (d.toDateString() === yesterday.toDateString()) day = trText('Yè');
+  else day = String(d.getDate()).padStart(2, '0') + '/' +
+    String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+  return day + ' · ' + fmtTime(ts);
 }
 function fmtLastSeen(ts) {
   if (!ts) return 'Dènye fwa li te la : —';
@@ -550,16 +579,8 @@ function fmtTimeAgo(ts) {
   return fmtLastSeen(ts).replace('Dènye fwa li te la : ', '');
 }
 
-/* Lè dènye mesaj la : jodi a HH:MM, yè « Yè », sinon DD/MM/YYYY */
-function fmtChatTime(ts) {
-  const d = new Date(ts), now = new Date();
-  if (d.toDateString() === now.toDateString()) return fmtTime(ts);
-  const yesterday = new Date(now);
-  yesterday.setDate(now.getDate() - 1);
-  if (d.toDateString() === yesterday.toDateString()) return 'Yè';
-  return String(d.getDate()).padStart(2, '0') + '/' +
-    String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
-}
+/* 2.1.2 : lis Chat la montre dat + lè dènye mesaj la tou. */
+function fmtChatTime(ts) { return fmtDateTime(ts); }
 
 /* ---------------- API sèvè a ---------------- */
 async function api(path, options = {}) {
@@ -1283,7 +1304,7 @@ function renderMessages(scrollBottom) {
     }
     const div = document.createElement('div');
     div.className = 'bubble ' + (mine ? 'mine' : 'theirs');
-    let meta = (m.editedAt ? trText('modifye') + ' · ' : '') + fmtTime(m.createdAt);
+    let meta = (m.editedAt ? trText('modifye') + ' · ' : '') + fmtDateTime(m.createdAt);
     if (state.currentGroup) {
       if (mine) {
         meta += (m.readCount > 0)
@@ -2595,10 +2616,24 @@ const OTA_URL_PREFIX = 'https://raw.githubusercontent.com/noelerick7/whatching-a
 const OTA_MAX_APP_JS = 3000000;
 const OTA_MAX_STYLE = 600000;
 let otaPendingVersion = store.get('ota_pending_version', null);
+/* 2.1.2 : anrejistre dat + lè aktyalizasyon an te aplike sou
+   telefòn sa a (lè vèsyon an atant la vin vèsyon k ap mache a). */
+if (otaPendingVersion === APP_VERSION) {
+  store.set('ota_applied_version', APP_VERSION);
+  store.set('ota_applied_at', Date.now());
+  store.del('ota_pending_version');
+} else if (store.get('ota_applied_version', null) &&
+           store.get('ota_applied_version', null) !== APP_VERSION) {
+  store.set('ota_applied_version', APP_VERSION);
+  store.set('ota_applied_at', Date.now());
+}
 if (!otaPendingVersion || compareVersions(otaPendingVersion, APP_VERSION) <= 0) {
   otaPendingVersion = null;
 }
 let otaApkNeeded = false;
+let otaBusy = false;
+let otaBusyText = '';
+let lastUpdateInfo = null;
 let lastOtaCheckAt = 0;
 function otaBadVersions() {
   const bad = store.get('ota_bad_versions', []);
@@ -2641,15 +2676,27 @@ function otaDecision(manifest, runningVersion, nativeVersion, badVersions, pendi
   if ((a.size && a.size > OTA_MAX_APP_JS) || (c.size && c.size > OTA_MAX_STYLE)) return 'invalid';
   return 'download';
 }
-async function otaCheckAndDownload(manual) {
+async function otaCheckAndDownload(manual, onProgress) {
   if (!manual && Date.now() - lastOtaCheckAt < 30 * 60 * 1000) return 'throttled';
   lastOtaCheckAt = Date.now();
   try {
     const res = await fetch(serverUrl() + '/ota/manifest.json', { cache: 'no-store' });
     if (!res.ok) return 'error';
     const manifest = await res.json();
+    if (manifest && manifest.version) {
+      store.set('ota_last_manifest', {
+        version: manifest.version,
+        updatedAt: manifest.updatedAt || manifest.updatedDate || null,
+      });
+    }
     const decision = otaDecision(manifest, APP_VERSION, NATIVE_VERSION,
       otaBadVersions(), otaPendingVersion);
+    if (decision === 'current') {
+      latestVersion = manifest.version;
+      otaApkNeeded = false;
+      updateAvailable = false;
+      renderUpdateUI();
+    }
     if (decision === 'apk') {
       otaApkNeeded = true;
       latestVersion = manifest.version;
@@ -2657,7 +2704,9 @@ async function otaCheckAndDownload(manual) {
       renderUpdateUI();
       return 'apk';
     }
+    if (decision === 'pending') { updateAvailable = true; renderUpdateUI(); }
     if (decision !== 'download') return decision;
+    if (onProgress) onProgress('download');
     const texts = {};
     for (const name of ['app.js', 'style.css']) {
       const f = manifest.files[name];
@@ -2678,6 +2727,7 @@ async function otaCheckAndDownload(manual) {
     });
     otaPendingVersion = manifest.version;
     store.set('ota_pending_version', manifest.version);
+    store.set('ota_downloaded_at', Date.now());
     latestVersion = manifest.version;
     updateAvailable = true;
     renderUpdateUI();
@@ -2686,31 +2736,77 @@ async function otaCheckAndDownload(manual) {
     return 'error';
   }
 }
+function lastUpdateDateTimeText() {
+  const appliedAt = store.get('ota_applied_at', null);
+  if (appliedAt) return fmtDateTime(appliedAt);
+  const info = lastUpdateInfo || store.get('ota_last_manifest', null);
+  const ts = info && (info.updatedAtIso || info.updatedAt || info.updatedDate);
+  return ts ? fmtDateTime(ts) : '';
+}
 function renderUpdateUI() {
   if (otaPendingVersion) { updateAvailable = true; latestVersion = otaPendingVersion; }
   const show = updateAvailable && !!latestVersion;
-  $('btn-settings-update').classList.toggle('hidden', !show);
-  $('settings-update-help').classList.toggle('hidden', !show);
-  $('settings-update-note').classList.toggle('hidden', !show);
+  const btn = $('btn-settings-update');
+  /* 2.1.2 : gwo bouton vèt la toujou la, epi aksyon prensipal li
+     se aktyalizasyon OTA an background — san re-telechaje, san
+     re-enstale. Bouton APK a parèt sèlman si yon gwo chanjman
+     Android (minNativeVersion) egzije yon nouvo enstalasyon. */
+  btn.classList.remove('hidden');
+  $('settings-update-help').classList.remove('hidden');
+  $('settings-update-note').classList.toggle('hidden', !(show && (otaPendingVersion || otaApkNeeded)));
   $('overflow-update-dot').classList.toggle('hidden', !show);
   $('overflow-update-dot-chat').classList.toggle('hidden', !show);
   $('menu-settings-update-dot').classList.toggle('hidden', !show);
-  if (show && otaPendingVersion) {
+  btn.disabled = otaBusy;
+  if (otaBusy) {
+    btn.textContent = otaBusyText;
+  } else if (otaPendingVersion) {
     $('settings-update-note').textContent =
       '🆕 Nouvo vèsyon ' + otaPendingVersion +
       ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.';
-    $('btn-settings-update').textContent =
-      '✅ Aplike kounye a (vèsyon ' + otaPendingVersion + ')';
-  } else if (show) {
+    btn.textContent = '✅ Aplike kounye a (vèsyon ' + otaPendingVersion + ')';
+  } else if (show && otaApkNeeded) {
     $('settings-update-note').textContent =
-      '🆕 Nouvo vèsyon ' + latestVersion + ' disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.';
-    $('btn-settings-update').textContent =
-      '⬇️ Mete ajou kounye a (vèsyon ' + latestVersion + ')';
+      'Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.';
+    btn.textContent = '⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)';
+  } else if (show) {
+    btn.textContent = '⬇️ Mete ajou an background (vèsyon ' + latestVersion + ')';
+  } else {
+    btn.textContent = '⬇️ Mete ajou an background';
   }
 }
-$('btn-settings-update').addEventListener('click', () => {
-  if (otaPendingVersion) { location.reload(); return; }
-  openUpdateDownload();
+$('btn-settings-update').addEventListener('click', async () => {
+  if (otaBusy) return;
+  if (otaPendingVersion) {
+    otaBusy = true;
+    otaBusyText = trText('Ap aplike nouvo vèsyon an…');
+    renderUpdateUI();
+    setTimeout(() => location.reload(), 300);
+    return;
+  }
+  if (otaApkNeeded) { openUpdateDownload(); return; }
+  /* Tout travay la fèt an background nan app la : verifye,
+     telechaje, verifye hash la, epi aplike — san APK. */
+  otaBusy = true;
+  otaBusyText = trText('Ap verifye aktyalizasyon an an background…');
+  renderUpdateUI();
+  const result = await otaCheckAndDownload(true, () => {
+    otaBusyText = trText('Ap telechaje nouvo vèsyon an an background…');
+    renderUpdateUI();
+  });
+  if (result === 'downloaded' || result === 'pending') {
+    otaBusyText = trText('Ap aplike nouvo vèsyon an…');
+    renderUpdateUI();
+    setTimeout(() => location.reload(), 400);
+    return;
+  }
+  otaBusy = false;
+  otaBusyText = '';
+  if (result === 'current') toast(trText('Ou deja sou dènye vèsyon an.'));
+  else if (result !== 'apk') {
+    toast(trText('Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.'));
+  }
+  renderUpdateUI();
 });
 async function checkUpdate(manual) {
   // Limit rezo a : maksimòm 1 verifikasyon chak 5 minit (sof manyèl).
@@ -2725,14 +2821,16 @@ async function checkUpdate(manual) {
   if (manual) { info.textContent = 'Ap verifye…'; list.innerHTML = ''; }
   try {
     const data = await api('/app-info');
+    lastUpdateInfo = data;
     const newer = compareVersions(APP_VERSION, data.version) < 0;
     if (newer) latestVersion = data.version;
     await otaCheckAndDownload(manual);
-    updateAvailable = !!otaPendingVersion || otaApkNeeded;
+    updateAvailable = !!otaPendingVersion || otaApkNeeded || newer;
     renderUpdateUI();
+    const lastUpd = lastUpdateDateTimeText();
     info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION + '</strong>' +
       '<br>Dènye vèsyon an : <strong>' + escapeHtml(data.version) + '</strong>' +
-      ' · Dènye modifikasyon : ' + escapeHtml(data.updatedAt) +
+      (lastUpd ? '<br>Dènye aktyalizasyon : ' + escapeHtml(lastUpd) : '') +
       (otaPendingVersion
         ? '<br>🆕 Nouvo vèsyon ' + escapeHtml(otaPendingVersion) +
           ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.'
@@ -2747,7 +2845,7 @@ async function checkUpdate(manual) {
     }
     if (manual && otaPendingVersion) toast('Nouvo vèsyon ' + otaPendingVersion + ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.');
     else if (manual && newer) toast('Nouvo vèsyon ' + data.version + ' disponib.');
-    else if (manual && !newer) toast('Ou gen dènye vèsyon an (' + APP_VERSION + ') ✅');
+    else if (manual && !newer) toast(trText('Ou deja sou dènye vèsyon an.'));
     return data;
   } catch (e) {
     if (manual) {
@@ -3836,8 +3934,7 @@ function renderChannelPosts(scrollBottom) {
         ? '<button class="post-delete" title="Efase piblikasyon an" aria-label="Efase piblikasyon an">🗑️ Efase</button>'
         : '') +
       '</div>' +
-      '<div class="bubble-meta">' + fmtChatTime(post.createdAt) + ' ' +
-      fmtTime(post.createdAt) + '</div>';
+      '<div class="bubble-meta">' + fmtDateTime(post.createdAt) + '</div>';
     const dl = div.querySelector('.msg-download');
     if (dl) dl.addEventListener('click', () => downloadChannelPost(post));
     const del = div.querySelector('.post-delete');

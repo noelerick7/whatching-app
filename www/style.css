@@ -142,7 +142,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 /* Ran diskisyon : non + lè anwo, apèsi + badj anba */
 .chat-row-side { flex: none; display: flex; flex-direction: column;
   align-items: flex-end; gap: 5px; }
-.chat-row-time { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.chat-row-time { font-size: 11px; color: var(--muted); white-space: nowrap; text-align: right; }
 .chat-row-time.unread { color: var(--green); font-weight: 700; }
 .unread-badge { min-width: 21px; height: 21px; padding: 0 6px; border-radius: 11px;
   background: var(--green); color: #0b141a; font-size: 12px; font-weight: 800;
@@ -172,7 +172,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .bubble .doc-link { color: var(--green); font-weight: 600; text-decoration: none;
   display: flex; align-items: center; gap: 8px; }
 .bubble-meta { display: flex; justify-content: flex-end; align-items: center;
-  gap: 4px; font-size: 11px; color: rgba(233,237,239,.65); margin-top: 3px; }
+  flex-wrap: wrap; gap: 4px; font-size: 11px; color: rgba(233,237,239,.65); margin-top: 3px; }
 .ticks { font-size: 12px; letter-spacing: -3px; color: var(--muted); }
 .ticks.read { color: var(--blue-tick); }
 .typing-bubble { align-self: flex-start; margin: 0 12px 8px; background: var(--theirs);
@@ -370,6 +370,7 @@ img.status-preview { max-height: 52dvh; object-fit: contain; background: #000; }
   border-radius: 14px; background: #25d366; color: #06281a; font-size: 20px;
   font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .btn-update-big:active { filter: brightness(.92); }
+.btn-update-big:disabled { opacity: .75; cursor: wait; }
 #btn-settings-update { margin: 10px 0 6px; }
 .icon-btn { position: relative; }
 .update-dot { position: absolute; top: 4px; right: 4px; width: 11px; height: 11px;
