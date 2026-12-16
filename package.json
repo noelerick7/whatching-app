@@ -1,6 +1,6 @@
 {
   "name": "whatching",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "Whatching — app mesaj (tèks, vwa, imaj, dokiman, apèl videyo) pou Android, bati ak Capacitor.",
   "private": true,
   "scripts": {
