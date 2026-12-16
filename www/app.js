@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.6.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.6.1';
+const APP_VERSION = '2.7.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -298,6 +298,19 @@ Object.assign(I18N_DICT.zh, {"🛍️ Boutik": "🛍️ 商店", "Boutik": "商�
 Object.assign(I18N_DICT.ja, {"🛍️ Boutik": "🛍️ ショップ", "Boutik": "ショップ", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "NEVIATALK の人々のショップを見つけ、商品を見て注文しましょう。", "🏪 Biznis mwen": "🏪 マイビジネス", "🧾 Kòmand mwen yo": "🧾 私の注文", "🔍 Chèche yon boutik…": "🔍 ショップを検索…", "Ap chaje boutik yo…": "ショップを読み込み中…", "Ap chaje boutik la…": "ショップを読み込み中…", "Atik yo": "商品", "Boutik sa a poko gen atik.": "このショップにはまだ商品がありません。", "🛒 Panye mwen": "🛒 マイカート", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "カートは空です。注文する前にショップから商品を追加してください。", "Nòt pou pwopriyetè a (opsyonèl)": "オーナーへのメモ（任意）", "Egzanp : m ap pase pran l demen maten…": "例：明日朝、受け取りに行きます…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "支払いと配送：ビジネスオーナーと直接取り決めてください（電話またはメッセージで）。NEVIATALK にはオンライン決済はありません。", "🧾 Plase kòmand": "🧾 注文する", "🧾 Kòmand yo": "🧾 注文", "Kòmand mwen yo": "私の注文", "Kòmand resevwa": "受信した注文", "Ap chaje kòmand yo…": "注文を読み込み中…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "ビジネスの情報を入力してください：人々がショップで見て注文できます。", "Ap chaje biznis ou a…": "ビジネスを読み込み中…", "Non biznis la *": "ビジネス名 *", "Egzanp : Boutik Marie": "例：Marie ショップ", "Di sa biznis ou a vann oswa sèvis ou bay…": "ビジネスで販売しているものや提供しているサービスを説明してください…", "Adrès biznis la": "ビジネスの住所", "Egzanp : 12, Ri Prensipal, Okap": "例：12, メインストリート, オカプ", "Nimewo telefòn biznis la (piblik)": "ビジネスの電話番号（公開）", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "この番号はビジネスのページに公開され、顧客が電話できるようになります。", "Lè ouvèti": "開店時間", "Lè fèmti": "閉店時間", "Lokalizasyon (tèks)": "場所（テキスト）", "Egzanp : tou pre mache a, anfas legliz la": "例：市場の近く、教会の向かい", "Latitid (opsyonèl)": "緯度（任意）", "Lonjitid (opsyonèl)": "経度（任意）", "📍 Itilize lokalizasyon mwen": "📍 現在地を使用", "Lajan prensipal la": "主な通貨", "Logo biznis la": "ビジネスのロゴ", "📷 Chwazi logo a": "📷 ロゴを選択", "Retire logo a": "ロゴを削除", "Biznis la aktif": "ビジネスが有効", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "有効な場合、人々がショップでビジネスを見て注文できます。", "💾 Anrejistre biznis la": "💾 ビジネスを保存", "🗑️ Efase biznis la": "🗑️ ビジネスを削除", "🧾 Kòmand resevwa": "🧾 受信した注文", "Atik mwen yo": "私の商品", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "まずビジネスを保存してください。その後、商品を追加できます。", "Poko gen atik. Ajoute premye atik ou a anba a.": "まだ商品がありません。下で最初の商品を追加してください。", "Ajoute yon atik": "商品を追加", "Non atik la *": "商品名 *", "Egzanp : Diri 5 liv": "例：米 5ポンド", "Deskripsyon atik la (opsyonèl)…": "商品の説明（任意）…", "Pri a *": "価格 *", "Lajan an": "通貨", "Foto atik la": "商品の写真", "📷 Chwazi foto a": "📷 写真を選択", "Atik la disponib": "商品は在庫あり", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "在庫がない場合、顧客は見ることができますが注文できません。", "➕ Ajoute atik la": "➕ 商品を追加", "Anile modifikasyon an": "編集をキャンセル", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "ショップを見つけ、商品を見て注文しましょう。", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "ビジネスを作成し、NEVIATALK で商品を販売しましょう。", "🛍️ Boutik ak biznis": "🛍️ ショップとビジネス", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "他の人のショップを見つけ、自分のビジネスを作成し、注文を追跡しましょう。", "🛍️ Dekouvri boutik": "🛍️ ショップを見つける", "Nouvo": "新着", "Pa aktif": "無効", "🟢 Louvri kounye a": "🟢 現在営業中", "🔴 Fèmen kounye a": "🔴 現在閉店中", "Total :": "合計：", " atik": " 商品", "Pa gen boutik ki koresponn ak rechèch la.": "検索に一致するショップはありません。", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "まだショップがありません。ビジネスを作成して販売を始めましょう！", "Orè :": "営業時間：", "📍 Louvri nan kat la": "📍 地図で開く", "Biznis la pa aktif kounye a.": "ビジネスは現在有効ではありません。", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "これはあなたのビジネスです。変更するには「マイビジネスを管理」をタップしてください。", "🏪 Jere biznis mwen": "🏪 マイビジネスを管理", "Pa disponib": "在庫なし", "Retire youn": "1つ減らす", "Ajoute youn": "1つ増やす", "🛒 Panye": "🛒 カート", "Retire": "削除", "Ap voye kòmand la…": "注文を送信中…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "注文が送信されました！🎉 ビジネスオーナーが受け取ります。", "Kliyan :": "顧客：", "Boutik :": "ショップ：", "Nòt :": "メモ：", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "受信した注文はまだありません。誰かがあなたのビジネスに注文すると、ここに表示されます。", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "まだ注文がありません。ショップに行って最初の注文をしましょう！", "Ou sèten ou vle anile kòmand sa a ?": "この注文をキャンセルしてもよろしいですか？", "Eta kòmand la mete ajou ✅": "注文ステータスが更新されました ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "このスマートフォンは位置情報を提供しません。住所を手動で入力してください。", "Lokalizasyon ou an mete ✅": "位置が設定されました ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "位置が見つかりません。位置情報の許可を確認してください。", "Ekri non biznis la anvan w anrejistre.": "保存する前にビジネス名を入力してください。", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "緯度と経度が無効です。確認するか、空欄にしてください。", "Biznis ou a anrejistre ✅": "ビジネスが保存されました ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "ビジネスとそのすべての商品を削除してもよろしいですか？この操作は元に戻せません。", "Biznis ou a efase.": "ビジネスが削除されました。", "Modifye atik la": "商品を編集", "💾 Anrejistre chanjman yo": "💾 変更を保存", "Ekri non atik la anvan w anrejistre.": "保存する前に商品名を入力してください。", "Ekri yon pri ki valab pou atik la.": "商品の有効な価格を入力してください。", "Atik la anrejistre ✅": "商品が保存されました ✅", "Ou sèten ou vle efase atik sa a ?": "この商品を削除してもよろしいですか？", "Atik la efase.": "商品が削除されました。", "🛍️ Nouvo kòmand resevwa !": "🛍️ 新しい注文を受信しました！", "🛍️ Eta kòmand la chanje : ": "🛍️ 注文ステータスが変更されました： "});
 Object.assign(I18N_DICT.ko, {"🛍️ Boutik": "🛍️ 상점", "Boutik": "상점", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "NEVIATALK에 있는 사람들의 상점을 둘러보고, 상품을 보고 주문하세요.", "🏪 Biznis mwen": "🏪 내 비즈니스", "🧾 Kòmand mwen yo": "🧾 내 주문", "🔍 Chèche yon boutik…": "🔍 상점 검색…", "Ap chaje boutik yo…": "상점을 불러오는 중…", "Ap chaje boutik la…": "상점을 불러오는 중…", "Atik yo": "상품", "Boutik sa a poko gen atik.": "이 상점에는 아직 상품이 없습니다.", "🛒 Panye mwen": "🛒 내 장바구니", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "장바구니가 비어 있습니다. 주문하기 전에 상점에서 상품을 추가하세요.", "Nòt pou pwopriyetè a (opsyonèl)": "소유자에게 메모 (선택 사항)", "Egzanp : m ap pase pran l demen maten…": "예: 내일 아침에 가지러 갈게요…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "결제 및 배송: 비즈니스 소유자와 직접 협의하세요(전화 또는 메시지로). NEVIATALK에는 온라인 결제가 없습니다.", "🧾 Plase kòmand": "🧾 주문하기", "🧾 Kòmand yo": "🧾 주문", "Kòmand mwen yo": "내 주문", "Kòmand resevwa": "받은 주문", "Ap chaje kòmand yo…": "주문을 불러오는 중…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "비즈니스 정보를 입력하세요: 사람들이 상점에서 보고 주문할 수 있습니다.", "Ap chaje biznis ou a…": "비즈니스를 불러오는 중…", "Non biznis la *": "비즈니스 이름 *", "Egzanp : Boutik Marie": "예: Marie 상점", "Di sa biznis ou a vann oswa sèvis ou bay…": "비즈니스가 판매하는 것 또는 제공하는 서비스를 설명하세요…", "Adrès biznis la": "비즈니스 주소", "Egzanp : 12, Ri Prensipal, Okap": "예: 12, 메인 스트리트, 오캅", "Nimewo telefòn biznis la (piblik)": "비즈니스 전화번호 (공개)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "이 번호는 비즈니스 페이지에 공개적으로 표시되어 고객이 전화할 수 있습니다.", "Lè ouvèti": "영업 시작 시간", "Lè fèmti": "영업 종료 시간", "Lokalizasyon (tèks)": "위치 (텍스트)", "Egzanp : tou pre mache a, anfas legliz la": "예: 시장 근처, 교회 맞은편", "Latitid (opsyonèl)": "위도 (선택 사항)", "Lonjitid (opsyonèl)": "경도 (선택 사항)", "📍 Itilize lokalizasyon mwen": "📍 내 위치 사용", "Lajan prensipal la": "주요 통화", "Logo biznis la": "비즈니스 로고", "📷 Chwazi logo a": "📷 로고 선택", "Retire logo a": "로고 제거", "Biznis la aktif": "비즈니스 활성화됨", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "활성화되면 사람들이 상점에서 비즈니스를 보고 주문할 수 있습니다.", "💾 Anrejistre biznis la": "💾 비즈니스 저장", "🗑️ Efase biznis la": "🗑️ 비즈니스 삭제", "🧾 Kòmand resevwa": "🧾 받은 주문", "Atik mwen yo": "내 상품", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "먼저 비즈니스를 저장하면 상품을 추가할 수 있습니다.", "Poko gen atik. Ajoute premye atik ou a anba a.": "아직 상품이 없습니다. 아래에서 첫 번째 상품을 추가하세요.", "Ajoute yon atik": "상품 추가", "Non atik la *": "상품 이름 *", "Egzanp : Diri 5 liv": "예: 쌀 5파운드", "Deskripsyon atik la (opsyonèl)…": "상품 설명 (선택 사항)…", "Pri a *": "가격 *", "Lajan an": "통화", "Foto atik la": "상품 사진", "📷 Chwazi foto a": "📷 사진 선택", "Atik la disponib": "상품 구매 가능", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "구매할 수 없을 때 고객은 볼 수 있지만 주문할 수는 없습니다.", "➕ Ajoute atik la": "➕ 상품 추가", "Anile modifikasyon an": "수정 취소", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "상점을 둘러보고, 상품을 보고 주문하세요.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "비즈니스를 만들고 NEVIATALK에서 상품을 판매하세요.", "🛍️ Boutik ak biznis": "🛍️ 상점 및 비즈니스", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "다른 사람들의 상점을 둘러보고, 내 비즈니스를 만들고, 주문을 추적하세요.", "🛍️ Dekouvri boutik": "🛍️ 상점 둘러보기", "Nouvo": "새 항목", "Pa aktif": "비활성화됨", "🟢 Louvri kounye a": "🟢 지금 영업 중", "🔴 Fèmen kounye a": "🔴 지금 영업 종료", "Total :": "합계:", " atik": " 개 상품", "Pa gen boutik ki koresponn ak rechèch la.": "검색과 일치하는 상점이 없습니다.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "아직 상점이 없습니다. 비즈니스를 만들어 판매를 시작하세요!", "Orè :": "영업 시간:", "📍 Louvri nan kat la": "📍 지도에서 열기", "Biznis la pa aktif kounye a.": "비즈니스가 현재 활성화되어 있지 않습니다.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "이것은 귀하의 비즈니스입니다. 수정하려면 «내 비즈니스 관리»를 누르세요.", "🏪 Jere biznis mwen": "🏪 내 비즈니스 관리", "Pa disponib": "구매 불가", "Retire youn": "하나 빼기", "Ajoute youn": "하나 추가", "🛒 Panye": "🛒 장바구니", "Retire": "제거", "Ap voye kòmand la…": "주문을 보내는 중…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "주문이 전송되었습니다! 🎉 비즈니스 소유자가 받게 됩니다.", "Kliyan :": "고객:", "Boutik :": "상점:", "Nòt :": "메모:", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "아직 받은 주문이 없습니다. 누군가 귀하의 비즈니스에 주문하면 여기에 표시됩니다.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "아직 주문이 없습니다. 상점에 가서 첫 주문을 하세요!", "Ou sèten ou vle anile kòmand sa a ?": "이 주문을 취소하시겠습니까?", "Eta kòmand la mete ajou ✅": "주문 상태가 업데이트되었습니다 ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "이 휴대폰은 위치를 제공하지 않습니다. 주소를 수동으로 입력하세요.", "Lokalizasyon ou an mete ✅": "위치가 설정되었습니다 ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "위치를 찾을 수 없습니다. 위치 권한을 확인하세요.", "Ekri non biznis la anvan w anrejistre.": "저장하기 전에 비즈니스 이름을 입력하세요.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "위도와 경도가 유효하지 않습니다. 확인하거나 비워 두세요.", "Biznis ou a anrejistre ✅": "비즈니스가 저장되었습니다 ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "비즈니스와 모든 상품을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.", "Biznis ou a efase.": "비즈니스가 삭제되었습니다.", "Modifye atik la": "상품 수정", "💾 Anrejistre chanjman yo": "💾 변경 사항 저장", "Ekri non atik la anvan w anrejistre.": "저장하기 전에 상품 이름을 입력하세요.", "Ekri yon pri ki valab pou atik la.": "상품의 유효한 가격을 입력하세요.", "Atik la anrejistre ✅": "상품이 저장되었습니다 ✅", "Ou sèten ou vle efase atik sa a ?": "이 상품을 삭제하시겠습니까?", "Atik la efase.": "상품이 삭제되었습니다.", "🛍️ Nouvo kòmand resevwa !": "🛍️ 새 주문을 받았습니다!", "🛍️ Eta kòmand la chanje : ": "🛍️ 주문 상태가 변경되었습니다: "});
 Object.assign(I18N_DICT.ru, {"🛍️ Boutik": "🛍️ Магазин", "Boutik": "Магазин", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Откройте магазины людей в NEVIATALK, посмотрите их товары и оформите заказ.", "🏪 Biznis mwen": "🏪 Мой бизнес", "🧾 Kòmand mwen yo": "🧾 Мои заказы", "🔍 Chèche yon boutik…": "🔍 Найти магазин…", "Ap chaje boutik yo…": "Загрузка магазинов…", "Ap chaje boutik la…": "Загрузка магазина…", "Atik yo": "Товары", "Boutik sa a poko gen atik.": "В этом магазине пока нет товаров.", "🛒 Panye mwen": "🛒 Моя корзина", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Ваша корзина пуста. Добавьте товары из магазина, прежде чем оформить заказ.", "Nòt pou pwopriyetè a (opsyonèl)": "Примечание для владельца (необязательно)", "Egzanp : m ap pase pran l demen maten…": "Пример: я заберу это завтра утром…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Оплата и доставка: договаривайтесь напрямую с владельцем бизнеса (по телефону или сообщением). Онлайн-оплаты в NEVIATALK нет.", "🧾 Plase kòmand": "🧾 Оформить заказ", "🧾 Kòmand yo": "🧾 Заказы", "Kòmand mwen yo": "Мои заказы", "Kòmand resevwa": "Полученные заказы", "Ap chaje kòmand yo…": "Загрузка заказов…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Заполните информацию о своём бизнесе: люди увидят его в Магазине и смогут оформить заказ.", "Ap chaje biznis ou a…": "Загрузка вашего бизнеса…", "Non biznis la *": "Название бизнеса *", "Egzanp : Boutik Marie": "Пример: Магазин Мари", "Di sa biznis ou a vann oswa sèvis ou bay…": "Расскажите, что продаёт ваш бизнес или какие услуги вы оказываете…", "Adrès biznis la": "Адрес бизнеса", "Egzanp : 12, Ri Prensipal, Okap": "Пример: 12, Главная улица, Кап-Аитьен", "Nimewo telefòn biznis la (piblik)": "Телефон бизнеса (публичный)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Этот номер будет публично отображаться на странице вашего бизнеса, чтобы клиенты могли вам позвонить.", "Lè ouvèti": "Время открытия", "Lè fèmti": "Время закрытия", "Lokalizasyon (tèks)": "Местоположение (текст)", "Egzanp : tou pre mache a, anfas legliz la": "Пример: рядом с рынком, напротив церкви", "Latitid (opsyonèl)": "Широта (необязательно)", "Lonjitid (opsyonèl)": "Долгота (необязательно)", "📍 Itilize lokalizasyon mwen": "📍 Использовать моё местоположение", "Lajan prensipal la": "Основная валюта", "Logo biznis la": "Логотип бизнеса", "📷 Chwazi logo a": "📷 Выбрать логотип", "Retire logo a": "Удалить логотип", "Biznis la aktif": "Бизнес активен", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Когда он активен, люди видят ваш бизнес в Магазине и могут оформить заказ.", "💾 Anrejistre biznis la": "💾 Сохранить бизнес", "🗑️ Efase biznis la": "🗑️ Удалить бизнес", "🧾 Kòmand resevwa": "🧾 Полученные заказы", "Atik mwen yo": "Мои товары", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Сначала сохраните свой бизнес, затем вы сможете добавлять товары.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Товаров пока нет. Добавьте свой первый товар ниже.", "Ajoute yon atik": "Добавить товар", "Non atik la *": "Название товара *", "Egzanp : Diri 5 liv": "Пример: Рис 5 фунтов", "Deskripsyon atik la (opsyonèl)…": "Описание товара (необязательно)…", "Pri a *": "Цена *", "Lajan an": "Валюта", "Foto atik la": "Фото товара", "📷 Chwazi foto a": "📷 Выбрать фото", "Atik la disponib": "Товар доступен", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Когда он недоступен, клиенты его видят, но не могут заказать.", "➕ Ajoute atik la": "➕ Добавить товар", "Anile modifikasyon an": "Отменить редактирование", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Откройте магазины, посмотрите товары и оформите заказ.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Создайте свой бизнес и продавайте свои товары в NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Магазин и бизнес", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Откройте магазины других людей, создайте свой бизнес и отслеживайте свои заказы.", "🛍️ Dekouvri boutik": "🛍️ Открыть магазины", "Nouvo": "Новое", "Pa aktif": "Неактивно", "🟢 Louvri kounye a": "🟢 Сейчас открыто", "🔴 Fèmen kounye a": "🔴 Сейчас закрыто", "Total :": "Итого :", " atik": " товар", "Pa gen boutik ki koresponn ak rechèch la.": "Нет магазинов, соответствующих поиску.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Магазинов пока нет. Создайте свой бизнес, чтобы начать продавать!", "Orè :": "Часы работы :", "📍 Louvri nan kat la": "📍 Открыть на карте", "Biznis la pa aktif kounye a.": "Бизнес сейчас неактивен.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "Это ваш бизнес. Нажмите «Управлять моим бизнесом», чтобы изменить его.", "🏪 Jere biznis mwen": "🏪 Управлять моим бизнесом", "Pa disponib": "Недоступно", "Retire youn": "Убрать один", "Ajoute youn": "Добавить один", "🛒 Panye": "🛒 Корзина", "Retire": "Убрать", "Ap voye kòmand la…": "Отправка заказа…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Ваш заказ отправлен! 🎉 Владелец бизнеса его получит.", "Kliyan :": "Клиент :", "Boutik :": "Магазин :", "Nòt :": "Примечание :", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Полученных заказов пока нет. Когда кто-то оформит заказ в вашем бизнесе, он появится здесь.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Заказов пока нет. Перейдите в Магазин, чтобы оформить свой первый заказ!", "Ou sèten ou vle anile kòmand sa a ?": "Вы уверены, что хотите отменить этот заказ?", "Eta kòmand la mete ajou ✅": "Статус заказа обновлён ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Этот телефон не определяет местоположение. Введите адрес вручную.", "Lokalizasyon ou an mete ✅": "Ваше местоположение установлено ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Не удалось получить ваше местоположение. Проверьте разрешение на местоположение.", "Ekri non biznis la anvan w anrejistre.": "Введите название бизнеса перед сохранением.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "Широта и долгота недействительны. Проверьте их или оставьте пустыми.", "Biznis ou a anrejistre ✅": "Ваш бизнес сохранён ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Вы уверены, что хотите удалить свой бизнес и все его товары? Это действие нельзя отменить.", "Biznis ou a efase.": "Ваш бизнес удалён.", "Modifye atik la": "Изменить товар", "💾 Anrejistre chanjman yo": "💾 Сохранить изменения", "Ekri non atik la anvan w anrejistre.": "Введите название товара перед сохранением.", "Ekri yon pri ki valab pou atik la.": "Введите действительную цену товара.", "Atik la anrejistre ✅": "Товар сохранён ✅", "Ou sèten ou vle efase atik sa a ?": "Вы уверены, что хотите удалить этот товар?", "Atik la efase.": "Товар удалён.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Получен новый заказ!", "🛍️ Eta kòmand la chanje : ": "🛍️ Статус заказа изменён : "});
+/* 2.7.0 : live ofisyèl, sous kamera/videyo/ekran, kè/kòmantè/kado */
+Object.assign(I18N_DICT.fr, {"👑 Live ofisyèl (admin)": "👑 Live officiel (admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "Le live officiel apparaît pour tout le monde sur NEVIATALK : tout le monde reçoit l'invitation, même sans vous suivre.", "Aktive live ofisyèl la": "Activer le live officiel", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "Le live officiel est actif ✅ Appuyez sur « Commencer le live officiel » ci-dessous.", "🔴 Kòmanse live ofisyèl la": "🔴 Commencer le live officiel", "👑 OFISYÈL": "👑 OFFICIEL", "Live ofisyèl": "Live officiel", " — tout moun envite ! Peze pou w gade": " — tout le monde est invité ! Appuyez pour regarder", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Vous êtes en live officiel 🔴 Tout le monde reçoit l'invitation.", "Louvri live ofisyèl la": "Ouvrir le live officiel", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Choisissez la source (caméra, vidéo ou écran) puis commencez le live officiel pour que tout le monde reçoive l'invitation.", "Sous live la": "Source du live", "📷 Kamera": "📷 Caméra", "🎬 Videyo sou telefòn/òdinatè": "🎬 Vidéo sur le téléphone/ordinateur", "🖥️ Pataje ekran": "🖥️ Partager l'écran", "Kamera": "Caméra", "Ekran": "Écran", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Choisissez une vidéo sur votre appareil, regardez-la avant, et le live diffusera la vidéo. Vous pouvez mettre en pause, avancer ou reculer pendant le live.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Le partage d'écran fonctionne mieux sur ordinateur (navigateur). Sur téléphone Android, l'app peut ne pas le prendre en charge.", "Chwazi videyo a": "Choisir la vidéo", "Gade videyo a anvan live la": "Regarder la vidéo avant le live", "Chwazi yon videyo anvan w kòmanse live la.": "Choisissez une vidéo avant de commencer le live.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Cet appareil ne prend pas en charge la diffusion d'une vidéo en live (captureStream). Essayez avec la caméra, ou sur un autre navigateur.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "La vidéo ne peut pas être lue sur cet appareil. Choisissez une autre vidéo.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Le partage d'écran n'est pas disponible sur cet appareil. Il fonctionne sur ordinateur (navigateur Chrome/Edge) ; sur téléphone Android, l'app peut ne pas le prendre en charge.", "Ou pa bay pèmisyon pataje ekran an.": "Vous n'avez pas autorisé le partage d'écran.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Vous avez arrêté le partage d'écran. Le live va revenir à la caméra.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Vous avez arrêté le partage d'écran. Choisissez une autre source pour continuer le live.", "Pa ka chanje sous la kounye a.": "Impossible de changer la source pour le moment.", "Sous live la chanje : ": "Source du live changée : ", "Chanje sous la pandan live la": "Changer la source pendant le live", "⏪ Rekile 10 segonn": "⏪ Reculer de 10 secondes", "⏩ Avanse 10 segonn": "⏩ Avancer de 10 secondes", "Mete poz oswa kontinye videyo a": "Mettre la vidéo en pause ou la reprendre", "🔁 Bouk": "🔁 Boucle", "Repete videyo a an bouk": "Répéter la vidéo en boucle", "💬 Kòmantè": "💬 Commentaires", "Ekri yon kòmantè…": "Écrivez un commentaire…", "Poko gen kòmantè. Ekri premye a !": "Pas encore de commentaire. Écrivez le premier !", "Efase kòmantè a": "Supprimer le commentaire", "Kòmantè a efase.": "Commentaire supprimé.", "Kòmantè yo pa ka chaje kounye a.": "Les commentaires ne peuvent pas être chargés pour le moment.", "Voye yon kè": "Envoyer un cœur", "🎁 Kado": "🎁 Cadeaux", "Kado": "Cadeau", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Les cadeaux sont virtuels et gratuits : ils ne coûtent pas d'argent, ils donnent seulement des points.", "Zetwal": "Étoile", "Kouwòn": "Couronne", "Dyaman": "Diamant", "Machin": "Voiture", "Twofe": "Trophée", " pwen": " points", "🎁 Total kado : ": "🎁 Total des cadeaux : ", "🏆 Pi gwo kado yo": "🏆 Plus gros cadeaux", " voye ": " a envoyé "});
+Object.assign(I18N_DICT.en, {"👑 Live ofisyèl (admin)": "👑 Official live (admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "The official live appears for everyone on NEVIATALK: everyone receives the invitation, even if they don't follow you.", "Aktive live ofisyèl la": "Activate the official live", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "The official live is active ✅ Tap “Start the official live” below.", "🔴 Kòmanse live ofisyèl la": "🔴 Start the official live", "👑 OFISYÈL": "👑 OFFICIAL", "Live ofisyèl": "Official live", " — tout moun envite ! Peze pou w gade": " — everyone is invited! Tap to watch", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "You are in an official live 🔴 Everyone receives the invitation.", "Louvri live ofisyèl la": "Open the official live", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Choose the source (camera, video or screen) then start the official live so everyone receives the invitation.", "Sous live la": "Live source", "📷 Kamera": "📷 Camera", "🎬 Videyo sou telefòn/òdinatè": "🎬 Video on phone/computer", "🖥️ Pataje ekran": "🖥️ Share screen", "Kamera": "Camera", "Ekran": "Screen", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Choose a video on your device, preview it first, and the live will play the video. You can pause, fast-forward or rewind during the live.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Screen sharing works best on a computer (browser). On an Android phone, the app may not support it.", "Chwazi videyo a": "Choose the video", "Gade videyo a anvan live la": "Preview the video before the live", "Chwazi yon videyo anvan w kòmanse live la.": "Choose a video before starting the live.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "This device does not support playing a video in a live (captureStream). Try with the camera, or on another browser.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "The video cannot be played on this device. Choose another video.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Screen sharing is not available on this device. It works on a computer (Chrome/Edge browser); on an Android phone, the app may not support it.", "Ou pa bay pèmisyon pataje ekran an.": "You did not allow screen sharing.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "You stopped sharing your screen. The live will return to the camera.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "You stopped sharing your screen. Choose another source to continue the live.", "Pa ka chanje sous la kounye a.": "Cannot change the source right now.", "Sous live la chanje : ": "Live source changed: ", "Chanje sous la pandan live la": "Change the source during the live", "⏪ Rekile 10 segonn": "⏪ Back 10 seconds", "⏩ Avanse 10 segonn": "⏩ Forward 10 seconds", "Mete poz oswa kontinye videyo a": "Pause or resume the video", "🔁 Bouk": "🔁 Loop", "Repete videyo a an bouk": "Repeat the video in a loop", "💬 Kòmantè": "💬 Comments", "Ekri yon kòmantè…": "Write a comment…", "Poko gen kòmantè. Ekri premye a !": "No comments yet. Write the first one!", "Efase kòmantè a": "Delete the comment", "Kòmantè a efase.": "Comment deleted.", "Kòmantè yo pa ka chaje kounye a.": "Comments cannot be loaded right now.", "Voye yon kè": "Send a heart", "🎁 Kado": "🎁 Gifts", "Kado": "Gift", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Gifts are virtual and free: they cost no money, they only give points.", "Zetwal": "Star", "Kouwòn": "Crown", "Dyaman": "Diamond", "Machin": "Car", "Twofe": "Trophy", " pwen": " points", "🎁 Total kado : ": "🎁 Gift total: ", "🏆 Pi gwo kado yo": "🏆 Top gifts", " voye ": " sent "});
+Object.assign(I18N_DICT.es, {"👑 Live ofisyèl (admin)": "👑 Live oficial (admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "El live oficial aparece para todos en NEVIATALK: todos reciben la invitación, aunque no te sigan.", "Aktive live ofisyèl la": "Activar el live oficial", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "El live oficial está activo ✅ Pulsa «Iniciar el live oficial» abajo.", "🔴 Kòmanse live ofisyèl la": "🔴 Iniciar el live oficial", "👑 OFISYÈL": "👑 OFICIAL", "Live ofisyèl": "Live oficial", " — tout moun envite ! Peze pou w gade": " — ¡todos están invitados! Pulsa para mirar", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Estás en un live oficial 🔴 Todos reciben la invitación.", "Louvri live ofisyèl la": "Abrir el live oficial", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Elige la fuente (cámara, video o pantalla) y luego inicia el live oficial para que todos reciban la invitación.", "Sous live la": "Fuente del live", "📷 Kamera": "📷 Cámara", "🎬 Videyo sou telefòn/òdinatè": "🎬 Video en el teléfono/computadora", "🖥️ Pataje ekran": "🖥️ Compartir pantalla", "Kamera": "Cámara", "Ekran": "Pantalla", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Elige un video en tu dispositivo, míralo antes y el live reproducirá el video. Puedes pausar, avanzar o retroceder durante el live.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Compartir pantalla funciona mejor en computadora (navegador). En un teléfono Android, la app puede no admitirlo.", "Chwazi videyo a": "Elegir el video", "Gade videyo a anvan live la": "Ver el video antes del live", "Chwazi yon videyo anvan w kòmanse live la.": "Elige un video antes de iniciar el live.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Este dispositivo no admite reproducir un video en un live (captureStream). Prueba con la cámara o en otro navegador.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "El video no se puede reproducir en este dispositivo. Elige otro video.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Compartir pantalla no está disponible en este dispositivo. Funciona en computadora (navegador Chrome/Edge); en un teléfono Android, la app puede no admitirlo.", "Ou pa bay pèmisyon pataje ekran an.": "No permitiste compartir la pantalla.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Dejaste de compartir la pantalla. El live volverá a la cámara.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Dejaste de compartir la pantalla. Elige otra fuente para continuar el live.", "Pa ka chanje sous la kounye a.": "No se puede cambiar la fuente ahora.", "Sous live la chanje : ": "Fuente del live cambiada: ", "Chanje sous la pandan live la": "Cambiar la fuente durante el live", "⏪ Rekile 10 segonn": "⏪ Retroceder 10 segundos", "⏩ Avanse 10 segonn": "⏩ Avanzar 10 segundos", "Mete poz oswa kontinye videyo a": "Pausar o continuar el video", "🔁 Bouk": "🔁 Bucle", "Repete videyo a an bouk": "Repetir el video en bucle", "💬 Kòmantè": "💬 Comentarios", "Ekri yon kòmantè…": "Escribe un comentario…", "Poko gen kòmantè. Ekri premye a !": "Aún no hay comentarios. ¡Escribe el primero!", "Efase kòmantè a": "Eliminar el comentario", "Kòmantè a efase.": "Comentario eliminado.", "Kòmantè yo pa ka chaje kounye a.": "Los comentarios no se pueden cargar ahora.", "Voye yon kè": "Enviar un corazón", "🎁 Kado": "🎁 Regalos", "Kado": "Regalo", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Los regalos son virtuales y gratis: no cuestan dinero, solo dan puntos.", "Zetwal": "Estrella", "Kouwòn": "Corona", "Dyaman": "Diamante", "Machin": "Coche", "Twofe": "Trofeo", " pwen": " puntos", "🎁 Total kado : ": "🎁 Total de regalos: ", "🏆 Pi gwo kado yo": "🏆 Regalos más grandes", " voye ": " envió "});
+Object.assign(I18N_DICT.pt, {"👑 Live ofisyèl (admin)": "👑 Live oficial (admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "A live oficial aparece para todos no NEVIATALK: todos recebem o convite, mesmo se não te seguirem.", "Aktive live ofisyèl la": "Ativar a live oficial", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "A live oficial está ativa ✅ Toca em «Começar a live oficial» abaixo.", "🔴 Kòmanse live ofisyèl la": "🔴 Começar a live oficial", "👑 OFISYÈL": "👑 OFICIAL", "Live ofisyèl": "Live oficial", " — tout moun envite ! Peze pou w gade": " — todos estão convidados! Toca para assistir", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Estás numa live oficial 🔴 Todos recebem o convite.", "Louvri live ofisyèl la": "Abrir a live oficial", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Escolhe a fonte (câmera, vídeo ou tela) e depois começa a live oficial para todos receberem o convite.", "Sous live la": "Fonte da live", "📷 Kamera": "📷 Câmera", "🎬 Videyo sou telefòn/òdinatè": "🎬 Vídeo no telefone/computador", "🖥️ Pataje ekran": "🖥️ Partilhar tela", "Kamera": "Câmera", "Ekran": "Tela", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Escolhe um vídeo no teu aparelho, vê-o antes, e a live vai passar o vídeo. Podes pausar, avançar ou recuar durante a live.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "A partilha de tela funciona melhor no computador (navegador). Num telefone Android, o app pode não suportar.", "Chwazi videyo a": "Escolher o vídeo", "Gade videyo a anvan live la": "Ver o vídeo antes da live", "Chwazi yon videyo anvan w kòmanse live la.": "Escolhe um vídeo antes de começar a live.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Este aparelho não suporta passar um vídeo numa live (captureStream). Tenta com a câmera, ou noutro navegador.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "O vídeo não pode ser reproduzido neste aparelho. Escolhe outro vídeo.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "A partilha de tela não está disponível neste aparelho. Funciona no computador (navegador Chrome/Edge); num telefone Android, o app pode não suportar.", "Ou pa bay pèmisyon pataje ekran an.": "Não permitiste a partilha de tela.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Paraste de partilhar a tela. A live vai voltar à câmera.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Paraste de partilhar a tela. Escolhe outra fonte para continuar a live.", "Pa ka chanje sous la kounye a.": "Não é possível mudar a fonte agora.", "Sous live la chanje : ": "Fonte da live mudada: ", "Chanje sous la pandan live la": "Mudar a fonte durante a live", "⏪ Rekile 10 segonn": "⏪ Recuar 10 segundos", "⏩ Avanse 10 segonn": "⏩ Avançar 10 segundos", "Mete poz oswa kontinye videyo a": "Pausar ou continuar o vídeo", "🔁 Bouk": "🔁 Repetir", "Repete videyo a an bouk": "Repetir o vídeo em ciclo", "💬 Kòmantè": "💬 Comentários", "Ekri yon kòmantè…": "Escreve um comentário…", "Poko gen kòmantè. Ekri premye a !": "Ainda não há comentários. Escreve o primeiro!", "Efase kòmantè a": "Apagar o comentário", "Kòmantè a efase.": "Comentário apagado.", "Kòmantè yo pa ka chaje kounye a.": "Os comentários não podem ser carregados agora.", "Voye yon kè": "Enviar um coração", "🎁 Kado": "🎁 Presentes", "Kado": "Presente", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Os presentes são virtuais e grátis: não custam dinheiro, só dão pontos.", "Zetwal": "Estrela", "Kouwòn": "Coroa", "Dyaman": "Diamante", "Machin": "Carro", "Twofe": "Troféu", " pwen": " pontos", "🎁 Total kado : ": "🎁 Total de presentes: ", "🏆 Pi gwo kado yo": "🏆 Maiores presentes", " voye ": " enviou "});
+Object.assign(I18N_DICT.de, {"👑 Live ofisyèl (admin)": "👑 Offizieller Live (Admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "Der offizielle Live erscheint für alle auf NEVIATALK: Alle erhalten die Einladung, auch wenn sie dir nicht folgen.", "Aktive live ofisyèl la": "Offiziellen Live aktivieren", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "Der offizielle Live ist aktiv ✅ Tippe unten auf „Offiziellen Live starten“.", "🔴 Kòmanse live ofisyèl la": "🔴 Offiziellen Live starten", "👑 OFISYÈL": "👑 OFFIZIELL", "Live ofisyèl": "Offizieller Live", " — tout moun envite ! Peze pou w gade": " — alle sind eingeladen! Tippen zum Ansehen", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Du bist in einem offiziellen Live 🔴 Alle erhalten die Einladung.", "Louvri live ofisyèl la": "Offiziellen Live öffnen", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Wähle die Quelle (Kamera, Video oder Bildschirm) und starte dann den offiziellen Live, damit alle die Einladung erhalten.", "Sous live la": "Live-Quelle", "📷 Kamera": "📷 Kamera", "🎬 Videyo sou telefòn/òdinatè": "🎬 Video auf Handy/Computer", "🖥️ Pataje ekran": "🖥️ Bildschirm teilen", "Kamera": "Kamera", "Ekran": "Bildschirm", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Wähle ein Video auf deinem Gerät, sieh es dir vorher an, und der Live spielt das Video ab. Du kannst während des Lives pausieren, vor- oder zurückspulen.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Bildschirmteilen funktioniert am besten auf einem Computer (Browser). Auf einem Android-Handy unterstützt die App es möglicherweise nicht.", "Chwazi videyo a": "Video auswählen", "Gade videyo a anvan live la": "Video vor dem Live ansehen", "Chwazi yon videyo anvan w kòmanse live la.": "Wähle ein Video, bevor du den Live startest.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Dieses Gerät unterstützt das Abspielen eines Videos in einem Live nicht (captureStream). Versuche es mit der Kamera oder in einem anderen Browser.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "Das Video kann auf diesem Gerät nicht abgespielt werden. Wähle ein anderes Video.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Bildschirmteilen ist auf diesem Gerät nicht verfügbar. Es funktioniert auf einem Computer (Chrome/Edge-Browser); auf einem Android-Handy unterstützt die App es möglicherweise nicht.", "Ou pa bay pèmisyon pataje ekran an.": "Du hast das Bildschirmteilen nicht erlaubt.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Du hast das Bildschirmteilen gestoppt. Der Live kehrt zur Kamera zurück.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Du hast das Bildschirmteilen gestoppt. Wähle eine andere Quelle, um den Live fortzusetzen.", "Pa ka chanje sous la kounye a.": "Die Quelle kann jetzt nicht gewechselt werden.", "Sous live la chanje : ": "Live-Quelle gewechselt: ", "Chanje sous la pandan live la": "Quelle während des Lives wechseln", "⏪ Rekile 10 segonn": "⏪ 10 Sekunden zurück", "⏩ Avanse 10 segonn": "⏩ 10 Sekunden vor", "Mete poz oswa kontinye videyo a": "Video pausieren oder fortsetzen", "🔁 Bouk": "🔁 Wiederholen", "Repete videyo a an bouk": "Video in Schleife wiederholen", "💬 Kòmantè": "💬 Kommentare", "Ekri yon kòmantè…": "Schreibe einen Kommentar…", "Poko gen kòmantè. Ekri premye a !": "Noch keine Kommentare. Schreibe den ersten!", "Efase kòmantè a": "Kommentar löschen", "Kòmantè a efase.": "Kommentar gelöscht.", "Kòmantè yo pa ka chaje kounye a.": "Kommentare können jetzt nicht geladen werden.", "Voye yon kè": "Ein Herz senden", "🎁 Kado": "🎁 Geschenke", "Kado": "Geschenk", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Geschenke sind virtuell und kostenlos: Sie kosten kein Geld, sie geben nur Punkte.", "Zetwal": "Stern", "Kouwòn": "Krone", "Dyaman": "Diamant", "Machin": "Auto", "Twofe": "Trophäe", " pwen": " Punkte", "🎁 Total kado : ": "🎁 Geschenke gesamt: ", "🏆 Pi gwo kado yo": "🏆 Größte Geschenke", " voye ": " hat gesendet: "});
+Object.assign(I18N_DICT.it, {"👑 Live ofisyèl (admin)": "👑 Live ufficiale (admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "La live ufficiale appare per tutti su NEVIATALK: tutti ricevono l'invito, anche se non ti seguono.", "Aktive live ofisyèl la": "Attivare la live ufficiale", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "La live ufficiale è attiva ✅ Tocca «Avvia la live ufficiale» qui sotto.", "🔴 Kòmanse live ofisyèl la": "🔴 Avvia la live ufficiale", "👑 OFISYÈL": "👑 UFFICIALE", "Live ofisyèl": "Live ufficiale", " — tout moun envite ! Peze pou w gade": " — tutti sono invitati! Tocca per guardare", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Sei in una live ufficiale 🔴 Tutti ricevono l'invito.", "Louvri live ofisyèl la": "Apri la live ufficiale", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Scegli la sorgente (fotocamera, video o schermo) poi avvia la live ufficiale così tutti ricevono l'invito.", "Sous live la": "Sorgente della live", "📷 Kamera": "📷 Fotocamera", "🎬 Videyo sou telefòn/òdinatè": "🎬 Video sul telefono/computer", "🖥️ Pataje ekran": "🖥️ Condividi schermo", "Kamera": "Fotocamera", "Ekran": "Schermo", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Scegli un video sul tuo dispositivo, guardalo prima, e la live riprodurrà il video. Puoi mettere in pausa, avanzare o tornare indietro durante la live.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "La condivisione schermo funziona meglio su computer (browser). Su un telefono Android, l'app potrebbe non supportarla.", "Chwazi videyo a": "Scegli il video", "Gade videyo a anvan live la": "Guarda il video prima della live", "Chwazi yon videyo anvan w kòmanse live la.": "Scegli un video prima di avviare la live.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Questo dispositivo non supporta la riproduzione di un video in una live (captureStream). Prova con la fotocamera, o su un altro browser.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "Il video non può essere riprodotto su questo dispositivo. Scegli un altro video.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "La condivisione schermo non è disponibile su questo dispositivo. Funziona su computer (browser Chrome/Edge); su un telefono Android, l'app potrebbe non supportarla.", "Ou pa bay pèmisyon pataje ekran an.": "Non hai consentito la condivisione schermo.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Hai interrotto la condivisione schermo. La live tornerà alla fotocamera.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Hai interrotto la condivisione schermo. Scegli un'altra sorgente per continuare la live.", "Pa ka chanje sous la kounye a.": "Impossibile cambiare sorgente ora.", "Sous live la chanje : ": "Sorgente della live cambiata: ", "Chanje sous la pandan live la": "Cambia sorgente durante la live", "⏪ Rekile 10 segonn": "⏪ Indietro di 10 secondi", "⏩ Avanse 10 segonn": "⏩ Avanti di 10 secondi", "Mete poz oswa kontinye videyo a": "Metti in pausa o riprendi il video", "🔁 Bouk": "🔁 Ripeti", "Repete videyo a an bouk": "Ripeti il video in loop", "💬 Kòmantè": "💬 Commenti", "Ekri yon kòmantè…": "Scrivi un commento…", "Poko gen kòmantè. Ekri premye a !": "Ancora nessun commento. Scrivi il primo!", "Efase kòmantè a": "Elimina il commento", "Kòmantè a efase.": "Commento eliminato.", "Kòmantè yo pa ka chaje kounye a.": "I commenti non possono essere caricati ora.", "Voye yon kè": "Invia un cuore", "🎁 Kado": "🎁 Regali", "Kado": "Regalo", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "I regali sono virtuali e gratuiti: non costano denaro, danno solo punti.", "Zetwal": "Stella", "Kouwòn": "Corona", "Dyaman": "Diamante", "Machin": "Auto", "Twofe": "Trofeo", " pwen": " punti", "🎁 Total kado : ": "🎁 Totale regali: ", "🏆 Pi gwo kado yo": "🏆 Regali più grandi", " voye ": " ha inviato "});
+Object.assign(I18N_DICT.nl, {"👑 Live ofisyèl (admin)": "👑 Officiële live (admin)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "De officiële live verschijnt voor iedereen op NEVIATALK: iedereen ontvangt de uitnodiging, ook als ze je niet volgen.", "Aktive live ofisyèl la": "Officiële live activeren", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "De officiële live is actief ✅ Tik hieronder op «Officiële live starten».", "🔴 Kòmanse live ofisyèl la": "🔴 Officiële live starten", "👑 OFISYÈL": "👑 OFFICIEEL", "Live ofisyèl": "Officiële live", " — tout moun envite ! Peze pou w gade": " — iedereen is uitgenodigd! Tik om te kijken", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Je bent in een officiële live 🔴 Iedereen ontvangt de uitnodiging.", "Louvri live ofisyèl la": "Officiële live openen", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Kies de bron (camera, video of scherm) en start daarna de officiële live zodat iedereen de uitnodiging ontvangt.", "Sous live la": "Livebron", "📷 Kamera": "📷 Camera", "🎬 Videyo sou telefòn/òdinatè": "🎬 Video op telefoon/computer", "🖥️ Pataje ekran": "🖥️ Scherm delen", "Kamera": "Camera", "Ekran": "Scherm", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Kies een video op je apparaat, bekijk hem eerst, en de live speelt de video af. Je kunt tijdens de live pauzeren, vooruit- of terugspoelen.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Scherm delen werkt het best op een computer (browser). Op een Android-telefoon ondersteunt de app het mogelijk niet.", "Chwazi videyo a": "Video kiezen", "Gade videyo a anvan live la": "Video bekijken vóór de live", "Chwazi yon videyo anvan w kòmanse live la.": "Kies een video voordat je de live start.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Dit apparaat ondersteunt het afspelen van een video in een live niet (captureStream). Probeer het met de camera, of in een andere browser.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "De video kan op dit apparaat niet worden afgespeeld. Kies een andere video.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Scherm delen is niet beschikbaar op dit apparaat. Het werkt op een computer (Chrome/Edge-browser); op een Android-telefoon ondersteunt de app het mogelijk niet.", "Ou pa bay pèmisyon pataje ekran an.": "Je hebt scherm delen niet toegestaan.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Je bent gestopt met scherm delen. De live keert terug naar de camera.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Je bent gestopt met scherm delen. Kies een andere bron om de live voort te zetten.", "Pa ka chanje sous la kounye a.": "Kan de bron nu niet wijzigen.", "Sous live la chanje : ": "Livebron gewijzigd: ", "Chanje sous la pandan live la": "Bron wijzigen tijdens de live", "⏪ Rekile 10 segonn": "⏪ 10 seconden terug", "⏩ Avanse 10 segonn": "⏩ 10 seconden vooruit", "Mete poz oswa kontinye videyo a": "Video pauzeren of hervatten", "🔁 Bouk": "🔁 Herhalen", "Repete videyo a an bouk": "Video in een lus herhalen", "💬 Kòmantè": "💬 Reacties", "Ekri yon kòmantè…": "Schrijf een reactie…", "Poko gen kòmantè. Ekri premye a !": "Nog geen reacties. Schrijf de eerste!", "Efase kòmantè a": "Reactie verwijderen", "Kòmantè a efase.": "Reactie verwijderd.", "Kòmantè yo pa ka chaje kounye a.": "Reacties kunnen nu niet worden geladen.", "Voye yon kè": "Een hart sturen", "🎁 Kado": "🎁 Cadeaus", "Kado": "Cadeau", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Cadeaus zijn virtueel en gratis: ze kosten geen geld, ze geven alleen punten.", "Zetwal": "Ster", "Kouwòn": "Kroon", "Dyaman": "Diamant", "Machin": "Auto", "Twofe": "Trofee", " pwen": " punten", "🎁 Total kado : ": "🎁 Totaal cadeaus: ", "🏆 Pi gwo kado yo": "🏆 Grootste cadeaus", " voye ": " stuurde "});
+Object.assign(I18N_DICT.ar, {"👑 Live ofisyèl (admin)": "👑 بث رسمي (المسؤول)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "يظهر البث الرسمي للجميع على NEVIATALK: يتلقى الجميع الدعوة، حتى لو لم يتابعوك.", "Aktive live ofisyèl la": "تفعيل البث الرسمي", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "البث الرسمي مفعّل ✅ اضغط «بدء البث الرسمي» في الأسفل.", "🔴 Kòmanse live ofisyèl la": "🔴 بدء البث الرسمي", "👑 OFISYÈL": "👑 رسمي", "Live ofisyèl": "بث رسمي", " — tout moun envite ! Peze pou w gade": " — الجميع مدعوون! اضغط للمشاهدة", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "أنت في بث رسمي 🔴 يتلقى الجميع الدعوة.", "Louvri live ofisyèl la": "فتح البث الرسمي", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "اختر المصدر (الكاميرا أو الفيديو أو الشاشة) ثم ابدأ البث الرسمي ليتلقى الجميع الدعوة.", "Sous live la": "مصدر البث", "📷 Kamera": "📷 الكاميرا", "🎬 Videyo sou telefòn/òdinatè": "🎬 فيديو على الهاتف/الكمبيوتر", "🖥️ Pataje ekran": "🖥️ مشاركة الشاشة", "Kamera": "الكاميرا", "Ekran": "الشاشة", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "اختر فيديو على جهازك، شاهده أولًا، وسيعرض البث الفيديو. يمكنك الإيقاف المؤقت أو التقديم أو الإرجاع أثناء البث.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "تعمل مشاركة الشاشة بشكل أفضل على الكمبيوتر (المتصفح). على هاتف Android، قد لا يدعمها التطبيق.", "Chwazi videyo a": "اختيار الفيديو", "Gade videyo a anvan live la": "مشاهدة الفيديو قبل البث", "Chwazi yon videyo anvan w kòmanse live la.": "اختر فيديو قبل بدء البث.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "هذا الجهاز لا يدعم تشغيل فيديو في بث مباشر (captureStream). جرّب الكاميرا، أو متصفحًا آخر.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "لا يمكن تشغيل الفيديو على هذا الجهاز. اختر فيديو آخر.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "مشاركة الشاشة غير متاحة على هذا الجهاز. تعمل على الكمبيوتر (متصفح Chrome/Edge)؛ على هاتف Android، قد لا يدعمها التطبيق.", "Ou pa bay pèmisyon pataje ekran an.": "لم تسمح بمشاركة الشاشة.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "توقفت عن مشاركة الشاشة. سيعود البث إلى الكاميرا.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "توقفت عن مشاركة الشاشة. اختر مصدرًا آخر لمتابعة البث.", "Pa ka chanje sous la kounye a.": "لا يمكن تغيير المصدر الآن.", "Sous live la chanje : ": "تم تغيير مصدر البث: ", "Chanje sous la pandan live la": "تغيير المصدر أثناء البث", "⏪ Rekile 10 segonn": "⏪ الرجوع 10 ثوانٍ", "⏩ Avanse 10 segonn": "⏩ التقدم 10 ثوانٍ", "Mete poz oswa kontinye videyo a": "إيقاف الفيديو مؤقتًا أو متابعته", "🔁 Bouk": "🔁 تكرار", "Repete videyo a an bouk": "تكرار الفيديو في حلقة", "💬 Kòmantè": "💬 التعليقات", "Ekri yon kòmantè…": "اكتب تعليقًا…", "Poko gen kòmantè. Ekri premye a !": "لا تعليقات بعد. اكتب الأول!", "Efase kòmantè a": "حذف التعليق", "Kòmantè a efase.": "تم حذف التعليق.", "Kòmantè yo pa ka chaje kounye a.": "لا يمكن تحميل التعليقات الآن.", "Voye yon kè": "إرسال قلب", "🎁 Kado": "🎁 الهدايا", "Kado": "هدية", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "الهدايا افتراضية ومجانية: لا تكلّف مالًا، تمنح نقاطًا فقط.", "Zetwal": "نجمة", "Kouwòn": "تاج", "Dyaman": "ألماسة", "Machin": "سيارة", "Twofe": "كأس", " pwen": " نقاط", "🎁 Total kado : ": "🎁 مجموع الهدايا: ", "🏆 Pi gwo kado yo": "🏆 أكبر الهدايا", " voye ": " أرسل "});
+Object.assign(I18N_DICT.zh, {"👑 Live ofisyèl (admin)": "👑 官方直播（管理员）", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "官方直播会出现在所有人的 NEVIATALK 上：所有人都会收到邀请，即使他们没有关注你。", "Aktive live ofisyèl la": "启用官方直播", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "官方直播已启用 ✅ 点击下面的「开始官方直播」。", "🔴 Kòmanse live ofisyèl la": "🔴 开始官方直播", "👑 OFISYÈL": "👑 官方", "Live ofisyèl": "官方直播", " — tout moun envite ! Peze pou w gade": " — 所有人受邀！点击观看", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "你正在官方直播中 🔴 所有人都会收到邀请。", "Louvri live ofisyèl la": "打开官方直播", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "选择来源（摄像头、视频或屏幕），然后开始官方直播，让所有人收到邀请。", "Sous live la": "直播来源", "📷 Kamera": "📷 摄像头", "🎬 Videyo sou telefòn/òdinatè": "🎬 手机/电脑上的视频", "🖥️ Pataje ekran": "🖥️ 共享屏幕", "Kamera": "摄像头", "Ekran": "屏幕", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "选择设备上的视频，先预览，直播将播放该视频。直播期间可以暂停、快进或快退。", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "屏幕共享在电脑（浏览器）上效果最好。在 Android 手机上，应用可能不支持。", "Chwazi videyo a": "选择视频", "Gade videyo a anvan live la": "直播前预览视频", "Chwazi yon videyo anvan w kòmanse live la.": "开始直播前请选择视频。", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "此设备不支持在直播中播放视频（captureStream）。请尝试使用摄像头，或换一个浏览器。", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "此设备无法播放该视频。请选择其他视频。", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "此设备不支持屏幕共享。它可在电脑（Chrome/Edge 浏览器）上使用；在 Android 手机上，应用可能不支持。", "Ou pa bay pèmisyon pataje ekran an.": "你未允许共享屏幕。", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "你已停止共享屏幕。直播将返回摄像头。", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "你已停止共享屏幕。请选择其他来源继续直播。", "Pa ka chanje sous la kounye a.": "现在无法更改来源。", "Sous live la chanje : ": "直播来源已更改：", "Chanje sous la pandan live la": "直播期间更改来源", "⏪ Rekile 10 segonn": "⏪ 后退 10 秒", "⏩ Avanse 10 segonn": "⏩ 前进 10 秒", "Mete poz oswa kontinye videyo a": "暂停或继续视频", "🔁 Bouk": "🔁 循环", "Repete videyo a an bouk": "循环播放视频", "💬 Kòmantè": "💬 评论", "Ekri yon kòmantè…": "写评论…", "Poko gen kòmantè. Ekri premye a !": "暂无评论。写第一条吧！", "Efase kòmantè a": "删除评论", "Kòmantè a efase.": "评论已删除。", "Kòmantè yo pa ka chaje kounye a.": "现在无法加载评论。", "Voye yon kè": "发送爱心", "🎁 Kado": "🎁 礼物", "Kado": "礼物", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "礼物是虚拟且免费的：不花钱，只给积分。", "Zetwal": "星星", "Kouwòn": "皇冠", "Dyaman": "钻石", "Machin": "汽车", "Twofe": "奖杯", " pwen": " 积分", "🎁 Total kado : ": "🎁 礼物总计：", "🏆 Pi gwo kado yo": "🏆 最大礼物", " voye ": " 送出了 "});
+Object.assign(I18N_DICT.ja, {"👑 Live ofisyèl (admin)": "👑 公式ライブ（管理者）", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "公式ライブは NEVIATALK の全員に表示されます。フォローしていない人にも招待が届きます。", "Aktive live ofisyèl la": "公式ライブを有効にする", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "公式ライブが有効です ✅ 下の「公式ライブを開始」を押してください。", "🔴 Kòmanse live ofisyèl la": "🔴 公式ライブを開始", "👑 OFISYÈL": "👑 公式", "Live ofisyèl": "公式ライブ", " — tout moun envite ! Peze pou w gade": " — 全員招待されています！押して視聴", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "公式ライブ中です 🔴 全員に招待が届きます。", "Louvri live ofisyèl la": "公式ライブを開く", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "ソース（カメラ、動画、画面）を選んでから公式ライブを開始し、全員に招待を届けましょう。", "Sous live la": "ライブのソース", "📷 Kamera": "📷 カメラ", "🎬 Videyo sou telefòn/òdinatè": "🎬 スマホ/パソコンの動画", "🖥️ Pataje ekran": "🖥️ 画面共有", "Kamera": "カメラ", "Ekran": "画面", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "デバイスの動画を選んで先に確認すると、ライブで動画が流れます。ライブ中は一時停止、早送り、巻き戻しができます。", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "画面共有はパソコン（ブラウザ）が最適です。Android スマホではアプリが対応していない場合があります。", "Chwazi videyo a": "動画を選ぶ", "Gade videyo a anvan live la": "ライブ前に動画を見る", "Chwazi yon videyo anvan w kòmanse live la.": "ライブを始める前に動画を選んでください。", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "このデバイスはライブでの動画再生（captureStream）に対応していません。カメラか別のブラウザでお試しください。", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "このデバイスでは動画を再生できません。別の動画を選んでください。", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "このデバイスでは画面共有を利用できません。パソコン（Chrome/Edge ブラウザ）で動作します。Android スマホではアプリが対応していない場合があります。", "Ou pa bay pèmisyon pataje ekran an.": "画面共有を許可しませんでした。", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "画面共有を停止しました。ライブはカメラに戻ります。", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "画面共有を停止しました。ライブを続けるには別のソースを選んでください。", "Pa ka chanje sous la kounye a.": "今はソースを変更できません。", "Sous live la chanje : ": "ライブのソースを変更しました：", "Chanje sous la pandan live la": "ライブ中にソースを変更", "⏪ Rekile 10 segonn": "⏪ 10秒戻る", "⏩ Avanse 10 segonn": "⏩ 10秒進む", "Mete poz oswa kontinye videyo a": "動画を一時停止または再開", "🔁 Bouk": "🔁 ループ", "Repete videyo a an bouk": "動画をループ再生", "💬 Kòmantè": "💬 コメント", "Ekri yon kòmantè…": "コメントを書く…", "Poko gen kòmantè. Ekri premye a !": "まだコメントがありません。最初に書いてみましょう！", "Efase kòmantè a": "コメントを削除", "Kòmantè a efase.": "コメントを削除しました。", "Kòmantè yo pa ka chaje kounye a.": "今はコメントを読み込めません。", "Voye yon kè": "ハートを送る", "🎁 Kado": "🎁 ギフト", "Kado": "ギフト", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "ギフトはバーチャルで無料です。お金はかからず、ポイントだけが付きます。", "Zetwal": "星", "Kouwòn": "王冠", "Dyaman": "ダイヤモンド", "Machin": "車", "Twofe": "トロフィー", " pwen": " ポイント", "🎁 Total kado : ": "🎁 ギフト合計：", "🏆 Pi gwo kado yo": "🏆 最大のギフト", " voye ": " が送りました "});
+Object.assign(I18N_DICT.ko, {"👑 Live ofisyèl (admin)": "👑 공식 라이브 (관리자)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "공식 라이브는 NEVIATALK의 모두에게 표시됩니다. 팔로우하지 않은 사람도 초대를 받습니다.", "Aktive live ofisyèl la": "공식 라이브 활성화", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "공식 라이브가 활성화되었습니다 ✅ 아래의 «공식 라이브 시작»을 누르세요.", "🔴 Kòmanse live ofisyèl la": "🔴 공식 라이브 시작", "👑 OFISYÈL": "👑 공식", "Live ofisyèl": "공식 라이브", " — tout moun envite ! Peze pou w gade": " — 모두가 초대되었습니다! 눌러서 보기", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "공식 라이브 중입니다 🔴 모두가 초대를 받습니다.", "Louvri live ofisyèl la": "공식 라이브 열기", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "소스(카메라, 동영상, 화면)를 선택한 뒤 공식 라이브를 시작해 모두가 초대를 받게 하세요.", "Sous live la": "라이브 소스", "📷 Kamera": "📷 카메라", "🎬 Videyo sou telefòn/òdinatè": "🎬 휴대폰/컴퓨터의 동영상", "🖥️ Pataje ekran": "🖥️ 화면 공유", "Kamera": "카메라", "Ekran": "화면", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "기기에서 동영상을 선택해 먼저 확인하면 라이브에서 동영상이 재생됩니다. 라이브 중 일시정지, 빨리 감기, 되감기가 가능합니다.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "화면 공유는 컴퓨터(브라우저)에서 가장 잘 작동합니다. Android 휴대폰에서는 앱이 지원하지 않을 수 있습니다.", "Chwazi videyo a": "동영상 선택", "Gade videyo a anvan live la": "라이브 전에 동영상 보기", "Chwazi yon videyo anvan w kòmanse live la.": "라이브를 시작하기 전에 동영상을 선택하세요.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "이 기기는 라이브에서 동영상 재생(captureStream)을 지원하지 않습니다. 카메라나 다른 브라우저로 시도하세요.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "이 기기에서는 동영상을 재생할 수 없습니다. 다른 동영상을 선택하세요.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "이 기기에서는 화면 공유를 사용할 수 없습니다. 컴퓨터(Chrome/Edge 브라우저)에서 작동합니다. Android 휴대폰에서는 앱이 지원하지 않을 수 있습니다.", "Ou pa bay pèmisyon pataje ekran an.": "화면 공유를 허용하지 않았습니다.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "화면 공유를 중단했습니다. 라이브가 카메라로 돌아갑니다.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "화면 공유를 중단했습니다. 라이브를 계속하려면 다른 소스를 선택하세요.", "Pa ka chanje sous la kounye a.": "지금은 소스를 변경할 수 없습니다.", "Sous live la chanje : ": "라이브 소스가 변경되었습니다: ", "Chanje sous la pandan live la": "라이브 중 소스 변경", "⏪ Rekile 10 segonn": "⏪ 10초 뒤로", "⏩ Avanse 10 segonn": "⏩ 10초 앞으로", "Mete poz oswa kontinye videyo a": "동영상 일시정지 또는 계속", "🔁 Bouk": "🔁 반복", "Repete videyo a an bouk": "동영상 반복 재생", "💬 Kòmantè": "💬 댓글", "Ekri yon kòmantè…": "댓글 쓰기…", "Poko gen kòmantè. Ekri premye a !": "아직 댓글이 없습니다. 첫 댓글을 써 보세요!", "Efase kòmantè a": "댓글 삭제", "Kòmantè a efase.": "댓글이 삭제되었습니다.", "Kòmantè yo pa ka chaje kounye a.": "지금은 댓글을 불러올 수 없습니다.", "Voye yon kè": "하트 보내기", "🎁 Kado": "🎁 선물", "Kado": "선물", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "선물은 가상이며 무료입니다. 돈이 들지 않고 포인트만 줍니다.", "Zetwal": "별", "Kouwòn": "왕관", "Dyaman": "다이아몬드", "Machin": "자동차", "Twofe": "트로피", " pwen": " 포인트", "🎁 Total kado : ": "🎁 선물 합계: ", "🏆 Pi gwo kado yo": "🏆 가장 큰 선물", " voye ": " 님이 보냈습니다 "});
+Object.assign(I18N_DICT.ru, {"👑 Live ofisyèl (admin)": "👑 Официальный эфир (админ)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "Официальный эфир виден всем в NEVIATALK: приглашение получают все, даже те, кто на вас не подписан.", "Aktive live ofisyèl la": "Включить официальный эфир", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "Официальный эфир включён ✅ Нажмите «Начать официальный эфир» ниже.", "🔴 Kòmanse live ofisyèl la": "🔴 Начать официальный эфир", "👑 OFISYÈL": "👑 ОФИЦИАЛЬНО", "Live ofisyèl": "Официальный эфир", " — tout moun envite ! Peze pou w gade": " — приглашены все! Нажмите, чтобы смотреть", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Вы в официальном эфире 🔴 Приглашение получают все.", "Louvri live ofisyèl la": "Открыть официальный эфир", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Выберите источник (камера, видео или экран), затем начните официальный эфир, чтобы приглашение получили все.", "Sous live la": "Источник эфира", "📷 Kamera": "📷 Камера", "🎬 Videyo sou telefòn/òdinatè": "🎬 Видео на телефоне/компьютере", "🖥️ Pataje ekran": "🖥️ Поделиться экраном", "Kamera": "Камера", "Ekran": "Экран", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Выберите видео на устройстве, посмотрите его заранее, и эфир покажет это видео. Во время эфира можно ставить паузу, перематывать вперёд или назад.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Демонстрация экрана лучше всего работает на компьютере (браузер). На телефоне Android приложение может её не поддерживать.", "Chwazi videyo a": "Выбрать видео", "Gade videyo a anvan live la": "Посмотреть видео перед эфиром", "Chwazi yon videyo anvan w kòmanse live la.": "Выберите видео перед началом эфира.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Это устройство не поддерживает показ видео в эфире (captureStream). Попробуйте камеру или другой браузер.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "Видео нельзя воспроизвести на этом устройстве. Выберите другое видео.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Демонстрация экрана недоступна на этом устройстве. Она работает на компьютере (браузер Chrome/Edge); на телефоне Android приложение может её не поддерживать.", "Ou pa bay pèmisyon pataje ekran an.": "Вы не разрешили демонстрацию экрана.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Вы остановили демонстрацию экрана. Эфир вернётся к камере.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Вы остановили демонстрацию экрана. Выберите другой источник, чтобы продолжить эфир.", "Pa ka chanje sous la kounye a.": "Сейчас нельзя сменить источник.", "Sous live la chanje : ": "Источник эфира изменён: ", "Chanje sous la pandan live la": "Сменить источник во время эфира", "⏪ Rekile 10 segonn": "⏪ Назад на 10 секунд", "⏩ Avanse 10 segonn": "⏩ Вперёд на 10 секунд", "Mete poz oswa kontinye videyo a": "Пауза или продолжение видео", "🔁 Bouk": "🔁 Повтор", "Repete videyo a an bouk": "Повторять видео по кругу", "💬 Kòmantè": "💬 Комментарии", "Ekri yon kòmantè…": "Напишите комментарий…", "Poko gen kòmantè. Ekri premye a !": "Комментариев пока нет. Напишите первый!", "Efase kòmantè a": "Удалить комментарий", "Kòmantè a efase.": "Комментарий удалён.", "Kòmantè yo pa ka chaje kounye a.": "Сейчас не удаётся загрузить комментарии.", "Voye yon kè": "Отправить сердечко", "🎁 Kado": "🎁 Подарки", "Kado": "Подарок", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Подарки виртуальные и бесплатные: они не стоят денег, дают только очки.", "Zetwal": "Звезда", "Kouwòn": "Корона", "Dyaman": "Бриллиант", "Machin": "Машина", "Twofe": "Трофей", " pwen": " очков", "🎁 Total kado : ": "🎁 Всего подарков: ", "🏆 Pi gwo kado yo": "🏆 Самые большие подарки", " voye ": " отправил(а) "});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -389,6 +402,10 @@ function setLang(lang) {
     if (adminUsers.length) renderAdminUsers();
     if (adminContentItems.length) renderAdminContent();
     renderShopViewsForLang(); // 2.6.0 : boutik / kòmand yo
+    renderActiveLives(); // 2.7.0 : badj ofisyèl + kè/kado nan lis la
+    if (currentProfile) renderUserProfile();
+    if (liveSession) { renderLiveInteractMeta(); renderLiveComments(); }
+    updateLiveSourceUI();
   } catch {}
 }
 function initI18n() {
@@ -1833,6 +1850,14 @@ function connectWs() {
     } else if (msg.kind === 'live-viewers' ||
                msg.kind === 'live-viewer-joined') {
       handleLiveViewers(msg);
+    } else if (msg.kind === 'live-like') {
+      handleLiveLike(msg); // 2.7.0
+    } else if (msg.kind === 'live-comment') {
+      handleLiveComment(msg);
+    } else if (msg.kind === 'live-comment-deleted') {
+      handleLiveCommentDeleted(msg);
+    } else if (msg.kind === 'live-gift') {
+      handleLiveGift(msg);
     } else if (msg.kind === 'group-call-invite') {
       handleGroupCallInvite(msg);
     } else if (msg.kind === 'group-call-join') {
@@ -5908,7 +5933,8 @@ function renderUserProfile() {
   const activeLive = p.activeLive || null;
   liveBadge.classList.toggle('hidden', !activeLive);
   if (activeLive) {
-    liveBadge.textContent = '🔴 LIVE · ' +
+    liveBadge.textContent = (activeLive.official
+        ? trText('👑 OFISYÈL') + ' · ' : '') + '🔴 LIVE · ' +
       liveCountLabel(liveViewerCount(activeLive)) +
       (activeLive.title ? ' · ' + activeLive.title : '');
     liveBadge.onclick = () => openLiveViewers(activeLive, { join: !mine });
@@ -6568,6 +6594,8 @@ let activeLives = [];
 let liveBannerTimer = null;
 function openLiveScreen() {
   showScreen('live');
+  injectLive270UI(); // 2.7.0 : sous + live ofisyèl (admin)
+  updateLiveSourceUI();
   refreshLiveScreen();
 }
 async function refreshLiveScreen() {
@@ -6594,18 +6622,26 @@ function renderLiveEligibility() {
   const bar = $('live-progress-bar');
   const note = $('live-eligibility-note');
   const btn = $('btn-start-live');
+  // 2.7.0 : live ofisyèl admin lan pa bezwen 500 abòne.
+  const official = !!(liveOfficialNext && isAdminUser);
   if (!liveEligibility) {
     label.textContent = 'Pa ka verifye abòne w yo kounye a.';
     bar.style.width = '0%';
     note.textContent = 'Verifye koneksyon w epi peze ↻ anlè a.';
-    btn.disabled = true;
+    btn.disabled = !official;
+    btn.textContent = official
+      ? '🔴 Kòmanse live ofisyèl la' : '🔴 Kòmanse live';
     renderHomeStats();
     return;
   }
   const { followers, required, eligible } = liveEligibility;
   label.textContent = followers + ' / ' + required + ' abòne pou live NEVIATALK';
   bar.style.width = Math.min(100, Math.round(followers * 100 / required)) + '%';
-  if (eligible) {
+  if (official) {
+    note.textContent = 'Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.';
+    btn.disabled = false;
+    btn.textContent = '🔴 Kòmanse live ofisyèl la';
+  } else if (eligible) {
     note.textContent = '✅ Ou ka fè live sou NEVIATALK ! Ekri yon tit epi peze « Kòmanse live ».';
     btn.disabled = false;
     btn.textContent = '🔴 Kòmanse live';
@@ -6618,6 +6654,7 @@ function renderLiveEligibility() {
   }
   renderHomeStats();
 }
+
 function liveHostPhone(live) {
   return live.hostPhone || live.phone || live.createdBy ||
     (live.host && live.host.phone) || null;
@@ -6648,11 +6685,15 @@ function liveRow(live) {
     '<span class="avatar-wrap"><span class="avatar">' +
     avatarInner({ name: liveHostName(live), avatar: live.avatar ||
       (live.host && live.host.avatar) }) + '</span></span>' +
-    '<span class="contact-main"><span class="contact-name">' +
+    '<span class="contact-main"><span class="contact-name live-title-text">' +
     escapeHtml(live.title || 'Live') + '</span>' +
-    '<div class="contact-status">🔴 ' + escapeHtml(liveHostName(live)) +
+    '<div class="contact-status" data-no-i18n>🔴 ' +
+    escapeHtml(liveHostName(live)) +
     ' · ' + platformLabel +
-    '</div></span><span class="live-row-badge">LIVE</span>';
+    (live.likeCount ? ' · ❤️ ' + live.likeCount : '') +
+    (live.giftTotal ? ' · 🎁 ' + live.giftTotal + trText(' pwen') : '') +
+    '</div></span>' + liveOfficialBadgeHtml(live) +
+    '<span class="live-row-badge">LIVE</span>';
   // 2.4.2 : 👁 kantite moun k ap gade — peze l pou w wè lis la.
   if (platform === 'neviatalk') {
     const countBtn = document.createElement('button');
@@ -6750,6 +6791,7 @@ function renderLiveViewersModal() {
   if (!live) return;
   const viewers = Array.isArray(live.viewers) ? live.viewers : [];
   $('live-viewers-count').textContent =
+    (live.official ? trText('👑 OFISYÈL') + ' · ' : '') +
     liveCountLabel(liveViewerCount(live));
   const list = $('live-viewers-list');
   list.innerHTML = '';
@@ -6796,7 +6838,11 @@ function ensureLiveCountButton() {
     if (!liveSession) return;
     openLiveViewers({
       id: liveSession.id, title: liveSession.title,
-      platform: 'neviatalk',
+      platform: 'neviatalk', official: !!liveSession.official,
+      likeCount: liveSession.likeCount || 0,
+      giftTotal: liveSession.giftTotal || 0,
+      topGifters: liveSession.topGifters || [],
+      maxViewers: liveSession.maxViewers,
       viewerCount: liveSession.viewerCount || 0,
       viewers: liveSession.viewers || [],
     }, { join: false });
@@ -6841,6 +6887,7 @@ function handleLiveViewers(msg) {
   if (entry) {
     if (count != null) entry.viewerCount = count;
     if (viewers) entry.viewers = viewers;
+    mergeLiveMeta(entry, msg); // 2.7.0
     renderActiveLives();
   }
   // Badj sou profil animatè a si l louvri
@@ -6848,13 +6895,16 @@ function handleLiveViewers(msg) {
       String(currentProfile.activeLive.id) === String(liveId)) {
     if (count != null) currentProfile.activeLive.viewerCount = count;
     if (viewers) currentProfile.activeLive.viewers = viewers;
+    mergeLiveMeta(currentProfile.activeLive, msg); // 2.7.0
     if (!$('screen-user-profile').classList.contains('hidden')) {
       renderUserProfile();
     }
   }
   // Ekran live la (animatè oswa espektatè)
   if (liveSession && String(liveSession.id) === String(liveId)) {
+    mergeLiveMeta(liveSession, msg); // 2.7.0
     updateLiveSessionViewers(count, viewers);
+    renderLiveInteractMeta();
   } else if (liveViewersModalLive &&
       String(liveViewersModalLive.id) === String(liveId)) {
     if (count != null) liveViewersModalLive.viewerCount = count;
@@ -6864,7 +6914,8 @@ function handleLiveViewers(msg) {
 }
 
 function showLiveOverlay(title, status, actionLabel) {
-  $('live-screen-title').textContent = '🔴 ' + title;
+  $('live-screen-title').textContent =
+    (liveSession && liveSession.official ? '👑 ' : '') + '🔴 ' + title;
   $('live-screen-status').textContent = status;
   ensureLiveCountButton().textContent =
     liveCountLabel(liveSession ? (liveSession.viewerCount || 0) : 0);
@@ -6876,25 +6927,27 @@ function updateLiveHostStatus() {
   const count = liveSession.viewerCount != null
     ? liveSession.viewerCount : liveSession.peers.size;
   $('live-screen-status').textContent =
-    liveCountLabel(count) + ' · maksimòm ' + LIVE_MAX_VIEWERS +
+    liveCountLabel(count) + ' · maksimòm ' + liveMaxViewers() +
     ' espektatè';
 }
 async function startLive() {
   if (groupCallBusy()) return toast('Ou deja nan yon apèl oswa yon live.');
-  if (!liveEligibility || !liveEligibility.eligible) {
+  // 2.7.0 : live ofisyèl admin lan pa bezwen 500 abòne.
+  const official = !!(liveOfficialNext && isAdminUser);
+  if (!official && (!liveEligibility || !liveEligibility.eligible)) {
     return toast('Ou bezwen 500 abòne pou live NEVIATALK.');
   }
   const title = $('live-title').value.trim() || 'Live mwen';
+  const source = liveSource; // camera | video | screen (2.7.0)
   let stream;
-  try { stream = await getLocalStream(true); }
-  catch {
-    return toast('Kamera/mikwo a pa disponib. Bay app la pèmisyon yo pou live la.');
-  }
+  try { stream = await getLiveSourceStream(source); }
+  catch (e) { return toast(e.message); }
   const btn = $('btn-start-live');
   btn.disabled = true; btn.textContent = 'Ap kòmanse live la…';
   try {
     const data = await api('/live/start', {
-      method: 'POST', body: { title, platform: 'neviatalk' },
+      method: 'POST',
+      body: { title, platform: 'neviatalk', official, source },
     });
     const live = data.live || data;
     liveSession = {
@@ -6902,20 +6955,34 @@ async function startLive() {
       stream, peers: new Map(), pc: null, hostPhone: state.me.phone,
       iceQueue: [], viewerCount: liveViewerCount(live),
       viewers: live.viewers || [], connected: true,
+      official: !!live.official || official,
+      source: live.source || source,
+      likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
+      topGifters: live.topGifters || [],
+      maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
     };
     const video = $('live-video');
     video.muted = true;
     video.srcObject = stream;
     showLiveOverlay(liveSession.title, '', 'Fini live la');
+    attachLiveScreenEnded(stream, liveSession);
+    moveLiveFileVideo(source === 'video');
+    initLiveInteract();
     updateLiveHostStatus();
-    toast('Ou an live 🔴 Abòne w yo ap resevwa anons la.');
+    toast(official
+      ? 'Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.'
+      : 'Ou an live 🔴 Abòne w yo ap resevwa anons la.');
+    liveOfficialNext = false;
+    updateLiveOfficialVisibility();
   } catch (e) {
-    stream.getTracks().forEach((t) => t.stop());
+    stopLiveStream(stream);
+    moveLiveFileVideo(false);
     toast(e.message);
   }
   btn.disabled = !(liveEligibility && liveEligibility.eligible);
   renderLiveEligibility();
 }
+
 async function joinLive(live) {
   if (groupCallBusy()) return toast('Ou deja nan yon apèl oswa yon live.');
   const hostPhone = liveHostPhone(live);
@@ -6924,6 +6991,10 @@ async function joinLive(live) {
     stream: null, peers: new Map(), pc: null, hostPhone, iceQueue: [],
     viewerCount: liveViewerCount(live), viewers: live.viewers || [],
     connected: false,
+    official: !!live.official, source: live.source || 'camera',
+    likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
+    topGifters: live.topGifters || [],
+    maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
   };
   try {
     const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
@@ -6934,14 +7005,17 @@ async function joinLive(live) {
     if (data.live) {
       liveSession.viewerCount = liveViewerCount(data.live);
       liveSession.viewers = data.live.viewers || liveSession.viewers;
+      mergeLiveMeta(liveSession, data.live); // 2.7.0
     } else if (data.viewerCount != null) {
       liveSession.viewerCount = data.viewerCount;
       if (data.viewers) liveSession.viewers = data.viewers;
+      mergeLiveMeta(liveSession, data);
     }
     showLiveOverlay(liveSession.title,
       'Ap konekte ak live ' + liveHostName(live) + '… · ' +
       liveCountLabel(liveSession.viewerCount || 0),
       'Kite live la');
+    initLiveInteract(); // 2.7.0 : kè/kòmantè/kado
     if (hostPhone) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
         signal: { type: 'join' } });
@@ -6951,6 +7025,7 @@ async function joinLive(live) {
     toast(e.message);
   }
 }
+
 function createLiveHostPeer(viewerPhone) {
   let peer = liveSession.peers.get(viewerPhone);
   if (peer) return peer;
@@ -6992,10 +7067,10 @@ async function handleLiveSignal(msg) {
   if (liveSession.role === 'host') {
     if (signal.type === 'join') {
       if (!liveSession.peers.has(from) &&
-          liveSession.peers.size >= LIVE_MAX_VIEWERS) {
+          liveSession.peers.size >= liveMaxViewers()) {
         sendWs({ kind: 'live-signal', liveId: liveSession.id, to: from,
           signal: { type: 'full' } });
-        return toast('Live la plen (maksimòm ' + LIVE_MAX_VIEWERS + ' espektatè).');
+        return toast('Live la plen (maksimòm ' + liveMaxViewers() + ' espektatè).');
       }
       const alreadyPeer = liveSession.peers.has(from);
       const peer = createLiveHostPeer(from);
@@ -7063,7 +7138,7 @@ async function handleLiveSignal(msg) {
       try { await liveSession.pc.addIceCandidate(signal.candidate); } catch {}
     } else liveSession.iceQueue.push(signal.candidate);
   } else if (signal.type === 'full') {
-    toast('Live la plen (maksimòm ' + LIVE_MAX_VIEWERS + ' espektatè).');
+    toast('Live la plen (maksimòm ' + liveMaxViewers() + ' espektatè).');
     endLiveSession(true);
   } else if (signal.type === 'ended') {
     toast('Live la fini.');
@@ -7074,16 +7149,34 @@ async function handleLiveSignal(msg) {
 function cleanupLiveLocal() {
   $('live-screen').classList.add('hidden');
   $('live-video').srcObject = null;
-  if (!liveSession) return;
+  // 2.7.0 : netwaye UI entèaksyon an + remete videyo fichye a an plas
+  const wasHostVideo = !!(liveSession &&
+    liveSession.role === 'host' && liveSession.source === 'video');
+  const picker = $('live-gift-picker');
+  if (picker) picker.classList.add('hidden');
+  const hearts = $('live-hearts');
+  if (hearts) hearts.innerHTML = '';
+  const giftAnim = $('live-gift-animation');
+  if (giftAnim) giftAnim.innerHTML = '';
+  const commentsList = $('live-comments-list');
+  if (commentsList) commentsList.innerHTML = '';
+  moveLiveFileVideo(false);
+  if (wasHostVideo) {
+    const fileEl = $('live-file-video');
+    if (fileEl) fileEl.pause();
+  }
+  liveOfficialNext = false;
+  updateLiveOfficialVisibility();
+  if (!liveSession) { updateLiveSourceUI(); return; }
   for (const peer of liveSession.peers.values()) {
     try { peer.pc.close(); } catch {}
   }
   if (liveSession.pc) { try { liveSession.pc.close(); } catch {} }
-  if (liveSession.stream) {
-    liveSession.stream.getTracks().forEach((t) => t.stop());
-  }
+  stopLiveStream(liveSession.stream); // tras + mikwo anplis si te genyen
   liveSession = null;
+  updateLiveSourceUI();
 }
+
 function endLiveSession(notify = true) {
   if (!liveSession) { cleanupLiveLocal(); return; }
   const session = liveSession;
@@ -7121,6 +7214,743 @@ $('btn-refresh-live').addEventListener('click', refreshLiveScreen);
 $('menu-live').addEventListener('click', openLiveScreen);
 $('btn-open-live-estati').addEventListener('click', openLiveScreen);
 $('btn-open-live-settings').addEventListener('click', openLiveScreen);
+
+/* ============================================================
+   2.7.0 : LIVE OFISYÈL (admin), SOUS KAMERA / VIDEYO / EKRAN,
+   KÈ (LIKE), KÒMANTÈ AK KADO VITYÈL
+   - Tout UI a enjekte depi app.js (OTA, san chanjman shell).
+   - Sèvè : POST /live/start {title,platform:'neviatalk',official,source}
+     publicLive {official,source,likeCount,giftTotal,topGifters,
+     maxViewers,viewerCount,viewers}
+     POST /live/:id/like ; GET/POST /live/:id/comments ;
+     DELETE /live/:id/comments/:cid ; POST /live/:id/gift {gift}
+     WS : live-like / live-comment / live-comment-deleted / live-gift.
+   - Kado yo vityèl epi gratis (pwen sèlman, pa gen lajan).
+   ============================================================ */
+const LIVE_GIFTS = [
+  { id: 'rose', emoji: '🌹', name: 'Woz', points: 10 },
+  { id: 'star', emoji: '⭐', name: 'Zetwal', points: 50 },
+  { id: 'crown', emoji: '👑', name: 'Kouwòn', points: 100 },
+  { id: 'diamond', emoji: '💎', name: 'Dyaman', points: 500 },
+  { id: 'car', emoji: '🚗', name: 'Machin', points: 1000 },
+  { id: 'trophy', emoji: '🏆', name: 'Twofe', points: 2000 },
+];
+let liveSource = 'camera'; // camera | video | screen (chwa anvan live la)
+let liveOfficialNext = false; // admin sèlman : pwochen live la ofisyèl
+let liveFileObjectUrl = null;
+let livePendingSourceSwitch = false;
+let lastLocalLiveLikeAt = 0;
+let lastLocalLiveGift = { id: null, at: 0 };
+function liveMaxViewers() {
+  return (liveSession && liveSession.maxViewers) || LIVE_MAX_VIEWERS;
+}
+function liveGiftById(id) {
+  return LIVE_GIFTS.find((g) => g.id === id) || null;
+}
+function liveSourceLabel(source) {
+  return source === 'video' ? 'Videyo'
+    : source === 'screen' ? 'Ekran' : 'Kamera';
+}
+function liveOfficialBadgeHtml(live) {
+  return live && live.official
+    ? '<span class="live-official-badge">' +
+      escapeHtml(trText('👑 OFISYÈL')) + '</span>'
+    : '';
+}
+function mergeLiveMeta(target, src) {
+  if (!target || !src) return target;
+  for (const k of ['official', 'source', 'likeCount', 'giftTotal',
+      'topGifters', 'maxViewers']) {
+    if (src[k] != null) target[k] = src[k];
+  }
+  return target;
+}
+function stopLiveStream(stream) {
+  if (!stream) return;
+  try { stream.getTracks().forEach((t) => t.stop()); } catch {}
+  if (stream._liveExtraStream) {
+    try {
+      stream._liveExtraStream.getTracks().forEach((t) => t.stop());
+    } catch {}
+  }
+}
+/* Si sous la (videyo/ekran) pa gen son, ajoute mikwo a si posib
+   pou animatè a ka pale ; sinon live la pase san son. */
+async function addLiveMicIfNoAudio(stream) {
+  if (stream.getAudioTracks().length) return;
+  try {
+    const mic = await navigator.mediaDevices
+      .getUserMedia({ audio: true, video: false });
+    mic.getAudioTracks().forEach((t) => stream.addTrack(t));
+    stream._liveExtraStream = mic;
+  } catch {}
+}
+async function getLiveSourceStream(source) {
+  if (source === 'video') {
+    const el = $('live-file-video');
+    if (!el || !liveFileObjectUrl) {
+      throw new Error('Chwazi yon videyo anvan w kòmanse live la.');
+    }
+    const capture = el.captureStream || el.mozCaptureStream;
+    if (!capture) {
+      throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
+        '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
+    }
+    try { await el.play(); } catch {}
+    let stream;
+    try { stream = capture.call(el); } catch {
+      throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
+        '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
+    }
+    if (!stream.getVideoTracks().length) {
+      throw new Error('Videyo a pa ka li sou aparèy sa a. ' +
+        'Chwazi yon lòt videyo.');
+    }
+    await addLiveMicIfNoAudio(stream);
+    return stream;
+  }
+  if (source === 'screen') {
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getDisplayMedia) {
+      throw new Error('Pataje ekran an pa disponib sou aparèy sa a. ' +
+        'Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn ' +
+        'Android, app la ka pa sipòte l.');
+    }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices
+        .getDisplayMedia({ video: true, audio: true });
+    } catch (e) {
+      if (e && e.name === 'NotAllowedError') {
+        throw new Error('Ou pa bay pèmisyon pataje ekran an.');
+      }
+      throw new Error('Pataje ekran an pa disponib sou aparèy sa a. ' +
+        'Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn ' +
+        'Android, app la ka pa sipòte l.');
+    }
+    await addLiveMicIfNoAudio(stream);
+    return stream;
+  }
+  try { return await getLocalStream(true); } catch {
+    throw new Error('Kamera/mikwo a pa disponib. ' +
+      'Bay app la pèmisyon yo pou live la.');
+  }
+}
+/* Ranplase tras videyo+odiyo sou tout peer animatè a. Si yon kalite
+   tras pat egziste anvan (egzanp live la te kòmanse san son),
+   ajoute l epi renegosye (nouvo offer) ak espektatè sa a. */
+async function replaceLiveSenderTracks(entries, newStream, renegotiate) {
+  const byKind = {};
+  for (const t of newStream.getTracks()) {
+    if (!byKind[t.kind]) byKind[t.kind] = t;
+  }
+  for (const [phone, peer] of entries) {
+    const pc = peer.pc || peer;
+    const seen = new Set();
+    for (const sender of pc.getSenders()) {
+      const kind = sender.track && sender.track.kind;
+      if (!kind || seen.has(kind)) continue;
+      seen.add(kind);
+      await sender.replaceTrack(byKind[kind] || null);
+    }
+    let added = false;
+    for (const kind of Object.keys(byKind)) {
+      if (!seen.has(kind)) {
+        pc.addTrack(byKind[kind], newStream);
+        added = true;
+      }
+    }
+    if (added && renegotiate) await renegotiate(phone, peer);
+  }
+}
+function attachLiveScreenEnded(stream, session) {
+  if (session.source !== 'screen') return;
+  const track = stream.getVideoTracks()[0];
+  if (!track) return;
+  track.addEventListener('ended', async () => {
+    if (liveSession !== session || session.source !== 'screen') return;
+    toast('Ou sispann pataje ekran an. ' +
+      'Live la ap retounen sou kamera a.');
+    await switchLiveSource('camera');
+    if (liveSession === session && session.source === 'screen') {
+      toast('Ou sispann pataje ekran an. ' +
+        'Chwazi yon lòt sous pou kontinye live la.');
+    }
+  });
+}
+function moveLiveFileVideo(toOverlay) {
+  const el = $('live-file-video');
+  if (!el) return;
+  const slot = toOverlay ? $('live-host-file-slot')
+    : $('live-file-preview-slot');
+  if (slot && el.parentNode !== slot) slot.appendChild(el);
+  el.classList.toggle('hidden', !liveFileObjectUrl);
+  const controls = $('live-file-controls');
+  if (controls) {
+    controls.classList.toggle('hidden',
+      !(toOverlay && liveSession && liveSession.source === 'video'));
+  }
+}
+async function switchLiveSource(source) {
+  if (!liveSession || liveSession.role !== 'host') return;
+  if (source === 'video' && !liveFileObjectUrl) {
+    livePendingSourceSwitch = true;
+    const input = $('live-file-input');
+    if (input) input.click();
+    return;
+  }
+  const session = liveSession;
+  let newStream;
+  try { newStream = await getLiveSourceStream(source); } catch (e) {
+    toast(e.message);
+    updateLiveSourceUI();
+    return;
+  }
+  if (liveSession !== session) { stopLiveStream(newStream); return; }
+  const oldStream = session.stream;
+  try {
+    await replaceLiveSenderTracks([...session.peers.entries()], newStream,
+      async (phone, peer) => {
+        const offer = await peer.pc.createOffer();
+        await peer.pc.setLocalDescription(offer);
+        sendWs({ kind: 'live-signal', liveId: session.id, to: phone,
+          signal: { type: 'offer', sdp: peer.pc.localDescription } });
+      });
+  } catch {
+    stopLiveStream(newStream);
+    toast('Pa ka chanje sous la kounye a.');
+    updateLiveSourceUI();
+    return;
+  }
+  session.stream = newStream;
+  session.source = source;
+  liveSource = source;
+  const video = $('live-video');
+  video.muted = true;
+  video.srcObject = newStream;
+  attachLiveScreenEnded(newStream, session);
+  moveLiveFileVideo(source === 'video');
+  if (oldStream && oldStream !== newStream) stopLiveStream(oldStream);
+  updateLiveSourceUI();
+  toast(trText('Sous live la chanje : ') +
+    trText(liveSourceLabel(source)));
+}
+function selectLiveSource(source) {
+  if (liveSession && liveSession.role === 'host') {
+    switchLiveSource(source);
+    return;
+  }
+  liveSource = source;
+  updateLiveSourceUI();
+  if (source === 'video' && !liveFileObjectUrl) {
+    const input = $('live-file-input');
+    if (input) input.click();
+  }
+}
+async function onLiveFileChosen(file) {
+  livePendingSourceSwitch = false;
+  if (!file) return;
+  const el = $('live-file-video');
+  if (!el) return;
+  if (liveFileObjectUrl) URL.revokeObjectURL(liveFileObjectUrl);
+  liveFileObjectUrl = URL.createObjectURL(file);
+  el.src = liveFileObjectUrl;
+  el.loop = true;
+  el.classList.remove('hidden');
+  const nameEl = $('live-file-name');
+  if (nameEl) { nameEl.textContent = file.name; }
+  try { await el.play(); } catch {}
+  updateLiveSourceUI();
+  // Pandan live la : pase sou nouvo videyo a touswit.
+  if (liveSession && liveSession.role === 'host') {
+    switchLiveSource('video');
+  }
+}
+function updateLiveSourceUI() {
+  const current = liveSession && liveSession.role === 'host'
+    ? (liveSession.source || 'camera') : liveSource;
+  for (const btn of document.querySelectorAll('[data-live-source]')) {
+    btn.classList.toggle('active', btn.dataset.liveSource === current);
+  }
+  const preview = $('live-file-preview-wrap');
+  if (preview) {
+    preview.classList.toggle('hidden',
+      !(liveSource === 'video' &&
+        !(liveSession && liveSession.role === 'host')));
+  }
+  const hostBar = $('live-host-source');
+  if (hostBar) {
+    hostBar.classList.toggle('hidden',
+      !(liveSession && liveSession.role === 'host'));
+  }
+  const loopBtn = $('btn-live-video-loop');
+  const fileEl = $('live-file-video');
+  if (loopBtn && fileEl) loopBtn.classList.toggle('active', !!fileEl.loop);
+  updateLiveOfficialVisibility();
+}
+function setLiveOfficialNext(on) {
+  liveOfficialNext = !!on && !!isAdminUser;
+  updateLiveOfficialVisibility();
+  renderLiveEligibility();
+}
+function updateLiveOfficialVisibility() {
+  if (!isAdminUser) liveOfficialNext = false;
+  const panel = $('live-official-panel');
+  if (panel) panel.classList.toggle('hidden', !isAdminUser);
+  const entry = $('admin-official-live-entry');
+  if (entry) entry.classList.toggle('hidden', !isAdminUser);
+  const btn = $('btn-live-official-toggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', liveOfficialNext ? 'true' : 'false');
+    btn.classList.toggle('active', liveOfficialNext);
+    btn.textContent = liveOfficialNext
+      ? 'Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.'
+      : 'Aktive live ofisyèl la';
+  }
+}
+function injectAdminOfficialLiveEntry() {
+  const screen = $('screen-admin');
+  if (!screen || $('admin-official-live-entry')) {
+    updateLiveOfficialVisibility();
+    return;
+  }
+  const body = screen.querySelector('.admin-body');
+  if (!body) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'admin-official-live-entry';
+  wrap.className = 'live-official-panel hidden';
+  wrap.innerHTML =
+    '<h2 class="reviews-section-title">👑 Live ofisyèl (admin)</h2>' +
+    '<p class="settings-note">Chwazi sous la (kamera, videyo oswa ' +
+    'ekran) epi kòmanse live ofisyèl la pou tout moun resevwa ' +
+    'envitasyon an.</p>' +
+    '<button id="btn-admin-official-live" type="button" ' +
+    'class="btn-live-start">👑 Louvri live ofisyèl la</button>';
+  body.insertBefore(wrap, body.children[1] || null);
+  $('btn-admin-official-live').addEventListener('click', () => {
+    setLiveOfficialNext(true);
+    openLiveScreen();
+  });
+  updateLiveOfficialVisibility();
+}
+
+/* ---------- Kè, kòmantè, kado (animatè + espektatè) ---------- */
+function initLiveInteract() {
+  ensureLiveInteractUI();
+  renderLiveInteractMeta();
+  renderLiveComments();
+  updateLiveSourceUI();
+  loadLiveComments().catch(() => {});
+}
+function renderLiveInteractMeta() {
+  const likeCount = $('live-like-count');
+  if (!likeCount) return;
+  likeCount.textContent = liveSession ? (liveSession.likeCount || 0) : 0;
+  const total = $('live-gift-total');
+  if (total) {
+    total.textContent = trText('🎁 Total kado : ') +
+      (liveSession ? (liveSession.giftTotal || 0) : 0) +
+      trText(' pwen');
+  }
+  const top = $('live-top-gifters');
+  if (top) {
+    const list = liveSession && Array.isArray(liveSession.topGifters)
+      ? liveSession.topGifters : [];
+    top.innerHTML = list.length
+      ? '<span class="live-top-gifters-label">' +
+        escapeHtml(trText('🏆 Pi gwo kado yo')) + '</span>' +
+        list.slice(0, 5).map((g) =>
+          '<span class="live-top-gifter">' +
+          '<span class="avatar live-top-gifter-avatar">' +
+          avatarInner(g) + '</span>' +
+          '<span data-no-i18n>' + escapeHtml(personName(g)) + '</span>' +
+          ' · ' + (Number(g.points) || 0) +
+          escapeHtml(trText(' pwen')) + '</span>').join('')
+      : '';
+  }
+  const badge = $('live-official-overlay-badge');
+  if (badge) {
+    badge.classList.toggle('hidden',
+      !(liveSession && liveSession.official));
+    badge.textContent = trText('👑 OFISYÈL');
+  }
+}
+function animateLiveHeart() {
+  const layer = $('live-hearts');
+  if (!layer || layer.children.length > 30) return;
+  const heart = document.createElement('span');
+  heart.className = 'live-heart';
+  heart.textContent = '❤️';
+  heart.style.setProperty('--drift',
+    Math.round(Math.random() * 70 - 35) + 'px');
+  layer.appendChild(heart);
+  setTimeout(() => heart.remove(), 2700);
+}
+function animateLiveGift(emoji) {
+  const layer = $('live-gift-animation');
+  if (!layer) return;
+  const el = document.createElement('span');
+  el.className = 'live-gift-big';
+  el.textContent = emoji || '🎁';
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 2900);
+}
+function addLiveSystemLine(text) {
+  if (!liveSession) return;
+  if (!Array.isArray(liveSession.comments)) liveSession.comments = [];
+  liveSession.comments.push({
+    id: 'sys-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+    system: true, text, createdAt: Date.now(),
+  });
+  renderLiveComments();
+}
+function appendLiveComment(comment) {
+  if (!liveSession || !comment) return;
+  if (!Array.isArray(liveSession.comments)) liveSession.comments = [];
+  if (comment.id != null && liveSession.comments.some(
+      (c) => String(c.id) === String(comment.id))) return;
+  liveSession.comments.push(comment);
+  renderLiveComments();
+}
+function renderLiveComments() {
+  const list = $('live-comments-list');
+  if (!list) return;
+  const comments = liveSession && Array.isArray(liveSession.comments)
+    ? liveSession.comments : [];
+  const empty = $('live-comments-empty');
+  if (empty) empty.classList.toggle('hidden', comments.length > 0);
+  list.innerHTML = comments.map((c) => {
+    if (c.system) {
+      return '<div class="live-comment live-comment-system" ' +
+        'data-no-i18n>' + escapeHtml(c.text || '') + '</div>';
+    }
+    const canDelete = liveSession &&
+      (liveSession.role === 'host' || isMyPhone(c.phone));
+    return '<div class="live-comment">' +
+      '<span class="avatar live-comment-avatar">' +
+      avatarInner(c) + '</span>' +
+      '<span class="live-comment-main">' +
+      '<span class="live-comment-name" data-no-i18n>' +
+      escapeHtml(personName(c)) + '</span>' +
+      '<span class="live-comment-text" data-no-i18n>' +
+      escapeHtml(c.text || '') + '</span></span>' +
+      (canDelete
+        ? '<button type="button" class="live-comment-delete" ' +
+          'data-live-comment-delete="' + escapeHtml(String(c.id)) +
+          '" aria-label="' + escapeHtml(trText('Efase kòmantè a')) +
+          '">🗑️</button>'
+        : '') +
+      '</div>';
+  }).join('');
+  for (const btn of list.querySelectorAll('[data-live-comment-delete]')) {
+    btn.addEventListener('click', () =>
+      deleteLiveComment(btn.dataset.liveCommentDelete));
+  }
+  list.scrollTop = list.scrollHeight;
+}
+async function loadLiveComments() {
+  if (!liveSession) return;
+  const id = liveSession.id;
+  try {
+    const data = await api('/live/' + encodeURIComponent(id) + '/comments');
+    if (!liveSession || String(liveSession.id) !== String(id)) return;
+    const list = Array.isArray(data.comments) ? data.comments
+      : Array.isArray(data.list) ? data.list : [];
+    const system = (liveSession.comments || []).filter((c) => c.system);
+    liveSession.comments = [...list, ...system].sort((a, b) =>
+      (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+    renderLiveComments();
+  } catch (e) {
+    if (e.status !== 401 && liveSession &&
+        String(liveSession.id) === String(id)) {
+      addLiveSystemLine(trText('Kòmantè yo pa ka chaje kounye a.'));
+    }
+  }
+}
+async function sendLiveComment() {
+  if (!liveSession) return;
+  const input = $('live-comment-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  try {
+    const data = await api(
+      '/live/' + encodeURIComponent(liveSession.id) + '/comments',
+      { method: 'POST', body: { text } });
+    if (data && data.comment) appendLiveComment(data.comment);
+  } catch (e) {
+    input.value = text;
+    toast(e.message);
+  }
+}
+async function deleteLiveComment(commentId) {
+  if (!liveSession || commentId == null) return;
+  try {
+    await api('/live/' + encodeURIComponent(liveSession.id) +
+      '/comments/' + encodeURIComponent(commentId),
+      { method: 'DELETE' });
+    liveSession.comments = (liveSession.comments || [])
+      .filter((c) => String(c.id) !== String(commentId));
+    renderLiveComments();
+    toast('Kòmantè a efase.');
+  } catch (e) { toast(e.message); }
+}
+async function sendLiveLike() {
+  if (!liveSession) return;
+  lastLocalLiveLikeAt = Date.now();
+  animateLiveHeart();
+  try {
+    const data = await api(
+      '/live/' + encodeURIComponent(liveSession.id) + '/like',
+      { method: 'POST' });
+    if (data && data.likeCount != null && liveSession) {
+      liveSession.likeCount = data.likeCount;
+      renderLiveInteractMeta();
+    }
+  } catch (e) { toast(e.message); }
+}
+async function sendLiveGift(gift) {
+  if (!liveSession || !gift) return;
+  lastLocalLiveGift = { id: gift.id, at: Date.now() };
+  animateLiveGift(gift.emoji);
+  const picker = $('live-gift-picker');
+  if (picker) picker.classList.add('hidden');
+  try {
+    const data = await api(
+      '/live/' + encodeURIComponent(liveSession.id) + '/gift',
+      { method: 'POST', body: { gift: gift.id } });
+    if (liveSession) {
+      mergeLiveMeta(liveSession, data);
+      renderLiveInteractMeta();
+      const points = data && data.points != null
+        ? data.points : gift.points;
+      addLiveSystemLine(personName(state.me) + trText(' voye ') +
+        gift.emoji + ' ' + trText(gift.name) +
+        ' (+' + points + trText(' pwen') + ')');
+    }
+  } catch (e) { toast(e.message); }
+}
+function liveSessionMatches(msg) {
+  return !!(liveSession && msg && msg.liveId != null &&
+    String(liveSession.id) === String(msg.liveId));
+}
+function handleLiveLike(msg) {
+  if (!liveSessionMatches(msg)) return;
+  if (msg.likeCount != null) liveSession.likeCount = msg.likeCount;
+  renderLiveInteractMeta();
+  const mineRecent = Date.now() - lastLocalLiveLikeAt < 1000 &&
+    msg.fromName && msg.fromName === personName(state.me);
+  if (!mineRecent) animateLiveHeart();
+}
+function handleLiveComment(msg) {
+  if (liveSessionMatches(msg) && msg.comment) {
+    appendLiveComment(msg.comment);
+  }
+}
+function handleLiveCommentDeleted(msg) {
+  if (!liveSessionMatches(msg)) return;
+  liveSession.comments = (liveSession.comments || [])
+    .filter((c) => String(c.id) !== String(msg.commentId));
+  renderLiveComments();
+}
+function handleLiveGift(msg) {
+  if (!liveSessionMatches(msg)) return;
+  mergeLiveMeta(liveSession, msg);
+  renderLiveInteractMeta();
+  const gift = liveGiftById(msg.gift);
+  const mineRecent = lastLocalLiveGift.id === msg.gift &&
+    Date.now() - lastLocalLiveGift.at < 3000 &&
+    msg.fromName && msg.fromName === personName(state.me);
+  if (mineRecent) return;
+  animateLiveGift(msg.emoji || (gift && gift.emoji));
+  const points = msg.points != null ? msg.points
+    : (gift ? gift.points : 0);
+  addLiveSystemLine(msg.announcement ||
+    ((msg.fromName || FALLBACK_NAME) + trText(' voye ') +
+      (msg.emoji || (gift && gift.emoji) || '🎁') + ' ' +
+      trText(gift ? gift.name : 'Kado') +
+      ' (+' + points + trText(' pwen') + ')'));
+}
+
+/* ---------- Enjeksyon UI 2.7.0 (ekran Live + overlay + admin) ---------- */
+function liveSourceButtonsHtml() {
+  return '<div class="live-source-row">' +
+    '<button type="button" class="live-source-btn" ' +
+    'data-live-source="camera">📷 Kamera</button>' +
+    '<button type="button" class="live-source-btn" ' +
+    'data-live-source="video">🎬 Videyo sou telefòn/òdinatè</button>' +
+    '<button type="button" class="live-source-btn" ' +
+    'data-live-source="screen">🖥️ Pataje ekran</button></div>';
+}
+function ensureLiveInteractUI() {
+  if ($('live-interact')) return;
+  const screen = $('live-screen');
+  if (!screen) return;
+  $('live-screen-title').setAttribute('data-no-i18n', '');
+  const badge = document.createElement('div');
+  badge.id = 'live-official-overlay-badge';
+  badge.className = 'live-official-badge live-official-overlay hidden';
+  screen.appendChild(badge);
+  const hearts = document.createElement('div');
+  hearts.id = 'live-hearts';
+  screen.appendChild(hearts);
+  const giftAnim = document.createElement('div');
+  giftAnim.id = 'live-gift-animation';
+  screen.appendChild(giftAnim);
+  const hostBar = document.createElement('div');
+  hostBar.id = 'live-host-source';
+  hostBar.className = 'live-host-source hidden';
+  hostBar.innerHTML =
+    '<div class="live-host-source-label">Chanje sous la pandan live la</div>' +
+    liveSourceButtonsHtml() +
+    '<div id="live-host-file-slot"></div>' +
+    '<div id="live-file-controls" class="live-file-controls hidden">' +
+    '<button type="button" id="btn-live-video-back" ' +
+    'aria-label="⏪ Rekile 10 segonn">⏪</button>' +
+    '<button type="button" id="btn-live-video-play" ' +
+    'aria-label="Mete poz oswa kontinye videyo a">⏸️</button>' +
+    '<button type="button" id="btn-live-video-fwd" ' +
+    'aria-label="⏩ Avanse 10 segonn">⏩</button>' +
+    '<button type="button" id="btn-live-video-loop" ' +
+    'aria-label="Repete videyo a an bouk">🔁 Bouk</button></div>';
+  screen.appendChild(hostBar);
+  const interact = document.createElement('div');
+  interact.id = 'live-interact';
+  interact.innerHTML =
+    '<div id="live-gift-summary">' +
+    '<span id="live-gift-total"></span>' +
+    '<span id="live-top-gifters"></span></div>' +
+    '<p id="live-comments-empty" class="live-comments-empty hidden">' +
+    'Poko gen kòmantè. Ekri premye a !</p>' +
+    '<div id="live-comments-list"></div>' +
+    '<div id="live-gift-picker" class="hidden">' +
+    '<div class="live-gift-grid">' +
+    LIVE_GIFTS.map((g) =>
+      '<button type="button" class="live-gift-btn" data-live-gift="' +
+      g.id + '"><span class="live-gift-emoji">' + g.emoji + '</span>' +
+      '<span>' + g.name + '</span>' +
+      '<small>' + g.points + ' pwen</small></button>').join('') +
+    '</div>' +
+    '<p class="live-gift-note">Kado yo vityèl epi yo gratis : ' +
+    'yo pa koute lajan, yo bay pwen sèlman.</p></div>' +
+    '<div id="live-interact-bar">' +
+    '<button type="button" id="btn-live-like" ' +
+    'aria-label="Voye yon kè">❤️ <span id="live-like-count">0</span>' +
+    '</button>' +
+    '<button type="button" id="btn-live-comments-toggle">' +
+    '💬 Kòmantè</button>' +
+    '<button type="button" id="btn-live-gift-toggle">🎁 Kado</button>' +
+    '</div>' +
+    '<div id="live-comment-row">' +
+    '<input id="live-comment-input" type="text" maxlength="300" ' +
+    'placeholder="Ekri yon kòmantè…" autocomplete="off">' +
+    '<button type="button" id="btn-live-comment-send">Voye</button>' +
+    '</div>';
+  screen.appendChild(interact);
+  for (const btn of screen.querySelectorAll('[data-live-source]')) {
+    btn.addEventListener('click', () =>
+      selectLiveSource(btn.dataset.liveSource));
+  }
+  $('btn-live-like').addEventListener('click', sendLiveLike);
+  $('btn-live-comment-send').addEventListener('click', sendLiveComment);
+  $('live-comment-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendLiveComment();
+  });
+  $('btn-live-gift-toggle').addEventListener('click', () =>
+    $('live-gift-picker').classList.toggle('hidden'));
+  $('btn-live-comments-toggle').addEventListener('click', () => {
+    const list = $('live-comments-list');
+    const show = list.classList.contains('hidden');
+    list.classList.toggle('hidden', !show);
+    $('live-comments-empty').classList.toggle('hidden',
+      !show || !!(liveSession && liveSession.comments &&
+        liveSession.comments.length));
+  });
+  for (const btn of interact.querySelectorAll('[data-live-gift]')) {
+    btn.addEventListener('click', () =>
+      sendLiveGift(liveGiftById(btn.dataset.liveGift)));
+  }
+  const fileEl = () => $('live-file-video');
+  $('btn-live-video-back').addEventListener('click', () => {
+    const el = fileEl(); if (el) el.currentTime = Math.max(0, el.currentTime - 10);
+  });
+  $('btn-live-video-fwd').addEventListener('click', () => {
+    const el = fileEl(); if (el) el.currentTime += 10;
+  });
+  $('btn-live-video-play').addEventListener('click', (e) => {
+    const el = fileEl(); if (!el) return;
+    if (el.paused) { el.play().catch(() => {}); e.currentTarget.textContent = '⏸️'; }
+    else { el.pause(); e.currentTarget.textContent = '▶️'; }
+  });
+  $('btn-live-video-loop').addEventListener('click', () => {
+    const el = fileEl(); if (!el) return;
+    el.loop = !el.loop;
+    updateLiveSourceUI();
+  });
+}
+function injectLive270UI() {
+  ensureLiveInteractUI();
+  const startBtn = $('btn-start-live');
+  if (!startBtn || $('live-source-panel')) return;
+  const official = document.createElement('div');
+  official.id = 'live-official-panel';
+  official.className = 'live-official-panel hidden';
+  official.innerHTML =
+    '<h2>👑 Live ofisyèl (admin)</h2>' +
+    '<p class="settings-note">Live ofisyèl la parèt pou tout moun ' +
+    'sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo ' +
+    'pa abòne w.</p>' +
+    '<button id="btn-live-official-toggle" type="button" ' +
+    'class="btn-secondary btn-block" aria-pressed="false">' +
+    'Aktive live ofisyèl la</button>';
+  startBtn.parentNode.insertBefore(official, startBtn);
+  const panel = document.createElement('div');
+  panel.id = 'live-source-panel';
+  panel.innerHTML =
+    '<h2>Sous live la</h2>' +
+    liveSourceButtonsHtml() +
+    '<p class="settings-note">Chwazi yon videyo sou aparèy ou a, ' +
+    'gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, ' +
+    'avanse oswa rekile pandan live la.</p>' +
+    '<p class="settings-note">Pataje ekran an mache pi byen sou ' +
+    'òdinatè (navigatè). Sou telefòn Android, app la ka pa ' +
+    'sipòte l.</p>' +
+    '<div id="live-file-preview-wrap" class="hidden">' +
+    '<p class="settings-line">Gade videyo a anvan live la</p>' +
+    '<div id="live-file-preview-slot">' +
+    '<video id="live-file-video" class="live-file-video hidden" ' +
+    'controls loop playsinline></video></div>' +
+    '<p id="live-file-name" class="settings-note" data-no-i18n></p>' +
+    '<button id="btn-live-choose-video" type="button" ' +
+    'class="btn-secondary btn-block">🎬 Chwazi videyo a</button>' +
+    '</div>' +
+    '<input id="live-file-input" type="file" class="hidden" ' +
+    'accept="video/*">';
+  startBtn.parentNode.insertBefore(panel, startBtn);
+  for (const btn of panel.querySelectorAll('[data-live-source]')) {
+    btn.addEventListener('click', () =>
+      selectLiveSource(btn.dataset.liveSource));
+  }
+  $('btn-live-official-toggle').addEventListener('click', () =>
+    setLiveOfficialNext(!liveOfficialNext));
+  $('btn-live-choose-video').addEventListener('click', () =>
+    $('live-file-input').click());
+  $('live-file-input').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    onLiveFileChosen(file);
+  });
+  $('live-file-video').addEventListener('error', () => {
+    if (liveFileObjectUrl) {
+      toast('Videyo a pa ka li sou aparèy sa a. ' +
+        'Chwazi yon lòt videyo.');
+    }
+  });
+  injectAdminOfficialLiveEntry();
+  updateLiveSourceUI();
+}
+injectLive270UI();
+
 function handleLiveStarted(msg) {
   const live = msg.live || msg;
   if (isMyPhone(liveHostPhone(live)) || isBlockedPhone(liveHostPhone(live))) return;
@@ -7131,13 +7961,21 @@ function handleLiveStarted(msg) {
   // Pa deranje moun nan pandan yon apèl / live
   if (groupCallBusy()) return;
   const banner = $('live-banner');
-  banner.textContent = '🔴 ' + liveHostName(live) + ' ap fè live : ' +
-    (live.title || 'Live') + ' · ' + liveCountLabel(liveViewerCount(live)) +
-    ' — peze pou w gade';
+  banner.setAttribute('data-no-i18n', '');
+  // 2.7.0 : live ofisyèl la anonse pou tout moun.
+  banner.textContent = live.official
+    ? '👑 ' + trText('Live ofisyèl') + ' : ' + (live.title || 'Live') +
+      ' · ' + liveCountLabel(liveViewerCount(live)) +
+      trText(' — tout moun envite ! Peze pou w gade')
+    : '🔴 ' + liveHostName(live) + trText(' ap fè live : ') +
+      (live.title || 'Live') + ' · ' + liveCountLabel(liveViewerCount(live)) +
+      trText(' — peze pou w gade');
   banner.classList.remove('hidden');
   clearTimeout(liveBannerTimer);
-  liveBannerTimer = setTimeout(() => banner.classList.add('hidden'), 10000);
+  liveBannerTimer = setTimeout(() => banner.classList.add('hidden'),
+    live.official ? 15000 : 10000);
 }
+
 $('live-banner').addEventListener('click', () => {
   $('live-banner').classList.add('hidden');
   openLiveScreen();
@@ -8008,6 +8846,10 @@ function updateAdminVisibility() {
   if (entry) entry.classList.toggle('hidden', !show);
   const cat = $('settings-cat-admin'); // 2.6.1 : kategori akòdeyon an
   if (cat) cat.classList.toggle('hidden', !show);
+  // 2.7.0 : antre live ofisyèl la (admin sèlman)
+  if (typeof updateLiveOfficialVisibility === 'function') {
+    updateLiveOfficialVisibility();
+  }
 }
 async function loadAdminMe() {
   if (!state.token) {
@@ -8166,6 +9008,7 @@ function injectAdminUI() {
     $('admin-announce-count').textContent = e.target.value.length + ' / 500';
   });
   $('btn-admin-announce').addEventListener('click', sendAdminAnnouncement);
+  injectAdminOfficialLiveEntry(); // 2.7.0 : live ofisyèl (admin)
   updateAdminVisibility();
 }
 function openAdmin(returnTo) {
