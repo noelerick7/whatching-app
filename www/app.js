@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.1.2';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.2';
+const APP_VERSION = '2.1.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -169,6 +169,19 @@ Object.assign(I18N_DICT.zh, {"Jodi a": "今天", "Ou deja sou dènye vèsyon an.
 Object.assign(I18N_DICT.ja, {"Jodi a": "今日", "Ou deja sou dènye vèsyon an.": "すでに最新バージョンです。", "Ap verifye aktyalizasyon an an background…": "バックグラウンドで更新を確認中…", "Ap telechaje nouvo vèsyon an an background…": "バックグラウンドで新バージョンをダウンロード中…", "Ap aplike nouvo vèsyon an…": "新バージョンを適用中…", "Dènye aktyalizasyon : ": "最終更新：", "⬇️ Mete ajou an background": "⬇️ バックグラウンドで更新", "⬇️ Mete ajou an background (vèsyon ": "⬇️ バックグラウンドで更新（バージョン ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Androidの大きな変更：このバージョンは一度だけ再インストールが必要です。その後はバックグラウンドで更新が続きます。", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ 新バージョンをダウンロード（インストールが必要）", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "現在バックグラウンドで更新できません。インターネット接続を確認して再試行してください。"});
 Object.assign(I18N_DICT.ko, {"Jodi a": "오늘", "Ou deja sou dènye vèsyon an.": "이미 최신 버전입니다.", "Ap verifye aktyalizasyon an an background…": "백그라운드에서 업데이트 확인 중…", "Ap telechaje nouvo vèsyon an an background…": "백그라운드에서 새 버전 다운로드 중…", "Ap aplike nouvo vèsyon an…": "새 버전 적용 중…", "Dènye aktyalizasyon : ": "마지막 업데이트: ", "⬇️ Mete ajou an background": "⬇️ 백그라운드에서 업데이트", "⬇️ Mete ajou an background (vèsyon ": "⬇️ 백그라운드에서 업데이트 (버전 ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Android의 큰 변경: 이 버전은 한 번만 새로 설치해야 합니다. 이후 업데이트는 백그라운드에서 계속됩니다.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ 새 버전 다운로드 (설치 필요)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "지금 백그라운드에서 업데이트할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."});
 Object.assign(I18N_DICT.ru, {"Jodi a": "Сегодня", "Ou deja sou dènye vèsyon an.": "У вас уже последняя версия.", "Ap verifye aktyalizasyon an an background…": "Проверка обновлений в фоне…", "Ap telechaje nouvo vèsyon an an background…": "Загрузка новой версии в фоне…", "Ap aplike nouvo vèsyon an…": "Применение новой версии…", "Dènye aktyalizasyon : ": "Последнее обновление: ", "⬇️ Mete ajou an background": "⬇️ Обновить в фоне", "⬇️ Mete ajou an background (vèsyon ": "⬇️ Обновить в фоне (версия ", "Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.": "Крупное изменение Android: этой версии нужна одна переустановка. Затем обновления продолжатся в фоне.", "⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)": "⬇️ Скачать новую версию (нужна установка)", "Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.": "Сейчас не удалось обновить в фоне. Проверьте подключение к интернету и попробуйте снова."});
+/* 2.1.3 : lekti otomatik estati yo, 5 segonn chak (13 lang) */
+Object.assign(I18N_DICT.fr, {"Li estati yo otomatikman (5 segonn)": "Lire les statuts automatiquement (5 secondes)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Chaque statut photo, texte ou de bienvenue reste 5 secondes, puis passe automatiquement au suivant. Les audios et vidéos passent quand ils se terminent."});
+Object.assign(I18N_DICT.en, {"Li estati yo otomatikman (5 segonn)": "Play statuses automatically (5 seconds)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Each photo, text or welcome status stays for 5 seconds, then moves to the next one automatically. Audio and video move on when they finish."});
+Object.assign(I18N_DICT.es, {"Li estati yo otomatikman (5 segonn)": "Reproducir los estados automáticamente (5 segundos)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Cada estado de foto, texto o bienvenida dura 5 segundos y luego pasa automáticamente al siguiente. El audio y el video avanzan cuando terminan."});
+Object.assign(I18N_DICT.pt, {"Li estati yo otomatikman (5 segonn)": "Reproduzir os status automaticamente (5 segundos)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Cada status de foto, texto ou boas-vindas fica 5 segundos e depois passa automaticamente para o próximo. Áudio e vídeo avançam quando terminam."});
+Object.assign(I18N_DICT.de, {"Li estati yo otomatikman (5 segonn)": "Status automatisch abspielen (5 Sekunden)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Jeder Foto-, Text- oder Willkommensstatus bleibt 5 Sekunden und geht dann automatisch zum nächsten über. Audio und Video gehen weiter, wenn sie enden."});
+Object.assign(I18N_DICT.it, {"Li estati yo otomatikman (5 segonn)": "Riproduci gli stati automaticamente (5 secondi)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Ogni stato foto, testo o di benvenuto resta 5 secondi, poi passa automaticamente al successivo. Audio e video avanzano quando finiscono."});
+Object.assign(I18N_DICT.nl, {"Li estati yo otomatikman (5 segonn)": "Statussen automatisch afspelen (5 seconden)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Elke foto-, tekst- of welkomststatus blijft 5 seconden staan en gaat dan automatisch naar de volgende. Audio en video gaan verder als ze klaar zijn."});
+Object.assign(I18N_DICT.ar, {"Li estati yo otomatikman (5 segonn)": "تشغيل الحالات تلقائيًا (5 ثوانٍ)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "تبقى كل حالة صورة أو نص أو ترحيب 5 ثوانٍ، ثم تنتقل تلقائيًا إلى التالية. ينتقل الصوت والفيديو عند انتهائهما."});
+Object.assign(I18N_DICT.zh, {"Li estati yo otomatikman (5 segonn)": "自动播放动态（每条 5 秒）", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "每条照片、文字或欢迎动态停留 5 秒，然后自动切换到下一条。音频和视频播放结束后自动切换。"});
+Object.assign(I18N_DICT.ja, {"Li estati yo otomatikman (5 segonn)": "ステータスを自動再生（各5秒）", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "写真・テキスト・ウェルカムのステータスはそれぞれ5秒表示され、自動で次へ進みます。音声と動画は再生が終わると次へ進みます。"});
+Object.assign(I18N_DICT.ko, {"Li estati yo otomatikman (5 segonn)": "스토리 자동 재생(각 5초)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "사진, 텍스트, 환영 스토리는 각각 5초간 표시된 뒤 자동으로 다음으로 넘어갑니다. 오디오와 동영상은 재생이 끝나면 넘어갑니다."});
+Object.assign(I18N_DICT.ru, {"Li estati yo otomatikman (5 segonn)": "Автоматически показывать статусы (по 5 секунд)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Каждый фото-, текстовый или приветственный статус показывается 5 секунд, затем автоматически переходит к следующему. Аудио и видео переходят после завершения."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -2346,19 +2359,253 @@ $('btn-publish-status-video').addEventListener('click', () => {
   reader.readAsDataURL(statusVideoFile);
 });
 
-/* Gade estati yon moun */
+/* Gade estati yon moun — 2.1.3 : lekti otomatik, 5 segonn chak
+   estati (foto/tèks/byenvini), apre sa li pase nan pwochen estati
+   a, apre nan estati pwochen moun nan, epi li fèmen nan fen an.
+   Audio/videyo : pwogrè a swiv dire medya a, li pase lè l fini
+   (plafon 2 minit). Tape adwat = pwochen, tape agoch = anvan,
+   kenbe peze = poz, lage = kontinye, glise agoch/adwat = navige,
+   glise anba = fèmen. Baton an nan Anviwònman → Estati (pa defo
+   aktive, sere sou telefòn nan) ; lè l etenn, navigasyon manyèl
+   sèlman. Ba pwogrè yo, zòn tape yo ak baton an enjekte depi
+   app.js pou vèsyon sa a ka ale pa OTA san chanje shell la. */
+const STATUS_AUTOPLAY_MS = 5000;
+const STATUS_MEDIA_CAP_MS = 120000;
 let viewerGroup = null, viewerIndex = 0;
+let viewerGroups = [], viewerGroupIndex = 0;
+let viewerTimer = null, viewerMediaEl = null, viewerHoldWasPlaying = false;
+function statusAutoplayOn() { return store.get('status_autoplay', true) !== false; }
+function statusGroupKey(g) { return g.system ? 'system' : String(g.phone); }
+/* Desizyon navigasyon an (fonksyon pi, testab) : dir +1 / -1. */
+function statusAdvanceDecision(groups, gi, idx, dir) {
+  if (!groups.length || !groups[gi]) return { action: 'close' };
+  if (dir > 0) {
+    if (idx < groups[gi].items.length - 1) {
+      return { action: 'item', groupIndex: gi, index: idx + 1 };
+    }
+    if (gi < groups.length - 1) return { action: 'item', groupIndex: gi + 1, index: 0 };
+    return { action: 'close' };
+  }
+  if (idx > 0) return { action: 'item', groupIndex: gi, index: idx - 1 };
+  if (gi > 0) {
+    return { action: 'item', groupIndex: gi - 1, index: groups[gi - 1].items.length - 1 };
+  }
+  return { action: 'stay' };
+}
+/* Dire yon estati : 5 segonn, oswa dire medya a (plafon 2 minit).
+   null = n ap tann metadata medya a. */
+function statusDurationMs(s, mediaDurationSec) {
+  if (s && (s.type === 'audio' || s.type === 'video')) {
+    if (isFinite(mediaDurationSec) && mediaDurationSec > 0) {
+      return Math.min(mediaDurationSec * 1000, STATUS_MEDIA_CAP_MS);
+    }
+    return null;
+  }
+  return STATUS_AUTOPLAY_MS;
+}
+function ensureViewerChrome() {
+  const viewer = $('status-viewer');
+  if (!viewer || $('viewer-progress')) return;
+  const bar = document.createElement('div');
+  bar.id = 'viewer-progress';
+  bar.className = 'viewer-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  viewer.insertBefore(bar, viewer.firstChild);
+  for (const [side, dir] of [['prev', -1], ['next', 1]]) {
+    const zone = document.createElement('div');
+    zone.id = 'viewer-tap-' + side;
+    zone.className = 'viewer-tap viewer-tap-' + side;
+    zone.setAttribute('aria-hidden', 'true');
+    viewer.appendChild(zone);
+    attachViewerGesture(zone, dir);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseViewerTimer(false, true);
+    else if (viewerTimer && viewerTimer.autoPaused) resumeViewerTimer();
+  });
+}
+function attachViewerGesture(zone, dir) {
+  let downAt = 0, downX = 0, downY = 0;
+  zone.addEventListener('pointerdown', (e) => {
+    downAt = Date.now(); downX = e.clientX; downY = e.clientY;
+    pauseViewerTimer(true);
+    try { zone.setPointerCapture(e.pointerId); } catch {}
+  });
+  zone.addEventListener('pointerup', (e) => {
+    if (!downAt) return;
+    const dt = Date.now() - downAt;
+    const dx = e.clientX - downX, dy = e.clientY - downY;
+    downAt = 0;
+    resumeViewerTimer();
+    if (dy > 80 && Math.abs(dy) > Math.abs(dx)) return closeStatusViewer();
+    if (dx < -60 && Math.abs(dx) > Math.abs(dy)) return advanceStatusViewer(1);
+    if (dx > 60 && Math.abs(dx) > Math.abs(dy)) return advanceStatusViewer(-1);
+    if (dt >= 250) return; // kenbe peze = poz sèlman, lage = kontinye
+    advanceStatusViewer(dir);
+  });
+  zone.addEventListener('pointercancel', () => { downAt = 0; resumeViewerTimer(); });
+}
+function renderViewerProgress() {
+  ensureViewerChrome();
+  const bar = $('viewer-progress');
+  if (!bar || !viewerGroup) return;
+  bar.innerHTML = '';
+  viewerGroup.items.forEach((_, i) => {
+    const seg = document.createElement('span');
+    seg.className = 'viewer-seg' +
+      (i < viewerIndex ? ' done' : i === viewerIndex ? ' current' : '');
+    const fill = document.createElement('span');
+    fill.className = 'viewer-seg-fill';
+    fill.style.width =
+      (i < viewerIndex || (i === viewerIndex && !statusAutoplayOn())) ? '100%' : '0%';
+    seg.appendChild(fill);
+    bar.appendChild(seg);
+  });
+}
+function setViewerProgress(frac) {
+  const fill = document.querySelector(
+    '#viewer-progress .viewer-seg.current .viewer-seg-fill');
+  if (fill) fill.style.width = (Math.max(0, Math.min(1, frac)) * 100) + '%';
+}
+function stopViewerTimer() {
+  if (viewerTimer) { clearInterval(viewerTimer.interval); viewerTimer = null; }
+}
+function startViewerTimer(s, media) {
+  stopViewerTimer();
+  if (!statusAutoplayOn() || !viewerGroup) return;
+  const t = {
+    interval: null, startedAt: Date.now(), elapsed: 0,
+    durationMs: statusDurationMs(s, media ? media.duration : NaN),
+    media: media || null, paused: false, autoPaused: false, wasPlaying: false,
+  };
+  viewerTimer = t;
+  if (media) {
+    media.addEventListener('loadedmetadata', () => {
+      if (viewerTimer === t && t.durationMs === null) {
+        t.durationMs = statusDurationMs(s, media.duration);
+      }
+    });
+    media.addEventListener('ended', () => {
+      if (viewerTimer === t && !t.paused) advanceStatusViewer(1);
+    });
+    media.addEventListener('error', () => {
+      if (viewerTimer === t && t.durationMs === null) {
+        t.durationMs = STATUS_AUTOPLAY_MS;
+      }
+    });
+    const p = media.play && media.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+  t.interval = setInterval(() => {
+    if (viewerTimer !== t || t.paused) return;
+    if (t.media && isFinite(t.media.duration) && t.media.duration > 0) {
+      const dur = Math.min(t.media.duration * 1000, STATUS_MEDIA_CAP_MS);
+      setViewerProgress((t.media.currentTime * 1000) / dur);
+      if (t.media.currentTime * 1000 >= dur) advanceStatusViewer(1);
+      return;
+    }
+    if (t.durationMs === null) { // metadata poko vini : sekirite 15 segonn
+      if (Date.now() - t.startedAt > 15000) advanceStatusViewer(1);
+      return;
+    }
+    const elapsed = t.elapsed + (Date.now() - t.startedAt);
+    setViewerProgress(elapsed / t.durationMs);
+    if (elapsed >= t.durationMs) advanceStatusViewer(1);
+  }, 50);
+}
+function pauseViewerTimer(hold, auto) {
+  const t = viewerTimer;
+  if (t) {
+    if (t.paused) return;
+    t.paused = true;
+    t.autoPaused = !!auto;
+    t.elapsed += Date.now() - t.startedAt;
+    if (t.media) {
+      t.wasPlaying = !t.media.paused && !t.media.ended;
+      if (t.wasPlaying) t.media.pause();
+    }
+  } else if (hold && viewerMediaEl && !viewerMediaEl.paused && !viewerMediaEl.ended) {
+    viewerHoldWasPlaying = true;
+    viewerMediaEl.pause();
+  }
+}
+function resumeViewerTimer() {
+  const t = viewerTimer;
+  if (t) {
+    if (!t.paused) return;
+    t.paused = false;
+    t.autoPaused = false;
+    t.startedAt = Date.now();
+    if (t.media && t.wasPlaying) {
+      const p = t.media.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  } else if (viewerHoldWasPlaying && viewerMediaEl) {
+    viewerHoldWasPlaying = false;
+    const p = viewerMediaEl.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+}
+function advanceStatusViewer(dir) {
+  if (!viewerGroup) return;
+  const groups = viewerGroups.length ? viewerGroups : [viewerGroup];
+  const d = statusAdvanceDecision(groups, viewerGroupIndex, viewerIndex, dir);
+  if (d.action === 'close') return closeStatusViewer();
+  if (d.action === 'stay') return;
+  viewerGroupIndex = d.groupIndex;
+  viewerIndex = d.index;
+  viewerGroup = groups[viewerGroupIndex];
+  renderStatusViewer();
+}
 function openStatusViewer(group) {
-  viewerGroup = group;
+  ensureViewerChrome();
+  viewerGroups = groupedStatuses();
+  viewerGroupIndex = viewerGroups.findIndex(
+    (g) => statusGroupKey(g) === statusGroupKey(group));
+  if (viewerGroupIndex < 0) { viewerGroups = [group]; viewerGroupIndex = 0; }
+  viewerGroup = viewerGroups[viewerGroupIndex];
   viewerIndex = 0;
   renderStatusViewer();
   $('status-viewer').classList.remove('hidden');
 }
 function closeStatusViewer() {
+  stopViewerTimer();
+  viewerMediaEl = null;
+  viewerHoldWasPlaying = false;
   $('viewer-content').innerHTML = ''; // sispann audio/videyo a
   $('status-viewer').classList.add('hidden');
   viewerGroup = null;
+  viewerGroups = [];
+  viewerGroupIndex = 0;
 }
+/* Baton lekti otomatik la nan Anviwònman (enjekte depi app.js). */
+function ensureStatusAutoplaySetting() {
+  if ($('set-status-autoplay')) return;
+  const anchor = $('sync-status');
+  if (!anchor || !anchor.parentNode) return;
+  const h = document.createElement('h2');
+  h.textContent = 'Estati';
+  const label = document.createElement('label');
+  label.className = 'switch-row';
+  const span = document.createElement('span');
+  span.innerHTML = 'Li estati yo otomatikman (5 segonn)' +
+    '<small>Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li ' +
+    'pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.</small>';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = 'set-status-autoplay';
+  input.className = 'switch';
+  input.checked = statusAutoplayOn();
+  input.addEventListener('change', () => {
+    store.set('status_autoplay', input.checked);
+    if (!input.checked) stopViewerTimer();
+  });
+  label.appendChild(span);
+  label.appendChild(input);
+  anchor.parentNode.insertBefore(h, anchor.nextSibling);
+  anchor.parentNode.insertBefore(label, h.nextSibling);
+}
+ensureStatusAutoplaySetting();
 function renderStatusViewer() {
   if (!viewerGroup) return;
   const s = viewerGroup.items[viewerIndex];
@@ -2377,10 +2624,16 @@ function renderStatusViewer() {
   $('viewer-reshared').classList.toggle('hidden', !s.resharedFromName);
   $('viewer-reshared-name').textContent = s.resharedFromName || '';
   renderViewerMentions(s);
-  $('btn-viewer-prev').disabled = viewerIndex === 0;
-  $('btn-viewer-next').disabled = viewerIndex >= viewerGroup.items.length - 1;
+  const navGroups = viewerGroups.length ? viewerGroups : [viewerGroup];
+  $('btn-viewer-prev').disabled =
+    statusAdvanceDecision(navGroups, viewerGroupIndex, viewerIndex, -1).action === 'stay';
+  $('btn-viewer-next').disabled =
+    statusAdvanceDecision(navGroups, viewerGroupIndex, viewerIndex, 1).action === 'close';
   const box = $('viewer-content');
   box.innerHTML = '';
+  let mediaEl = null;
+  $('status-viewer').classList.toggle(
+    'viewer-media', s.type === 'audio' || s.type === 'video');
   if (system) {
     // Estati byenvini an : logo a an gwo + tèks la nan lang itilizatè a.
     const card = document.createElement('div');
@@ -2413,25 +2666,25 @@ function renderStatusViewer() {
     const audio = document.createElement('audio');
     audio.controls = true;
     audio.src = s.content;
+    mediaEl = audio;
     box.appendChild(audio);
   } else {
     const video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
     video.src = s.content;
+    mediaEl = video;
     box.appendChild(video);
   }
-  updateStatusViewerExtras(s, mine);
+  viewerMediaEl = mediaEl;
+  viewerHoldWasPlaying = false;
+  renderViewerProgress();
+  updateStatusViewerExtras(s, mine); // make estati a kòm li depi l parèt
+  startViewerTimer(s, mediaEl);
 }
 $('btn-viewer-close').addEventListener('click', closeStatusViewer);
-$('btn-viewer-prev').addEventListener('click', () => {
-  if (viewerIndex > 0) { viewerIndex--; renderStatusViewer(); }
-});
-$('btn-viewer-next').addEventListener('click', () => {
-  if (viewerGroup && viewerIndex < viewerGroup.items.length - 1) {
-    viewerIndex++; renderStatusViewer();
-  }
-});
+$('btn-viewer-prev').addEventListener('click', () => advanceStatusViewer(-1));
+$('btn-viewer-next').addEventListener('click', () => advanceStatusViewer(1));
 $('btn-viewer-delete').addEventListener('click', async () => {
   if (!viewerGroup) return;
   const s = viewerGroup.items[viewerIndex];
@@ -2442,6 +2695,7 @@ $('btn-viewer-delete').addEventListener('click', async () => {
     const fresh = groupedStatuses().find((g) => g.phone === s.phone);
     if (!fresh) return closeStatusViewer();
     viewerGroup = fresh;
+    if (viewerGroups.length) viewerGroups[viewerGroupIndex] = fresh;
     viewerIndex = Math.min(viewerIndex, fresh.items.length - 1);
     renderStatusViewer();
   } catch (e) { toast(e.message); }
@@ -2458,6 +2712,8 @@ function openSettings(returnTo) {
   $('sync-status').textContent = state.settings.syncContacts
     ? state.phoneMatches.length + ' kontak telefòn ou sou NEVIATALK.'
     : '';
+  const sap = $('set-status-autoplay');
+  if (sap) sap.checked = statusAutoplayOn();
   $('set-ringtone').checked = state.settings.ringtone;
   $('set-vibrate').checked = state.settings.vibrate;
   $('set-server-url').value = store.get('serverUrl', '') || DEFAULT_SERVER_URL;
@@ -4126,6 +4382,7 @@ function updateStatusViewerExtras(s, mine) {
   }
 }
 async function openStatusViews(s) {
+  pauseViewerTimer(false);
   $('status-views-list').innerHTML = '';
   $('status-views-count').textContent = 'Ap chaje…';
   $('status-views-empty').classList.add('hidden');
@@ -4153,11 +4410,14 @@ async function openStatusViews(s) {
     toast(e.message);
   }
 }
-$('btn-close-status-views').addEventListener('click', () =>
-  $('status-views-overlay').classList.add('hidden'));
+$('btn-close-status-views').addEventListener('click', () => {
+  $('status-views-overlay').classList.add('hidden');
+  if (viewerGroup) resumeViewerTimer();
+});
 $('status-views-overlay').addEventListener('click', (e) => {
   if (e.target === $('status-views-overlay')) {
     $('status-views-overlay').classList.add('hidden');
+    if (viewerGroup) resumeViewerTimer();
   }
 });
 
