@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.2.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.2.0';
+const APP_VERSION = '2.3.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.3.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -208,6 +208,19 @@ Object.assign(I18N_DICT.zh, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estat
 Object.assign(I18N_DICT.ja, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "NEVIATALKを管理：統計、ユーザー、コンテンツ、お知らせ。", "Peze pou w jere NEVIATALK la (admin sèlman)": "タップしてNEVIATALKを管理（管理者のみ）", "Louvri panèl admin lan": "管理パネルを開く", "📊 Estatistik": "📊 統計", "Itilizatè total": "ユーザー総数", "An liy kounye a": "現在オンライン", "Nouvo jodi a": "今日の新規", "Mesaj total": "メッセージ総数", "Gwoup yo": "グループ", "Chèn yo": "チャンネル", "Estati aktif": "アクティブなステータス", "Live aktif": "進行中のライブ", "Anons aktif": "有効なお知らせ", "👥 Itilizatè yo": "👥 ユーザー", "🔍 Chèche non, nimewo oswa email…": "🔍 名前、番号、メールを検索…", "🔍 Chèche": "🔍 検索", "Poko gen itilizatè ki koresponn ak rechèch la.": "検索に一致するユーザーはいません。", "🚫 Kont sispann": "🚫 アカウント停止中", "Sispann kont la": "アカウントを停止", "Reaktive kont la": "アカウントを再有効化", "Ou sèten ou vle sispann kont ": "次のアカウントを停止してもよろしいですか：", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "？再有効化するまでこの人はNEVIATALKを使えません。", "Ou sèten ou vle reaktive kont ": "次のアカウントを再有効化してもよろしいですか：", " ? Moun nan ap ka itilize NEVIATALK ankò.": "？この人は再びNEVIATALKを使えるようになります。", "Rezon sispansyon an (opsyonèl) :": "停止の理由（任意）：", "Kont la sispann ✅": "アカウントを停止しました ✅", "Kont la reaktive ✅": "アカウントを再有効化しました ✅", "Enskri : ": "登録：", "Dènye aktivite : ": "最終アクティビティ：", "🛡️ Moderasyon kontni": "🛡️ コンテンツ管理", "Avi yo": "レビュー", "Poko gen kontni la a.": "ここにはまだコンテンツがありません。", "Ou sèten ou vle efase kontni sa a ?": "このコンテンツを削除してもよろしいですか？", "Kontni a efase ✅": "コンテンツを削除しました ✅", "Piblikasyon chèn": "チャンネル投稿", "📣 Anons ofisyèl": "📣 公式お知らせ", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "すべてのNEVIATALKユーザーへのお知らせを書いてください。ステータスに表示され、全員に通知が届きます。", "Ekri anons la isit la…": "お知らせをここに書いてください…", "📣 Voye anons": "📣 お知らせを送信", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "このお知らせを全ユーザーに送信してもよろしいですか？", "Ekri anons la anvan w voye l.": "送信する前にお知らせを書いてください。", "Ap voye anons la…": "お知らせを送信中…", "Anons la voye bay tout moun ✅": "お知らせを全員に送信しました ✅", "Anons ofisyèl NEVIATALK": "NEVIATALK公式お知らせ", "📣 Anons NEVIATALK : ": "📣 NEVIATALKお知らせ：", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "あなたのアカウントは停止されています。NEVIATALK管理者に連絡してください。", "🔄 Rafrechi": "🔄 更新", "Ap chaje itilizatè yo…": "ユーザーを読み込み中…", "Ap chaje kontni an…": "コンテンツを読み込み中…"});
 Object.assign(I18N_DICT.ko, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "NEVIATALK 관리: 통계, 사용자, 콘텐츠 및 공지.", "Peze pou w jere NEVIATALK la (admin sèlman)": "눌러서 NEVIATALK 관리 (관리자 전용)", "Louvri panèl admin lan": "관리자 패널 열기", "📊 Estatistik": "📊 통계", "Itilizatè total": "전체 사용자", "An liy kounye a": "현재 온라인", "Nouvo jodi a": "오늘 신규", "Mesaj total": "전체 메시지", "Gwoup yo": "그룹", "Chèn yo": "채널", "Estati aktif": "활성 상태", "Live aktif": "진행 중인 라이브", "Anons aktif": "활성 공지", "👥 Itilizatè yo": "👥 사용자", "🔍 Chèche non, nimewo oswa email…": "🔍 이름, 번호 또는 이메일 검색…", "🔍 Chèche": "🔍 검색", "Poko gen itilizatè ki koresponn ak rechèch la.": "검색과 일치하는 사용자가 없습니다.", "🚫 Kont sispann": "🚫 정지된 계정", "Sispann kont la": "계정 정지", "Reaktive kont la": "계정 다시 활성화", "Ou sèten ou vle sispann kont ": "다음 계정을 정지하시겠습니까: ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? 다시 활성화할 때까지 이 사람은 NEVIATALK를 사용할 수 없습니다.", "Ou sèten ou vle reaktive kont ": "다음 계정을 다시 활성화하시겠습니까: ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? 이 사람은 다시 NEVIATALK를 사용할 수 있습니다.", "Rezon sispansyon an (opsyonèl) :": "정지 사유 (선택):", "Kont la sispann ✅": "계정이 정지되었습니다 ✅", "Kont la reaktive ✅": "계정이 다시 활성화되었습니다 ✅", "Enskri : ": "가입: ", "Dènye aktivite : ": "마지막 활동: ", "🛡️ Moderasyon kontni": "🛡️ 콘텐츠 관리", "Avi yo": "리뷰", "Poko gen kontni la a.": "여기에는 아직 콘텐츠가 없습니다.", "Ou sèten ou vle efase kontni sa a ?": "이 콘텐츠를 삭제하시겠습니까?", "Kontni a efase ✅": "콘텐츠가 삭제되었습니다 ✅", "Piblikasyon chèn": "채널 게시물", "📣 Anons ofisyèl": "📣 공식 공지", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "모든 NEVIATALK 사용자를 위한 공지를 작성하세요. 상태에 표시되고 모두에게 알림이 갑니다.", "Ekri anons la isit la…": "여기에 공지를 작성하세요…", "📣 Voye anons": "📣 공지 보내기", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "이 공지를 모든 사용자에게 보내시겠습니까?", "Ekri anons la anvan w voye l.": "보내기 전에 공지를 작성하세요.", "Ap voye anons la…": "공지 보내는 중…", "Anons la voye bay tout moun ✅": "공지가 모두에게 전송되었습니다 ✅", "Anons ofisyèl NEVIATALK": "NEVIATALK 공식 공지", "📣 Anons NEVIATALK : ": "📣 NEVIATALK 공지: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "계정이 정지되었습니다. NEVIATALK 관리자에게 문의하세요.", "🔄 Rafrechi": "🔄 새로고침", "Ap chaje itilizatè yo…": "사용자 불러오는 중…", "Ap chaje kontni an…": "콘텐츠 불러오는 중…"});
 Object.assign(I18N_DICT.ru, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Управление NEVIATALK: статистика, пользователи, контент и объявления.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Нажмите, чтобы управлять NEVIATALK (только админ)", "Louvri panèl admin lan": "Открыть панель админа", "📊 Estatistik": "📊 Статистика", "Itilizatè total": "Всего пользователей", "An liy kounye a": "Сейчас онлайн", "Nouvo jodi a": "Новые сегодня", "Mesaj total": "Всего сообщений", "Gwoup yo": "Группы", "Chèn yo": "Каналы", "Estati aktif": "Активные статусы", "Live aktif": "Активные эфиры", "Anons aktif": "Активное объявление", "👥 Itilizatè yo": "👥 Пользователи", "🔍 Chèche non, nimewo oswa email…": "🔍 Поиск по имени, номеру или email…", "🔍 Chèche": "🔍 Найти", "Poko gen itilizatè ki koresponn ak rechèch la.": "Нет пользователей, соответствующих поиску.", "🚫 Kont sispann": "🚫 Аккаунт приостановлен", "Sispann kont la": "Приостановить аккаунт", "Reaktive kont la": "Восстановить аккаунт", "Ou sèten ou vle sispann kont ": "Вы уверены, что хотите приостановить аккаунт ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Этот человек не сможет пользоваться NEVIATALK, пока вы не восстановите аккаунт.", "Ou sèten ou vle reaktive kont ": "Вы уверены, что хотите восстановить аккаунт ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Этот человек снова сможет пользоваться NEVIATALK.", "Rezon sispansyon an (opsyonèl) :": "Причина приостановки (необязательно):", "Kont la sispann ✅": "Аккаунт приостановлен ✅", "Kont la reaktive ✅": "Аккаунт восстановлен ✅", "Enskri : ": "Зарегистрирован: ", "Dènye aktivite : ": "Последняя активность: ", "🛡️ Moderasyon kontni": "🛡️ Модерация контента", "Avi yo": "Отзывы", "Poko gen kontni la a.": "Здесь пока нет контента.", "Ou sèten ou vle efase kontni sa a ?": "Вы уверены, что хотите удалить этот контент?", "Kontni a efase ✅": "Контент удалён ✅", "Piblikasyon chèn": "Пост канала", "📣 Anons ofisyèl": "📣 Официальное объявление", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Напишите объявление для всех пользователей NEVIATALK. Оно появится в статусах, и все получат уведомление.", "Ekri anons la isit la…": "Напишите объявление здесь…", "📣 Voye anons": "📣 Отправить объявление", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Вы уверены, что хотите отправить это объявление всем пользователям?", "Ekri anons la anvan w voye l.": "Напишите объявление перед отправкой.", "Ap voye anons la…": "Отправка объявления…", "Anons la voye bay tout moun ✅": "Объявление отправлено всем ✅", "Anons ofisyèl NEVIATALK": "Официальное объявление NEVIATALK", "📣 Anons NEVIATALK : ": "📣 Объявление NEVIATALK: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Ваш аккаунт приостановлен. Свяжитесь с администрацией NEVIATALK.", "🔄 Rafrechi": "🔄 Обновить", "Ap chaje itilizatè yo…": "Загрузка пользователей…", "Ap chaje kontni an…": "Загрузка контента…"});
+/* 2.3.0 : notifikasyon push + apèl an background */
+Object.assign(I18N_DICT.fr, {"Aksepte": "Accepter", "🔔 Notifikasyon": "🔔 Notifications", "Notifikasyon push": "Notifications push", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Recevez les appels et les messages même quand l'app est fermée. Les appels s'afficheront à l'écran comme un appel normal, avec Accepter / Refuser.", "🔔 Aktive notifikasyon yo": "🔔 Activer les notifications", "Notifikasyon push yo dezaktive.": "Les notifications push sont désactivées.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Les notifications push sont disponibles uniquement dans l'app Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Notifications activées : les appels et messages arriveront même si l'app est fermée.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Autorisation accordée. Les appels et messages arriveront même si l'app est fermée.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "L'autorisation de notification est refusée. Activez-la dans les réglages du téléphone (Paramètres → Applications → NEVIATALK → Notifications) pour que les appels puissent s'afficher quand l'app est fermée.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Appuyez sur « Activer les notifications » et accordez l'autorisation pour que les appels puissent sonner même si l'app est fermée.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Les notifications push ne sont pas encore disponibles sur cet appareil.", "Notifikasyon yo aktive 🔔": "Notifications activées 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Accordez l'autorisation de notification pour que les appels puissent sonner quand l'app est fermée.", "Apèl la anile.": "Appel annulé.", "Apèl la refize.": "Appel refusé.", "Apèl gwoup la refize.": "Appel de groupe refusé.", "Apèl la fini oswa li ekspire.": "L'appel est terminé ou a expiré.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK version 2.3.0 — discutez en temps réel avec les personnes qui ont la même application. Nouveauté 2.3.0 : notifications push et appels entrants même quand l'app est fermée — l'appel s'affiche à l'écran comme un appel normal, avec Accepter / Refuser, et les messages arrivent en arrière-plan. Avant : panneau admin, avis des utilisateurs, lecture automatique des statuts, écran Accueil avec bouton Chat, mise à jour silencieuse, 13 langues (créole haïtien par défaut), inscription internationale, blocage de contacts, abonnés et directs."});
+Object.assign(I18N_DICT.en, {"Aksepte": "Accept", "🔔 Notifikasyon": "🔔 Notifications", "Notifikasyon push": "Push notifications", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Receive calls and messages even when the app is closed. Calls will rise on screen like a normal call, with Accept / Decline.", "🔔 Aktive notifikasyon yo": "🔔 Turn on notifications", "Notifikasyon push yo dezaktive.": "Push notifications are off.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Push notifications are only available in the Android app.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Notifications are on: calls and messages will arrive even if the app is closed.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Permission granted. Calls and messages will arrive even if the app is closed.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "Notification permission is denied. Turn it on in your phone settings (Settings → Apps → NEVIATALK → Notifications) so calls can ring when the app is closed.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Tap “Turn on notifications” and grant permission so calls can ring even if the app is closed.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Push notifications are not available on this device yet.", "Notifikasyon yo aktive 🔔": "Notifications on 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Grant notification permission so calls can ring when the app is closed.", "Apèl la anile.": "Call cancelled.", "Apèl la refize.": "Call declined.", "Apèl gwoup la refize.": "Group call declined.", "Apèl la fini oswa li ekspire.": "The call ended or expired.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK version 2.3.0 — chat in real time with people who have the same app. New in 2.3.0: push notifications and incoming calls even when the app is closed — the call rises on screen like a normal call, with Accept / Decline, and messages arrive in the background. Before: admin panel, user reviews, automatic status playback, Home screen with Chat button, silent updates, 13 languages (Haitian Creole by default), international registration, blocking contacts, followers and live."});
+Object.assign(I18N_DICT.es, {"Aksepte": "Aceptar", "🔔 Notifikasyon": "🔔 Notificaciones", "Notifikasyon push": "Notificaciones push", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Recibe llamadas y mensajes incluso con la app cerrada. Las llamadas aparecerán en pantalla como una llamada normal, con Aceptar / Rechazar.", "🔔 Aktive notifikasyon yo": "🔔 Activar notificaciones", "Notifikasyon push yo dezaktive.": "Las notificaciones push están desactivadas.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Las notificaciones push solo están disponibles en la app de Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Notificaciones activadas: las llamadas y mensajes llegarán aunque la app esté cerrada.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Permiso concedido. Las llamadas y mensajes llegarán aunque la app esté cerrada.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "El permiso de notificaciones está denegado. Actívalo en los ajustes del teléfono (Ajustes → Aplicaciones → NEVIATALK → Notificaciones) para que las llamadas puedan sonar con la app cerrada.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Toca «Activar notificaciones» y concede el permiso para que las llamadas puedan sonar aunque la app esté cerrada.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Las notificaciones push aún no están disponibles en este dispositivo.", "Notifikasyon yo aktive 🔔": "Notificaciones activadas 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Concede el permiso de notificaciones para que las llamadas puedan sonar con la app cerrada.", "Apèl la anile.": "Llamada cancelada.", "Apèl la refize.": "Llamada rechazada.", "Apèl gwoup la refize.": "Llamada grupal rechazada.", "Apèl la fini oswa li ekspire.": "La llamada terminó o caducó.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK versión 2.3.0 — chatea en tiempo real con personas que tienen la misma app. Novedad 2.3.0: notificaciones push y llamadas entrantes incluso con la app cerrada — la llamada aparece en pantalla como una llamada normal, con Aceptar / Rechazar, y los mensajes llegan en segundo plano. Antes: panel de administración, reseñas de usuarios, reproducción automática de estados, pantalla de Inicio con botón Chat, actualizaciones silenciosas, 13 idiomas (criollo haitiano por defecto), registro internacional, bloqueo de contactos, seguidores y directos."});
+Object.assign(I18N_DICT.pt, {"Aksepte": "Aceitar", "🔔 Notifikasyon": "🔔 Notificações", "Notifikasyon push": "Notificações push", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Receba chamadas e mensagens mesmo com o app fechado. As chamadas aparecerão na tela como uma chamada normal, com Aceitar / Recusar.", "🔔 Aktive notifikasyon yo": "🔔 Ativar notificações", "Notifikasyon push yo dezaktive.": "As notificações push estão desativadas.", "Notifikasyon push yo disponib nan app Android la sèlman.": "As notificações push só estão disponíveis no app Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Notificações ativadas: chamadas e mensagens chegarão mesmo com o app fechado.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Permissão concedida. Chamadas e mensagens chegarão mesmo com o app fechado.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "A permissão de notificações foi negada. Ative-a nas configurações do telefone (Configurações → Apps → NEVIATALK → Notificações) para que as chamadas possam tocar com o app fechado.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Toque em “Ativar notificações” e conceda a permissão para que as chamadas possam tocar mesmo com o app fechado.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "As notificações push ainda não estão disponíveis neste dispositivo.", "Notifikasyon yo aktive 🔔": "Notificações ativadas 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Conceda a permissão de notificações para que as chamadas possam tocar com o app fechado.", "Apèl la anile.": "Chamada cancelada.", "Apèl la refize.": "Chamada recusada.", "Apèl gwoup la refize.": "Chamada em grupo recusada.", "Apèl la fini oswa li ekspire.": "A chamada terminou ou expirou.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK versão 2.3.0 — converse em tempo real com pessoas que têm o mesmo app. Novidade 2.3.0: notificações push e chamadas recebidas mesmo com o app fechado — a chamada aparece na tela como uma chamada normal, com Aceitar / Recusar, e as mensagens chegam em segundo plano. Antes: painel de administração, avaliações de usuários, reprodução automática de status, tela Inicial com botão Chat, atualizações silenciosas, 13 idiomas (crioulo haitiano por padrão), cadastro internacional, bloqueio de contatos, seguidores e lives."});
+Object.assign(I18N_DICT.de, {"Aksepte": "Annehmen", "🔔 Notifikasyon": "🔔 Benachrichtigungen", "Notifikasyon push": "Push-Benachrichtigungen", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Erhalte Anrufe und Nachrichten auch bei geschlossener App. Anrufe erscheinen wie ein normaler Anruf auf dem Bildschirm, mit Annehmen / Ablehnen.", "🔔 Aktive notifikasyon yo": "🔔 Benachrichtigungen aktivieren", "Notifikasyon push yo dezaktive.": "Push-Benachrichtigungen sind deaktiviert.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Push-Benachrichtigungen sind nur in der Android-App verfügbar.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Benachrichtigungen aktiviert: Anrufe und Nachrichten kommen auch bei geschlossener App an.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Berechtigung erteilt. Anrufe und Nachrichten kommen auch bei geschlossener App an.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "Die Benachrichtigungsberechtigung ist verweigert. Aktiviere sie in den Telefoneinstellungen (Einstellungen → Apps → NEVIATALK → Benachrichtigungen), damit Anrufe bei geschlossener App klingeln können.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Tippe auf „Benachrichtigungen aktivieren“ und erteile die Berechtigung, damit Anrufe auch bei geschlossener App klingeln können.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Push-Benachrichtigungen sind auf diesem Gerät noch nicht verfügbar.", "Notifikasyon yo aktive 🔔": "Benachrichtigungen aktiviert 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Erteile die Benachrichtigungsberechtigung, damit Anrufe bei geschlossener App klingeln können.", "Apèl la anile.": "Anruf abgebrochen.", "Apèl la refize.": "Anruf abgelehnt.", "Apèl gwoup la refize.": "Gruppenanruf abgelehnt.", "Apèl la fini oswa li ekspire.": "Der Anruf ist beendet oder abgelaufen.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK Version 2.3.0 — chatte in Echtzeit mit Personen, die dieselbe App haben. Neu in 2.3.0: Push-Benachrichtigungen und eingehende Anrufe auch bei geschlossener App — der Anruf erscheint wie ein normaler Anruf auf dem Bildschirm, mit Annehmen / Ablehnen, und Nachrichten kommen im Hintergrund an. Vorher: Admin-Panel, Nutzerbewertungen, automatische Status-Wiedergabe, Startbildschirm mit Chat-Taste, stille Updates, 13 Sprachen (Haitianisches Kreolisch als Standard), internationale Registrierung, Kontakte blockieren, Follower und Live."});
+Object.assign(I18N_DICT.it, {"Aksepte": "Accetta", "🔔 Notifikasyon": "🔔 Notifiche", "Notifikasyon push": "Notifiche push", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Ricevi chiamate e messaggi anche con l'app chiusa. Le chiamate appariranno sullo schermo come una chiamata normale, con Accetta / Rifiuta.", "🔔 Aktive notifikasyon yo": "🔔 Attiva le notifiche", "Notifikasyon push yo dezaktive.": "Le notifiche push sono disattivate.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Le notifiche push sono disponibili solo nell'app Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Notifiche attivate: chiamate e messaggi arriveranno anche con l'app chiusa.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Autorizzazione concessa. Chiamate e messaggi arriveranno anche con l'app chiusa.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "L'autorizzazione alle notifiche è negata. Attivala nelle impostazioni del telefono (Impostazioni → App → NEVIATALK → Notifiche) così le chiamate potranno squillare con l'app chiusa.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Tocca «Attiva le notifiche» e concedi l'autorizzazione così le chiamate potranno squillare anche con l'app chiusa.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Le notifiche push non sono ancora disponibili su questo dispositivo.", "Notifikasyon yo aktive 🔔": "Notifiche attivate 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Concedi l'autorizzazione alle notifiche così le chiamate potranno squillare con l'app chiusa.", "Apèl la anile.": "Chiamata annullata.", "Apèl la refize.": "Chiamata rifiutata.", "Apèl gwoup la refize.": "Chiamata di gruppo rifiutata.", "Apèl la fini oswa li ekspire.": "La chiamata è terminata o scaduta.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK versione 2.3.0 — chatta in tempo reale con persone che hanno la stessa app. Novità 2.3.0: notifiche push e chiamate in arrivo anche con l'app chiusa — la chiamata appare sullo schermo come una chiamata normale, con Accetta / Rifiuta, e i messaggi arrivano in background. Prima: pannello admin, recensioni degli utenti, riproduzione automatica degli stati, schermata Home con pulsante Chat, aggiornamenti silenziosi, 13 lingue (creolo haitiano predefinita), registrazione internazionale, blocco dei contatti, follower e dirette."});
+Object.assign(I18N_DICT.nl, {"Aksepte": "Accepteren", "🔔 Notifikasyon": "🔔 Meldingen", "Notifikasyon push": "Pushmeldingen", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Ontvang oproepen en berichten, ook als de app gesloten is. Oproepen verschijnen op het scherm als een normaal gesprek, met Accepteren / Weigeren.", "🔔 Aktive notifikasyon yo": "🔔 Meldingen inschakelen", "Notifikasyon push yo dezaktive.": "Pushmeldingen zijn uitgeschakeld.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Pushmeldingen zijn alleen beschikbaar in de Android-app.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Meldingen ingeschakeld: oproepen en berichten komen ook aan als de app gesloten is.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Toestemming verleend. Oproepen en berichten komen ook aan als de app gesloten is.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "Toestemming voor meldingen is geweigerd. Schakel ze in via de telefooninstellingen (Instellingen → Apps → NEVIATALK → Meldingen) zodat oproepen kunnen rinkelen als de app gesloten is.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Tik op “Meldingen inschakelen” en geef toestemming zodat oproepen ook kunnen rinkelen als de app gesloten is.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Pushmeldingen zijn nog niet beschikbaar op dit apparaat.", "Notifikasyon yo aktive 🔔": "Meldingen ingeschakeld 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Geef toestemming voor meldingen zodat oproepen kunnen rinkelen als de app gesloten is.", "Apèl la anile.": "Oproep geannuleerd.", "Apèl la refize.": "Oproep geweigerd.", "Apèl gwoup la refize.": "Groepsoproep geweigerd.", "Apèl la fini oswa li ekspire.": "Het gesprek is beëindigd of verlopen.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK versie 2.3.0 — chat in realtime met mensen die dezelfde app hebben. Nieuw in 2.3.0: pushmeldingen en inkomende oproepen, ook als de app gesloten is — het gesprek verschijnt op het scherm als een normaal gesprek, met Accepteren / Weigeren, en berichten komen op de achtergrond binnen. Eerder: beheerpaneel, gebruikersbeoordelingen, automatisch afspelen van statussen, startscherm met Chat-knop, stille updates, 13 talen (Haïtiaans-Creools als standaard), internationale registratie, contacten blokkeren, volgers en live."});
+Object.assign(I18N_DICT.ar, {"Aksepte": "قبول", "🔔 Notifikasyon": "🔔 الإشعارات", "Notifikasyon push": "إشعارات الدفع", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "استقبل المكالمات والرسائل حتى عندما يكون التطبيق مغلقًا. ستظهر المكالمات على الشاشة مثل مكالمة عادية، مع قبول / رفض.", "🔔 Aktive notifikasyon yo": "🔔 تفعيل الإشعارات", "Notifikasyon push yo dezaktive.": "إشعارات الدفع معطّلة.", "Notifikasyon push yo disponib nan app Android la sèlman.": "إشعارات الدفع متاحة فقط في تطبيق Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "تم تفعيل الإشعارات: ستصل المكالمات والرسائل حتى لو كان التطبيق مغلقًا.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "تم منح الإذن. ستصل المكالمات والرسائل حتى لو كان التطبيق مغلقًا.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "إذن الإشعارات مرفوض. فعّله من إعدادات الهاتف (الإعدادات ← التطبيقات ← NEVIATALK ← الإشعارات) حتى تتمكن المكالمات من الرنين عندما يكون التطبيق مغلقًا.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "اضغط «تفعيل الإشعارات» وامنح الإذن حتى تتمكن المكالمات من الرنين حتى لو كان التطبيق مغلقًا.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "إشعارات الدفع غير متاحة بعد على هذا الجهاز.", "Notifikasyon yo aktive 🔔": "تم تفعيل الإشعارات 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "امنح إذن الإشعارات حتى تتمكن المكالمات من الرنين عندما يكون التطبيق مغلقًا.", "Apèl la anile.": "تم إلغاء المكالمة.", "Apèl la refize.": "تم رفض المكالمة.", "Apèl gwoup la refize.": "تم رفض مكالمة المجموعة.", "Apèl la fini oswa li ekspire.": "انتهت المكالمة أو انتهت صلاحيتها.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK الإصدار 2.3.0 — تحدث في الوقت الحقيقي مع الأشخاص الذين لديهم التطبيق نفسه. جديد في 2.3.0: إشعارات دفع ومكالمات واردة حتى عندما يكون التطبيق مغلقًا — تظهر المكالمة على الشاشة مثل مكالمة عادية، مع قبول / رفض، وتصل الرسائل في الخلفية. قبل ذلك: لوحة الإدارة، تقييمات المستخدمين، التشغيل التلقائي للحالات، الشاشة الرئيسية مع زر الدردشة، التحديثات الصامتة، 13 لغة (الكريولية الهايتية افتراضيًا)، التسجيل الدولي، حظر جهات الاتصال، المتابعون والبث المباشر."});
+Object.assign(I18N_DICT.zh, {"Aksepte": "接听", "🔔 Notifikasyon": "🔔 通知", "Notifikasyon push": "推送通知", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "即使应用关闭也能接收来电和消息。来电会像普通电话一样显示在屏幕上，可接听 / 拒绝。", "🔔 Aktive notifikasyon yo": "🔔 开启通知", "Notifikasyon push yo dezaktive.": "推送通知已关闭。", "Notifikasyon push yo disponib nan app Android la sèlman.": "推送通知仅在 Android 应用中可用。", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "通知已开启：即使应用关闭，来电和消息也会到达。", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "已授予权限。即使应用关闭，来电和消息也会到达。", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "通知权限已被拒绝。请在手机设置中开启（设置 → 应用 → NEVIATALK → 通知），以便应用关闭时来电也能响铃。", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "点击“开启通知”并授予权限，以便应用关闭时来电也能响铃。", "Notifikasyon push yo poko disponib sou aparèy sa a.": "此设备尚不支持推送通知。", "Notifikasyon yo aktive 🔔": "通知已开启 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "授予通知权限，以便应用关闭时来电也能响铃。", "Apèl la anile.": "通话已取消。", "Apèl la refize.": "已拒绝来电。", "Apèl gwoup la refize.": "已拒绝群组通话。", "Apèl la fini oswa li ekspire.": "通话已结束或已过期。", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK 2.3.0 版 — 与使用同一应用的人实时聊天。2.3.0 新功能：即使应用关闭也能收到推送通知和来电 — 来电会像普通电话一样显示在屏幕上，可接听 / 拒绝，消息会在后台到达。此前：管理面板、用户评价、动态自动播放、带聊天按钮的主屏幕、静默更新、13 种语言（默认海地克里奥尔语）、国际注册、屏蔽联系人、关注者与直播。"});
+Object.assign(I18N_DICT.ja, {"Aksepte": "応答", "🔔 Notifikasyon": "🔔 通知", "Notifikasyon push": "プッシュ通知", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "アプリが閉じていても通話とメッセージを受信できます。通話は通常の電話のように画面に表示され、応答 / 拒否できます。", "🔔 Aktive notifikasyon yo": "🔔 通知をオンにする", "Notifikasyon push yo dezaktive.": "プッシュ通知はオフです。", "Notifikasyon push yo disponib nan app Android la sèlman.": "プッシュ通知は Android アプリでのみ利用できます。", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "通知がオンになりました：アプリが閉じていても通話とメッセージが届きます。", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "許可されました。アプリが閉じていても通話とメッセージが届きます。", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "通知の許可が拒否されています。アプリが閉じているときに着信音が鳴るよう、電話の設定（設定 → アプリ → NEVIATALK → 通知）でオンにしてください。", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "「通知をオンにする」をタップして許可すると、アプリが閉じていても着信音が鳴ります。", "Notifikasyon push yo poko disponib sou aparèy sa a.": "この端末ではプッシュ通知はまだ利用できません。", "Notifikasyon yo aktive 🔔": "通知がオンになりました 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "アプリが閉じているときに着信音が鳴るよう、通知を許可してください。", "Apèl la anile.": "通話がキャンセルされました。", "Apèl la refize.": "通話を拒否しました。", "Apèl gwoup la refize.": "グループ通話を拒否しました。", "Apèl la fini oswa li ekspire.": "通話は終了したか、期限切れです。", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK バージョン 2.3.0 — 同じアプリを持つ人とリアルタイムでチャットできます。2.3.0 の新機能：アプリが閉じていてもプッシュ通知と着信を受信 — 通話は通常の電話のように画面に表示され、応答 / 拒否でき、メッセージはバックグラウンドで届きます。これまで：管理パネル、ユーザーレビュー、ステータスの自動再生、チャットボタン付きホーム画面、サイレント更新、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、フォロワーとライブ。"});
+Object.assign(I18N_DICT.ko, {"Aksepte": "수락", "🔔 Notifikasyon": "🔔 알림", "Notifikasyon push": "푸시 알림", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "앱이 닫혀 있어도 통화와 메시지를 받을 수 있습니다. 통화는 일반 전화처럼 화면에 표시되며 수락 / 거절할 수 있습니다.", "🔔 Aktive notifikasyon yo": "🔔 알림 켜기", "Notifikasyon push yo dezaktive.": "푸시 알림이 꺼져 있습니다.", "Notifikasyon push yo disponib nan app Android la sèlman.": "푸시 알림은 Android 앱에서만 사용할 수 있습니다.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "알림이 켜졌습니다: 앱이 닫혀 있어도 통화와 메시지가 도착합니다.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "권한이 허용되었습니다. 앱이 닫혀 있어도 통화와 메시지가 도착합니다.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "알림 권한이 거부되었습니다. 앱이 닫혀 있을 때 전화 벨이 울리도록 휴대폰 설정(설정 → 앱 → NEVIATALK → 알림)에서 켜 주세요.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "“알림 켜기”를 누르고 권한을 허용하면 앱이 닫혀 있어도 전화 벨이 울립니다.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "이 기기에서는 아직 푸시 알림을 사용할 수 없습니다.", "Notifikasyon yo aktive 🔔": "알림이 켜졌습니다 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "앱이 닫혀 있을 때 전화 벨이 울리도록 알림 권한을 허용해 주세요.", "Apèl la anile.": "통화가 취소되었습니다.", "Apèl la refize.": "통화를 거절했습니다.", "Apèl gwoup la refize.": "그룹 통화를 거절했습니다.", "Apèl la fini oswa li ekspire.": "통화가 종료되었거나 만료되었습니다.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK 버전 2.3.0 — 같은 앱을 가진 사람들과 실시간으로 채팅하세요. 2.3.0 새 기능: 앱이 닫혀 있어도 푸시 알림과 수신 전화 — 통화는 일반 전화처럼 화면에 표시되어 수락 / 거절할 수 있고, 메시지는 백그라운드로 도착합니다. 이전: 관리자 패널, 사용자 리뷰, 상태 자동 재생, 채팅 버튼이 있는 홈 화면, 자동 업데이트, 13개 언어(기본값 아이티 크리올어), 국제 등록, 연락처 차단, 팔로워와 라이브."});
+Object.assign(I18N_DICT.ru, {"Aksepte": "Принять", "🔔 Notifikasyon": "🔔 Уведомления", "Notifikasyon push": "Push-уведомления", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Получайте звонки и сообщения, даже когда приложение закрыто. Звонок появится на экране, как обычный вызов, с кнопками «Принять» / «Отклонить».", "🔔 Aktive notifikasyon yo": "🔔 Включить уведомления", "Notifikasyon push yo dezaktive.": "Push-уведомления отключены.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Push-уведомления доступны только в приложении для Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Уведомления включены: звонки и сообщения будут приходить, даже если приложение закрыто.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Разрешение дано. Звонки и сообщения будут приходить, даже если приложение закрыто.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "Разрешение на уведомления отклонено. Включите его в настройках телефона (Настройки → Приложения → NEVIATALK → Уведомления), чтобы звонки могли звонить при закрытом приложении.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Нажмите «Включить уведомления» и дайте разрешение, чтобы звонки могли звонить, даже если приложение закрыто.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Push-уведомления пока недоступны на этом устройстве.", "Notifikasyon yo aktive 🔔": "Уведомления включены 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Дайте разрешение на уведомления, чтобы звонки могли звонить при закрытом приложении.", "Apèl la anile.": "Звонок отменён.", "Apèl la refize.": "Звонок отклонён.", "Apèl gwoup la refize.": "Групповой звонок отклонён.", "Apèl la fini oswa li ekspire.": "Звонок завершён или истёк.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK версия 2.3.0 — общайся в реальном времени с людьми, у которых то же приложение. Новое в 2.3.0: push-уведомления и входящие звонки, даже когда приложение закрыто, — звонок появляется на экране, как обычный вызов, с кнопками «Принять» / «Отклонить», а сообщения приходят в фоне. Ранее: панель администратора, отзывы пользователей, автовоспроизведение статусов, главный экран с кнопкой «Чат», тихие обновления, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, подписчики и эфиры."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -1536,6 +1549,7 @@ function connectWs() {
   state.ws = ws;
   ws.onopen = () => {
     state.wsRetryMs = 1000;
+    flushWsQueue(); // 2.3.0 : siyal an atant (repons apèl depi notifikasyon)
     loadContacts().catch(() => {});
     loadConversations().catch(() => {});
     loadChannels().catch(() => {});
@@ -1699,10 +1713,27 @@ function connectWs() {
     else clearInterval(ping);
   }, 25000);
 }
-function sendSignal(to, data) {
-  if (state.ws && state.ws.readyState === WebSocket.OPEN) {
-    state.ws.send(JSON.stringify({ kind: 'signal', to, data }));
+/* 2.3.0 : siyal yo mete an fil si WebSocket la poko louvri
+   (egzanp : w aksepte yon apèl depi notifikasyon an epi app la
+   fèk louvri) — yo voye depi koneksyon an pare. */
+const wsSendQueue = [];
+function flushWsQueue() {
+  if (!state.ws || state.ws.readyState !== WebSocket.OPEN) return;
+  while (wsSendQueue.length) {
+    try { state.ws.send(wsSendQueue.shift()); } catch { break; }
   }
+}
+function queueWs(obj) {
+  const text = JSON.stringify(obj);
+  if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+    state.ws.send(text);
+    return true;
+  }
+  if (wsSendQueue.length < 100) wsSendQueue.push(text);
+  return false;
+}
+function sendSignal(to, data) {
+  queueWs({ kind: 'signal', to, data });
 }
 
 /* ---------------- Soneri (WebAudio) ----------------
@@ -1901,18 +1932,31 @@ async function startCall(video) {
   stream.getTracks().forEach((t) => pc.addTrack(t, stream));
   $('local-video').srcObject = stream;
   $('local-video').classList.toggle('hidden', !video);
-  state.call = { peer: peer.phone, pc, stream, video, outgoing: true, iceQueue: [] };
+  const callId = Date.now().toString(36) + '-' +
+    Math.random().toString(36).slice(2, 10);
+  state.call = {
+    peer: peer.phone, pc, stream, video, outgoing: true, iceQueue: [], callId,
+  };
   showCallScreen(peer.phone, 'Ap sone…');
   startRingtone();
   const offer = await pc.createOffer();
   await pc.setLocalDescription(offer);
-  sendSignal(peer.phone, { type: 'offer', sdp: pc.localDescription, video });
+  sendSignal(peer.phone, { type: 'offer', sdp: pc.localDescription, video, callId });
 }
 async function handleSignal(from, data) {
   if (!data || !data.type) return;
-  if (data.type === 'offer') {
+  if (data.type === 'offer' || data.type === 'ring') {
     if (isBlockedPhone(from)) { // moun bloke : apèl la pa parèt
       sendSignal(from, { type: 'hangup', reason: 'busy' });
+      return;
+    }
+    // 2.3.0 : menm apèl la ka rive pa WebSocket + push — dedupe.
+    if (state.call && !state.call.outgoing && state.call.peer === from &&
+        (!data.callId || !state.call.callId ||
+         String(data.callId) === String(state.call.callId))) {
+      if (data.sdp && !state.call.pendingOffer) {
+        state.call.pendingOffer = data.sdp;
+      }
       return;
     }
     if (state.call || groupCall || liveSession) { // deja nan yon apèl/live : refize otomatikman
@@ -1921,9 +1965,10 @@ async function handleSignal(from, data) {
     }
     state.call = {
       peer: from, pc: null, stream: null, video: !!data.video,
-      outgoing: false, pendingOffer: data.sdp, iceQueue: [],
+      outgoing: false, pendingOffer: data.sdp || null, iceQueue: [],
+      callId: data.callId || null, fromName: data.fromName || null,
     };
-    $('incoming-name').textContent = contactName(from);
+    $('incoming-name').textContent = data.fromName || contactName(from);
     $('incoming-type').textContent = data.video ? 'Apèl videyo ap antre…' : 'Apèl vwa ap antre…';
     $('incoming-call').classList.remove('hidden');
     startRingtone(from);
@@ -1956,6 +2001,19 @@ async function flushIceQueue() {
 $('btn-accept').addEventListener('click', async () => {
   const call = state.call;
   if (!call || call.outgoing) return;
+  // 2.3.0 : si offer la poko la (apèl louvri depi notifikasyon an),
+  // rekipere l sou sèvè a anvan nou reponn.
+  if (!call.pendingOffer) {
+    const pending = await fetchPendingCall().catch(() => null);
+    if (pending && pending.offer) {
+      call.pendingOffer = pending.offer;
+      call.iceQueue = (pending.ice || []).map((candidate) => candidate);
+      call.callId = pending.callId || call.callId;
+    }
+  }
+  if (!call.pendingOffer) {
+    return toast('Apèl la fini oswa li ekspire.');
+  }
   stopRingtone();
   $('incoming-call').classList.add('hidden');
   let stream;
@@ -1979,7 +2037,11 @@ $('btn-accept').addEventListener('click', async () => {
   sendSignal(call.peer, { type: 'answer', sdp: pc.localDescription });
 });
 $('btn-decline').addEventListener('click', () => {
-  if (state.call) sendSignal(state.call.peer, { type: 'hangup', reason: 'declined' });
+  if (state.call) {
+    sendSignal(state.call.peer, { type: 'hangup', reason: 'declined' });
+    // 2.3.0 : refi a ale sou sèvè a tou (si WS la poko konekte).
+    declinePendingCall(state.call.callId).catch(() => {});
+  }
   endCall(false);
 });
 function endCall(notifyPeer = true) {
@@ -2828,6 +2890,7 @@ function openSettings(returnTo) {
   updateSettings170();
   updateAppearanceUI();
   updateBlockedSettingsLabel();
+  updatePushSettingsUI(); // 2.3.0 : eta notifikasyon push yo
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
   showScreen('settings');
   if (state.token) {
@@ -2910,6 +2973,7 @@ $('btn-save-server').addEventListener('click', () => {
   setTimeout(() => location.reload(), 900);
 });
 $('btn-logout').addEventListener('click', () => {
+  unregisterPushToken().catch(() => {}); // 2.3.0 : retire token push la
   endCall(false);
   endGroupCall(false);
   endLiveSession(false);
@@ -3252,6 +3316,9 @@ async function enterApp() {
     }
   }).catch(() => {});
   loadAdminMe().catch(() => {}); // 2.2.0 : kat 👑 Admin si se admin
+  initPushNotifications(); // 2.3.0 : push FCM + apèl an background
+  checkPendingCalls().catch(() => {}); // apèl an atant depi notifikasyon
+  processPendingDeepLink(); // lyen notifikasyon (chat/apèl)
   if (state.settings.syncContacts) syncPhoneContacts({ silent: true });
   checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
 }
@@ -4552,11 +4619,7 @@ $('menu-channels').addEventListener('click', () => {
    APÈL GWOUP (maksimòm 4), LIVE (1000 abòne)
    ============================================================ */
 function sendWs(obj) {
-  if (state.ws && state.ws.readyState === WebSocket.OPEN) {
-    state.ws.send(JSON.stringify(obj));
-    return true;
-  }
-  return false;
+  return queueWs(obj); // 2.3.0 : fil atant si WS la poko louvri
 }
 
 /* ---------------- Chwa sonri (pa kontak / pa defo) ---------------- */
@@ -5482,6 +5545,7 @@ function declineGroupInvite(notify = true) {
   if (notify) {
     sendWs({ kind: 'group-call-leave', groupId: pendingGroupInvite.groupId,
       to: pendingGroupInvite.from, declined: true });
+    declinePendingGroupInvite(pendingGroupInvite.groupId).catch(() => {});
   }
   clearGroupInvite();
 }
@@ -7529,6 +7593,403 @@ function handleHardwareBack() {
     });
   }
 })();
+
+
+/* ============================================================
+   2.3.0 : NOTIFIKASYON PUSH (FCM) + APÈL AN BACKGROUND
+   ------------------------------------------------------------
+   - @capacitor/push-notifications anrejistre token FCM la epi
+     nou voye l sou sèvè a (POST /push-token).
+   - Apèl 1-1 / gwoup : sèvè a voye yon push data-only gwo
+     priyorite ; sèvis natif la (NeviatalkMessagingService,
+     enjekte pa workflow la) montre notifikasyon full-screen la
+     ak Aksepte / Refize, menm si app la fèmen.
+   - Peze notifikasyon an louvri yon lyen neviatalk://… ki
+     mennen dirèkteman nan konvèsasyon an oswa ekran apèl la.
+   - San google-services.json / plugin an, tout bagay la echwe
+     an silans epi app la kontinye mache an dirèk (WebSocket).
+   ============================================================ */
+let pushListenersReady = false;
+let pushRegistrationStarted = false;
+let pendingDeepLink = null;
+let pushAutoAcceptCallId = null;
+let pushAutoAcceptGroupId = null;
+
+function pushPlugin() {
+  const cap = window.Capacitor;
+  return (cap && cap.Plugins && cap.Plugins.PushNotifications) || null;
+}
+function pushEnabled() { return store.get('push_enabled', true) !== false; }
+
+function ensurePushSettings() {
+  if ($('set-push-notifications')) return;
+  const body = document.querySelector('.settings-body');
+  if (!body) return;
+  const h = document.createElement('h2');
+  h.textContent = '🔔 Notifikasyon';
+  const label = document.createElement('label');
+  label.className = 'switch-row';
+  const span = document.createElement('span');
+  span.innerHTML = 'Notifikasyon push' +
+    '<small>Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ' +
+    'ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.</small>';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = 'set-push-notifications';
+  input.className = 'switch';
+  input.checked = pushEnabled();
+  input.addEventListener('change', async () => {
+    store.set('push_enabled', input.checked);
+    if (input.checked) {
+      pushRegistrationStarted = false;
+      await initPushNotifications(true);
+    } else {
+      await unregisterPushToken().catch(() => {});
+      toast('Notifikasyon push yo dezaktive.');
+    }
+    updatePushSettingsUI();
+  });
+  label.appendChild(span);
+  label.appendChild(input);
+  const note = document.createElement('p');
+  note.id = 'push-status';
+  note.className = 'settings-note';
+  const btn = document.createElement('button');
+  btn.id = 'btn-push-enable';
+  btn.className = 'btn-secondary btn-block';
+  btn.textContent = '🔔 Aktive notifikasyon yo';
+  btn.addEventListener('click', async () => {
+    store.set('push_enabled', true);
+    input.checked = true;
+    pushRegistrationStarted = false;
+    await initPushNotifications(true);
+    updatePushSettingsUI();
+  });
+  // Mete seksyon an jis apre « Son apèl » la (anvan Abòne).
+  const headings = [...body.querySelectorAll('h2')];
+  const anchor = headings.find((x) => x.textContent.trim() === 'Abòne');
+  if (anchor) {
+    body.insertBefore(h, anchor);
+    body.insertBefore(label, anchor);
+    body.insertBefore(note, anchor);
+    body.insertBefore(btn, anchor);
+  } else {
+    body.appendChild(h); body.appendChild(label);
+    body.appendChild(note); body.appendChild(btn);
+  }
+}
+
+async function updatePushSettingsUI() {
+  ensurePushSettings();
+  const input = $('set-push-notifications');
+  const note = $('push-status');
+  if (!input || !note) return;
+  input.checked = pushEnabled();
+  const plugin = pushPlugin();
+  if (!plugin) {
+    note.textContent = 'Notifikasyon push yo disponib nan app Android la sèlman.';
+    return;
+  }
+  try {
+    const perm = await plugin.checkPermissions();
+    if (perm && perm.receive === 'granted') {
+      note.textContent = store.get('push_token', null)
+        ? 'Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.'
+        : 'Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.';
+    } else if (perm && perm.receive === 'denied') {
+      note.textContent = 'Pèmisyon notifikasyon an refize. Aktive l nan ' +
+        'paramèt telefòn nan (Paramètres → Applications → NEVIATALK → ' +
+        'Notifications) pou apèl yo ka monte lè app la fèmen.';
+    } else {
+      note.textContent = 'Peze « Aktive notifikasyon yo » epi bay pèmisyon an ' +
+        'pou apèl yo ka sonnen menm si app la fèmen.';
+    }
+  } catch {
+    note.textContent = '';
+  }
+}
+
+async function savePushToken(token) {
+  if (!token || !state.token) return;
+  store.set('push_token', token);
+  try {
+    await api('/push-token', {
+      method: 'POST', body: { token, platform: 'android' },
+    });
+  } catch {}
+}
+
+async function unregisterPushToken() {
+  const token = store.get('push_token', null);
+  if (token && state.token) {
+    try {
+      await api('/push-token', { method: 'DELETE', body: { token } });
+    } catch {}
+  }
+  store.del('push_token');
+}
+
+function handlePushData(data, tapped) {
+  if (!data || !data.type) return;
+  if (data.type === 'call') {
+    // Apèl an devan plan : WebSocket la deja montre ekran an ;
+    // dedupe ak callId a, sinon rekipere apèl an atant la.
+    if (state.call && data.callId && state.call.callId &&
+        String(data.callId) === String(state.call.callId)) return;
+    if (!state.call && !groupCall && !liveSession) {
+      checkPendingCalls().catch(() => {});
+    }
+  } else if (data.type === 'group-call') {
+    if (!pendingGroupInvite && !groupCall) {
+      checkPendingCalls().catch(() => {});
+    }
+  } else if (data.type === 'call-cancelled') {
+    if (state.call && !state.call.outgoing && !state.call.pc &&
+        (!data.callId || !state.call.callId ||
+         String(data.callId) === String(state.call.callId))) {
+      endCall(false);
+      toast('Apèl la anile.');
+    }
+    if (pendingGroupInvite && data.groupId &&
+        String(pendingGroupInvite.groupId) === String(data.groupId)) {
+      clearGroupInvite();
+    }
+  } else if (data.type === 'message' && tapped) {
+    openChatFromPush(data);
+  } else if (data.type === 'group-message' && tapped) {
+    openGroupFromPush(data);
+  } else if (data.type === 'announcement') {
+    loadStatuses().catch(() => {});
+    if (tapped) switchTab('estati');
+  }
+}
+
+async function openChatFromPush(data) {
+  const phone = data.chatPhone || data.from;
+  if (!phone || !state.token) return;
+  await loadContacts().catch(() => {});
+  await loadConversations().catch(() => {});
+  const contact = state.contacts.find((c) => samePhone(c.phone, phone)) ||
+    state.conversations.find((c) => samePhone(c.phone, phone)) ||
+    { phone, name: data.fromName || FALLBACK_NAME, avatar: null, online: false };
+  openChat(contact);
+}
+
+async function openGroupFromPush(data) {
+  if (!data.groupId || !state.token) return;
+  await loadGroups().catch(() => {});
+  const group = (state.groups || [])
+    .find((g) => String(g.id) === String(data.groupId)) ||
+    { id: Number(data.groupId), name: data.groupName || 'Gwoup' };
+  openGroupChat(group);
+}
+
+async function initPushNotifications(manual) {
+  ensurePushSettings();
+  const plugin = pushPlugin();
+  if (!plugin || !state.token || !pushEnabled()) {
+    updatePushSettingsUI();
+    return;
+  }
+  if (pushRegistrationStarted && !manual) return;
+  pushRegistrationStarted = true;
+  try {
+    if (!pushListenersReady) {
+      pushListenersReady = true;
+      await plugin.addListener('registration', (token) => {
+        savePushToken(token && token.value);
+        updatePushSettingsUI();
+      });
+      await plugin.addListener('registrationError', () => {
+        // San google-services.json / Firebase, anrejistreman an
+        // echwe an silans : app la kontinye mache an dirèk.
+        if (manual) {
+          toast('Notifikasyon push yo poko disponib sou aparèy sa a.');
+        }
+        updatePushSettingsUI();
+      });
+      await plugin.addListener('pushNotificationReceived', (notification) => {
+        handlePushData(notification && notification.data, false);
+      });
+      await plugin.addListener('pushNotificationActionPerformed', (action) => {
+        const data = action && action.notification && action.notification.data;
+        handlePushData(data, true);
+      });
+      // Chanèl notifikasyon yo (Android 8+) : apèl + mesaj.
+      try {
+        await plugin.createChannel({
+          id: 'neviatalk_calls', name: 'Apèl NEVIATALK',
+          description: 'Apèl k ap antre sou NEVIATALK',
+          importance: 5, visibility: 1, vibration: true,
+        });
+        await plugin.createChannel({
+          id: 'neviatalk_messages', name: 'Mesaj NEVIATALK',
+          description: 'Nouvo mesaj ak anons NEVIATALK',
+          importance: 4, visibility: 1, vibration: true,
+        });
+      } catch {}
+    }
+    let perm = await plugin.checkPermissions().catch(() => null);
+    if (!perm || perm.receive !== 'granted') {
+      if (manual || !store.get('push_permission_asked', false)) {
+        store.set('push_permission_asked', true);
+        perm = await plugin.requestPermissions().catch(() => null);
+      }
+    }
+    if (perm && perm.receive === 'granted') {
+      await plugin.register();
+      if (manual) toast('Notifikasyon yo aktive 🔔');
+    } else if (manual) {
+      toast('Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.');
+    }
+  } catch {
+    if (manual) toast('Notifikasyon push yo poko disponib sou aparèy sa a.');
+  }
+  updatePushSettingsUI();
+}
+
+/* ---- Apèl an atant (sèvè a sere offer la 60 segonn) ---- */
+async function fetchPendingCall() {
+  const data = await api('/calls/pending');
+  return data && data.call ? data.call : null;
+}
+
+async function declinePendingCall(callId) {
+  if (!state.token) return;
+  await api('/calls/pending/decline', {
+    method: 'POST', body: { callId: callId || undefined },
+  });
+}
+
+async function declinePendingGroupInvite(groupId) {
+  if (!state.token) return;
+  await api('/calls/pending/decline', {
+    method: 'POST', body: { kind: 'group', groupId },
+  });
+}
+
+async function checkPendingCalls() {
+  if (!state.token) return;
+  let data;
+  try { data = await api('/calls/pending'); } catch { return; }
+  const call = data && data.call;
+  if (call && call.from && !isBlockedPhone(call.from) &&
+      !state.call && !groupCall && !liveSession) {
+    state.call = {
+      peer: call.from, pc: null, stream: null, video: !!call.video,
+      outgoing: false, pendingOffer: call.offer || null,
+      iceQueue: (call.ice || []).slice(),
+      callId: call.callId || null, fromName: call.fromName || null,
+    };
+    $('incoming-name').textContent = call.fromName || contactName(call.from);
+    $('incoming-type').textContent = call.video
+      ? 'Apèl videyo ap antre…' : 'Apèl vwa ap antre…';
+    $('incoming-call').classList.remove('hidden');
+    startRingtone(call.from);
+    if (pushAutoAcceptCallId &&
+        String(pushAutoAcceptCallId) === String(call.callId)) {
+      pushAutoAcceptCallId = null;
+      $('btn-accept').click();
+    }
+    return;
+  }
+  const invite = data && data.groupInvite;
+  if (invite && invite.groupId && !pendingGroupInvite && !groupCall) {
+    handleGroupCallInvite({
+      groupId: invite.groupId,
+      groupName: invite.groupName,
+      from: invite.from,
+      video: invite.video,
+      participants: invite.participants || [],
+    });
+    if (pushAutoAcceptGroupId &&
+        String(pushAutoAcceptGroupId) === String(invite.groupId)) {
+      pushAutoAcceptGroupId = null;
+      $('btn-accept-group').click();
+    }
+  }
+}
+
+/* ---- Lyen notifikasyon yo : neviatalk://… ---- */
+function handleDeepLink(url) {
+  if (!url || typeof url !== 'string') return;
+  let parsed;
+  try { parsed = new URL(url); } catch { return; }
+  if (parsed.protocol !== 'neviatalk:') return;
+  if (!state.token) { pendingDeepLink = url; return; }
+  const host = parsed.hostname;
+  const path = parsed.pathname.replace(/^\/+/, '');
+  const params = parsed.searchParams;
+  if (host === 'call') {
+    if (path === 'accept') {
+      pushAutoAcceptCallId = params.get('callId');
+      checkPendingCalls().catch(() => {});
+    } else if (path === 'decline') {
+      declinePendingCall(params.get('callId')).catch(() => {});
+      if (state.call && !state.call.outgoing) endCall(false);
+      toast('Apèl la refize.');
+    } else {
+      checkPendingCalls().catch(() => {});
+    }
+  } else if (host === 'group-call') {
+    if (path === 'accept') {
+      pushAutoAcceptGroupId = params.get('groupId');
+      checkPendingCalls().catch(() => {});
+    } else if (path === 'decline') {
+      declinePendingGroupInvite(params.get('groupId')).catch(() => {});
+      if (pendingGroupInvite) clearGroupInvite();
+      toast('Apèl gwoup la refize.');
+    } else {
+      checkPendingCalls().catch(() => {});
+    }
+  } else if (host === 'chat') {
+    openChatFromPush({
+      chatPhone: decodeURIComponent(path),
+      fromName: params.get('fromName') || undefined,
+    });
+  } else if (host === 'group') {
+    openGroupFromPush({
+      groupId: decodeURIComponent(path),
+      groupName: params.get('groupName') || undefined,
+    });
+  } else if (host === 'announcement' || host === 'status') {
+    switchTab('estati');
+  }
+}
+
+function processPendingDeepLink() {
+  if (pendingDeepLink && state.token) {
+    const url = pendingDeepLink;
+    pendingDeepLink = null;
+    handleDeepLink(url);
+  }
+}
+
+(function initDeepLinks() {
+  const cap = window.Capacitor;
+  const appPlugin = cap && cap.Plugins && cap.Plugins.App;
+  if (!appPlugin || !appPlugin.addListener) return;
+  appPlugin.addListener('appUrlOpen', (event) => {
+    handleDeepLink(event && event.url);
+  });
+  if (appPlugin.getLaunchUrl) {
+    appPlugin.getLaunchUrl()
+      .then((result) => { if (result && result.url) handleDeepLink(result.url); })
+      .catch(() => {});
+  }
+  // Lè app la retounen devan, verifye si gen apèl an atant.
+  appPlugin.addListener('appStateChange', (stateChange) => {
+    if (stateChange && stateChange.isActive && state.token) {
+      checkPendingCalls().catch(() => {});
+    }
+  });
+})();
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.token) checkPendingCalls().catch(() => {});
+});
+
+ensurePushSettings();
 
 /* OTA : siyal demaraj reyisi pou loader a (rollback si absan). */
 try {

@@ -787,3 +787,7 @@ html[dir="rtl"] .bubble { text-align: right; }
 .admin-announce-input { margin-top: 12px; }
 .admin-announce-count { text-align: right; font-size: 12.5px;
   color: var(--muted); margin: -6px 0 12px; }
+
+/* 2.3.0 : etikèt Aksepte / Refize anba bouton apèl k ap antre yo */
+.call-action-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.call-action-label { font-size: 14px; font-weight: 600; color: #fff; }

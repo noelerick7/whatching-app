@@ -417,7 +417,7 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.
+      NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.
     </p>
   </div>
 </section>
@@ -604,8 +604,14 @@
   <div id="incoming-name" class="call-name"></div>
   <div id="incoming-type" class="call-status">Apèl ap antre…</div>
   <div class="call-actions">
-    <button id="btn-decline" class="call-btn decline" aria-label="Refize">📞</button>
-    <button id="btn-accept" class="call-btn accept" aria-label="Reponn">📞</button>
+    <div class="call-action-wrap">
+      <button id="btn-decline" class="call-btn decline" aria-label="Refize">📞</button>
+      <span class="call-action-label">Refize</span>
+    </div>
+    <div class="call-action-wrap">
+      <button id="btn-accept" class="call-btn accept" aria-label="Aksepte">📞</button>
+      <span class="call-action-label">Aksepte</span>
+    </div>
   </div>
 </div>
 
@@ -971,8 +977,14 @@
   <div id="incoming-group-name" class="call-name"></div>
   <div id="incoming-group-type" class="call-status">Apèl gwoup ap antre…</div>
   <div class="call-actions">
-    <button id="btn-decline-group" class="call-btn decline" aria-label="Refize">📞</button>
-    <button id="btn-accept-group" class="call-btn accept" aria-label="Reponn">📞</button>
+    <div class="call-action-wrap">
+      <button id="btn-decline-group" class="call-btn decline" aria-label="Refize">📞</button>
+      <span class="call-action-label">Refize</span>
+    </div>
+    <div class="call-action-wrap">
+      <button id="btn-accept-group" class="call-btn accept" aria-label="Aksepte">📞</button>
+      <span class="call-action-label">Aksepte</span>
+    </div>
   </div>
 </div>
 
@@ -1072,13 +1084,13 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-/* NEVIATALK OTA loader (2.1.0) — shell estab, pa chanje souvan.
+/* NEVIATALK OTA loader (2.3.0) — shell estab, pa chanje souvan.
    Si yon bundle OTA (app.js + style.css) deja telechaje epi
    verifye, nou aplike l isit la ; sinon vèsyon APK a demare.
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.1.0';
+  var BUNDLED_VERSION = '2.3.0';
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');
