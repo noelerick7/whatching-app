@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.6.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.6.0';
+const APP_VERSION = '2.6.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.6.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -247,6 +247,19 @@ Object.assign(I18N_DICT.zh, {" moun ap gade": " 人正在观看", " moun ap gade
 Object.assign(I18N_DICT.ja, {" moun ap gade": " 人が視聴中", " moun ap gade · maksimòm ": " 人が視聴中 · 最大 ", "Moun k ap gade live la": "ライブ視聴者", "Poko gen moun k ap gade live la.": "まだ視聴者はいません。", "Gade live la": "ライブを見る", "🔴 An dirèk": "🔴 ライブ配信中"});
 Object.assign(I18N_DICT.ko, {" moun ap gade": "명이 시청 중", " moun ap gade · maksimòm ": "명 시청 중 · 최대 ", "Moun k ap gade live la": "라이브 시청자", "Poko gen moun k ap gade live la.": "아직 시청자가 없어요.", "Gade live la": "라이브 보기", "🔴 An dirèk": "🔴 라이브 중"});
 Object.assign(I18N_DICT.ru, {" moun ap gade": " смотрят", " moun ap gade · maksimòm ": " смотрят · максимум ", "Moun k ap gade live la": "Зрители эфира", "Poko gen moun k ap gade live la.": "Эфир пока никто не смотрит.", "Gade live la": "Смотреть эфир", "🔴 An dirèk": "🔴 Прямой эфир"});
+/* 2.6.1 : kategori Anviwònman (akòdeyon) */
+Object.assign(I18N_DICT.fr, {"Profil & kont": "Profil et compte", "Notifikasyon & son": "Notifications et sons", "Vi prive & sekirite": "Confidentialité et sécurité", "Chat & aparans": "Discussion et apparence", "Aktalizasyon & sèvè": "Mise à jour et serveur", "Chèche nan paramèt yo…": "Rechercher dans les paramètres…", "Pa gen paramèt ki koresponn ak rechèch la.": "Aucun paramètre ne correspond à la recherche.", "Lòt paramèt": "Autres paramètres"});
+Object.assign(I18N_DICT.en, {"Profil & kont": "Profile & account", "Notifikasyon & son": "Notifications & sounds", "Vi prive & sekirite": "Privacy & security", "Chat & aparans": "Chat & appearance", "Aktalizasyon & sèvè": "Updates & server", "Chèche nan paramèt yo…": "Search settings…", "Pa gen paramèt ki koresponn ak rechèch la.": "No settings match your search.", "Lòt paramèt": "Other settings"});
+Object.assign(I18N_DICT.es, {"Profil & kont": "Perfil y cuenta", "Notifikasyon & son": "Notificaciones y sonidos", "Vi prive & sekirite": "Privacidad y seguridad", "Chat & aparans": "Chat y apariencia", "Aktalizasyon & sèvè": "Actualizaciones y servidor", "Chèche nan paramèt yo…": "Buscar en los ajustes…", "Pa gen paramèt ki koresponn ak rechèch la.": "Ningún ajuste coincide con tu búsqueda.", "Lòt paramèt": "Otros ajustes"});
+Object.assign(I18N_DICT.pt, {"Profil & kont": "Perfil e conta", "Notifikasyon & son": "Notificações e sons", "Vi prive & sekirite": "Privacidade e segurança", "Chat & aparans": "Conversa e aparência", "Aktalizasyon & sèvè": "Atualizações e servidor", "Chèche nan paramèt yo…": "Pesquisar nas configurações…", "Pa gen paramèt ki koresponn ak rechèch la.": "Nenhuma configuração corresponde à pesquisa.", "Lòt paramèt": "Outras configurações"});
+Object.assign(I18N_DICT.de, {"Profil & kont": "Profil & Konto", "Notifikasyon & son": "Benachrichtigungen & Töne", "Vi prive & sekirite": "Privatsphäre & Sicherheit", "Chat & aparans": "Chat & Aussehen", "Aktalizasyon & sèvè": "Updates & Server", "Chèche nan paramèt yo…": "Einstellungen durchsuchen…", "Pa gen paramèt ki koresponn ak rechèch la.": "Keine Einstellung entspricht der Suche.", "Lòt paramèt": "Weitere Einstellungen"});
+Object.assign(I18N_DICT.it, {"Profil & kont": "Profilo e account", "Notifikasyon & son": "Notifiche e suoni", "Vi prive & sekirite": "Privacy e sicurezza", "Chat & aparans": "Chat e aspetto", "Aktalizasyon & sèvè": "Aggiornamenti e server", "Chèche nan paramèt yo…": "Cerca nelle impostazioni…", "Pa gen paramèt ki koresponn ak rechèch la.": "Nessuna impostazione corrisponde alla ricerca.", "Lòt paramèt": "Altre impostazioni"});
+Object.assign(I18N_DICT.nl, {"Profil & kont": "Profiel & account", "Notifikasyon & son": "Meldingen & geluiden", "Vi prive & sekirite": "Privacy & beveiliging", "Chat & aparans": "Chat & uiterlijk", "Aktalizasyon & sèvè": "Updates & server", "Chèche nan paramèt yo…": "Zoeken in instellingen…", "Pa gen paramèt ki koresponn ak rechèch la.": "Geen instelling komt overeen met je zoekopdracht.", "Lòt paramèt": "Andere instellingen"});
+Object.assign(I18N_DICT.ar, {"Profil & kont": "الملف الشخصي والحساب", "Notifikasyon & son": "الإشعارات والأصوات", "Vi prive & sekirite": "الخصوصية والأمان", "Chat & aparans": "الدردشة والمظهر", "Aktalizasyon & sèvè": "التحديثات والخادم", "Chèche nan paramèt yo…": "ابحث في الإعدادات…", "Pa gen paramèt ki koresponn ak rechèch la.": "لا توجد إعدادات مطابقة لبحثك.", "Lòt paramèt": "إعدادات أخرى"});
+Object.assign(I18N_DICT.zh, {"Profil & kont": "个人资料与账号", "Notifikasyon & son": "通知与声音", "Vi prive & sekirite": "隐私与安全", "Chat & aparans": "聊天与外观", "Aktalizasyon & sèvè": "更新与服务器", "Chèche nan paramèt yo…": "搜索设置…", "Pa gen paramèt ki koresponn ak rechèch la.": "没有与搜索匹配的设置。", "Lòt paramèt": "其他设置"});
+Object.assign(I18N_DICT.ja, {"Profil & kont": "プロフィールとアカウント", "Notifikasyon & son": "通知とサウンド", "Vi prive & sekirite": "プライバシーとセキュリティ", "Chat & aparans": "チャットと外観", "Aktalizasyon & sèvè": "アップデートとサーバー", "Chèche nan paramèt yo…": "設定を検索…", "Pa gen paramèt ki koresponn ak rechèch la.": "検索に一致する設定はありません。", "Lòt paramèt": "その他の設定"});
+Object.assign(I18N_DICT.ko, {"Profil & kont": "프로필 및 계정", "Notifikasyon & son": "알림 및 소리", "Vi prive & sekirite": "개인정보 및 보안", "Chat & aparans": "채팅 및 모양", "Aktalizasyon & sèvè": "업데이트 및 서버", "Chèche nan paramèt yo…": "설정 검색…", "Pa gen paramèt ki koresponn ak rechèch la.": "검색과 일치하는 설정이 없습니다.", "Lòt paramèt": "기타 설정"});
+Object.assign(I18N_DICT.ru, {"Profil & kont": "Профиль и аккаунт", "Notifikasyon & son": "Уведомления и звуки", "Vi prive & sekirite": "Конфиденциальность и безопасность", "Chat & aparans": "Чат и внешний вид", "Aktalizasyon & sèvè": "Обновления и сервер", "Chèche nan paramèt yo…": "Поиск в настройках…", "Pa gen paramèt ki koresponn ak rechèch la.": "Нет настроек, соответствующих поиску.", "Lòt paramèt": "Другие настройки"});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 /* 2.4.3 : dyagnostik notifikasyon push */
 Object.assign(I18N_DICT.fr, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Cette personne n’a pas encore activé les notifications — l’appel risque de ne pas s’afficher si l’application est fermée. Demande-lui d’installer la dernière version et d’accepter les notifications.", "Teste notifikasyon an": "Tester la notification", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Notification de test envoyée ✅ Vérifie si elle apparaît sur ton téléphone.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Ton téléphone n’est pas encore enregistré pour les notifications. Active d’abord les notifications.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Le test a échoué. Vérifie ta connexion Internet et réessaie.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "État : autorisation accordée, jeton enregistré sur le serveur ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "État : autorisation accordée, mais le jeton n’est pas encore enregistré sur le serveur ⚠️", "Eta : pèmisyon poko bay ⚠️": "État : autorisation pas encore accordée ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Sur Android 14+, pour que l’appel s’affiche sur l’écran verrouillé : Paramètres → Applications → NEVIATALK → Notifications → active « Notifications plein écran »."});
@@ -3577,6 +3590,7 @@ function openSettings(returnTo) {
   updateBlockedSettingsLabel();
   updatePushSettingsUI(); // 2.3.0 : eta notifikasyon push yo
   update250SettingsUI(); // 2.5.0 : son mesaj, tchèk, vi prive
+  organizeSettings261(); // 2.6.1 : kategori akòdeyon (idempotent)
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
   showScreen('settings');
   if (state.token) {
@@ -7992,6 +8006,8 @@ function updateAdminVisibility() {
   if (card) card.classList.toggle('hidden', !show);
   const entry = $('admin-settings-entry');
   if (entry) entry.classList.toggle('hidden', !show);
+  const cat = $('settings-cat-admin'); // 2.6.1 : kategori akòdeyon an
+  if (cat) cat.classList.toggle('hidden', !show);
 }
 async function loadAdminMe() {
   if (!state.token) {
@@ -10711,6 +10727,224 @@ document.addEventListener('visibilitychange', () => {
 });
 
 ensurePushSettings();
+
+/* ============================================================
+   2.6.1 : ANVIWÒNMAN AN KATEGORI (akòdeyon)
+   ------------------------------------------------------------
+   Itilizatè a peze tit yon kategori pou l louvri/fèmen
+   sou-paramèt ki andedan l yo. Nou deplase seksyon ki deja
+   la yo (shell + enjekte) nan kategori yo san nou pa chanje
+   id yo ni handler yo. Klasifikasyon an fèt pa id kontwòl yo
+   (pa pa tit la), konsa li mache nan tout lang.
+   ============================================================ */
+const SETTINGS_CATEGORIES_261 = [
+  { id: 'profil', icon: '👤', title: 'Profil & kont',
+    ids: ['profile-avatar', 'settings-me', 'set-sync-contacts',
+      'btn-my-followers'] },
+  { id: 'notif', icon: '🔔', title: 'Notifikasyon & son',
+    ids: ['set-ringtone', 'set-push-notifications',
+      'set-msg-sound-sent'] },
+  { id: 'prive', icon: '🔒', title: 'Vi prive & sekirite',
+    ids: ['set-autodelete', 'set-hide-online', 'btn-lock-set-pin',
+      'btn-open-blocked'] },
+  { id: 'chat', icon: '💬', title: 'Chat & aparans',
+    ids: ['btn-wallpaper-settings', 'tick-color-swatches',
+      'font-list', 'accent-swatches'] },
+  { id: 'estati', icon: '⭕', title: 'Estati',
+    ids: ['set-status-autoplay'] },
+  { id: 'biznis', icon: '🏪', title: '🏪 Biznis mwen',
+    ids: ['shop-settings-entry', 'btn-open-shops-settings'] },
+  { id: 'live', icon: '🔴', title: '🔴 Live YouTube / Facebook',
+    ids: ['set-live-youtube'] },
+  { id: 'lang', icon: '🌐', title: '🌐 Lang', ids: ['set-lang'] },
+  { id: 'avi', icon: '⭐', title: '⭐ Avi itilizatè yo',
+    ids: ['btn-open-reviews-settings'] },
+  { id: 'admin', icon: '👑', title: '👑 Admin',
+    ids: ['admin-settings-entry', 'btn-open-admin-settings'] },
+  { id: 'update', icon: '🔄', title: 'Aktalizasyon & sèvè',
+    ids: ['btn-check-update', 'set-server-url'] },
+  { id: 'about', icon: 'ℹ️', title: 'Konsènan', ids: [] },
+  { id: 'lot', icon: '⚙️', title: 'Lòt paramèt', ids: [] },
+];
+let settingsOpenCategory261 = null;
+try {
+  settingsOpenCategory261 =
+    sessionStorage.getItem('neviatalk_settings_open_cat');
+} catch (e) {}
+function setSettingsCategoryOpen261(catId, open, remember) {
+  const wrap = $('settings-cat-' + catId);
+  if (!wrap) return;
+  wrap.classList.toggle('open', !!open);
+  const head = wrap.querySelector('.settings-cat-head');
+  if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (remember !== false) {
+    settingsOpenCategory261 = open ? catId : null;
+    try {
+      if (open) {
+        sessionStorage.setItem('neviatalk_settings_open_cat', catId);
+      } else {
+        sessionStorage.removeItem('neviatalk_settings_open_cat');
+      }
+    } catch (e) {}
+  }
+}
+function toggleSettingsCategory261(catId) {
+  const wrap = $('settings-cat-' + catId);
+  if (!wrap) return;
+  const willOpen = !wrap.classList.contains('open');
+  // Yon sèl kategori louvri alafwa (sof pandan rechèch).
+  for (const other of document.querySelectorAll('.settings-cat')) {
+    if (other !== wrap) {
+      setSettingsCategoryOpen261(
+        other.id.replace('settings-cat-', ''), false, false);
+    }
+  }
+  setSettingsCategoryOpen261(catId, willOpen, true);
+}
+function filterSettings261(query) {
+  const q = String(query || '').trim().toLowerCase();
+  let visible = 0;
+  for (const wrap of document.querySelectorAll('.settings-cat')) {
+    const catId = wrap.id.replace('settings-cat-', '');
+    if (!q) {
+      wrap.classList.remove('settings-cat-filtered-out');
+      setSettingsCategoryOpen261(
+        catId, catId === settingsOpenCategory261, false);
+      visible++;
+      continue;
+    }
+    const match = wrap.textContent.toLowerCase().includes(q);
+    wrap.classList.toggle('settings-cat-filtered-out', !match);
+    if (match) {
+      visible++;
+      setSettingsCategoryOpen261(catId, true, false);
+    }
+  }
+  const empty = $('settings-search-empty');
+  if (empty) empty.classList.toggle('hidden', visible > 0);
+}
+function settingsCategoryForSection261(nodes, headingText, isLast) {
+  const has = (id) => nodes.some((n) => n.id === id ||
+    (n.querySelector && n.querySelector('#' + id)));
+  for (const cat of SETTINGS_CATEGORIES_261) {
+    if (cat.ids.some(has)) return cat.id;
+  }
+  if (headingText === 'Konsènan' || isLast) return 'about';
+  return 'lot';
+}
+function organizeSettings261() {
+  const screen = $('screen-settings');
+  if (!screen || $('settings-search')) return;
+  const body = screen.querySelector('.settings-body');
+  if (!body) return;
+
+  // 1) Rasanble seksyon yo : chak <h2> kòmanse yon seksyon ;
+  //    div ki vlope yon <h2> (avi/admin/boutik) se yon seksyon.
+  const sections = [];
+  let current = null;
+  for (const node of [...body.children]) {
+    const wrapHeading = node.tagName !== 'H2' && node.querySelector
+      ? node.querySelector(':scope > h2') : null;
+    if (node.tagName === 'H2') {
+      current = { heading: node, nodes: [] };
+      sections.push(current);
+    } else if (wrapHeading) {
+      current = { heading: wrapHeading, nodes: [node] };
+      sections.push(current);
+    } else if (current) {
+      current.nodes.push(node);
+    } else {
+      current = { heading: null, nodes: [node] };
+      sections.push(current);
+    }
+  }
+  if (!sections.length) return;
+
+  // 2) Kreye kategori yo (ak rechèch anlè a).
+  const searchWrap = document.createElement('div');
+  searchWrap.className = 'settings-search-wrap';
+  const search = document.createElement('input');
+  search.id = 'settings-search';
+  search.type = 'search';
+  search.className = 'settings-search';
+  search.placeholder = '🔍 Chèche nan paramèt yo…';
+  search.setAttribute('aria-label', 'Chèche nan paramèt yo…');
+  search.addEventListener('input', () => filterSettings261(search.value));
+  const empty = document.createElement('p');
+  empty.id = 'settings-search-empty';
+  empty.className = 'settings-note hidden';
+  empty.textContent = 'Pa gen paramèt ki koresponn ak rechèch la.';
+  searchWrap.appendChild(search);
+  searchWrap.appendChild(empty);
+  body.appendChild(searchWrap);
+
+  const panels = {};
+  for (const cat of SETTINGS_CATEGORIES_261) {
+    const wrap = document.createElement('div');
+    wrap.id = 'settings-cat-' + cat.id;
+    wrap.className = 'settings-cat';
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'settings-cat-head';
+    head.setAttribute('aria-expanded', 'false');
+    head.setAttribute('aria-controls', 'settings-cat-panel-' + cat.id);
+    const title = document.createElement('span');
+    title.className = 'settings-cat-title';
+    // Tit ki deja gen ikòn yo pa double ikòn nan.
+    title.textContent = /^\p{Extended_Pictographic}/u.test(cat.title)
+      ? cat.title : cat.icon + ' ' + cat.title;
+    const chevron = document.createElement('span');
+    chevron.className = 'settings-cat-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    chevron.textContent = '›';
+    head.appendChild(title);
+    head.appendChild(chevron);
+    head.addEventListener('click', () =>
+      toggleSettingsCategory261(cat.id));
+    const panelOuter = document.createElement('div');
+    panelOuter.className = 'settings-cat-panel-outer';
+    const panel = document.createElement('div');
+    panel.id = 'settings-cat-panel-' + cat.id;
+    panel.className = 'settings-cat-panel';
+    panelOuter.appendChild(panel);
+    wrap.appendChild(head);
+    wrap.appendChild(panelOuter);
+    body.appendChild(wrap);
+    panels[cat.id] = panel;
+  }
+
+  // 3) Deplase chak seksyon nan kategori li. Tit seksyon an
+  //    rete menm eleman an (tradiksyon an rete), kòm sou-tit.
+  sections.forEach((section, index) => {
+    const headingText = section.heading
+      ? section.heading.textContent.trim() : '';
+    const catId = settingsCategoryForSection261(
+      section.nodes, headingText, index === sections.length - 1);
+    const panel = panels[catId];
+    if (section.heading) {
+      section.heading.classList.add('settings-subsection-title');
+      panel.appendChild(section.heading);
+    }
+    for (const node of section.nodes) panel.appendChild(node);
+  });
+
+  // 4) Retire kategori vid yo ; admin kache si pa admin.
+  for (const cat of SETTINGS_CATEGORIES_261) {
+    const wrap = $('settings-cat-' + cat.id);
+    if (!panels[cat.id].children.length) wrap.remove();
+  }
+  const adminEntry = $('admin-settings-entry');
+  if (adminEntry) adminEntry.classList.remove('hidden');
+  updateAdminVisibility();
+
+  // 5) Louvri kategori yo te sonje a (oswa Profil & kont).
+  const remembered = settingsOpenCategory261 &&
+    $('settings-cat-' + settingsOpenCategory261)
+    ? settingsOpenCategory261 : 'profil';
+  setSettingsCategoryOpen261(remembered, true, false);
+}
+
+organizeSettings261();
 
 /* OTA : siyal demaraj reyisi pou loader a (rollback si absan). */
 try {
