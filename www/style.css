@@ -1114,3 +1114,12 @@ select.shop-input { appearance: auto; }
 @media (prefers-reduced-motion: reduce) {
   .live-heart, .live-gift-big { animation-duration: .01s; }
 }
+
+/* 2.7.1 : kat sinkronizasyon kontak telefòn nan Kontak */
+.sync-contacts-card { margin: 12px; padding: 16px; border-radius: 16px;
+  background: var(--panel-2); border: 1px solid var(--border, rgba(255,255,255,.08)); }
+.sync-contacts-title { font-size: 17px; font-weight: 700; }
+.sync-contacts-sub { margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.sync-contacts-status { margin-top: 10px; font-size: 13px; line-height: 1.45; }
+.sync-contacts-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.sync-contacts-btn { flex: 1 1 160px; }

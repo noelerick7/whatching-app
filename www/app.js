@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.7.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.0';
+const APP_VERSION = '2.7.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -311,6 +311,19 @@ Object.assign(I18N_DICT.zh, {"👑 Live ofisyèl (admin)": "👑 官方直播（
 Object.assign(I18N_DICT.ja, {"👑 Live ofisyèl (admin)": "👑 公式ライブ（管理者）", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "公式ライブは NEVIATALK の全員に表示されます。フォローしていない人にも招待が届きます。", "Aktive live ofisyèl la": "公式ライブを有効にする", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "公式ライブが有効です ✅ 下の「公式ライブを開始」を押してください。", "🔴 Kòmanse live ofisyèl la": "🔴 公式ライブを開始", "👑 OFISYÈL": "👑 公式", "Live ofisyèl": "公式ライブ", " — tout moun envite ! Peze pou w gade": " — 全員招待されています！押して視聴", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "公式ライブ中です 🔴 全員に招待が届きます。", "Louvri live ofisyèl la": "公式ライブを開く", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "ソース（カメラ、動画、画面）を選んでから公式ライブを開始し、全員に招待を届けましょう。", "Sous live la": "ライブのソース", "📷 Kamera": "📷 カメラ", "🎬 Videyo sou telefòn/òdinatè": "🎬 スマホ/パソコンの動画", "🖥️ Pataje ekran": "🖥️ 画面共有", "Kamera": "カメラ", "Ekran": "画面", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "デバイスの動画を選んで先に確認すると、ライブで動画が流れます。ライブ中は一時停止、早送り、巻き戻しができます。", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "画面共有はパソコン（ブラウザ）が最適です。Android スマホではアプリが対応していない場合があります。", "Chwazi videyo a": "動画を選ぶ", "Gade videyo a anvan live la": "ライブ前に動画を見る", "Chwazi yon videyo anvan w kòmanse live la.": "ライブを始める前に動画を選んでください。", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "このデバイスはライブでの動画再生（captureStream）に対応していません。カメラか別のブラウザでお試しください。", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "このデバイスでは動画を再生できません。別の動画を選んでください。", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "このデバイスでは画面共有を利用できません。パソコン（Chrome/Edge ブラウザ）で動作します。Android スマホではアプリが対応していない場合があります。", "Ou pa bay pèmisyon pataje ekran an.": "画面共有を許可しませんでした。", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "画面共有を停止しました。ライブはカメラに戻ります。", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "画面共有を停止しました。ライブを続けるには別のソースを選んでください。", "Pa ka chanje sous la kounye a.": "今はソースを変更できません。", "Sous live la chanje : ": "ライブのソースを変更しました：", "Chanje sous la pandan live la": "ライブ中にソースを変更", "⏪ Rekile 10 segonn": "⏪ 10秒戻る", "⏩ Avanse 10 segonn": "⏩ 10秒進む", "Mete poz oswa kontinye videyo a": "動画を一時停止または再開", "🔁 Bouk": "🔁 ループ", "Repete videyo a an bouk": "動画をループ再生", "💬 Kòmantè": "💬 コメント", "Ekri yon kòmantè…": "コメントを書く…", "Poko gen kòmantè. Ekri premye a !": "まだコメントがありません。最初に書いてみましょう！", "Efase kòmantè a": "コメントを削除", "Kòmantè a efase.": "コメントを削除しました。", "Kòmantè yo pa ka chaje kounye a.": "今はコメントを読み込めません。", "Voye yon kè": "ハートを送る", "🎁 Kado": "🎁 ギフト", "Kado": "ギフト", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "ギフトはバーチャルで無料です。お金はかからず、ポイントだけが付きます。", "Zetwal": "星", "Kouwòn": "王冠", "Dyaman": "ダイヤモンド", "Machin": "車", "Twofe": "トロフィー", " pwen": " ポイント", "🎁 Total kado : ": "🎁 ギフト合計：", "🏆 Pi gwo kado yo": "🏆 最大のギフト", " voye ": " が送りました "});
 Object.assign(I18N_DICT.ko, {"👑 Live ofisyèl (admin)": "👑 공식 라이브 (관리자)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "공식 라이브는 NEVIATALK의 모두에게 표시됩니다. 팔로우하지 않은 사람도 초대를 받습니다.", "Aktive live ofisyèl la": "공식 라이브 활성화", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "공식 라이브가 활성화되었습니다 ✅ 아래의 «공식 라이브 시작»을 누르세요.", "🔴 Kòmanse live ofisyèl la": "🔴 공식 라이브 시작", "👑 OFISYÈL": "👑 공식", "Live ofisyèl": "공식 라이브", " — tout moun envite ! Peze pou w gade": " — 모두가 초대되었습니다! 눌러서 보기", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "공식 라이브 중입니다 🔴 모두가 초대를 받습니다.", "Louvri live ofisyèl la": "공식 라이브 열기", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "소스(카메라, 동영상, 화면)를 선택한 뒤 공식 라이브를 시작해 모두가 초대를 받게 하세요.", "Sous live la": "라이브 소스", "📷 Kamera": "📷 카메라", "🎬 Videyo sou telefòn/òdinatè": "🎬 휴대폰/컴퓨터의 동영상", "🖥️ Pataje ekran": "🖥️ 화면 공유", "Kamera": "카메라", "Ekran": "화면", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "기기에서 동영상을 선택해 먼저 확인하면 라이브에서 동영상이 재생됩니다. 라이브 중 일시정지, 빨리 감기, 되감기가 가능합니다.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "화면 공유는 컴퓨터(브라우저)에서 가장 잘 작동합니다. Android 휴대폰에서는 앱이 지원하지 않을 수 있습니다.", "Chwazi videyo a": "동영상 선택", "Gade videyo a anvan live la": "라이브 전에 동영상 보기", "Chwazi yon videyo anvan w kòmanse live la.": "라이브를 시작하기 전에 동영상을 선택하세요.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "이 기기는 라이브에서 동영상 재생(captureStream)을 지원하지 않습니다. 카메라나 다른 브라우저로 시도하세요.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "이 기기에서는 동영상을 재생할 수 없습니다. 다른 동영상을 선택하세요.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "이 기기에서는 화면 공유를 사용할 수 없습니다. 컴퓨터(Chrome/Edge 브라우저)에서 작동합니다. Android 휴대폰에서는 앱이 지원하지 않을 수 있습니다.", "Ou pa bay pèmisyon pataje ekran an.": "화면 공유를 허용하지 않았습니다.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "화면 공유를 중단했습니다. 라이브가 카메라로 돌아갑니다.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "화면 공유를 중단했습니다. 라이브를 계속하려면 다른 소스를 선택하세요.", "Pa ka chanje sous la kounye a.": "지금은 소스를 변경할 수 없습니다.", "Sous live la chanje : ": "라이브 소스가 변경되었습니다: ", "Chanje sous la pandan live la": "라이브 중 소스 변경", "⏪ Rekile 10 segonn": "⏪ 10초 뒤로", "⏩ Avanse 10 segonn": "⏩ 10초 앞으로", "Mete poz oswa kontinye videyo a": "동영상 일시정지 또는 계속", "🔁 Bouk": "🔁 반복", "Repete videyo a an bouk": "동영상 반복 재생", "💬 Kòmantè": "💬 댓글", "Ekri yon kòmantè…": "댓글 쓰기…", "Poko gen kòmantè. Ekri premye a !": "아직 댓글이 없습니다. 첫 댓글을 써 보세요!", "Efase kòmantè a": "댓글 삭제", "Kòmantè a efase.": "댓글이 삭제되었습니다.", "Kòmantè yo pa ka chaje kounye a.": "지금은 댓글을 불러올 수 없습니다.", "Voye yon kè": "하트 보내기", "🎁 Kado": "🎁 선물", "Kado": "선물", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "선물은 가상이며 무료입니다. 돈이 들지 않고 포인트만 줍니다.", "Zetwal": "별", "Kouwòn": "왕관", "Dyaman": "다이아몬드", "Machin": "자동차", "Twofe": "트로피", " pwen": " 포인트", "🎁 Total kado : ": "🎁 선물 합계: ", "🏆 Pi gwo kado yo": "🏆 가장 큰 선물", " voye ": " 님이 보냈습니다 "});
 Object.assign(I18N_DICT.ru, {"👑 Live ofisyèl (admin)": "👑 Официальный эфир (админ)", "Live ofisyèl la parèt pou tout moun sou NEVIATALK : tout moun resevwa envitasyon an, menm si yo pa abòne w.": "Официальный эфир виден всем в NEVIATALK: приглашение получают все, даже те, кто на вас не подписан.", "Aktive live ofisyèl la": "Включить официальный эфир", "Live ofisyèl la aktif ✅ Peze « Kòmanse live ofisyèl la » anba a.": "Официальный эфир включён ✅ Нажмите «Начать официальный эфир» ниже.", "🔴 Kòmanse live ofisyèl la": "🔴 Начать официальный эфир", "👑 OFISYÈL": "👑 ОФИЦИАЛЬНО", "Live ofisyèl": "Официальный эфир", " — tout moun envite ! Peze pou w gade": " — приглашены все! Нажмите, чтобы смотреть", "Ou an live ofisyèl 🔴 Tout moun resevwa envitasyon an.": "Вы в официальном эфире 🔴 Приглашение получают все.", "Louvri live ofisyèl la": "Открыть официальный эфир", "Chwazi sous la (kamera, videyo oswa ekran) epi kòmanse live ofisyèl la pou tout moun resevwa envitasyon an.": "Выберите источник (камера, видео или экран), затем начните официальный эфир, чтобы приглашение получили все.", "Sous live la": "Источник эфира", "📷 Kamera": "📷 Камера", "🎬 Videyo sou telefòn/òdinatè": "🎬 Видео на телефоне/компьютере", "🖥️ Pataje ekran": "🖥️ Поделиться экраном", "Kamera": "Камера", "Ekran": "Экран", "Chwazi yon videyo sou aparèy ou a, gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, avanse oswa rekile pandan live la.": "Выберите видео на устройстве, посмотрите его заранее, и эфир покажет это видео. Во время эфира можно ставить паузу, перематывать вперёд или назад.", "Pataje ekran an mache pi byen sou òdinatè (navigatè). Sou telefòn Android, app la ka pa sipòte l.": "Демонстрация экрана лучше всего работает на компьютере (браузер). На телефоне Android приложение может её не поддерживать.", "Chwazi videyo a": "Выбрать видео", "Gade videyo a anvan live la": "Посмотреть видео перед эфиром", "Chwazi yon videyo anvan w kòmanse live la.": "Выберите видео перед началом эфира.", "Aparèy sa a pa sipòte pase yon videyo an live (captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.": "Это устройство не поддерживает показ видео в эфире (captureStream). Попробуйте камеру или другой браузер.", "Videyo a pa ka li sou aparèy sa a. Chwazi yon lòt videyo.": "Видео нельзя воспроизвести на этом устройстве. Выберите другое видео.", "Pataje ekran an pa disponib sou aparèy sa a. Li mache sou òdinatè (navigatè Chrome/Edge) ; sou telefòn Android, app la ka pa sipòte l.": "Демонстрация экрана недоступна на этом устройстве. Она работает на компьютере (браузер Chrome/Edge); на телефоне Android приложение может её не поддерживать.", "Ou pa bay pèmisyon pataje ekran an.": "Вы не разрешили демонстрацию экрана.", "Ou sispann pataje ekran an. Live la ap retounen sou kamera a.": "Вы остановили демонстрацию экрана. Эфир вернётся к камере.", "Ou sispann pataje ekran an. Chwazi yon lòt sous pou kontinye live la.": "Вы остановили демонстрацию экрана. Выберите другой источник, чтобы продолжить эфир.", "Pa ka chanje sous la kounye a.": "Сейчас нельзя сменить источник.", "Sous live la chanje : ": "Источник эфира изменён: ", "Chanje sous la pandan live la": "Сменить источник во время эфира", "⏪ Rekile 10 segonn": "⏪ Назад на 10 секунд", "⏩ Avanse 10 segonn": "⏩ Вперёд на 10 секунд", "Mete poz oswa kontinye videyo a": "Пауза или продолжение видео", "🔁 Bouk": "🔁 Повтор", "Repete videyo a an bouk": "Повторять видео по кругу", "💬 Kòmantè": "💬 Комментарии", "Ekri yon kòmantè…": "Напишите комментарий…", "Poko gen kòmantè. Ekri premye a !": "Комментариев пока нет. Напишите первый!", "Efase kòmantè a": "Удалить комментарий", "Kòmantè a efase.": "Комментарий удалён.", "Kòmantè yo pa ka chaje kounye a.": "Сейчас не удаётся загрузить комментарии.", "Voye yon kè": "Отправить сердечко", "🎁 Kado": "🎁 Подарки", "Kado": "Подарок", "Kado yo vityèl epi yo gratis : yo pa koute lajan, yo bay pwen sèlman.": "Подарки виртуальные и бесплатные: они не стоят денег, дают только очки.", "Zetwal": "Звезда", "Kouwòn": "Корона", "Dyaman": "Бриллиант", "Machin": "Машина", "Twofe": "Трофей", " pwen": " очков", "🎁 Total kado : ": "🎁 Всего подарков: ", "🏆 Pi gwo kado yo": "🏆 Самые большие подарки", " voye ": " отправил(а) "});
+/* 2.7.1 : sinkronizasyon kontak telefòn */
+Object.assign(I18N_DICT.fr, {"Aktive sinkronizasyon an": "Activer la synchronisation", "Ap sinkronize kontak yo…": "Synchronisation des contacts…", "Dènye sinkronizasyon :": "Dernière synchronisation :", "Envite lòt kontak yo": "Inviter d'autres contacts", "Erè sinkronizasyon. Eseye ankò.": "Erreur de synchronisation. Réessayez.", "Kontak telefòn mwen sou NEVIATALK": "Mes contacts téléphoniques sur NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Vos contacts téléphoniques ne sont pas encore synchronisés.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Autorisation des contacts refusée. Allez dans les Paramètres de votre téléphone > Applications > NEVIATALK > Autorisations > Contacts, puis activez-la.", "Sinkronizasyon aktive ✅": "Synchronisation activée ✅", "Sinkronizasyon an dezaktive.": "La synchronisation est désactivée.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "La synchronisation des contacts est disponible uniquement dans la nouvelle application Android. Installez le dernier APK NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Voyez toutes les personnes de vos contacts téléphoniques qui sont déjà sur NEVIATALK. Les numéros restent cachés.", "kontak telefòn jwenn": "contacts téléphoniques trouvés", "poko sou NEVIATALK": "pas encore sur NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Synchroniser mes contacts téléphoniques", "🔄 Rafrechi kontak yo": "🔄 Actualiser les contacts"});
+Object.assign(I18N_DICT.en, {"Aktive sinkronizasyon an": "Enable sync", "Ap sinkronize kontak yo…": "Syncing contacts…", "Dènye sinkronizasyon :": "Last sync:", "Envite lòt kontak yo": "Invite other contacts", "Erè sinkronizasyon. Eseye ankò.": "Sync error. Try again.", "Kontak telefòn mwen sou NEVIATALK": "My phone contacts on NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Your phone contacts are not synced yet.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Contacts permission denied. Go to your phone Settings > Apps > NEVIATALK > Permissions > Contacts, and enable it.", "Sinkronizasyon aktive ✅": "Sync enabled ✅", "Sinkronizasyon an dezaktive.": "Sync is disabled.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "Contact sync is only available in the new Android app. Install the latest NEVIATALK APK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "See everyone in your phone contacts who is already on NEVIATALK. Numbers stay hidden.", "kontak telefòn jwenn": "phone contacts found", "poko sou NEVIATALK": "not yet on NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Sync my phone contacts", "🔄 Rafrechi kontak yo": "🔄 Refresh contacts"});
+Object.assign(I18N_DICT.es, {"Aktive sinkronizasyon an": "Activar la sincronización", "Ap sinkronize kontak yo…": "Sincronizando contactos…", "Dènye sinkronizasyon :": "Última sincronización:", "Envite lòt kontak yo": "Invitar a otros contactos", "Erè sinkronizasyon. Eseye ankò.": "Error de sincronización. Inténtalo de nuevo.", "Kontak telefòn mwen sou NEVIATALK": "Mis contactos telefónicos en NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Tus contactos telefónicos aún no están sincronizados.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Permiso de contactos denegado. Ve a Ajustes de tu teléfono > Aplicaciones > NEVIATALK > Permisos > Contactos y actívalo.", "Sinkronizasyon aktive ✅": "Sincronización activada ✅", "Sinkronizasyon an dezaktive.": "La sincronización está desactivada.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "La sincronización de contactos solo está disponible en la nueva app de Android. Instala el último APK de NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Ve a todas las personas de tus contactos telefónicos que ya están en NEVIATALK. Los números permanecen ocultos.", "kontak telefòn jwenn": "contactos telefónicos encontrados", "poko sou NEVIATALK": "aún no en NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Sincronizar mis contactos telefónicos", "🔄 Rafrechi kontak yo": "🔄 Actualizar contactos"});
+Object.assign(I18N_DICT.pt, {"Aktive sinkronizasyon an": "Ativar sincronização", "Ap sinkronize kontak yo…": "Sincronizando contatos…", "Dènye sinkronizasyon :": "Última sincronização:", "Envite lòt kontak yo": "Convidar outros contatos", "Erè sinkronizasyon. Eseye ankò.": "Erro de sincronização. Tente novamente.", "Kontak telefòn mwen sou NEVIATALK": "Meus contatos telefônicos no NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Seus contatos telefônicos ainda não estão sincronizados.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Permissão de contatos negada. Vá em Configurações do telefone > Aplicativos > NEVIATALK > Permissões > Contatos e ative-a.", "Sinkronizasyon aktive ✅": "Sincronização ativada ✅", "Sinkronizasyon an dezaktive.": "A sincronização está desativada.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "A sincronização de contatos está disponível apenas no novo aplicativo Android. Instale o APK mais recente do NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Veja todas as pessoas dos seus contatos telefônicos que já estão no NEVIATALK. Os números permanecem ocultos.", "kontak telefòn jwenn": "contatos telefônicos encontrados", "poko sou NEVIATALK": "ainda não no NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Sincronizar meus contatos telefônicos", "🔄 Rafrechi kontak yo": "🔄 Atualizar contatos"});
+Object.assign(I18N_DICT.de, {"Aktive sinkronizasyon an": "Synchronisierung aktivieren", "Ap sinkronize kontak yo…": "Kontakte werden synchronisiert…", "Dènye sinkronizasyon :": "Letzte Synchronisierung :", "Envite lòt kontak yo": "Andere Kontakte einladen", "Erè sinkronizasyon. Eseye ankò.": "Synchronisierungsfehler. Versuchen Sie es erneut.", "Kontak telefòn mwen sou NEVIATALK": "Meine Telefonkontakte auf NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Ihre Telefonkontakte sind noch nicht synchronisiert.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Kontaktberechtigung verweigert. Gehen Sie zu Ihren Telefoneinstellungen > Apps > NEVIATALK > Berechtigungen > Kontakte und aktivieren Sie sie.", "Sinkronizasyon aktive ✅": "Synchronisierung aktiviert ✅", "Sinkronizasyon an dezaktive.": "Die Synchronisierung ist deaktiviert.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "Die Kontaktsynchronisierung ist nur in der neuen Android-App verfügbar. Installieren Sie die neueste NEVIATALK-APK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Sehen Sie alle Personen aus Ihren Telefonkontakten, die bereits auf NEVIATALK sind. Nummern bleiben verborgen.", "kontak telefòn jwenn": "Telefonkontakte gefunden", "poko sou NEVIATALK": "noch nicht auf NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Meine Telefonkontakte synchronisieren", "🔄 Rafrechi kontak yo": "🔄 Kontakte aktualisieren"});
+Object.assign(I18N_DICT.it, {"Aktive sinkronizasyon an": "Attiva la sincronizzazione", "Ap sinkronize kontak yo…": "Sincronizzazione dei contatti in corso…", "Dènye sinkronizasyon :": "Ultima sincronizzazione :", "Envite lòt kontak yo": "Invita gli altri contatti", "Erè sinkronizasyon. Eseye ankò.": "Errore di sincronizzazione. Riprova.", "Kontak telefòn mwen sou NEVIATALK": "I miei contatti telefonici su NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "I tuoi contatti telefonici non sono ancora sincronizzati.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Permesso per i contatti negato. Vai in Impostazioni del telefono > App > NEVIATALK > Permessi > Contatti e attivalo.", "Sinkronizasyon aktive ✅": "Sincronizzazione attivata ✅", "Sinkronizasyon an dezaktive.": "La sincronizzazione è disattivata.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "La sincronizzazione dei contatti è disponibile solo nella nuova app Android. Installa l'ultimo APK di NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Vedi tutte le persone nei tuoi contatti telefonici che sono già su NEVIATALK. I numeri restano nascosti.", "kontak telefòn jwenn": "contatti telefonici trovati", "poko sou NEVIATALK": "non ancora su NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Sincronizza i miei contatti telefonici", "🔄 Rafrechi kontak yo": "🔄 Aggiorna i contatti"});
+Object.assign(I18N_DICT.nl, {"Aktive sinkronizasyon an": "Synchronisatie inschakelen", "Ap sinkronize kontak yo…": "Contacten synchroniseren…", "Dènye sinkronizasyon :": "Laatste synchronisatie :", "Envite lòt kontak yo": "Andere contacten uitnodigen", "Erè sinkronizasyon. Eseye ankò.": "Synchronisatiefout. Probeer het opnieuw.", "Kontak telefòn mwen sou NEVIATALK": "Mijn telefooncontacten op NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Je telefooncontacten zijn nog niet gesynchroniseerd.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Toestemming voor contacten geweigerd. Ga naar de instellingen van je telefoon > Apps > NEVIATALK > Toestemmingen > Contacten en schakel het in.", "Sinkronizasyon aktive ✅": "Synchronisatie ingeschakeld ✅", "Sinkronizasyon an dezaktive.": "De synchronisatie is uitgeschakeld.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "Contactensynchronisatie is alleen beschikbaar in de nieuwe Android-app. Installeer de nieuwste NEVIATALK-APK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Bekijk alle mensen in je telefooncontacten die al op NEVIATALK zitten. Nummers blijven verborgen.", "kontak telefòn jwenn": "telefooncontacten gevonden", "poko sou NEVIATALK": "nog niet op NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Mijn telefooncontacten synchroniseren", "🔄 Rafrechi kontak yo": "🔄 Contacten vernieuwen"});
+Object.assign(I18N_DICT.ar, {"Aktive sinkronizasyon an": "تفعيل المزامنة", "Ap sinkronize kontak yo…": "جارٍ مزامنة جهات الاتصال…", "Dènye sinkronizasyon :": "آخر مزامنة :", "Envite lòt kontak yo": "دعوة جهات الاتصال الأخرى", "Erè sinkronizasyon. Eseye ankò.": "خطأ في المزامنة. حاول مرة أخرى.", "Kontak telefòn mwen sou NEVIATALK": "جهات اتصال هاتفي على NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "لم تتم مزامنة جهات اتصال هاتفك بعد.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "تم رفض إذن جهات الاتصال. انتقل إلى إعدادات هاتفك > التطبيقات > NEVIATALK > الأذونات > جهات الاتصال وقم بتفعيله.", "Sinkronizasyon aktive ✅": "تم تفعيل المزامنة ✅", "Sinkronizasyon an dezaktive.": "المزامنة معطلة.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "مزامنة جهات الاتصال متاحة فقط في تطبيق Android الجديد. ثبّت أحدث ملف APK لـ NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "شاهد جميع الأشخاص في جهات اتصال هاتفك الموجودين بالفعل على NEVIATALK. تظل الأرقام مخفية.", "kontak telefòn jwenn": "جهات اتصال هاتف تم العثور عليها", "poko sou NEVIATALK": "ليسوا على NEVIATALK بعد", "📇 Sinkronize kontak telefòn mwen": "📇 مزامنة جهات اتصال هاتفي", "🔄 Rafrechi kontak yo": "🔄 تحديث جهات الاتصال"});
+Object.assign(I18N_DICT.zh, {"Aktive sinkronizasyon an": "启用同步", "Ap sinkronize kontak yo…": "正在同步联系人…", "Dènye sinkronizasyon :": "上次同步 :", "Envite lòt kontak yo": "邀请其他联系人", "Erè sinkronizasyon. Eseye ankò.": "同步错误。请重试。", "Kontak telefòn mwen sou NEVIATALK": "已在 NEVIATALK 上的我的手机联系人", "Kontak telefòn ou yo poko sinkronize.": "您的手机联系人尚未同步。", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "联系人权限被拒绝。请前往手机设置 > 应用 > NEVIATALK > 权限 > 联系人，并将其启用。", "Sinkronizasyon aktive ✅": "同步已启用 ✅", "Sinkronizasyon an dezaktive.": "同步已停用。", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "联系人同步仅在新的 Android 应用中可用。请安装最新版 NEVIATALK APK。", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "查看您手机联系人中已在 NEVIATALK 上的所有人。号码将保持隐藏。", "kontak telefòn jwenn": "个手机联系人已找到", "poko sou NEVIATALK": "个尚未在 NEVIATALK 上", "📇 Sinkronize kontak telefòn mwen": "📇 同步我的手机联系人", "🔄 Rafrechi kontak yo": "🔄 刷新联系人"});
+Object.assign(I18N_DICT.ja, {"Aktive sinkronizasyon an": "同期を有効にする", "Ap sinkronize kontak yo…": "連絡先を同期中…", "Dènye sinkronizasyon :": "最後の同期 :", "Envite lòt kontak yo": "他の連絡先を招待", "Erè sinkronizasyon. Eseye ankò.": "同期エラー。もう一度お試しください。", "Kontak telefòn mwen sou NEVIATALK": "NEVIATALK 上の私の電話連絡先", "Kontak telefòn ou yo poko sinkronize.": "電話の連絡先はまだ同期されていません。", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "連絡先の許可が拒否されました。電話の設定 > アプリ > NEVIATALK > 許可 > 連絡先 に移動し、有効にしてください。", "Sinkronizasyon aktive ✅": "同期が有効になりました ✅", "Sinkronizasyon an dezaktive.": "同期が無効になりました。", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "連絡先の同期は新しい Android アプリでのみ利用できます。最新の NEVIATALK APK をインストールしてください。", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "電話の連絡先の中ですでに NEVIATALK にいる全員を表示します。番号は非表示のままです。", "kontak telefòn jwenn": "件の電話連絡先が見つかりました", "poko sou NEVIATALK": "人はまだ NEVIATALK にいません", "📇 Sinkronize kontak telefòn mwen": "📇 電話の連絡先を同期", "🔄 Rafrechi kontak yo": "🔄 連絡先を更新"});
+Object.assign(I18N_DICT.ko, {"Aktive sinkronizasyon an": "동기화 활성화", "Ap sinkronize kontak yo…": "연락처 동기화 중…", "Dènye sinkronizasyon :": "마지막 동기화 :", "Envite lòt kontak yo": "다른 연락처 초대", "Erè sinkronizasyon. Eseye ankò.": "동기화 오류. 다시 시도하세요.", "Kontak telefòn mwen sou NEVIATALK": "NEVIATALK에 있는 내 전화 연락처", "Kontak telefòn ou yo poko sinkronize.": "전화 연락처가 아직 동기화되지 않았습니다.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "연락처 권한이 거부되었습니다. 휴대폰 설정 > 앱 > NEVIATALK > 권한 > 연락처로 이동하여 활성화하세요.", "Sinkronizasyon aktive ✅": "동기화가 활성화되었습니다 ✅", "Sinkronizasyon an dezaktive.": "동기화가 비활성화되었습니다.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "연락처 동기화는 새로운 Android 앱에서만 사용할 수 있습니다. 최신 NEVIATALK APK를 설치하세요.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "전화 연락처 중 이미 NEVIATALK에 있는 모든 사람을 확인하세요. 번호는 숨겨진 상태로 유지됩니다.", "kontak telefòn jwenn": "개의 전화 연락처를 찾음", "poko sou NEVIATALK": "명은 아직 NEVIATALK에 없음", "📇 Sinkronize kontak telefòn mwen": "📇 내 전화 연락처 동기화", "🔄 Rafrechi kontak yo": "🔄 연락처 새로고침"});
+Object.assign(I18N_DICT.ru, {"Aktive sinkronizasyon an": "Включить синхронизацию", "Ap sinkronize kontak yo…": "Синхронизация контактов…", "Dènye sinkronizasyon :": "Последняя синхронизация :", "Envite lòt kontak yo": "Пригласить другие контакты", "Erè sinkronizasyon. Eseye ankò.": "Ошибка синхронизации. Попробуйте ещё раз.", "Kontak telefòn mwen sou NEVIATALK": "Мои телефонные контакты в NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Ваши телефонные контакты ещё не синхронизированы.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Разрешение на доступ к контактам отклонено. Перейдите в Настройки телефона > Приложения > NEVIATALK > Разрешения > Контакты и включите его.", "Sinkronizasyon aktive ✅": "Синхронизация включена ✅", "Sinkronizasyon an dezaktive.": "Синхронизация отключена.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "Синхронизация контактов доступна только в новом приложении Android. Установите последний APK NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Посмотрите всех людей из ваших телефонных контактов, которые уже есть в NEVIATALK. Номера остаются скрытыми.", "kontak telefòn jwenn": "телефонных контактов найдено", "poko sou NEVIATALK": "ещё не в NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Синхронизировать мои телефонные контакты", "🔄 Rafrechi kontak yo": "🔄 Обновить контакты"});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -583,6 +596,7 @@ const state = {
   call: null,                            // eta apèl la (gade seksyon Apèl)
   myContacts: store.get('myContacts', []),      // [{ name, phone }] ajoute manyèlman
   phoneMatches: store.get('phoneMatches', []),  // [{ name, phone }] kontak telefòn ki gen NEVIATALK
+  phoneSync: store.get('phoneSync', { status: 'idle', total: 0, unmatched: 0, lastSync: null }),
   contactsQuery: '',
   settings: {
     ringtone: store.get('ringtone', true),
@@ -1137,6 +1151,25 @@ function contactRow(contact, options = {}) {
     '</span><div class="contact-status' + (contact.online ? ' online' : '') + '">' +
     (contact.online ? 'An liy' : escapeHtml(fmtLastSeen(contact.lastSeen))) +
     '</div></span>';
+  if (options.followButton && contact.phone && !isMyPhone(contact.phone)) {
+    const fb = document.createElement('button');
+    const following = !!contact.followedByMe;
+    fb.className = 'follow-btn-small' + (following ? ' following' : '');
+    fb.textContent = followStateLabel(contact);
+    fb.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (contact.friend || (contact.followedByMe && contact.followsMe)) {
+        openChat(contact); return;
+      }
+      fb.disabled = true;
+      try {
+        await toggleFollowUser(contact.phone, following);
+        await loadContacts().catch(() => {});
+        renderContacts();
+      } catch (err) { toast(err.message); fb.disabled = false; }
+    });
+    row.appendChild(fb);
+  }
   row.addEventListener('click', () => {
     if (options.onPick) options.onPick(contact);
     else openChat(contact);
@@ -1169,6 +1202,7 @@ function sectionTitle(text) {
 function renderContacts() {
   const list = $('contacts-list');
   list.innerHTML = '';
+  list.appendChild(phoneSyncCard271());
   // 2.4.0 : antre Dekouvri moun + Zanmi m yo anlè Kontak yo
   for (const [icon, title, sub, open] of [
     ['🔍', 'Dekouvri moun',
@@ -1201,8 +1235,8 @@ function renderContacts() {
     }
   }
   if (phone.length) {
-    list.appendChild(sectionTitle('Kontak telefòn mwen'));
-    for (const c of phone) list.appendChild(contactRow(c));
+    list.appendChild(sectionTitle('Kontak telefòn mwen sou NEVIATALK'));
+    for (const c of phone) list.appendChild(contactRow(c, { followButton: true }));
   }
   if (all.length) {
     list.appendChild(sectionTitle('Tout itilizatè NEVIATALK'));
@@ -1358,60 +1392,187 @@ $('btn-share-app').addEventListener('click', async () => {
   }
 });
 
-/* ---------------- Sinkronizasyon kontak telefòn ---------------- */
+/* ---------------- Sinkronizasyon kontak telefòn (2.7.1) ----------------
+   Plugin natif NeviatalkContacts (android-native) an premye ;
+   ansyen plugin kominotè a rete kòm sekou pou ansyen APK yo.
+   Nimewo yo rete sou telefòn nan : match la fèt lokalman epi
+   UI a montre non sèlman, janm nimewo. */
 function contactsPlugin() {
   const cap = window.Capacitor;
-  return (cap && cap.Plugins && cap.Plugins.Contacts) || null;
+  const plugins = (cap && cap.Plugins) || {};
+  if (plugins.NeviatalkContacts) {
+    return { kind: 'native', plugin: plugins.NeviatalkContacts };
+  }
+  if (plugins.Contacts) return { kind: 'community', plugin: plugins.Contacts };
+  return null;
 }
-async function syncPhoneContacts(options = {}) {
-  const plugin = contactsPlugin();
-  if (!plugin) {
-    if (!options.silent) {
-      toast('Sinkronizasyon kontak la mache sèlman nan app Android la, ' +
-        'pa nan navigatè a. Enstale APK NEVIATALK la pou w itilize l.');
+function normalizePhoneContactEntries(raw, kind) {
+  const out = [];
+  for (const entry of raw || []) {
+    if (!entry) continue;
+    if (kind === 'native') {
+      if (entry.number) out.push({ name: entry.name || '', number: entry.number });
+      continue;
     }
-    return false;
+    const displayName = (entry.name && (entry.name.display ||
+      [entry.name.given, entry.name.family].filter(Boolean).join(' '))) || '';
+    for (const ph of entry.phones || []) {
+      if (ph && ph.number) out.push({ name: displayName, number: ph.number });
+    }
+  }
+  return out;
+}
+/* Match lokal : antre [{name,number}] + kont yo -> moun sou NEVIATALK.
+   Dedupe pa kont, eskli pwòp tèt ou, konte moun ki poko sou app la. */
+function matchPhoneContacts(entries, accounts, myPhone) {
+  const matches = [];
+  const seenAccounts = new Set();
+  const seenPeople = new Set();
+  let unmatched = 0;
+  for (const entry of entries || []) {
+    const digits = digitsOnly(entry.number);
+    if (digits.length < 7) continue;
+    const personKey = digits.slice(-8);
+    const account = (accounts || []).find((c) => samePhone(c.phone, entry.number));
+    if (account) {
+      if (myPhone && samePhone(account.phone, myPhone)) continue;
+      if (seenAccounts.has(phoneKey(account.phone))) continue;
+      seenAccounts.add(phoneKey(account.phone));
+      seenPeople.add(personKey);
+      matches.push({ name: entry.name || account.name, phone: account.phone });
+    } else if (!seenPeople.has(personKey)) {
+      seenPeople.add(personKey);
+      unmatched++;
+    }
+  }
+  return { matches, unmatched, total: seenPeople.size };
+}
+function setPhoneSyncState(patch) {
+  state.phoneSync = { ...(state.phoneSync || {}), ...patch };
+  store.set('phoneSync', state.phoneSync);
+  updateSyncSettingsUI();
+}
+function phoneSyncStatusText() {
+  const ps = state.phoneSync || {};
+  if (ps.status === 'syncing') return trText('Ap sinkronize kontak yo…');
+  if (ps.status === 'denied') {
+    return trText('Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > ' +
+      'Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.');
+  }
+  if (ps.status === 'unavailable') {
+    return trText('Sinkronizasyon kontak la disponib sèlman nan nouvo app ' +
+      'Android la. Enstale dènye APK NEVIATALK la.');
+  }
+  if (ps.status === 'error') return trText('Erè sinkronizasyon. Eseye ankò.');
+  if (state.settings.syncContacts && ps.lastSync) {
+    return state.phoneMatches.length + ' ' +
+      trText('Kontak telefòn mwen sou NEVIATALK') + ' · ' +
+      (ps.unmatched || 0) + ' ' + trText('poko sou NEVIATALK') + ' · ' +
+      trText('Dènye sinkronizasyon :') + ' ' + fmtDateTime(ps.lastSync);
+  }
+  return trText('Kontak telefòn ou yo poko sinkronize.');
+}
+function updateSyncSettingsUI() {
+  const toggle = $('set-sync-contacts');
+  if (toggle) toggle.checked = !!state.settings.syncContacts;
+  const status = $('sync-status');
+  if (status) status.textContent = phoneSyncStatusText();
+}
+let lastForegroundSync271 = 0;
+function maybeSyncContactsOnForeground271() {
+  if (!state.token || !state.settings.syncContacts) return;
+  const now = Date.now();
+  if (now - lastForegroundSync271 < 5 * 60 * 1000) return;
+  lastForegroundSync271 = now;
+  syncPhoneContacts({ silent: true });
+}
+async function shareNeviatalkInvite() {
+  const text = 'Enstale NEVIATALK pou nou ka pale an tan reyèl : ' + DOWNLOAD_LINK;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'NEVIATALK', text, url: DOWNLOAD_LINK }); return; }
+    catch {}
   }
   try {
+    await navigator.clipboard.writeText(text);
+    toast('Lyen an kopye — kole l nan yon mesaj pou voye l.');
+  } catch {
+    toast('Lyen telechajman an : ' + DOWNLOAD_LINK);
+  }
+}
+/* Kat byen vizib anlè ekran Kontak la (2.7.1). */
+function phoneSyncCard271() {
+  const card = document.createElement('div');
+  card.className = 'sync-contacts-card';
+  const ps = state.phoneSync || {};
+  const enabled = !!state.settings.syncContacts;
+  const syncing = ps.status === 'syncing';
+  card.innerHTML =
+     '<div class="sync-contacts-title">' + escapeHtml(trText('📇 Sinkronize kontak telefòn mwen')) + '</div>' +
+    '<div class="sync-contacts-sub">' + escapeHtml(trText(
+      'Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. ' +
+      'Nimewo yo rete kache.')) + '</div>' +
+    '<div class="sync-contacts-status">' + escapeHtml(phoneSyncStatusText()) + '</div>';
+  const actions = document.createElement('div');
+  actions.className = 'sync-contacts-actions';
+  const mainBtn = document.createElement('button');
+  mainBtn.className = 'btn-primary sync-contacts-btn';
+  mainBtn.textContent = syncing
+    ? 'Ap sinkronize kontak yo…'
+    : enabled ? '🔄 Rafrechi kontak yo' : 'Aktive sinkronizasyon an';
+  mainBtn.disabled = syncing;
+  mainBtn.addEventListener('click', async () => {
+    mainBtn.disabled = true;
+    const ok = await syncPhoneContacts();
+    state.settings.syncContacts = ok;
+    store.set('syncContacts', ok);
+    renderContacts();
+  });
+  actions.appendChild(mainBtn);
+  if (enabled && (ps.unmatched || 0) > 0) {
+    const inviteBtn = document.createElement('button');
+    inviteBtn.className = 'btn-secondary sync-contacts-btn';
+    inviteBtn.textContent = 'Envite lòt kontak yo';
+    inviteBtn.addEventListener('click', shareNeviatalkInvite);
+    actions.appendChild(inviteBtn);
+  }
+  card.appendChild(actions);
+  return card;
+}
+async function syncPhoneContacts(options = {}) {
+  const found = contactsPlugin();
+  if (!found) {
+    setPhoneSyncState({ status: 'unavailable' });
+    if (!options.silent) toast(phoneSyncStatusText());
+    renderContacts();
+    return false;
+  }
+  const { kind, plugin } = found;
+  setPhoneSyncState({ status: 'syncing' });
+  renderContacts();
+  try {
     let perm = await plugin.checkPermissions();
-    if (perm.contacts !== 'granted') perm = await plugin.requestPermissions();
-    if (perm.contacts !== 'granted') {
-      if (!options.silent) {
-        toast('Ou refize pèmisyon kontak yo. Pou sinkronize, bay NEVIATALK ' +
-          'pèmisyon li kontak telefòn ou yo lè l mande w.');
-      }
+    if (!perm || perm.contacts !== 'granted') {
+      perm = await plugin.requestPermissions();
+    }
+    if (!perm || perm.contacts !== 'granted') {
+      setPhoneSyncState({ status: 'denied' });
+      if (!options.silent) toast(phoneSyncStatusText());
+      renderContacts();
       return false;
     }
     try { await loadContacts(); } catch {}
-    const result = await plugin.getContacts({
-      projection: { name: true, phones: true },
-    });
-    const matches = [];
-    const seen = new Set();
-    for (const entry of result.contacts || []) {
-      const displayName = (entry.name && (entry.name.display ||
-        [entry.name.given, entry.name.family].filter(Boolean).join(' '))) || '';
-      for (const ph of entry.phones || []) {
-        const number = ph && ph.number;
-        if (!number) continue;
-        const account = findAccountByPhone(number);
-        if (account && !seen.has(phoneKey(account.phone))) {
-          seen.add(phoneKey(account.phone));
-          matches.push({ name: displayName || account.name, phone: account.phone });
-        }
-      }
-    }
+    const result = kind === 'native'
+      ? await plugin.getContacts()
+      : await plugin.getContacts({ projection: { name: true, phones: true } });
+    const entries = normalizePhoneContactEntries(result.contacts, kind);
+    const { matches, unmatched, total } = matchPhoneContacts(
+      entries, state.contacts, state.me && state.me.phone);
     state.phoneMatches = matches;
     store.set('phoneMatches', matches);
+    setPhoneSyncState({
+      status: 'ok', total, unmatched, lastSync: Date.now(),
+    });
     renderContacts();
-    const status = $('sync-status');
-    if (status) {
-      status.textContent = matches.length
-        ? matches.length + ' kontak telefòn ou gen kont NEVIATALK deja — ' +
-          'yo nan seksyon « Kontak telefòn mwen » an.'
-        : 'Okenn kontak telefòn ou poko gen kont NEVIATALK. ' +
-          'Envite yo enstale app la !';
-    }
     if (!options.silent) {
       toast(matches.length
         ? 'Sinkronizasyon fini : ' + matches.length + ' kontak jwenn sou NEVIATALK.'
@@ -1419,9 +1580,11 @@ async function syncPhoneContacts(options = {}) {
     }
     return true;
   } catch (e) {
-    if (!options.silent) {
-      toast('Sinkronizasyon an pa mache : ' + (e.message || e));
-    }
+    const denied = e && (e.code === 'PERMISSION_DENIED' ||
+      /permission|pèmisyon/i.test(String(e.message || e)));
+    setPhoneSyncState({ status: denied ? 'denied' : 'error' });
+    if (!options.silent) toast(phoneSyncStatusText());
+    renderContacts();
     return false;
   }
 }
@@ -3599,10 +3762,7 @@ function openSettings(returnTo) {
   $('settings-me').textContent = state.me
     ? state.me.name + ' · ' + state.me.phone
     : 'Ou poko konekte.';
-  $('set-sync-contacts').checked = state.settings.syncContacts;
-  $('sync-status').textContent = state.settings.syncContacts
-    ? state.phoneMatches.length + ' kontak telefòn ou sou NEVIATALK.'
-    : '';
+  updateSyncSettingsUI();
   const sap = $('set-status-autoplay');
   if (sap) sap.checked = statusAutoplayOn();
   $('set-ringtone').checked = state.settings.ringtone;
@@ -3653,9 +3813,9 @@ $('set-sync-contacts').addEventListener('change', async (e) => {
   if (!e.target.checked) {
     state.settings.syncContacts = false;
     store.set('syncContacts', false);
-    $('sync-status').textContent = '';
+    setPhoneSyncState({ status: 'idle' });
     renderContacts();
-    toast('Sinkronizasyon kontak la dezaktive.');
+    toast('Sinkronizasyon an dezaktive.');
     return;
   }
   e.target.disabled = true;
@@ -11558,6 +11718,7 @@ function processPendingDeepLink() {
     if (stateChange && stateChange.isActive && state.token) {
       checkPendingCalls().catch(() => {});
       initPushNotifications(); // 2.4.3 : re-anrejistre token an
+      maybeSyncContactsOnForeground271(); // 2.7.1
     }
   });
 })();
@@ -11566,6 +11727,7 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state.token) {
     checkPendingCalls().catch(() => {});
     initPushNotifications(); // 2.4.3 : re-anrejistre token an
+    maybeSyncContactsOnForeground271(); // 2.7.1
   }
 });
 
