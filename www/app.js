@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.7.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.7.0';
+const APP_VERSION = '1.7.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.7.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -140,6 +140,14 @@ function initials(name) {
   return (name || '?').trim().split(/\s+/).slice(0, 2)
     .map((w) => w[0].toUpperCase()).join('') || '?';
 }
+/* 1.7.1 : selman non moun nan ki paret — nimewo telefon lot moun
+   pa janm afiche nan entefas la. Si non an manke, libele jenerik. */
+const FALLBACK_NAME = 'Itilizatè NEVIATALK';
+function personName(person) {
+  const name = typeof person === 'string' ? person : (person && person.name);
+  const clean = typeof name === 'string' ? name.trim() : '';
+  return clean || FALLBACK_NAME;
+}
 function fmtTime(ts) {
   const d = new Date(ts);
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -161,7 +169,7 @@ function avatarInner(person) {
   if (person && person.avatar) {
     return '<img alt="" src="' + person.avatar + '">';
   }
-  return escapeHtml(initials(person ? person.name : '?'));
+  return escapeHtml(initials(personName(person)));
 }
 function setAvatarEl(el, person) {
   el.innerHTML = avatarInner(person);
@@ -279,7 +287,7 @@ $('btn-register').addEventListener('click', async () => {
       $('auth-code-note').textContent =
         'Antre kòd 6 chif la isit la. Si w poko resevwa l, ' +
         'mande administratè a ba w kòd la.';
-      toast('Kòd la voye sou ' + phone);
+      toast('Kòd konfimasyon an voye.');
     }
   } catch (e) { authError(e.message); }
   btn.disabled = false; btn.textContent = 'Voye kòd konfimasyon an';
@@ -364,7 +372,7 @@ function chatRow(conv) {
   row.innerHTML =
     '<span class="avatar-wrap"><span class="avatar">' + avatarInner(conv) +
     '</span><span class="presence-dot' + (conv.online ? ' online' : '') + '"></span></span>' +
-    '<span class="contact-main"><span class="contact-name">' + escapeHtml(conv.name) +
+    '<span class="contact-main"><span class="contact-name">' + escapeHtml(personName(conv)) +
     '</span>' + previewHtml + '</span>' +
     '<span class="chat-row-side">' + timeHtml +
     (conv.unread ? '<span class="unread-badge">' + conv.unread + '</span>' : '') +
@@ -380,8 +388,8 @@ function groupRow(group) {
   let previewHtml, timeHtml = '';
   if (last) {
     const ticks = last.mine ? '<span class="ticks">✓✓</span>' : '';
-    const sender = (!last.mine && last.fromName)
-      ? escapeHtml(last.fromName) + ' : ' : '';
+    const sender = !last.mine
+      ? escapeHtml(personName(last.fromName)) + ' : ' : '';
     const preview = last.type === 'text'
       ? escapeHtml(last.preview || '')
       : escapeHtml(PREVIEW_LABEL[last.type] || last.type);
@@ -482,15 +490,15 @@ function renderApel() {
     row.innerHTML =
       '<span class="avatar-wrap"><span class="avatar">' + avatarInner(c) +
       '</span><span class="presence-dot' + (c.online ? ' online' : '') + '"></span></span>' +
-      '<span class="contact-main"><span class="contact-name">' + escapeHtml(c.name) +
+      '<span class="contact-main"><span class="contact-name">' + escapeHtml(personName(c)) +
       '</span><div class="contact-status' + (c.online ? ' online' : '') + '">' +
       (c.online ? 'An liy' : escapeHtml(fmtLastSeen(c.lastSeen))) + '</div></span>';
     row.addEventListener('click', () => openChat(c));
     const voiceBtn = document.createElement('button');
     voiceBtn.className = 'apel-btn';
     voiceBtn.textContent = '📞';
-    voiceBtn.title = 'Apèl vwa ak ' + c.name;
-    voiceBtn.setAttribute('aria-label', 'Apèl vwa ak ' + c.name);
+    voiceBtn.title = 'Apèl vwa ak ' + personName(c);
+    voiceBtn.setAttribute('aria-label', 'Apèl vwa ak ' + personName(c));
     voiceBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       state.currentPeer = c;
@@ -499,8 +507,8 @@ function renderApel() {
     const videoBtn = document.createElement('button');
     videoBtn.className = 'apel-btn';
     videoBtn.textContent = '📹';
-    videoBtn.title = 'Apèl videyo ak ' + c.name;
-    videoBtn.setAttribute('aria-label', 'Apèl videyo ak ' + c.name);
+    videoBtn.title = 'Apèl videyo ak ' + personName(c);
+    videoBtn.setAttribute('aria-label', 'Apèl videyo ak ' + personName(c));
     videoBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       state.currentPeer = c;
@@ -543,17 +551,17 @@ function contactRow(contact, options = {}) {
   row.innerHTML =
     '<span class="avatar-wrap"><span class="avatar">' + avatarInner(contact) +
     '</span><span class="presence-dot' + (contact.online ? ' online' : '') + '"></span></span>' +
-    '<span class="contact-main"><span class="contact-name">' + escapeHtml(contact.name) +
+    '<span class="contact-main"><span class="contact-name">' + escapeHtml(personName(contact)) +
     '</span><div class="contact-status' + (contact.online ? ' online' : '') + '">' +
     (contact.online ? 'An liy' : escapeHtml(fmtLastSeen(contact.lastSeen))) +
-    ' · ' + escapeHtml(contact.phone) + '</div></span>';
+    '</div></span>';
   row.addEventListener('click', () => {
     if (options.onPick) options.onPick(contact);
     else openChat(contact);
   });
   const avatarEl = row.querySelector('.avatar-wrap');
   if (avatarEl && contact.phone && !options.onPick) {
-    avatarEl.title = 'Wè profil ' + contact.name;
+    avatarEl.title = 'Wè profil ' + personName(contact);
     avatarEl.addEventListener('click', (e) => {
       e.stopPropagation();
       openUserProfile(contact.phone);
@@ -564,7 +572,7 @@ function contactRow(contact, options = {}) {
     btn.className = 'contact-remove';
     btn.textContent = '✕';
     btn.title = 'Retire kontak la';
-    btn.setAttribute('aria-label', 'Retire ' + contact.name);
+    btn.setAttribute('aria-label', 'Retire ' + personName(contact));
     btn.addEventListener('click', (e) => { e.stopPropagation(); options.onRemove(contact); });
     row.appendChild(btn);
   }
@@ -676,7 +684,7 @@ function removeMyContact(contact) {
   state.myContacts = state.myContacts.filter((c) => !samePhone(c.phone, contact.phone));
   store.set('myContacts', state.myContacts);
   renderContacts();
-  toast(contact.name + ' retire nan kontak ou yo.');
+  toast(personName(contact) + ' retire nan kontak ou yo.');
 }
 $('btn-add-contact').addEventListener('click', async () => {
   const name = $('add-contact-name').value.trim();
@@ -834,7 +842,7 @@ function renderChatHeader() {
   const c = state.currentPeer;
   if (!c) return;
   setAvatarEl($('chat-avatar'), c);
-  $('chat-name').textContent = c.name;
+  $('chat-name').textContent = personName(c);
   $('chat-presence-dot').className = 'presence-dot' + (c.online ? ' online' : '');
   if (!$('typing-bubble').classList.contains('hidden')) return; // « ap ekri… » rete
   $('chat-status').textContent = c.online ? 'An liy' : fmtLastSeen(c.lastSeen);
@@ -890,8 +898,8 @@ function renderMessages(scrollBottom) {
     } else {
       meta += ticksHtml(m);
     }
-    const senderHtml = (state.currentGroup && !mine && m.fromName)
-      ? '<div class="bubble-sender">' + escapeHtml(m.fromName) + '</div>' : '';
+    const senderHtml = (state.currentGroup && !mine)
+      ? '<div class="bubble-sender">' + escapeHtml(personName(m.fromName)) + '</div>' : '';
     div.innerHTML = senderHtml + messageBodyHtml(m) +
       '<div class="bubble-meta">' + meta + '</div>';
     const dl = div.querySelector('.msg-download');
@@ -1081,7 +1089,7 @@ function connectWs() {
         const c = state.contacts.find((x) => x.phone === m.from);
         const lockedHidden = isLockedKey('c:' + m.from) && !lockedSessionUnlocked;
         toast(lockedHidden ? 'Nouvo mesaj 🔒'
-          : 'Nouvo mesaj' + (c ? ' de ' + c.name : ''));
+          : 'Nouvo mesaj de ' + (c ? personName(c) : contactName(m.from)));
         loadContacts().catch(() => {});
       }
       loadConversations().catch(() => {});
@@ -1118,7 +1126,7 @@ function connectWs() {
     } else if (msg.kind === 'group-typing') {
       if (state.currentGroup && String(state.currentGroup.id) === String(msg.groupId)) {
         const member = state.groupMembers.find((x) => x.phone === msg.from);
-        const who = member ? member.name : contactName(msg.from);
+        const who = member ? personName(member) : contactName(msg.from);
         $('typing-bubble').classList.toggle('hidden', !msg.typing);
         $('chat-status').textContent = msg.typing
           ? who + ' ap ekri…'
@@ -1332,8 +1340,18 @@ const RTC_CONFIG = {
   ],
 };
 function contactName(phone) {
-  const c = state.contacts.find((x) => x.phone === phone);
-  return c ? c.name : phone;
+  if (!phone) return FALLBACK_NAME;
+  if (state.me && samePhone(phone, state.me.phone)) return personName(state.me);
+  const pools = [state.contacts, state.conversations, state.groupMembers,
+    state.statuses, state.myContacts,
+    state.settings && state.settings.syncContacts ? state.phoneMatches : []];
+  for (const pool of pools) {
+    const found = (pool || []).find((x) => x && samePhone(x.phone, phone));
+    if (found && found.name && found.name.trim()) return found.name.trim();
+  }
+  if (typeof currentProfile !== 'undefined' && currentProfile &&
+      samePhone(currentProfile.phone, phone)) return personName(currentProfile);
+  return FALLBACK_NAME;
 }
 async function getLocalStream(video) {
   return navigator.mediaDevices.getUserMedia({ audio: true, video });
@@ -1615,7 +1633,7 @@ function renderStatuses() {
     row.innerHTML =
       '<span class="status-ring"><span class="avatar">' + avatarInner(g) + '</span></span>' +
       '<span class="contact-main"><span class="contact-name">' +
-      escapeHtml(mine ? 'Estati mwen' : g.name) + '</span>' +
+      escapeHtml(mine ? 'Estati mwen' : personName(g)) + '</span>' +
       '<div class="contact-status">' + g.items.length + ' estati · ' +
       escapeHtml(types) + ' · ' + escapeHtml(fmtTimeAgo(g.latest)) + '</div></span>' +
       '<span class="status-entry-arrow">›</span>';
@@ -1868,7 +1886,7 @@ function renderStatusViewer() {
   const s = viewerGroup.items[viewerIndex];
   const mine = state.me && s.phone === state.me.phone;
   setAvatarEl($('viewer-avatar'), viewerGroup);
-  $('viewer-name').textContent = mine ? 'Estati mwen' : s.name;
+  $('viewer-name').textContent = mine ? 'Estati mwen' : personName(s);
   $('viewer-time').textContent =
     STATUS_TYPE_LABEL[s.type] + ' · ' + fmtTimeAgo(s.createdAt);
   $('viewer-count').textContent =
@@ -2134,7 +2152,7 @@ document.addEventListener('visibilitychange', () => {
 async function enterApp() {
   sessionExpiryHandled = false;
   touchActivity();
-  $('me-label').textContent = state.me.name + ' · ' + state.me.phone;
+  $('me-label').textContent = personName(state.me);
   showScreen('contacts');
   connectWs();
   try { await loadContacts(); }
@@ -2426,7 +2444,7 @@ function renderForwardList() {
   }
   for (const c of state.contacts) {
     if (!matchesQuery(c, q)) continue;
-    addRow('c:' + c.phone, avatarInner(c), c.name, c.phone);
+    addRow('c:' + c.phone, avatarInner(c), personName(c), c.online ? 'An liy' : fmtLastSeen(c.lastSeen));
   }
   $('forward-empty').classList.toggle('hidden', shown > 0);
   $('forward-count').textContent = forwardSelected.size + ' chwazi / 10';
@@ -2841,8 +2859,9 @@ function renderCreateGroupList() {
     row.className = 'pick-row' + (selected ? ' selected' : '');
     row.innerHTML =
       '<span class="avatar-wrap"><span class="avatar">' + avatarInner(c) + '</span></span>' +
-      '<span class="contact-main"><span class="contact-name">' + escapeHtml(c.name) +
-      '</span><div class="contact-status">' + escapeHtml(c.phone) + '</div></span>' +
+      '<span class="contact-main"><span class="contact-name">' + escapeHtml(personName(c)) +
+      '</span><div class="contact-status' + (c.online ? ' online' : '') + '">' +
+      (c.online ? 'An liy' : escapeHtml(fmtLastSeen(c.lastSeen))) + '</div></span>' +
       '<span class="pick-check">' + (selected ? '✓' : '') + '</span>';
     row.addEventListener('click', () => {
       if (createGroupSelected.has(c.phone)) createGroupSelected.delete(c.phone);
@@ -2914,10 +2933,10 @@ function renderGroupInfo() {
       '<span class="avatar-wrap"><span class="avatar">' + avatarInner(m) +
       '</span><span class="presence-dot' + (m.online ? ' online' : '') + '"></span></span>' +
       '<span class="contact-main"><span class="contact-name">' +
-      escapeHtml(mine ? m.name + ' (ou)' : m.name) + '</span>' +
+      escapeHtml(mine ? personName(m) + ' (ou)' : personName(m)) + '</span>' +
       '<div class="contact-status' + (m.online ? ' online' : '') + '">' +
       (m.online ? 'An liy' : escapeHtml(fmtLastSeen(m.lastSeen))) +
-      ' · ' + escapeHtml(m.phone) + '</div></span>' +
+      '</div></span>' +
       (m.role === 'admin' ? '<span class="admin-badge">Admin</span>' : '');
     const memberAvatar = row.querySelector('.avatar-wrap');
     if (memberAvatar && !mine) {
@@ -2927,14 +2946,14 @@ function renderGroupInfo() {
       const btn = document.createElement('button');
       btn.className = 'contact-remove';
       btn.textContent = '✕';
-      btn.title = 'Retire ' + m.name + ' nan gwoup la';
-      btn.setAttribute('aria-label', 'Retire ' + m.name);
+      btn.title = 'Retire ' + personName(m) + ' nan gwoup la';
+      btn.setAttribute('aria-label', 'Retire ' + personName(m));
       btn.addEventListener('click', async () => {
-        if (!confirm('Retire ' + m.name + ' nan gwoup la ?')) return;
+        if (!confirm('Retire ' + personName(m) + ' nan gwoup la ?')) return;
         try {
           await api('/groups/' + encodeURIComponent(g.id) + '/members/' +
             encodeURIComponent(m.phone), { method: 'DELETE' });
-          toast(m.name + ' retire nan gwoup la.');
+          toast(personName(m) + ' retire nan gwoup la.');
           openGroupInfo();
           loadGroups().catch(() => {});
         } catch (e) { toast(e.message); }
@@ -3024,7 +3043,7 @@ function renderAddMemberList() {
           await api('/groups/' + encodeURIComponent(state.currentGroup.id) + '/members', {
             method: 'POST', body: { phone: contact.phone },
           });
-          toast(contact.name + ' ajoute nan gwoup la ✅');
+          toast(personName(contact) + ' ajoute nan gwoup la ✅');
           closeAddMember();
           openGroupInfo();
           loadGroups().catch(() => {});
@@ -3381,7 +3400,7 @@ async function openStatusViews(s) {
       row.className = 'contact-row';
       row.innerHTML =
         '<span class="avatar-wrap"><span class="avatar">' + avatarInner(v) + '</span></span>' +
-        '<span class="contact-main"><span class="contact-name">' + escapeHtml(v.name) +
+        '<span class="contact-main"><span class="contact-name">' + escapeHtml(personName(v)) +
         '</span><div class="contact-status">' + escapeHtml(fmtTimeAgo(v.viewedAt)) +
         '</div></span>';
       list.appendChild(row);
@@ -3675,19 +3694,19 @@ function renderLockedChats() {
     row.innerHTML =
       '<span class="avatar-wrap"><span class="avatar">' + avatarInner(conv) +
       '</span></span><span class="contact-main"><span class="contact-name">' +
-      escapeHtml(conv.name) + '</span>' +
+      escapeHtml(personName(conv)) + '</span>' +
       '<div class="contact-status">🔒 Konvèsasyon verouye</div></span>';
     row.addEventListener('click', () => openChat(conv));
     const unlockBtn = document.createElement('button');
     unlockBtn.className = 'apel-btn';
     unlockBtn.textContent = '🔓';
     unlockBtn.title = 'Deverouye konvèsasyon sa a';
-    unlockBtn.setAttribute('aria-label', 'Deverouye ' + conv.name);
+    unlockBtn.setAttribute('aria-label', 'Deverouye ' + personName(conv));
     unlockBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       setLockedKey('c:' + conv.phone, false);
       renderLockedChats(); renderChats();
-      toast('Konvèsasyon « ' + conv.name + ' » la deverouye 🔓');
+      toast('Konvèsasyon « ' + personName(conv) + ' » la deverouye 🔓');
     });
     row.appendChild(unlockBtn);
     list.appendChild(row);
@@ -3958,9 +3977,9 @@ function renderUserProfile() {
   $('user-profile-presence').className =
     'presence-dot' + (p.online ? ' online' : '');
   $('user-profile-name').textContent =
-    (p.name || p.phone) + (isMyPhone(p.phone) ? ' (ou)' : '');
+    personName(p) + (isMyPhone(p.phone) ? ' (ou)' : '');
   $('user-profile-sub').textContent =
-    (p.online ? 'An liy' : fmtLastSeen(p.lastSeen)) + ' · ' + p.phone;
+    p.online ? 'An liy' : fmtLastSeen(p.lastSeen);
   $('user-profile-followers-count').textContent = p.followersCount || 0;
   $('user-profile-following-count').textContent = p.followingCount || 0;
   const followBtn = $('btn-profile-follow');
@@ -4038,7 +4057,7 @@ async function openFollowList(phone, kind, returnTo, name) {
     $('follow-list-title').textContent =
       kind === 'followers' ? '👥 Abòne m yo' : '➡️ Moun m ap swiv';
   }
-  $('follow-list-sub').textContent = name || contactName(phone);
+  $('follow-list-sub').textContent = personName(name || contactName(phone));
   $('follow-list').innerHTML = '';
   $('follow-list-empty').classList.add('hidden');
   $('follow-list-loading').classList.remove('hidden');
@@ -4048,7 +4067,7 @@ async function openFollowList(phone, kind, returnTo, name) {
     const people = data[kind] || data.users || data.list || [];
     const count = (data.count != null) ? data.count : people.length;
     $('follow-list-sub').textContent =
-      (name || contactName(phone)) + ' · ' + count +
+      personName(name || contactName(phone)) + ' · ' + count +
       (kind === 'followers' ? ' abòne' : ' moun l ap swiv');
     renderFollowList(people, kind);
   } catch (e) {
@@ -4070,10 +4089,10 @@ function renderFollowList(people, kind) {
       '</span><span class="presence-dot' + (person.online ? ' online' : '') +
       '"></span></span>' +
       '<span class="contact-main"><span class="contact-name">' +
-      escapeHtml(person.name || person.phone) + '</span>' +
+      escapeHtml(personName(person)) + '</span>' +
       '<div class="contact-status' + (person.online ? ' online' : '') + '">' +
       (person.online ? 'An liy' : escapeHtml(fmtLastSeen(person.lastSeen))) +
-      ' · ' + escapeHtml(person.phone) + '</div></span>';
+      '</div></span>';
     row.addEventListener('click', () => openUserProfile(person.phone, 'follow-list'));
     if (!isMyPhone(person.phone)) {
       const btn = document.createElement('button');
@@ -4199,7 +4218,7 @@ function groupCallTile(phone, stream, isLocal) {
   }
   const label = document.createElement('span');
   label.className = 'tile-name';
-  label.textContent = (person.name || phone) + (isLocal ? ' (ou)' : '');
+  label.textContent = personName(person) + (isLocal ? ' (ou)' : '');
   tile.appendChild(label);
   return tile;
 }
@@ -4219,7 +4238,7 @@ function renderGroupCall() {
     grid.appendChild(groupCallTile(phone, peer.stream, false));
   }
   const names = [...groupCall.participants].map((phone) =>
-    isMyPhone(phone) ? (state.me.name + ' (ou)') : contactName(phone));
+    isMyPhone(phone) ? (personName(state.me) + ' (ou)') : contactName(phone));
   $('group-call-participants').textContent =
     'Patisipan : ' + names.join(', ');
 }
@@ -4568,9 +4587,9 @@ function liveHostPhone(live) {
     (live.host && live.host.phone) || null;
 }
 function liveHostName(live) {
-  return live.name || live.hostName ||
+  return personName(live.name || live.hostName ||
     (live.host && live.host.name) ||
-    (liveHostPhone(live) ? contactName(liveHostPhone(live)) : 'Yon moun');
+    (liveHostPhone(live) ? contactName(liveHostPhone(live)) : ''));
 }
 async function loadActiveLives() {
   try {
