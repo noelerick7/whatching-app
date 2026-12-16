@@ -1,8 +1,8 @@
 'use strict';
 /* ============================================================
-   WHATCHING — kliyan mobil (client) pou vèsyon sèvè a
+   NEVIATALK — kliyan mobil (client) pou vèsyon sèvè a
    ------------------------------------------------------------
-   ⚙️ KONFIGIRASYON : mete adrès sèvè Whatching la isit la.
+   ⚙️ KONFIGIRASYON : mete adrès sèvè NEVIATALK la isit la.
    Lè sèvè a fin ebèje (hosted), ranplase liy anba a ak
    vrè adrès HTTPS la, pa egzanp :
      const DEFAULT_SERVER_URL = 'https://whatching.onrender.com';
@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.6';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.6';
+const APP_VERSION = '1.5.7';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.7';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -58,7 +58,7 @@ const state = {
   peerTypingTimer: null,
   call: null,                            // eta apèl la (gade seksyon Apèl)
   myContacts: store.get('myContacts', []),      // [{ name, phone }] ajoute manyèlman
-  phoneMatches: store.get('phoneMatches', []),  // [{ name, phone }] kontak telefòn ki gen Whatching
+  phoneMatches: store.get('phoneMatches', []),  // [{ name, phone }] kontak telefòn ki gen NEVIATALK
   contactsQuery: '',
   settings: {
     ringtone: store.get('ringtone', true),
@@ -296,7 +296,7 @@ $('btn-verify').addEventListener('click', async () => {
     store.set('token', state.token);
     store.set('me', state.me);
     lastActivityWrite = 0; touchActivity();
-    toast('Byenveni sou Whatching, ' + data.name + ' !');
+    toast('Byenveni sou NEVIATALK, ' + data.name + ' !');
     await enterApp();
   } catch (e) { authError(e.message); }
   btn.disabled = false; btn.textContent = 'Konfime epi kreye kont mwen';
@@ -379,7 +379,7 @@ function renderChats() {
     empty.textContent = q
       ? 'Pa gen diskisyon ki koresponn ak rechèch la.'
       : 'Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ' +
-        'yon nouvo mesaj, oswa envite zanmi w yo enstale Whatching.';
+        'yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.';
   }
   const totalUnread = state.conversations.reduce((n, c) => n + (c.unread || 0), 0);
   const badge = $('nav-unread-badge');
@@ -508,7 +508,7 @@ function renderContacts() {
     for (const c of phone) list.appendChild(contactRow(c));
   }
   if (all.length) {
-    list.appendChild(sectionTitle('Tout itilizatè Whatching'));
+    list.appendChild(sectionTitle('Tout itilizatè NEVIATALK'));
     for (const c of all) list.appendChild(contactRow(c));
   }
   const nothing = !mine.length && !phone.length && !all.length;
@@ -517,7 +517,7 @@ function renderContacts() {
   if (nothing) {
     empty.textContent = q
       ? 'Pa gen kontak ki koresponn ak rechèch la.'
-      : 'Poko gen lòt moun enskri. Envite zanmi w yo enstale Whatching epi ' +
+      : 'Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi ' +
         'enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.';
   }
   if (state.currentPeer) {
@@ -612,7 +612,7 @@ $('btn-add-contact').addEventListener('click', async () => {
   btn.disabled = false; btn.textContent = 'Ajoute kontak la';
   const account = findAccountByPhone(phone);
   if (!account) {
-    msg.textContent = name + ' poko gen kont Whatching ak nimewo sa a. ' +
+    msg.textContent = name + ' poko gen kont NEVIATALK ak nimewo sa a. ' +
       'Voye lyen telechajman an ba li pou l enstale app la epi enskri : ' + DOWNLOAD_LINK;
     msg.classList.remove('hidden');
     $('btn-share-app').classList.remove('hidden');
@@ -630,9 +630,9 @@ $('btn-add-contact').addEventListener('click', async () => {
   openChat({ ...account, name });
 });
 $('btn-share-app').addEventListener('click', async () => {
-  const text = 'Enstale Whatching pou nou ka pale an tan reyèl : ' + DOWNLOAD_LINK;
+  const text = 'Enstale NEVIATALK pou nou ka pale an tan reyèl : ' + DOWNLOAD_LINK;
   if (navigator.share) {
-    try { await navigator.share({ title: 'Whatching', text, url: DOWNLOAD_LINK }); return; }
+    try { await navigator.share({ title: 'NEVIATALK', text, url: DOWNLOAD_LINK }); return; }
     catch {}
   }
   try {
@@ -653,7 +653,7 @@ async function syncPhoneContacts(options = {}) {
   if (!plugin) {
     if (!options.silent) {
       toast('Sinkronizasyon kontak la mache sèlman nan app Android la, ' +
-        'pa nan navigatè a. Enstale APK Whatching la pou w itilize l.');
+        'pa nan navigatè a. Enstale APK NEVIATALK la pou w itilize l.');
     }
     return false;
   }
@@ -662,7 +662,7 @@ async function syncPhoneContacts(options = {}) {
     if (perm.contacts !== 'granted') perm = await plugin.requestPermissions();
     if (perm.contacts !== 'granted') {
       if (!options.silent) {
-        toast('Ou refize pèmisyon kontak yo. Pou sinkronize, bay Whatching ' +
+        toast('Ou refize pèmisyon kontak yo. Pou sinkronize, bay NEVIATALK ' +
           'pèmisyon li kontak telefòn ou yo lè l mande w.');
       }
       return false;
@@ -692,15 +692,15 @@ async function syncPhoneContacts(options = {}) {
     const status = $('sync-status');
     if (status) {
       status.textContent = matches.length
-        ? matches.length + ' kontak telefòn ou gen kont Whatching deja — ' +
+        ? matches.length + ' kontak telefòn ou gen kont NEVIATALK deja — ' +
           'yo nan seksyon « Kontak telefòn mwen » an.'
-        : 'Okenn kontak telefòn ou poko gen kont Whatching. ' +
+        : 'Okenn kontak telefòn ou poko gen kont NEVIATALK. ' +
           'Envite yo enstale app la !';
     }
     if (!options.silent) {
       toast(matches.length
-        ? 'Sinkronizasyon fini : ' + matches.length + ' kontak jwenn sou Whatching.'
-        : 'Sinkronizasyon fini : okenn kontak ou poko sou Whatching.');
+        ? 'Sinkronizasyon fini : ' + matches.length + ' kontak jwenn sou NEVIATALK.'
+        : 'Sinkronizasyon fini : okenn kontak ou poko sou NEVIATALK.');
     }
     return true;
   } catch (e) {
@@ -1634,7 +1634,7 @@ function openSettings(returnTo) {
     : 'Ou poko konekte.';
   $('set-sync-contacts').checked = state.settings.syncContacts;
   $('sync-status').textContent = state.settings.syncContacts
-    ? state.phoneMatches.length + ' kontak telefòn ou sou Whatching.'
+    ? state.phoneMatches.length + ' kontak telefòn ou sou NEVIATALK.'
     : '';
   $('set-ringtone').checked = state.settings.ringtone;
   $('set-vibrate').checked = state.settings.vibrate;
@@ -1872,7 +1872,7 @@ async function enterApp() {
       state.token = null; state.me = null;
       store.del('token'); store.del('me'); store.del('lastActiveAt');
       showScreen('auth');
-      const text = 'Ou pa t itilize Whatching depi 30 jou. Enskri ankò pou kontinye.';
+      const text = 'Ou pa t itilize NEVIATALK depi 30 jou. Enskri ankò pou kontinye.';
       authError(text); toast(text);
       return;
     }
