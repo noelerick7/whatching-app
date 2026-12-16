@@ -173,6 +173,7 @@
     <button id="chat-menu-ringtone" role="menuitem">🔔 Sonri kontak sa a</button>
     <button id="chat-menu-lock" role="menuitem">🔒 Verouye konvèsasyon</button>
     <button id="chat-menu-wallpaper" role="menuitem">🖼️ Chanje fond ekran</button>
+    <button id="chat-menu-block" role="menuitem">🚫 Bloke kontak la</button>
   </div>
 
   <div id="chat-messages" class="chat-messages"></div>
@@ -304,9 +305,39 @@
     </label>
     <p class="settings-note">Chwazi lang ou vle app la pale a. Chanjman an fèt touswit, san w pa bezwen rekòmanse app la.</p>
 
+    <h2>🚫 Lis nwa</h2>
+    <p id="blocked-count-label" class="settings-line">0 moun bloke</p>
+    <p class="settings-note">Wè epi debloke moun ou te bloke yo.</p>
+    <button id="btn-open-blocked" class="btn-secondary btn-block">🚫 Lis nwa</button>
+
+    <h2>🔤 Polis</h2>
+    <p class="settings-note">Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.</p>
+    <div id="font-list" class="choice-list">
+      <button class="choice-row" data-font="defo"><span>Defò</span><span class="choice-check">✓</span></button>
+      <button class="choice-row" data-font="serif" style="font-family: Georgia, 'Times New Roman', serif"><span>Serif</span><span class="choice-check">✓</span></button>
+      <button class="choice-row" data-font="monospace" style="font-family: 'Courier New', monospace"><span>Monospace</span><span class="choice-check">✓</span></button>
+      <button class="choice-row" data-font="awondi" style="font-family: 'Segoe UI Rounded', Nunito, Quicksand, system-ui, sans-serif"><span>Awondi</span><span class="choice-check">✓</span></button>
+      <button class="choice-row" data-font="elegan" style="font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif"><span>Elegan</span><span class="choice-check">✓</span></button>
+    </div>
+    <label><span id="font-size-label">Gwosè tèks : Nòmal</span>
+      <input id="font-size-range" type="range" min="14" max="19" step="1" value="16" aria-label="Gwosè tèks">
+    </label>
+    <p id="font-preview" class="font-preview">Bonjou ! Sa a se yon egzanp tèks NEVIATALK.</p>
+
+    <h2>🎨 Koulè app la</h2>
+    <div id="accent-swatches" class="accent-swatches">
+      <button class="accent-swatch" data-accent="mov"><span class="accent-dot" style="background:#9333ea"></span>Mov</button>
+      <button class="accent-swatch" data-accent="vet"><span class="accent-dot" style="background:#00a884"></span>Vèt</button>
+      <button class="accent-swatch" data-accent="ble"><span class="accent-dot" style="background:#2563eb"></span>Ble</button>
+      <button class="accent-swatch" data-accent="woz"><span class="accent-dot" style="background:#db2777"></span>Woz</button>
+      <button class="accent-swatch" data-accent="oranj"><span class="accent-dot" style="background:#ea580c"></span>Oranj</button>
+      <button class="accent-swatch" data-accent="wouj"><span class="accent-dot" style="background:#dc2626"></span>Wouj</button>
+    </div>
+    <p class="settings-note">Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.</p>
+
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 1.7.3 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.7.3 : logo NEVIATALK la parèt byen klè nan ekran konvèsasyon yo. Anvan : paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.
+      NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.
     </p>
   </div>
 </section>
@@ -365,7 +396,8 @@
       <button id="btn-status-audio" class="status-add-btn">🎤<span>Audio</span></button>
       <button id="btn-status-video" class="status-add-btn">🎬<span>Videyo</span></button>
     </div>
-    <p class="settings-note">Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Tout moun ki gen NEVIATALK ap wè l, epi l ap disparèt otomatikman apre 24 èdtan.</p>
+    <button id="btn-status-privacy" class="btn-secondary btn-block">👁 Vi prive estati : Tout moun</button>
+    <p class="settings-note">Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.</p>
     <input id="status-photo-input" type="file" class="hidden" accept="image/*">
     <input id="status-video-input" type="file" class="hidden" accept="video/*">
     <h2 class="status-add-title channels-title">📢 Chèn</h2>
@@ -392,6 +424,9 @@
         placeholder="Ekri estati ou a isit la…"></textarea>
     </label>
     <p id="status-text-count" class="settings-note">0 / 500</p>
+    <div id="mention-chips-text" class="mention-chips"></div>
+    <button id="btn-mention-text" class="btn-secondary btn-block">@ Mansyone</button>
+    <button id="btn-audience-text" class="btn-secondary btn-block" aria-label="Chwazi odyans estati a">👁 Odyans : Tout moun</button>
     <button id="btn-status-emoji" class="btn-secondary">😊 Emoji</button>
     <button id="btn-publish-status-text" class="btn-primary">Pibliye estati a</button>
   </div>
@@ -409,6 +444,7 @@
       <span class="rec-dot"></span> <span id="status-rec-time">0:00</span> — ap anrejistre…
     </div>
     <audio id="status-audio-preview" controls class="hidden status-preview"></audio>
+    <button id="btn-audience-audio" class="btn-secondary btn-block" aria-label="Chwazi odyans estati a">👁 Odyans : Tout moun</button>
     <button id="btn-status-rec" class="btn-primary">🔴 Kòmanse anrejistre</button>
     <button id="btn-publish-status-audio" class="btn-primary hidden">Pibliye estati a</button>
     <button id="btn-cancel-status-audio" class="btn-secondary">Anile</button>
@@ -424,6 +460,9 @@
     </div>
     <p class="settings-note">Foto a soti nan galri telefòn ou. Gade l anvan w pibliye l.</p>
     <img id="status-photo-preview" alt="Foto estati a" class="status-preview">
+    <div id="mention-chips-photo" class="mention-chips"></div>
+    <button id="btn-mention-photo" class="btn-secondary btn-block">@ Mansyone</button>
+    <button id="btn-audience-photo" class="btn-secondary btn-block" aria-label="Chwazi odyans estati a">👁 Odyans : Tout moun</button>
     <button id="btn-publish-status-photo" class="btn-primary">Pibliye estati a</button>
     <button id="btn-cancel-status-photo" class="btn-secondary">Anile</button>
   </div>
@@ -438,6 +477,9 @@
     </div>
     <p class="settings-note">Videyo a soti nan galri telefòn ou (limit ~8 Mo). Gade l anvan w pibliye l.</p>
     <video id="status-video-preview" controls playsinline class="status-preview"></video>
+    <div id="mention-chips-video" class="mention-chips"></div>
+    <button id="btn-mention-video" class="btn-secondary btn-block">@ Mansyone</button>
+    <button id="btn-audience-video" class="btn-secondary btn-block" aria-label="Chwazi odyans estati a">👁 Odyans : Tout moun</button>
     <button id="btn-publish-status-video" class="btn-primary">Pibliye estati a</button>
     <button id="btn-cancel-status-video" class="btn-secondary">Anile</button>
   </div>
@@ -455,7 +497,10 @@
     <button id="btn-viewer-delete" class="icon-btn hidden" title="Efase estati a" aria-label="Efase estati a">🗑️</button>
     <button id="btn-viewer-close" class="icon-btn" aria-label="Fèmen">✕</button>
   </div>
+  <div id="viewer-reshared" class="viewer-reshared hidden"><span>↪️ Repataje depi</span> <span id="viewer-reshared-name" data-no-i18n></span></div>
   <div id="viewer-content" class="status-viewer-content"></div>
+  <div id="viewer-mentions" class="viewer-mentions"></div>
+  <button id="btn-viewer-reshare" class="viewer-views hidden">↪️ Repataje</button>
   <button id="btn-viewer-views" class="viewer-views hidden">👁 0 moun wè l</button>
   <div class="status-viewer-nav">
     <button id="btn-viewer-prev" class="btn-secondary">‹ Anvan</button>
@@ -641,6 +686,8 @@
       <div class="modal-title">Mesaj</div>
       <button id="btn-close-msg-menu" class="icon-btn" aria-label="Fèmen">✕</button>
     </div>
+    <button id="msg-menu-edit" class="msg-menu-item hidden">✏️ Modifye</button>
+    <p id="msg-menu-edit-note" class="settings-note hidden">Ou ka modifye yon mesaj pandan 15 minit apre w voye l.</p>
     <button id="msg-menu-copy" class="msg-menu-item">📋 Kopye</button>
     <button id="msg-menu-select" class="msg-menu-item">🔤 Seleksyone tèks</button>
     <button id="msg-menu-forward" class="msg-menu-item">↪️ Transfere</button>
@@ -728,6 +775,7 @@
     <button id="btn-profile-follow" class="btn-primary">Suiv</button>
     <button id="btn-profile-message" class="btn-secondary btn-block">💬 Voye mesaj</button>
     <button id="btn-profile-ringtone" class="btn-secondary btn-block">🔔 Sonri kontak sa a</button>
+    <button id="btn-profile-block" class="btn-danger btn-block">🚫 Bloke kontak la</button>
     <h2>Chèn li yo</h2>
     <div id="user-profile-channels" class="channels-list"></div>
     <p id="user-profile-channels-empty" class="empty-note hidden">Moun sa a poko gen chèn.</p>
@@ -865,6 +913,72 @@
 
 <!-- ============ 1.7.0 : BANYÈ LIVE ============ -->
 <button id="live-banner" class="live-banner hidden"></button>
+
+<!-- ============ 1.8.0 : LIS NWA ============ -->
+<section id="screen-blocked" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-blocked" class="icon-btn" aria-label="Retounen">←</button>
+    <div class="topbar-title">🚫 Lis nwa</div>
+  </header>
+  <div class="settings-body">
+    <p class="settings-note">Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.</p>
+    <p class="settings-note">Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.</p>
+    <div id="blocked-list" class="members-list"></div>
+    <p id="blocked-empty" class="empty-note hidden">Poko gen moun ou bloke.</p>
+    <p id="blocked-loading" class="empty-note hidden">Ap chaje…</p>
+  </div>
+</section>
+
+<!-- ============ 1.8.0 : VI PRIVE ESTATI ============ -->
+<div id="status-privacy-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">👁 Vi prive estati</div>
+      <button id="btn-close-status-privacy" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p class="settings-note">Chwazi ki moun ki ka wè estati w yo.</p>
+    <div id="status-privacy-options" class="choice-list">
+      <button class="choice-row privacy-option" data-privacy-mode="all"><span class="choice-main">Tout moun<small>Tout moun ki gen NEVIATALK ka wè estati w yo.</small></span><span class="choice-check">✓</span></button>
+      <button class="choice-row privacy-option" data-privacy-mode="contacts"><span class="choice-main">Kontak mwen yo<small>Sèlman kontak ou yo ka wè estati w yo.</small></span><span class="choice-check">✓</span></button>
+      <button class="choice-row privacy-option" data-privacy-mode="except"><span class="choice-main">Eksepte...<small>Tout moun eksepte moun ou chwazi yo.</small></span><span class="choice-check">✓</span></button>
+      <button class="choice-row privacy-option" data-privacy-mode="only"><span class="choice-main">Sèlman...<small>Sèlman moun ou chwazi yo ka wè estati w yo.</small></span><span class="choice-check">✓</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1.8.0 : CHWAZI PLIZYÈ (vi prive / mansyon) ============ -->
+<div id="pick-multi-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div id="pick-multi-title" class="modal-title"></div>
+      <button id="btn-close-pick-multi" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p id="pick-multi-note" class="settings-note"></p>
+    <div class="search-bar in-modal">
+      <input id="pick-multi-search" type="search" placeholder="🔍 Chèche…">
+    </div>
+    <p id="pick-multi-count" class="settings-note">0 chwazi</p>
+    <div id="pick-multi-list" class="picker-list"></div>
+    <p id="pick-multi-empty" class="empty-note hidden">Pa gen anyen ki koresponn ak rechèch la.</p>
+    <button id="btn-pick-multi-done" class="btn-primary">Fini</button>
+  </div>
+</div>
+
+<!-- ============ 1.8.0 : MODIFYE MESAJ ============ -->
+<div id="edit-message-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">✏️ Modifye mesaj la</div>
+      <button id="btn-close-edit-message" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <label>Mesaj
+      <textarea id="edit-message-input" rows="4"></textarea>
+    </label>
+    <p class="settings-note">Ou ka modifye yon mesaj pandan 15 minit apre w voye l.</p>
+    <button id="btn-save-edit-message" class="btn-primary">Anrejistre</button>
+    <button id="btn-cancel-edit-message" class="btn-secondary btn-block">Anile</button>
+  </div>
+</div>
 
 <div id="toast" class="toast hidden"></div>
 
