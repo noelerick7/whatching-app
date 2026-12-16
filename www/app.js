@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.6.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.6.0';
+const APP_VERSION = '1.6.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.6.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -101,7 +101,7 @@ function showScreen(name) {
 }
 function switchTab(tab) {
   showScreen(TAB_SCREENS[tab]);
-  if (tab === 'diskisyon') { loadConversations().catch(() => {}); if (typeof checkUpdate === 'function') checkUpdate(false); }
+  if (tab === 'diskisyon') { loadConversations().catch(() => {}); }
   else if (tab === 'estati') {
     $('status-loading').classList.remove('hidden');
     loadChannels().catch(() => {});
@@ -1808,7 +1808,7 @@ function openSettings(returnTo) {
       })
       .catch(() => {});
   }
-  checkUpdate();
+  checkUpdate(false);   // an silans : ranpli seksyon Aktalizasyon an sèlman
 }
 $('btn-back-settings').addEventListener('click', () => showScreen(settingsReturnTo));
 
@@ -1903,7 +1903,6 @@ function apkDownloadUrl(version) {
   return 'https://github.com/noelerick7/whatching-app/releases/download/v' +
     version + '/Whatching.apk';
 }
-let updateDismissed = false;   // « Pita » : kache dyalòg la, men banyè a rete
 let latestVersion = null;
 let updateAvailable = false;
 let lastUpdateCheckAt = 0;
@@ -1914,49 +1913,29 @@ function openUpdateDownload() {
   const win = window.open(url, '_system');
   if (!win) location.href = url;
 }
-/* Banyè pèmanan anlè Diskisyon + gwo bouton nan Anviwònman + pwen wouj
-   sou meni ⋮ la : bouton aktyalizasyon an dwe enposib pou rate. */
+/* Aktalizasyon MANYÈL (1.6.1) : pa gen dyalòg ni banyè ki parèt pandan
+   moun nan ap chat. Verifikasyon an fèt an silans, epi sèl siy la se
+   yon ti pwen wouj sou meni ⋮ la ak sou « Anviwònman », plis yon ti
+   nòt + gwo bouton an nan Anviwònman → Aktalizasyon. Se itilizatè a
+   ki deside kilè l mete ajou ; ansyen vèsyon an kontinye mache. */
 function renderUpdateUI() {
   const show = updateAvailable && !!latestVersion;
-  $('update-banner').classList.toggle('hidden', !show);
   $('btn-settings-update').classList.toggle('hidden', !show);
   $('settings-update-help').classList.toggle('hidden', !show);
+  $('settings-update-note').classList.toggle('hidden', !show);
   $('overflow-update-dot').classList.toggle('hidden', !show);
+  $('menu-settings-update-dot').classList.toggle('hidden', !show);
   if (show) {
-    $('update-banner-title').textContent =
-      '🆕 Nouvo vèsyon ' + latestVersion + ' disponib';
+    $('settings-update-note').textContent =
+      '🆕 Nouvo vèsyon ' + latestVersion + ' disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.';
     $('btn-settings-update').textContent =
       '⬇️ Mete ajou kounye a (vèsyon ' + latestVersion + ')';
   }
 }
-function showUpdateDialog(data) {
-  latestVersion = data.version;
-  $('update-dialog-title').textContent =
-    '🆕 Nouvo vèsyon ' + data.version + ' disponib';
-  const list = $('update-dialog-changelog');
-  list.innerHTML = '';
-  for (const line of data.changelog || []) {
-    const li = document.createElement('li');
-    li.textContent = line;
-    list.appendChild(li);
-  }
-  $('update-overlay').classList.remove('hidden');
-}
-$('btn-update-now').addEventListener('click', openUpdateDownload);
-$('btn-banner-update').addEventListener('click', (e) => {
-  e.stopPropagation();
-  openUpdateDownload();
-});
-$('update-banner').addEventListener('click', openUpdateDownload);
 $('btn-settings-update').addEventListener('click', openUpdateDownload);
-$('btn-update-later').addEventListener('click', () => {
-  updateDismissed = true;   // banyè a rete parèt jiskaske yo mete ajou
-  $('update-overlay').classList.add('hidden');
-  renderUpdateUI();
-});
 async function checkUpdate(manual) {
-  // Limit rezo a : maksimòm 1 verifikasyon chak 5 minit (sof manyèl),
-  // men banyè a toujou parèt si nou deja konnen gen nouvo vèsyon.
+  // Limit rezo a : maksimòm 1 verifikasyon chak 5 minit (sof manyèl).
+  // Verifikasyon an silans : li pa janm montre dyalòg ni banyè.
   if (!manual && Date.now() - lastUpdateCheckAt < 5 * 60 * 1000) {
     renderUpdateUI();
     return null;
@@ -1975,7 +1954,7 @@ async function checkUpdate(manual) {
       '<br>Dènye vèsyon an : <strong>' + escapeHtml(data.version) + '</strong>' +
       ' · Dènye modifikasyon : ' + escapeHtml(data.updatedAt) +
       (newer
-        ? '<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la.'
+        ? '<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la lè w pare.'
         : '<br>Ou gen dènye vèsyon an ✅');
     list.innerHTML = '';
     for (const line of data.changelog || []) {
@@ -1983,7 +1962,7 @@ async function checkUpdate(manual) {
       li.textContent = line;
       list.appendChild(li);
     }
-    if (newer && (manual || !updateDismissed)) showUpdateDialog(data);
+    if (manual && newer) toast('Nouvo vèsyon ' + data.version + ' disponib — peze bouton vèt la lè w pare.');
     else if (manual && !newer) toast('Ou gen dènye vèsyon an (' + APP_VERSION + ') ✅');
     return data;
   } catch (e) {
