@@ -59,8 +59,8 @@ jobs:
           import pathlib, re
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 10902', s)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.9.2"', s)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 20000', s)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.0.0"', s)
           signing = '''
               signingConfigs {
                   release {
@@ -100,5 +100,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.9.2 --yes --cleanup-tag || true
-          gh release create v1.9.2 Whatching.apk --title "NEVIATALK 1.9.2" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
+          gh release delete v2.0.0 --yes --cleanup-tag || true
+          gh release create v2.0.0 Whatching.apk --title "NEVIATALK 2.0.0" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
