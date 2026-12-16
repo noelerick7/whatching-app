@@ -639,3 +639,8 @@ button, input, textarea, select { font-family: var(--app-font); }
 .unblock-btn { flex: none; padding: 8px 14px; border-radius: 16px;
   background: var(--panel-3); color: var(--text); font-weight: 700; font-size: 13.5px; }
 .toast.clickable { cursor: pointer; }
+
+/* 1.9.0 : arab (RTL) — direksyon tèks sèlman, layout flex la swiv */
+html[dir="rtl"] body { direction: rtl; text-align: right; }
+html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select { text-align: right; }
+html[dir="rtl"] .bubble { text-align: right; }
