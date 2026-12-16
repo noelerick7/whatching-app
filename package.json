@@ -1,7 +1,7 @@
 {
-  "name": "whatching",
-  "version": "1.5.6",
-  "description": "Whatching — app mesaj (tèks, vwa, imaj, dokiman, apèl videyo) pou Android, bati ak Capacitor.",
+  "name": "neviatalk",
+  "version": "1.5.7",
+  "description": "NEVIATALK — app mesaj (tèks, vwa, imaj, dokiman, apèl videyo) pou Android, bati ak Capacitor.",
   "private": true,
   "scripts": {
     "sync": "cap sync android",
