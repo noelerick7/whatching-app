@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "806085709919",
+    "project_id": "neviatalk",
+    "storage_bucket": "neviatalk.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:806085709919:android:98902626c40c7758ec4bea",
+        "android_client_info": {
+          "package_name": "com.ricks.whatching"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBO0ZMqkoizZ_svNCXkQ2YPxDLsqaoIElA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
