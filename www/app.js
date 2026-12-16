@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.3.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.3.0';
+const APP_VERSION = '2.4.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.4.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -221,6 +221,19 @@ Object.assign(I18N_DICT.zh, {"Aksepte": "接听", "🔔 Notifikasyon": "🔔 通
 Object.assign(I18N_DICT.ja, {"Aksepte": "応答", "🔔 Notifikasyon": "🔔 通知", "Notifikasyon push": "プッシュ通知", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "アプリが閉じていても通話とメッセージを受信できます。通話は通常の電話のように画面に表示され、応答 / 拒否できます。", "🔔 Aktive notifikasyon yo": "🔔 通知をオンにする", "Notifikasyon push yo dezaktive.": "プッシュ通知はオフです。", "Notifikasyon push yo disponib nan app Android la sèlman.": "プッシュ通知は Android アプリでのみ利用できます。", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "通知がオンになりました：アプリが閉じていても通話とメッセージが届きます。", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "許可されました。アプリが閉じていても通話とメッセージが届きます。", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "通知の許可が拒否されています。アプリが閉じているときに着信音が鳴るよう、電話の設定（設定 → アプリ → NEVIATALK → 通知）でオンにしてください。", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "「通知をオンにする」をタップして許可すると、アプリが閉じていても着信音が鳴ります。", "Notifikasyon push yo poko disponib sou aparèy sa a.": "この端末ではプッシュ通知はまだ利用できません。", "Notifikasyon yo aktive 🔔": "通知がオンになりました 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "アプリが閉じているときに着信音が鳴るよう、通知を許可してください。", "Apèl la anile.": "通話がキャンセルされました。", "Apèl la refize.": "通話を拒否しました。", "Apèl gwoup la refize.": "グループ通話を拒否しました。", "Apèl la fini oswa li ekspire.": "通話は終了したか、期限切れです。", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK バージョン 2.3.0 — 同じアプリを持つ人とリアルタイムでチャットできます。2.3.0 の新機能：アプリが閉じていてもプッシュ通知と着信を受信 — 通話は通常の電話のように画面に表示され、応答 / 拒否でき、メッセージはバックグラウンドで届きます。これまで：管理パネル、ユーザーレビュー、ステータスの自動再生、チャットボタン付きホーム画面、サイレント更新、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、フォロワーとライブ。"});
 Object.assign(I18N_DICT.ko, {"Aksepte": "수락", "🔔 Notifikasyon": "🔔 알림", "Notifikasyon push": "푸시 알림", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "앱이 닫혀 있어도 통화와 메시지를 받을 수 있습니다. 통화는 일반 전화처럼 화면에 표시되며 수락 / 거절할 수 있습니다.", "🔔 Aktive notifikasyon yo": "🔔 알림 켜기", "Notifikasyon push yo dezaktive.": "푸시 알림이 꺼져 있습니다.", "Notifikasyon push yo disponib nan app Android la sèlman.": "푸시 알림은 Android 앱에서만 사용할 수 있습니다.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "알림이 켜졌습니다: 앱이 닫혀 있어도 통화와 메시지가 도착합니다.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "권한이 허용되었습니다. 앱이 닫혀 있어도 통화와 메시지가 도착합니다.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "알림 권한이 거부되었습니다. 앱이 닫혀 있을 때 전화 벨이 울리도록 휴대폰 설정(설정 → 앱 → NEVIATALK → 알림)에서 켜 주세요.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "“알림 켜기”를 누르고 권한을 허용하면 앱이 닫혀 있어도 전화 벨이 울립니다.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "이 기기에서는 아직 푸시 알림을 사용할 수 없습니다.", "Notifikasyon yo aktive 🔔": "알림이 켜졌습니다 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "앱이 닫혀 있을 때 전화 벨이 울리도록 알림 권한을 허용해 주세요.", "Apèl la anile.": "통화가 취소되었습니다.", "Apèl la refize.": "통화를 거절했습니다.", "Apèl gwoup la refize.": "그룹 통화를 거절했습니다.", "Apèl la fini oswa li ekspire.": "통화가 종료되었거나 만료되었습니다.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK 버전 2.3.0 — 같은 앱을 가진 사람들과 실시간으로 채팅하세요. 2.3.0 새 기능: 앱이 닫혀 있어도 푸시 알림과 수신 전화 — 통화는 일반 전화처럼 화면에 표시되어 수락 / 거절할 수 있고, 메시지는 백그라운드로 도착합니다. 이전: 관리자 패널, 사용자 리뷰, 상태 자동 재생, 채팅 버튼이 있는 홈 화면, 자동 업데이트, 13개 언어(기본값 아이티 크리올어), 국제 등록, 연락처 차단, 팔로워와 라이브."});
 Object.assign(I18N_DICT.ru, {"Aksepte": "Принять", "🔔 Notifikasyon": "🔔 Уведомления", "Notifikasyon push": "Push-уведомления", "Resevwa apèl ak mesaj menm lè app la fèmen. Apèl yo ap monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize.": "Получайте звонки и сообщения, даже когда приложение закрыто. Звонок появится на экране, как обычный вызов, с кнопками «Принять» / «Отклонить».", "🔔 Aktive notifikasyon yo": "🔔 Включить уведомления", "Notifikasyon push yo dezaktive.": "Push-уведомления отключены.", "Notifikasyon push yo disponib nan app Android la sèlman.": "Push-уведомления доступны только в приложении для Android.", "Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.": "Уведомления включены: звонки и сообщения будут приходить, даже если приложение закрыто.", "Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.": "Разрешение дано. Звонки и сообщения будут приходить, даже если приложение закрыто.", "Pèmisyon notifikasyon an refize. Aktive l nan paramèt telefòn nan (Paramètres → Applications → NEVIATALK → Notifications) pou apèl yo ka monte lè app la fèmen.": "Разрешение на уведомления отклонено. Включите его в настройках телефона (Настройки → Приложения → NEVIATALK → Уведомления), чтобы звонки могли звонить при закрытом приложении.", "Peze « Aktive notifikasyon yo » epi bay pèmisyon an pou apèl yo ka sonnen menm si app la fèmen.": "Нажмите «Включить уведомления» и дайте разрешение, чтобы звонки могли звонить, даже если приложение закрыто.", "Notifikasyon push yo poko disponib sou aparèy sa a.": "Push-уведомления пока недоступны на этом устройстве.", "Notifikasyon yo aktive 🔔": "Уведомления включены 🔔", "Bay pèmisyon notifikasyon an pou apèl yo ka sonnen lè app la fèmen.": "Дайте разрешение на уведомления, чтобы звонки могли звонить при закрытом приложении.", "Apèl la anile.": "Звонок отменён.", "Apèl la refize.": "Звонок отклонён.", "Apèl gwoup la refize.": "Групповой звонок отклонён.", "Apèl la fini oswa li ekspire.": "Звонок завершён или истёк.", "NEVIATALK vèsyon 2.3.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.3.0 : notifikasyon push ak apèl k ap antre menm lè app la fèmen — apèl la monte sou ekran an tankou yon apèl nòmal, ak Aksepte / Refize, epi mesaj yo rive an background. Anvan : panèl admin, avi itilizatè yo, lekti otomatik estati yo, ekran Akèy ak bouton Chat, aktyalizasyon an silans, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, abòne ak live.": "NEVIATALK версия 2.3.0 — общайся в реальном времени с людьми, у которых то же приложение. Новое в 2.3.0: push-уведомления и входящие звонки, даже когда приложение закрыто, — звонок появляется на экране, как обычный вызов, с кнопками «Принять» / «Отклонить», а сообщения приходят в фоне. Ранее: панель администратора, отзывы пользователей, автовоспроизведение статусов, главный экран с кнопкой «Чат», тихие обновления, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, подписчики и эфиры."});
+/* 2.4.0 : dekouvri moun + zanmi */
+Object.assign(I18N_DICT.fr, {"Dekouvri moun": "Découvrir des personnes", "🔍 Dekouvri moun": "🔍 Découvrir des personnes", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Voyez toutes les personnes sur NEVIATALK, suivez-les, et devenez amis quand elles vous suivent en retour.", "Zanmi 🤝": "Amis 🤝", "M ap swiv": "Je suis", "Zanmi m yo": "Mes amis", "🤝 Zanmi m yo": "🤝 Mes amis", " zanmi": " amis", "Chèche yon moun…": "Rechercher une personne…", "Poko gen moun pou dekouvri.": "Personne à découvrir pour le moment.", "Pa gen moun ki koresponn ak rechèch la.": "Aucune personne ne correspond à la recherche.", "Chaje plis": "Charger plus", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Vous devez être amis avant de discuter : suivez la personne et attendez qu'elle vous suive en retour.", " ak ou vin zanmi 🤝": " et vous êtes maintenant amis 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Pas encore d'amis. Allez dans Découvrir des personnes, suivez des personnes, et quand elles vous suivront en retour, vous deviendrez amis 🤝", "Ap tann li follow ou an retou…": "En attente qu'elle vous suive en retour…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Elle vous suit déjà — suivez-la en retour pour devenir amis 🤝", "Nou zanmi 🤝. Sispann suiv ": "Vous êtes amis 🤝. Ne plus suivre "});
+Object.assign(I18N_DICT.en, {"Dekouvri moun": "Discover people", "🔍 Dekouvri moun": "🔍 Discover people", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "See everyone on NEVIATALK, follow them, and become friends when they follow you back.", "Zanmi 🤝": "Friends 🤝", "M ap swiv": "Following", "Zanmi m yo": "My friends", "🤝 Zanmi m yo": "🤝 My friends", " zanmi": " friends", "Chèche yon moun…": "Search for a person…", "Poko gen moun pou dekouvri.": "No one to discover yet.", "Pa gen moun ki koresponn ak rechèch la.": "No person matches the search.", "Chaje plis": "Load more", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "You must be friends before chatting: follow the person and wait for them to follow you back.", " ak ou vin zanmi 🤝": " and you are now friends 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "No friends yet. Go to Discover people, follow people, and when they follow you back you will become friends 🤝", "Ap tann li follow ou an retou…": "Waiting for them to follow you back…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "They already follow you — follow them back to become friends 🤝", "Nou zanmi 🤝. Sispann suiv ": "You are friends 🤝. Unfollow "});
+Object.assign(I18N_DICT.es, {"Dekouvri moun": "Descubrir personas", "🔍 Dekouvri moun": "🔍 Descubrir personas", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Mira a todas las personas en NEVIATALK, síguelas y hazte amigo cuando te sigan de vuelta.", "Zanmi 🤝": "Amigos 🤝", "M ap swiv": "Siguiendo", "Zanmi m yo": "Mis amigos", "🤝 Zanmi m yo": "🤝 Mis amigos", " zanmi": " amigos", "Chèche yon moun…": "Buscar una persona…", "Poko gen moun pou dekouvri.": "Aún no hay nadie para descubrir.", "Pa gen moun ki koresponn ak rechèch la.": "Ninguna persona coincide con la búsqueda.", "Chaje plis": "Cargar más", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Deben ser amigos antes de chatear: sigue a la persona y espera a que te siga de vuelta.", " ak ou vin zanmi 🤝": " y tú ahora son amigos 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Aún no tienes amigos. Ve a Descubrir personas, sigue a personas y cuando te sigan de vuelta serán amigos 🤝", "Ap tann li follow ou an retou…": "Esperando a que te siga de vuelta…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Ya te sigue: síguela de vuelta para ser amigos 🤝", "Nou zanmi 🤝. Sispann suiv ": "Son amigos 🤝. Dejar de seguir a "});
+Object.assign(I18N_DICT.pt, {"Dekouvri moun": "Descobrir pessoas", "🔍 Dekouvri moun": "🔍 Descobrir pessoas", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Veja todas as pessoas no NEVIATALK, siga-as e torne-se amigo quando elas seguirem você de volta.", "Zanmi 🤝": "Amigos 🤝", "M ap swiv": "Seguindo", "Zanmi m yo": "Meus amigos", "🤝 Zanmi m yo": "🤝 Meus amigos", " zanmi": " amigos", "Chèche yon moun…": "Procurar uma pessoa…", "Poko gen moun pou dekouvri.": "Ainda não há ninguém para descobrir.", "Pa gen moun ki koresponn ak rechèch la.": "Nenhuma pessoa corresponde à pesquisa.", "Chaje plis": "Carregar mais", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Vocês precisam ser amigos antes de conversar: siga a pessoa e espere ela seguir você de volta.", " ak ou vin zanmi 🤝": " e você agora são amigos 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Ainda sem amigos. Vá em Descobrir pessoas, siga pessoas e quando elas seguirem você de volta vocês serão amigos 🤝", "Ap tann li follow ou an retou…": "Esperando ela seguir você de volta…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Ela já segue você — siga de volta para serem amigos 🤝", "Nou zanmi 🤝. Sispann suiv ": "Vocês são amigos 🤝. Deixar de seguir "});
+Object.assign(I18N_DICT.de, {"Dekouvri moun": "Personen entdecken", "🔍 Dekouvri moun": "🔍 Personen entdecken", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Sieh alle Personen auf NEVIATALK, folge ihnen und werdet Freunde, wenn sie dir zurückfolgen.", "Zanmi 🤝": "Freunde 🤝", "M ap swiv": "Folge ich", "Zanmi m yo": "Meine Freunde", "🤝 Zanmi m yo": "🤝 Meine Freunde", " zanmi": " Freunde", "Chèche yon moun…": "Person suchen…", "Poko gen moun pou dekouvri.": "Noch niemand zu entdecken.", "Pa gen moun ki koresponn ak rechèch la.": "Keine Person entspricht der Suche.", "Chaje plis": "Mehr laden", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Ihr müsst Freunde sein, bevor ihr chatten könnt: Folge der Person und warte, bis sie dir zurückfolgt.", " ak ou vin zanmi 🤝": " und du seid jetzt Freunde 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Noch keine Freunde. Gehe zu Personen entdecken, folge Personen, und wenn sie dir zurückfolgen, werdet ihr Freunde 🤝", "Ap tann li follow ou an retou…": "Warten, bis sie dir zurückfolgt…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Sie folgt dir schon — folge zurück, um Freunde zu werden 🤝", "Nou zanmi 🤝. Sispann suiv ": "Ihr seid Freunde 🤝. Nicht mehr folgen: "});
+Object.assign(I18N_DICT.it, {"Dekouvri moun": "Scopri persone", "🔍 Dekouvri moun": "🔍 Scopri persone", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Vedi tutte le persone su NEVIATALK, seguile e diventate amici quando ti seguono a loro volta.", "Zanmi 🤝": "Amici 🤝", "M ap swiv": "Seguo già", "Zanmi m yo": "I miei amici", "🤝 Zanmi m yo": "🤝 I miei amici", " zanmi": " amici", "Chèche yon moun…": "Cerca una persona…", "Poko gen moun pou dekouvri.": "Ancora nessuno da scoprire.", "Pa gen moun ki koresponn ak rechèch la.": "Nessuna persona corrisponde alla ricerca.", "Chaje plis": "Carica altro", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Dovete essere amici prima di chattare: segui la persona e aspetta che ti segua a sua volta.", " ak ou vin zanmi 🤝": " e tu ora siete amici 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Ancora nessun amico. Vai su Scopri persone, segui delle persone e quando ti seguiranno a loro volta diventerete amici 🤝", "Ap tann li follow ou an retou…": "In attesa che ti segua a sua volta…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Ti segue già — seguila a tua volta per diventare amici 🤝", "Nou zanmi 🤝. Sispann suiv ": "Siete amici 🤝. Smetti di seguire "});
+Object.assign(I18N_DICT.nl, {"Dekouvri moun": "Mensen ontdekken", "🔍 Dekouvri moun": "🔍 Mensen ontdekken", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Zie iedereen op NEVIATALK, volg ze en word vrienden als ze je terugvolgen.", "Zanmi 🤝": "Vrienden 🤝", "M ap swiv": "Volgend", "Zanmi m yo": "Mijn vrienden", "🤝 Zanmi m yo": "🤝 Mijn vrienden", " zanmi": " vrienden", "Chèche yon moun…": "Zoek een persoon…", "Poko gen moun pou dekouvri.": "Nog niemand te ontdekken.", "Pa gen moun ki koresponn ak rechèch la.": "Geen persoon komt overeen met de zoekopdracht.", "Chaje plis": "Meer laden", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Jullie moeten vrienden zijn voordat jullie kunnen chatten: volg de persoon en wacht tot die je terugvolgt.", " ak ou vin zanmi 🤝": " en jij zijn nu vrienden 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Nog geen vrienden. Ga naar Mensen ontdekken, volg mensen, en als ze je terugvolgen worden jullie vrienden 🤝", "Ap tann li follow ou an retou…": "Wachten tot die je terugvolgt…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Die volgt je al — volg terug om vrienden te worden 🤝", "Nou zanmi 🤝. Sispann suiv ": "Jullie zijn vrienden 🤝. Ontvolg "});
+Object.assign(I18N_DICT.ar, {"Dekouvri moun": "اكتشف أشخاصًا", "🔍 Dekouvri moun": "🔍 اكتشف أشخاصًا", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "شاهد كل الأشخاص على NEVIATALK، وتابعهم، وتصبحون أصدقاء عندما يتابعونك بدورهم.", "Zanmi 🤝": "أصدقاء 🤝", "M ap swiv": "أتابع", "Zanmi m yo": "أصدقائي", "🤝 Zanmi m yo": "🤝 أصدقائي", " zanmi": " أصدقاء", "Chèche yon moun…": "ابحث عن شخص…", "Poko gen moun pou dekouvri.": "لا يوجد أحد لاكتشافه بعد.", "Pa gen moun ki koresponn ak rechèch la.": "لا يوجد شخص يطابق البحث.", "Chaje plis": "تحميل المزيد", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "يجب أن تكونا صديقين قبل المحادثة: تابع الشخص وانتظر أن يتابعك بدوره.", " ak ou vin zanmi 🤝": " وأنت أصبحتما صديقين 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "لا أصدقاء بعد. اذهب إلى اكتشف أشخاصًا، وتابع أشخاصًا، وعندما يتابعونك بدورهم ستصبحون أصدقاء 🤝", "Ap tann li follow ou an retou…": "بانتظار أن يتابعك بدوره…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "إنه يتابعك بالفعل — تابعه بدورك لتصبحا صديقين 🤝", "Nou zanmi 🤝. Sispann suiv ": "أنتما صديقان 🤝. إلغاء متابعة "});
+Object.assign(I18N_DICT.zh, {"Dekouvri moun": "发现用户", "🔍 Dekouvri moun": "🔍 发现用户", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "查看 NEVIATALK 上的所有用户，关注他们，当他们回关你时你们就成为好友。", "Zanmi 🤝": "好友 🤝", "M ap swiv": "已关注", "Zanmi m yo": "我的好友", "🤝 Zanmi m yo": "🤝 我的好友", " zanmi": " 位好友", "Chèche yon moun…": "搜索用户…", "Poko gen moun pou dekouvri.": "暂时没有可发现的用户。", "Pa gen moun ki koresponn ak rechèch la.": "没有符合搜索的用户。", "Chaje plis": "加载更多", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "你们必须先成为好友才能聊天：关注对方，并等对方回关你。", " ak ou vin zanmi 🤝": " 和你现在成为好友了 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "还没有好友。去“发现用户”关注别人，当他们回关你时，你们就成为好友 🤝", "Ap tann li follow ou an retou…": "正在等待对方回关你…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "对方已经关注你了——回关对方即可成为好友 🤝", "Nou zanmi 🤝. Sispann suiv ": "你们是好友 🤝。取消关注 "});
+Object.assign(I18N_DICT.ja, {"Dekouvri moun": "ユーザーを探す", "🔍 Dekouvri moun": "🔍 ユーザーを探す", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "NEVIATALKの全ユーザーを見てフォローし、フォローバックされると友達になります。", "Zanmi 🤝": "友達 🤝", "M ap swiv": "フォロー中", "Zanmi m yo": "友達", "🤝 Zanmi m yo": "🤝 友達", " zanmi": " 人の友達", "Chèche yon moun…": "ユーザーを検索…", "Poko gen moun pou dekouvri.": "まだ見つかるユーザーはいません。", "Pa gen moun ki koresponn ak rechèch la.": "検索に一致するユーザーはいません。", "Chaje plis": "もっと読み込む", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "チャットする前に友達になる必要があります。相手をフォローし、フォローバックを待ってください。", " ak ou vin zanmi 🤝": " とあなたは友達になりました 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "まだ友達がいません。「ユーザーを探す」でフォローし、フォローバックされると友達になります 🤝", "Ap tann li follow ou an retou…": "フォローバックを待っています…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "すでにフォローされています。フォローバックして友達になりましょう 🤝", "Nou zanmi 🤝. Sispann suiv ": "友達です 🤝。フォローをやめる："});
+Object.assign(I18N_DICT.ko, {"Dekouvri moun": "사용자 찾기", "🔍 Dekouvri moun": "🔍 사용자 찾기", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "NEVIATALK의 모든 사람을 보고 팔로우하세요. 맞팔로우하면 친구가 됩니다.", "Zanmi 🤝": "친구 🤝", "M ap swiv": "팔로잉", "Zanmi m yo": "내 친구", "🤝 Zanmi m yo": "🤝 내 친구", " zanmi": "명의 친구", "Chèche yon moun…": "사용자 검색…", "Poko gen moun pou dekouvri.": "아직 찾을 사용자가 없어요.", "Pa gen moun ki koresponn ak rechèch la.": "검색과 일치하는 사용자가 없어요.", "Chaje plis": "더 불러오기", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "채팅하려면 먼저 친구가 되어야 해요. 상대를 팔로우하고 맞팔로우를 기다리세요.", " ak ou vin zanmi 🤝": "님과 친구가 되었어요 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "아직 친구가 없어요. 사용자 찾기에서 팔로우하고, 맞팔로우하면 친구가 됩니다 🤝", "Ap tann li follow ou an retou…": "맞팔로우를 기다리는 중…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "이미 팔로우했어요. 맞팔로우하면 친구가 됩니다 🤝", "Nou zanmi 🤝. Sispann suiv ": "친구예요 🤝. 팔로우 취소: "});
+Object.assign(I18N_DICT.ru, {"Dekouvri moun": "Найти людей", "🔍 Dekouvri moun": "🔍 Найти людей", "Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.": "Смотрите всех пользователей NEVIATALK, подписывайтесь на них, и вы станете друзьями, когда они подпишутся в ответ.", "Zanmi 🤝": "Друзья 🤝", "M ap swiv": "Вы подписаны", "Zanmi m yo": "Мои друзья", "🤝 Zanmi m yo": "🤝 Мои друзья", " zanmi": " друзей", "Chèche yon moun…": "Поиск человека…", "Poko gen moun pou dekouvri.": "Пока некого найти.", "Pa gen moun ki koresponn ak rechèch la.": "Никто не соответствует поиску.", "Chaje plis": "Загрузить ещё", "Nou dwe zanmi anvan nou diskite: follow moun nan, epi tann li follow ou an retou.": "Вы должны стать друзьями, прежде чем общаться: подпишитесь на человека и дождитесь ответной подписки.", " ak ou vin zanmi 🤝": " и вы теперь друзья 🤝", "Poko gen zanmi. Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou n ap vin zanmi 🤝": "Пока нет друзей. Откройте «Найти людей», подпишитесь на людей, и когда они подпишутся в ответ, вы станете друзьями 🤝", "Ap tann li follow ou an retou…": "Ожидание ответной подписки…", "Li follow ou deja — follow li an retou pou nou vin zanmi 🤝": "Этот человек уже подписан на вас — подпишитесь в ответ, чтобы стать друзьями 🤝", "Nou zanmi 🤝. Sispann suiv ": "Вы друзья 🤝. Отписаться от "});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -526,7 +539,7 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews', 'admin']) {
+  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends']) {
     const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
     if (el) el.classList.toggle('hidden', s !== name);
   }
@@ -965,6 +978,7 @@ function renderApel() {
   let shownApel = 0;
   for (const c of state.contacts) {
     if (isBlockedPhone(c.phone)) continue;
+    if (!personCanChat(c)) continue; // 2.4.0 : apèl sèlman ant zanmi
     shownApel++;
     const row = document.createElement('div');
     row.className = 'contact-row';
@@ -1072,6 +1086,25 @@ function sectionTitle(text) {
 function renderContacts() {
   const list = $('contacts-list');
   list.innerHTML = '';
+  // 2.4.0 : antre Dekouvri moun + Zanmi m yo anlè Kontak yo
+  for (const [icon, title, sub, open] of [
+    ['🔍', 'Dekouvri moun',
+      'Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.',
+      () => openDiscover('kontak')],
+    ['🤝', 'Zanmi m yo', (homeStats && homeStats.friends || 0) + ' zanmi',
+      () => openFriends('kontak')],
+  ]) {
+    const entry = document.createElement('div');
+    entry.className = 'contact-row';
+    entry.setAttribute('role', 'button');
+    entry.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + icon + '</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' + title + '</span>' +
+      '<div class="contact-status">' + escapeHtml(sub) + '</div></span>' +
+      '<span class="status-entry-arrow">›</span>';
+    entry.addEventListener('click', open);
+    list.appendChild(entry);
+  }
   const q = state.contactsQuery;
   const mine = state.myContacts.map(resolveContact).filter((c) => matchesQuery(c, q) && !isBlockedPhone(c.phone));
   const phone = (state.settings.syncContacts ? state.phoneMatches : [])
@@ -1129,7 +1162,22 @@ function renderPicker() {
   for (const c of state.contacts) {
     if (!seen.has(phoneKey(c.phone))) { seen.add(phoneKey(c.phone)); entries.push(c); }
   }
-  const shown = entries.filter((c) => matchesQuery(c, q) && !isBlockedPhone(c.phone));
+  // 2.4.0 : nouvo mesaj sèlman bay zanmi / ansyen konvèsasyon
+  const shown = entries.filter((c) =>
+    matchesQuery(c, q) && !isBlockedPhone(c.phone) && personCanChat(c));
+  const discoverLink = document.createElement('div');
+  discoverLink.className = 'contact-row';
+  discoverLink.setAttribute('role', 'button');
+  discoverLink.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">🔍</span></span>' +
+    '<span class="contact-main"><span class="contact-name">Dekouvri moun</span>' +
+    '<div class="contact-status">' +
+    'Wè tout moun ki sou NEVIATALK, follow yo, epi vin zanmi lè yo follow ou an retou.' +
+    '</div></span><span class="status-entry-arrow">›</span>';
+  discoverLink.addEventListener('click', () => {
+    closePicker(); openDiscover('contacts');
+  });
+  list.appendChild(discoverLink);
   for (const c of shown) {
     list.appendChild(contactRow(c, {
       onPick: (contact) => { closePicker(); openChat(contact); },
@@ -1313,10 +1361,13 @@ async function openChat(contact) {
   state.messages = [];
   renderChatHeader();
   renderMessages();
+  applyChatGate(contact);
   showScreen('chat');
   try {
     const data = await api('/messages/' + encodeURIComponent(contact.phone));
     state.messages = data.messages;
+    if (state.messages.length) contact.hasHistory = true;
+    applyChatGate(contact);
     renderMessages(true);
     markRead().then(() => loadConversations().catch(() => {}));
   } catch (e) { toast(e.message); }
@@ -1417,6 +1468,10 @@ async function sendMessage(type, body) {
   if (state.currentGroup) return sendGroupMessage(type, body);
   const peer = state.currentPeer;
   if (!peer) return;
+  if (!personCanChat(peer) && !state.messages.length) {
+    applyChatGate(peer);
+    return toast(FRIEND_GATE_TEXT);
+  }
   // Mesaj optimis : 1 tchèk gri (voye) touswit
   const temp = {
     id: 'tmp-' + Date.now(), from: state.me.phone, to: peer.phone,
@@ -1666,6 +1721,8 @@ function connectWs() {
       loadGroups().catch(() => {});
     } else if (msg.kind === 'new-follower') {
       handleNewFollower(msg);
+    } else if (msg.kind === 'new-friend') {
+      handleNewFriend(msg);
     } else if (msg.kind === 'live-started') {
       handleLiveStarted(msg);
     } else if (msg.kind === 'live-ended') {
@@ -1923,6 +1980,12 @@ function showCallScreen(peerPhone, status) {
 async function startCall(video) {
   const peer = state.currentPeer;
   if (!peer || groupCallBusy()) return;
+  if (!personCanChat(peer) &&
+      !(state.currentPeer && state.messages.length)) {
+    toast(FRIEND_GATE_TEXT);
+    openUserProfile(peer.phone, visibleScreenName());
+    return;
+  }
   let stream;
   try { stream = await getLocalStream(video); }
   catch { return toast(video
@@ -1987,7 +2050,11 @@ async function handleSignal(from, data) {
     if (state.call && state.call.peer === from) {
       const wasRinging = !state.call.pc;
       endCall(false);
-      toast(wasRinging ? 'Apèl la anile.' : 'Apèl la fini.');
+      toast(data.reason === 'not-friends'
+        ? (data.error || FRIEND_GATE_TEXT)
+        : (wasRinging ? 'Apèl la anile.' : 'Apèl la fini.'));
+    } else if (data.reason === 'not-friends') {
+      toast(data.error || FRIEND_GATE_TEXT);
     }
   }
 }
@@ -3604,6 +3671,7 @@ function renderForwardList() {
   }
   for (const c of state.contacts) {
     if (!matchesQuery(c, q) || isBlockedPhone(c.phone)) continue;
+    if (!personCanChat(c)) continue; // 2.4.0 : transfè sèlman bay zanmi
     addRow('c:' + c.phone, avatarInner(c), personName(c), c.online ? 'An liy' : fmtLastSeen(c.lastSeen));
   }
   $('forward-empty').classList.toggle('hidden', shown > 0);
@@ -3927,6 +3995,7 @@ async function openGroupChat(group) {
   applyWallpaper();
   renderChatHeader();
   renderMessages();
+  applyChatGate(null); // gwoup : pa gen baryè zanmi
   showScreen('chat');
   try {
     const [detail, msgs] = await Promise.all([
@@ -5128,7 +5197,7 @@ let profileReturnTo = 'kontak';
 let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
 function visibleScreenName() {
   for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status', 'blocked',
-      'channels', 'channel', 'locked', 'live', 'reviews', 'admin', 'kontak', 'apel', 'contacts', 'home']) {
+      'channels', 'channel', 'locked', 'live', 'reviews', 'admin', 'discover', 'friends', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
@@ -5171,15 +5240,20 @@ function renderUserProfile() {
   const followBtn = $('btn-profile-follow');
   const mine = isMyPhone(p.phone);
   followBtn.classList.toggle('hidden', mine);
-  $('btn-profile-message').classList.toggle('hidden', mine);
+  $('btn-profile-message').classList.toggle('hidden',
+    mine || (p.canChat === false) ||
+    (p.friend === false && p.hasHistory === false &&
+     p.canChat === undefined && (p.amIFollowing !== undefined)));
   $('btn-profile-ringtone').classList.toggle('hidden', mine);
   $('btn-profile-block').classList.toggle('hidden', mine);
   $('btn-profile-block').textContent = isBlockedPhone(p.phone)
     ? '✅ Debloke kontak la' : '🚫 Bloke kontak la';
   if (!mine) {
-    followBtn.textContent = p.amIFollowing
-      ? 'Sispann suiv'
-      : (p.isFollowingMe ? 'Suiv an retou' : 'Suiv');
+    followBtn.textContent = (p.friend || (p.amIFollowing && p.isFollowingMe))
+      ? 'Zanmi 🤝'
+      : p.amIFollowing
+        ? 'Sispann suiv'
+        : (p.isFollowingMe ? 'Suiv an retou' : 'Suiv');
     followBtn.classList.toggle('following', !!p.amIFollowing);
   }
   const list = $('user-profile-channels');
@@ -5189,18 +5263,30 @@ function renderUserProfile() {
   $('user-profile-channels-empty').classList.toggle('hidden', channels.length > 0);
 }
 async function toggleFollowUser(phone, following) {
+  let data = null;
   if (following) {
-    await api('/follow/' + encodeURIComponent(phone), { method: 'DELETE' });
+    data = await api('/follow/' + encodeURIComponent(phone), { method: 'DELETE' });
     toast('Ou sispann suiv ' + contactName(phone) + '.');
   } else {
-    await api('/follow/' + encodeURIComponent(phone), { method: 'POST' });
-    toast('Ou ap suiv ' + contactName(phone) + ' ✅');
+    data = await api('/follow/' + encodeURIComponent(phone), { method: 'POST' });
+    if (data && data.friend) {
+      toast(contactName(phone) + ' ak ou vin zanmi 🤝');
+    } else {
+      toast('Ou ap suiv ' + contactName(phone) + ' ✅');
+    }
+  }
+  if (data && data.friendsCount != null) {
+    saveHomeStats({ friends: data.friendsCount });
+    renderHomeFriendsSummary();
   }
   if (!$('screen-home').classList.contains('hidden')) loadHome().catch(() => {});
+  return data;
 }
 $('btn-profile-follow').addEventListener('click', async () => {
   const p = currentProfile;
   if (!p || isMyPhone(p.phone)) return;
+  if ((p.friend || (p.amIFollowing && p.isFollowingMe)) &&
+      !confirm('Nou zanmi 🤝. Sispann suiv ' + personName(p) + ' ?')) return;
   const btn = $('btn-profile-follow');
   btn.disabled = true;
   try {
@@ -5288,9 +5374,11 @@ function renderFollowList(people, kind) {
       const btn = document.createElement('button');
       const following = !!person.followedByMe;
       btn.className = 'follow-btn-small' + (following ? ' following' : '');
-      btn.textContent = following
-        ? 'Sispann suiv'
-        : (person.followsMe ? 'Suiv an retou' : 'Suiv');
+      btn.textContent = (following && person.followsMe)
+        ? 'Zanmi 🤝'
+        : following
+          ? 'Sispann suiv'
+          : (person.followsMe ? 'Suiv an retou' : 'Suiv');
       btn.addEventListener('click', async (e) => {
         e.stopPropagation();
         btn.disabled = true;
@@ -5767,7 +5855,9 @@ async function loadHome() {
       saveHomeStats({
         followers: p.followersCount || 0,
         following: p.followingCount || 0,
+        friends: p.friendsCount || 0,
       });
+      renderHomeFriendsSummary();
       if (state.me && 'avatar' in p) {
         state.me.avatar = p.avatar || null;
         store.set('me', state.me);
@@ -7473,6 +7563,332 @@ async function sendAdminAnnouncement() {
 }
 injectAdminUI();
 
+/* ============================================================
+   2.4.0 : DEKOUVRI MOUN + ZANMI (follow kwaze)
+   Algorit la : tout moun wè moun ki sou app la (Dekouvri),
+   ou follow yon moun, si li follow ou an retou nou vin zanmi
+   🤝 epi nou ka diskite/rele. Ansyen konvèsasyon yo kontinye.
+   Ekran yo enjekte depi app.js (OTA, san chanjman shell).
+   ============================================================ */
+let discoverState = { people: [], q: '', offset: 0, hasMore: false, loading: false };
+let friendsState = { friends: [], count: 0 };
+let discoverReturnTo = 'home';
+let friendsReturnTo = 'home';
+const FRIEND_GATE_TEXT =
+  'Nou dwe zanmi anvan nou diskite: follow moun nan, ' +
+  'epi tann li follow ou an retou.';
+function personCanChat(p) {
+  if (!p) return false;
+  if (p.canChat === true || p.friend === true || p.hasHistory === true) return true;
+  if (p.canChat === false) return false;
+  // Ansyen sèvè san drapo yo : pa bloke anyen bò kliyan.
+  if (p.friend === undefined && p.hasHistory === undefined) return true;
+  return !!(p.followedByMe && p.followsMe);
+}
+function followStateLabel(p) {
+  if (p.friend || (p.followedByMe && p.followsMe)) return 'Zanmi 🤝';
+  if (p.followedByMe) return 'M ap swiv';
+  if (p.followsMe) return 'Suiv an retou';
+  return 'Suiv';
+}
+function injectFriendsUI() {
+  if ($('screen-discover')) return;
+  const mk = (id, title, bodyHtml) => {
+    const section = document.createElement('section');
+    section.id = id;
+    section.className = 'screen hidden';
+    section.innerHTML =
+      '<header class="topbar">' +
+        '<button id="btn-back-' + id.replace('screen-', '') +
+          '" class="icon-btn" aria-label="Retounen">←</button>' +
+        '<div class="topbar-title">' + title + '</div>' +
+      '</header>' + bodyHtml;
+    document.body.appendChild(section);
+    return section;
+  };
+  mk('screen-discover', '🔍 Dekouvri moun',
+    '<div class="discover-body">' +
+      '<p class="settings-note">Wè tout moun ki sou NEVIATALK, follow yo, ' +
+        'epi vin zanmi lè yo follow ou an retou.</p>' +
+      '<input id="discover-search" class="admin-search-input discover-search" ' +
+        'type="search" placeholder="Chèche yon moun…">' +
+      '<p id="discover-loading" class="settings-note hidden">Ap chaje…</p>' +
+      '<div id="discover-list"></div>' +
+      '<p id="discover-empty" class="empty-note hidden"></p>' +
+      '<button id="btn-discover-more" class="btn-secondary btn-block hidden">Chaje plis</button>' +
+    '</div>');
+  mk('screen-friends', '🤝 Zanmi m yo',
+    '<div class="discover-body">' +
+      '<p id="friends-sub" class="settings-note"></p>' +
+      '<div id="friends-list"></div>' +
+      '<p id="friends-empty" class="empty-note hidden">Poko gen zanmi. ' +
+        'Ale nan Dekouvri moun, follow moun, epi lè yo follow ou an retou ' +
+        'n ap vin zanmi 🤝</p>' +
+      '<button id="btn-friends-discover" class="btn-primary btn-block">🔍 Dekouvri moun</button>' +
+    '</div>');
+
+  // Kat Dekouvri + Zanmi sou Akèy la
+  const homeBody = document.querySelector('.home-body');
+  if (homeBody && !$('home-discover-card')) {
+    const card = document.createElement('button');
+    card.id = 'home-discover-card';
+    card.className = 'home-reviews-card';
+    card.innerHTML =
+      '<span class="home-reviews-main">' +
+        '<span class="home-reviews-title">🔍 Dekouvri moun</span>' +
+        '<span class="home-profile-sub">Wè tout moun ki sou NEVIATALK, ' +
+          'follow yo, epi vin zanmi lè yo follow ou an retou.</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(card);
+    card.addEventListener('click', () => openDiscover('home'));
+    const fcard = document.createElement('button');
+    fcard.id = 'home-friends-card';
+    fcard.className = 'home-reviews-card';
+    fcard.innerHTML =
+      '<span class="home-reviews-main">' +
+        '<span class="home-reviews-title">🤝 Zanmi m yo</span>' +
+        '<span id="home-friends-summary" class="home-profile-sub">0 zanmi</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(fcard);
+    fcard.addEventListener('click', () => openFriends('home'));
+  }
+
+  // Baryè zanmi nan ekran chat la (ranplase konpozitè a)
+  const chatScreen = $('screen-chat');
+  if (chatScreen && !$('friend-gate-bar')) {
+    const bar = document.createElement('div');
+    bar.id = 'friend-gate-bar';
+    bar.className = 'friend-gate-bar hidden';
+    bar.innerHTML =
+      '<div id="friend-gate-text" class="friend-gate-text"></div>' +
+      '<button id="btn-friend-gate-follow" class="btn-primary btn-small">Suiv</button>';
+    const composerEl = chatScreen.querySelector('.composer');
+    if (composerEl) chatScreen.insertBefore(bar, composerEl);
+    else chatScreen.appendChild(bar);
+    $('btn-friend-gate-follow').addEventListener('click', async () => {
+      const peer = state.currentPeer;
+      if (!peer) return;
+      const btn = $('btn-friend-gate-follow');
+      btn.disabled = true;
+      try {
+        if (peer.followedByMe) {
+          toast('Ap tann li follow ou an retou…');
+        } else {
+          const data = await toggleFollowUser(peer.phone, false);
+          peer.followedByMe = true;
+          if (data && data.friend) peer.friend = true;
+          applyChatGate(peer);
+          loadContacts().catch(() => {});
+        }
+      } catch (e) { toast(e.message); }
+      btn.disabled = false;
+    });
+  }
+
+  $('btn-back-discover').addEventListener('click', () => {
+    if (discoverReturnTo === 'home') switchTab('akey');
+    else if (discoverReturnTo === 'kontak') switchTab('kontak');
+    else showScreen(discoverReturnTo);
+  });
+  $('btn-back-friends').addEventListener('click', () => {
+    if (friendsReturnTo === 'home') switchTab('akey');
+    else if (friendsReturnTo === 'kontak') switchTab('kontak');
+    else showScreen(friendsReturnTo);
+  });
+  $('btn-friends-discover').addEventListener('click', () => openDiscover('friends'));
+  let discoverTimer = null;
+  $('discover-search').addEventListener('input', (e) => {
+    clearTimeout(discoverTimer);
+    discoverTimer = setTimeout(() => {
+      discoverState.q = e.target.value.trim();
+      loadDiscover(true).catch((err) => toast(err.message));
+    }, 300);
+  });
+  $('btn-discover-more').addEventListener('click', () =>
+    loadDiscover(false).catch((err) => toast(err.message)));
+  renderHomeFriendsSummary();
+}
+function renderHomeFriendsSummary() {
+  const el = $('home-friends-summary');
+  if (!el) return;
+  const n = homeStats && homeStats.friends != null
+    ? homeStats.friends : friendsState.count;
+  el.textContent = n + ' zanmi';
+}
+function discoverRow(person, returnTo) {
+  const row = document.createElement('div');
+  row.className = 'contact-row';
+  row.setAttribute('role', 'button');
+  const sub = (person.online ? trText('An liy') : fmtLastSeen(person.lastSeen)) +
+    ' · ' + (person.followersCount || 0) + trText(' abòne');
+  row.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">' + avatarInner(person) +
+    '</span><span class="presence-dot' + (person.online ? ' online' : '') +
+    '"></span></span>' +
+    '<span class="contact-main"><span class="contact-name">' +
+    escapeHtml(personName(person)) + '</span>' +
+    '<div class="contact-status' + (person.online ? ' online' : '') + '">' +
+    escapeHtml(sub) + '</div></span>';
+  row.addEventListener('click', () => openUserProfile(person.phone, returnTo));
+  const btn = document.createElement('button');
+  const label = followStateLabel(person);
+  btn.className = 'follow-btn-small' +
+    ((person.followedByMe || person.friend) ? ' following' : '');
+  btn.textContent = label;
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (person.friend) { openChat(person); return; }
+    if (person.followedByMe) {
+      // Deja ap swiv : peze ankò = sispann suiv
+      btn.disabled = true;
+      try {
+        await toggleFollowUser(person.phone, true);
+        person.followedByMe = false; person.friend = false;
+        btn.textContent = followStateLabel(person);
+        btn.classList.remove('following');
+        loadContacts().catch(() => {});
+      } catch (err) { toast(err.message); }
+      btn.disabled = false;
+      return;
+    }
+    btn.disabled = true;
+    try {
+      const data = await toggleFollowUser(person.phone, false);
+      person.followedByMe = true;
+      if (data && data.friend) person.friend = true;
+      if (data && data.followersCount != null) {
+        person.followersCount = data.followersCount;
+      }
+      btn.textContent = followStateLabel(person);
+      btn.classList.add('following');
+      loadContacts().catch(() => {});
+      loadConversations().catch(() => {});
+    } catch (err) { toast(err.message); }
+    btn.disabled = false;
+  });
+  row.appendChild(btn);
+  return row;
+}
+async function loadDiscover(reset) {
+  if (discoverState.loading) return;
+  discoverState.loading = true;
+  if (reset) { discoverState.offset = 0; discoverState.people = []; }
+  $('discover-loading').classList.remove('hidden');
+  try {
+    const params = new URLSearchParams({
+      limit: '50', offset: String(discoverState.offset),
+    });
+    if (discoverState.q) params.set('q', discoverState.q);
+    const data = await api('/discover?' + params.toString());
+    const people = data.people || [];
+    discoverState.people = reset ? people : [...discoverState.people, ...people];
+    discoverState.offset += people.length;
+    discoverState.hasMore = !!data.hasMore;
+    renderDiscover();
+  } finally {
+    discoverState.loading = false;
+    $('discover-loading').classList.add('hidden');
+  }
+}
+function renderDiscover() {
+  const list = $('discover-list');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const person of discoverState.people) {
+    list.appendChild(discoverRow(person, 'discover'));
+  }
+  const empty = $('discover-empty');
+  empty.classList.toggle('hidden', discoverState.people.length > 0);
+  if (!discoverState.people.length) {
+    empty.textContent = discoverState.q
+      ? 'Pa gen moun ki koresponn ak rechèch la.'
+      : 'Poko gen moun pou dekouvri.';
+  }
+  $('btn-discover-more').classList.toggle('hidden', !discoverState.hasMore);
+}
+function openDiscover(returnTo) {
+  injectFriendsUI();
+  discoverReturnTo = returnTo || 'home';
+  showScreen('discover');
+  loadDiscover(true).catch((e) => { if (e.status !== 401) toast(e.message); });
+}
+async function loadFriends() {
+  const data = await api('/friends');
+  friendsState = { friends: data.friends || [], count: data.count || 0 };
+  saveHomeStats({ friends: friendsState.count });
+  renderHomeFriendsSummary();
+  renderFriends();
+  return friendsState;
+}
+function renderFriends() {
+  const list = $('friends-list');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const person of friendsState.friends) {
+    list.appendChild(discoverRow({ ...person, friend: true }, 'friends'));
+  }
+  $('friends-sub').textContent = friendsState.count + ' zanmi';
+  $('friends-empty').classList.toggle('hidden', friendsState.friends.length > 0);
+}
+function openFriends(returnTo) {
+  injectFriendsUI();
+  friendsReturnTo = returnTo || 'home';
+  showScreen('friends');
+  loadFriends().catch((e) => { if (e.status !== 401) toast(e.message); });
+}
+function applyChatGate(peer) {
+  injectFriendsUI();
+  const bar = $('friend-gate-bar');
+  const composerEl = document.querySelector('#screen-chat .composer');
+  if (!bar || !peer || state.currentGroup) {
+    if (bar) bar.classList.add('hidden');
+    if (composerEl) composerEl.classList.remove('hidden');
+    return;
+  }
+  const allowed = personCanChat(peer) || state.messages.length > 0;
+  bar.classList.toggle('hidden', allowed);
+  if (composerEl) composerEl.classList.toggle('hidden', !allowed);
+  $('btn-call-voice').classList.toggle('hidden', !allowed);
+  $('btn-call-video').classList.toggle('hidden', !allowed);
+  if (!allowed) {
+    $('friend-gate-text').textContent = peer.followedByMe
+      ? 'Ap tann li follow ou an retou…'
+      : (peer.followsMe
+        ? 'Li follow ou deja — follow li an retou pou nou vin zanmi 🤝'
+        : FRIEND_GATE_TEXT);
+    $('btn-friend-gate-follow').textContent =
+      peer.followedByMe ? 'M ap swiv' : (peer.followsMe ? 'Suiv an retou' : 'Suiv');
+  }
+}
+function handleNewFriend(msg) {
+  const from = msg.from || {};
+  const name = from.name || msg.fromName ||
+    (from.phone ? contactName(from.phone) : 'Yon moun');
+  toast(name + ' ak ou vin zanmi 🤝');
+  loadContacts().catch(() => {});
+  loadConversations().catch(() => {});
+  if (!$('screen-home').classList.contains('hidden')) loadHome().catch(() => {});
+  if ($('screen-discover') && !$('screen-discover').classList.contains('hidden')) {
+    loadDiscover(true).catch(() => {});
+  }
+  if ($('screen-friends') && !$('screen-friends').classList.contains('hidden')) {
+    loadFriends().catch(() => {});
+  }
+  if (state.currentPeer && from.phone &&
+      samePhone(state.currentPeer.phone, from.phone)) {
+    state.currentPeer.friend = true;
+    state.currentPeer.followedByMe = true;
+    state.currentPeer.followsMe = true;
+    applyChatGate(state.currentPeer);
+  }
+  if (currentProfile && from.phone &&
+      samePhone(currentProfile.phone, from.phone) &&
+      !$('screen-user-profile').classList.contains('hidden')) {
+    openUserProfile(currentProfile.phone, profileReturnTo).catch(() => {});
+  }
+}
+injectFriendsUI();
+
 /* Lang : aplike lang ki sere a epi tradui ekran yo an dirèk */
 initCountrySelectors();
 initI18n();
@@ -7503,6 +7919,8 @@ function backDecision(ctx) {
     'live': 'btn-back-live',
     'reviews': 'btn-back-reviews',
     'admin': 'btn-back-admin',
+    'discover': 'btn-back-discover',
+    'friends': 'btn-back-friends',
   };
   if (backButtons[ctx.screen]) return 'click:' + backButtons[ctx.screen];
   if (['contacts', 'status', 'kontak', 'apel'].includes(ctx.screen)) return 'tab:akey';
@@ -7538,7 +7956,7 @@ const BACK_OVERLAYS = [
 function currentScreenName() {
   for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
       'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
-      'live', 'reviews', 'admin', 'status', 'kontak', 'apel', 'contacts', 'home']) {
+      'live', 'reviews', 'admin', 'discover', 'friends', 'status', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }

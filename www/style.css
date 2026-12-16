@@ -791,3 +791,11 @@ html[dir="rtl"] .bubble { text-align: right; }
 /* 2.3.0 : etikèt Aksepte / Refize anba bouton apèl k ap antre yo */
 .call-action-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .call-action-label { font-size: 14px; font-weight: 600; color: #fff; }
+
+/* 2.4.0 : dekouvri moun + zanmi */
+.discover-body { flex: 1; overflow-y: auto; padding: 16px 18px 34px; }
+.discover-search { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+.friend-gate-bar { display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; background: var(--panel-2);
+  border-top: 1px solid var(--panel-3); }
+.friend-gate-text { flex: 1; line-height: 1.45; color: var(--muted); }
