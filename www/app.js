@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.1.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.0';
+const APP_VERSION = '2.1.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -144,6 +144,19 @@ Object.assign(I18N_DICT.zh, {"Akèy":"首页","Chat":"Chat","Peze pou w wè prof
 Object.assign(I18N_DICT.ja, {"Akèy":"ホーム","Chat":"Chat","Peze pou w wè profil ou":"タップしてプロフィールを表示","Abòne m yo":"私のフォロワー","Moun m ap swiv":"フォロー中の人","Louvri live la":"ライブを開く","Estati ak chèn":"ステータスとチャンネル","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"まだチャットがありません。右下の緑のボタンをタップして新しいメッセージを始めるか、友達を NEVIATALK に招待してください。","Pa gen chat ki koresponn ak rechèch la.":"検索に一致するチャットがありません。","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN とロックされたチャットのリストはこの電話にのみ保存されます。ロックされたチャットは Chat リストに表示されません。見るには PIN が必要です。"," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » はロックされました 🔒 Chat リストには表示されません。","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK バージョン 2.1.0 — 同じアプリを持つ人とリアルタイムで話せます。2.1.0 の新機能：新しいホーム画面 — プロフィール、フォロワー、フォロー中の人、ライブが最初の画面に。会話は下の Chat ボタンにあります。これまで：サイレントアップデート、電話の戻るボタン、メールごとに1アカウント、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、ステータスのプライバシー、メッセージの編集、フォロワーとライブ。"});
 Object.assign(I18N_DICT.ko, {"Akèy":"홈","Chat":"Chat","Peze pou w wè profil ou":"탭하여 프로필 보기","Abòne m yo":"내 팔로워","Moun m ap swiv":"내가 팔로우하는 사람","Louvri live la":"라이브 열기","Estati ak chèn":"상태 및 채널","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"아직 채팅이 없습니다. 오른쪽 아래 녹색 버튼을 눌러 새 메시지를 시작하거나 친구들을 NEVIATALK에 초대하세요.","Pa gen chat ki koresponn ak rechèch la.":"검색과 일치하는 채팅이 없습니다.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN과 잠긴 대화 목록은 이 휴대전화에만 저장됩니다. 잠긴 대화는 Chat 목록에 나타나지 않으며, 보려면 PIN이 필요합니다."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" »이(가) 잠겼습니다 🔒 Chat 목록에 나타나지 않습니다.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK 버전 2.1.0 — 같은 앱을 가진 사람들과 실시간으로 대화하세요. 2.1.0의 새로운 기능: 새 홈 화면 — 프로필, 팔로워, 내가 팔로우하는 사람, 라이브가 첫 화면에 있고, 대화는 아래 Chat 버튼에 있습니다. 이전: 자동 업데이트, 휴대폰 뒤로 가기 버튼, 이메일당 계정 1개, 13개 언어(기본값 아이티 크리올어), 국제 가입, 연락처 차단, 상태 개인정보, 메시지 수정, 팔로워 및 라이브."});
 Object.assign(I18N_DICT.ru, {"Akèy":"Главная","Chat":"Chat","Peze pou w wè profil ou":"Нажмите, чтобы открыть профиль","Abòne m yo":"Мои подписчики","Moun m ap swiv":"Люди, на которых я подписан","Louvri live la":"Открыть эфир","Estati ak chèn":"Статусы и каналы","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Пока нет чатов. Нажмите зелёную кнопку внизу справа, чтобы начать новое сообщение, или пригласите друзей установить NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"Нет чатов, соответствующих поиску.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN-код и список заблокированных чатов хранятся только на этом телефоне. Заблокированные чаты не отображаются в списке Chat; для просмотра нужен PIN-код."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » заблокирован 🔒 Он не будет отображаться в списке Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK версия 2.1.0 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 2.1.0: новый главный экран — ваш профиль, подписчики, люди, на которых вы подписаны, и эфиры на первом экране; переписки — в кнопке Chat внизу. Ранее: тихие обновления, кнопка «Назад» телефона, только один аккаунт на один адрес электронной почты, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, конфиденциальность статуса, редактирование сообщений, подписчики и прямые эфиры."});
+/* 2.1.1 : estati byenvini ofisyèl la (13 lang) */
+Object.assign(I18N_DICT.fr, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Bienvenue sur NEVIATALK ! 🌍💬 Parlez avec votre famille et vos amis partout dans le monde.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Astuce : allez dans Chat pour discuter, dans Statut pour partager vos moments, et suivez les personnes que vous aimez.", "Estati ofisyèl NEVIATALK": "Statut officiel NEVIATALK"});
+Object.assign(I18N_DICT.en, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Welcome to NEVIATALK! 🌍💬 Talk with your family and friends all over the world.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Tip: go to Chat to talk, to Status to share your moments, and follow the people you love.", "Estati ofisyèl NEVIATALK": "Official NEVIATALK status"});
+Object.assign(I18N_DICT.es, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "¡Bienvenido a NEVIATALK! 🌍💬 Habla con tu familia y tus amigos en todo el mundo.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Consejo: ve a Chat para hablar, a Estado para compartir tus momentos y sigue a las personas que quieres.", "Estati ofisyèl NEVIATALK": "Estado oficial de NEVIATALK"});
+Object.assign(I18N_DICT.pt, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Bem-vindo ao NEVIATALK! 🌍💬 Fale com sua família e seus amigos em todo o mundo.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Dica: vá para Chat para conversar, para Status para compartilhar seus momentos e siga as pessoas que você ama.", "Estati ofisyèl NEVIATALK": "Status oficial do NEVIATALK"});
+Object.assign(I18N_DICT.de, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Willkommen bei NEVIATALK! 🌍💬 Sprich mit deiner Familie und deinen Freunden auf der ganzen Welt.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Tipp: Gehe zu Chat, um zu schreiben, zu Status, um deine Momente zu teilen, und folge den Menschen, die du liebst.", "Estati ofisyèl NEVIATALK": "Offizieller NEVIATALK-Status"});
+Object.assign(I18N_DICT.it, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Benvenuto su NEVIATALK! 🌍💬 Parla con la tua famiglia e i tuoi amici in tutto il mondo.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Consiglio: vai su Chat per parlare, su Stato per condividere i tuoi momenti e segui le persone che ami.", "Estati ofisyèl NEVIATALK": "Stato ufficiale NEVIATALK"});
+Object.assign(I18N_DICT.nl, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Welkom bij NEVIATALK! 🌍💬 Praat met je familie en vrienden over de hele wereld.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Tip: ga naar Chat om te praten, naar Status om je momenten te delen en volg de mensen van wie je houdt.", "Estati ofisyèl NEVIATALK": "Officiële NEVIATALK-status"});
+Object.assign(I18N_DICT.ar, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "مرحبًا بك في NEVIATALK! 🌍💬 تحدث مع عائلتك وأصدقائك في جميع أنحاء العالم.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "نصيحة: اذهب إلى Chat للتحدث، وإلى الحالة لمشاركة لحظاتك، وتابِع الأشخاص الذين تحبهم.", "Estati ofisyèl NEVIATALK": "حالة NEVIATALK الرسمية"});
+Object.assign(I18N_DICT.zh, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "欢迎使用 NEVIATALK！🌍💬 与世界各地的家人和朋友聊天。", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "小提示：前往 Chat 聊天，前往动态分享你的精彩时刻，并关注你喜欢的人。", "Estati ofisyèl NEVIATALK": "NEVIATALK 官方动态"});
+Object.assign(I18N_DICT.ja, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "NEVIATALKへようこそ！🌍💬 世界中の家族や友だちと話そう。", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "ヒント：Chatで話し、ステータスで瞬間を共有し、大切な人をフォローしましょう。", "Estati ofisyèl NEVIATALK": "NEVIATALK公式ステータス"});
+Object.assign(I18N_DICT.ko, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "NEVIATALK에 오신 것을 환영합니다! 🌍💬 전 세계 가족, 친구들과 이야기하세요.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "팁: Chat에서 대화하고, 상태에서 순간을 공유하고, 사랑하는 사람들을 팔로우하세요.", "Estati ofisyèl NEVIATALK": "NEVIATALK 공식 상태"});
+Object.assign(I18N_DICT.ru, {"Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.": "Добро пожаловать в NEVIATALK! 🌍💬 Общайтесь с семьёй и друзьями по всему миру.", "Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.": "Совет: заходите в Chat, чтобы общаться, в «Статус», чтобы делиться моментами, и подписывайтесь на близких людей.", "Estati ofisyèl NEVIATALK": "Официальный статус NEVIATALK"});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -222,6 +235,14 @@ function setLang(lang) {
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
   syncLangSelectors();
   applyI18n(document.body);
+  // 2.1.1 : tèks byenvini an nan viewer a (zòn sa a pa pase nan
+  // tradiksyon DOM la) dwe retradui touswit lè lang la chanje.
+  try {
+    if (viewerGroup && isSystemStatus(viewerGroup.items[viewerIndex])) {
+      renderStatusViewer();
+    }
+    if (state.statuses && state.statuses.length) renderStatuses();
+  } catch {}
 }
 function initI18n() {
   document.documentElement.lang = currentLang;
@@ -1971,13 +1992,40 @@ $('btn-remove-avatar').addEventListener('click', async () => {
 });
 
 /* ---------------- Estati (tèks / foto / audio / videyo, 24 èdtan) ---------------- */
+/* 2.1.1 : estati byenvini ofisyèl NEVIATALK la — pou tout moun,
+   an premye nan lis la, ak logo a. Li pa janm ekspire, yo pa ka
+   efase l, bloke l ni repataje l. Sèvè a voye l ; si sèvè a poko
+   ajou, kliyan an kreye l lokalman pou l toujou parèt. */
+const WELCOME_STATUS_ID = 'neviatalk-welcome';
+const WELCOME_TEXT = 'Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.';
+const WELCOME_TIPS = 'Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.';
+const WELCOME_LABEL = 'Estati ofisyèl NEVIATALK';
+function isSystemStatus(s) {
+  return !!s && (s.system === true || String(s.id) === WELCOME_STATUS_ID);
+}
+function welcomeStatusLocal() {
+  return {
+    id: WELCOME_STATUS_ID, system: true, phone: null, name: 'NEVIATALK',
+    avatar: 'logo.png', type: 'photo', content: 'logo.png',
+    caption: WELCOME_TEXT, tips: WELCOME_TIPS,
+    createdAt: Date.now(), viewCount: 0,
+    resharedFromPhone: null, resharedFromName: null, mentions: [],
+  };
+}
+function refreshStatusDot() {
+  const othersHave = state.me && state.statuses.some((s) =>
+    !isSystemStatus(s) && s.phone !== state.me.phone && !isBlockedPhone(s.phone));
+  const welcomeUnseen = !store.get('welcome_status_seen', false);
+  $('nav-status-dot').classList.toggle('hidden', !(othersHave || welcomeUnseen));
+}
 async function loadStatuses() {
   const data = await api('/statuses');
   state.statuses = data.statuses || [];
+  if (!state.statuses.some(isSystemStatus)) {
+    state.statuses.unshift(welcomeStatusLocal());
+  }
   renderStatuses();
-  const othersHave = state.me &&
-    state.statuses.some((s) => s.phone !== state.me.phone && !isBlockedPhone(s.phone));
-  $('nav-status-dot').classList.toggle('hidden', !othersHave);
+  refreshStatusDot();
 }
 function openStatusScreen() {
   showScreen('status');
@@ -1997,6 +2045,7 @@ function groupedStatuses() {
     if (!groups.has(s.phone)) {
       groups.set(s.phone, {
         phone: s.phone, name: s.name, avatar: s.avatar,
+        system: isSystemStatus(s),
         latest: s.createdAt, items: [],
       });
     }
@@ -2005,6 +2054,7 @@ function groupedStatuses() {
   const list = [...groups.values()];
   for (const g of list) g.items.sort((a, b) => a.createdAt - b.createdAt);
   list.sort((a, b) => {
+    if (!!a.system !== !!b.system) return a.system ? -1 : 1; // byenvini an premye
     const aMine = state.me && a.phone === state.me.phone;
     const bMine = state.me && b.phone === state.me.phone;
     if (aMine !== bMine) return aMine ? -1 : 1;
@@ -2022,12 +2072,17 @@ function renderStatuses() {
     const types = [...new Set(g.items.map((s) => STATUS_TYPE_LABEL[s.type]))].join(' · ');
     const row = document.createElement('button');
     row.className = 'status-row';
+    const ringClass = 'status-ring' +
+      (g.system && store.get('welcome_status_seen', false) ? ' status-ring-seen' : '');
+    const subtitle = g.system
+      ? escapeHtml(WELCOME_LABEL)
+      : g.items.length + ' estati · ' + escapeHtml(types) + ' · ' +
+        escapeHtml(fmtTimeAgo(g.latest));
     row.innerHTML =
-      '<span class="status-ring"><span class="avatar">' + avatarInner(g) + '</span></span>' +
+      '<span class="' + ringClass + '"><span class="avatar">' + avatarInner(g) + '</span></span>' +
       '<span class="contact-main"><span class="contact-name">' +
       escapeHtml(mine ? 'Estati mwen' : personName(g)) + '</span>' +
-      '<div class="contact-status">' + g.items.length + ' estati · ' +
-      escapeHtml(types) + ' · ' + escapeHtml(fmtTimeAgo(g.latest)) + '</div></span>' +
+      '<div class="contact-status">' + subtitle + '</div></span>' +
       '<span class="status-entry-arrow">›</span>';
     row.addEventListener('click', () => openStatusViewer(g));
     list.appendChild(row);
@@ -2286,15 +2341,18 @@ function closeStatusViewer() {
 function renderStatusViewer() {
   if (!viewerGroup) return;
   const s = viewerGroup.items[viewerIndex];
-  const mine = state.me && s.phone === state.me.phone;
+  const system = isSystemStatus(s);
+  const mine = !system && state.me && s.phone === state.me.phone;
   setAvatarEl($('viewer-avatar'), viewerGroup);
-  $('viewer-name').textContent = mine ? 'Estati mwen' : personName(s);
-  $('viewer-time').textContent =
-    STATUS_TYPE_LABEL[s.type] + ' · ' + fmtTimeAgo(s.createdAt);
+  $('viewer-name').textContent = system ? 'NEVIATALK'
+    : (mine ? 'Estati mwen' : personName(s));
+  $('viewer-time').textContent = system
+    ? WELCOME_LABEL
+    : STATUS_TYPE_LABEL[s.type] + ' · ' + fmtTimeAgo(s.createdAt);
   $('viewer-count').textContent =
     (viewerIndex + 1) + ' / ' + viewerGroup.items.length;
   $('btn-viewer-delete').classList.toggle('hidden', !mine);
-  $('btn-viewer-reshare').classList.toggle('hidden', mine);
+  $('btn-viewer-reshare').classList.toggle('hidden', mine || system);
   $('viewer-reshared').classList.toggle('hidden', !s.resharedFromName);
   $('viewer-reshared-name').textContent = s.resharedFromName || '';
   renderViewerMentions(s);
@@ -2302,7 +2360,25 @@ function renderStatusViewer() {
   $('btn-viewer-next').disabled = viewerIndex >= viewerGroup.items.length - 1;
   const box = $('viewer-content');
   box.innerHTML = '';
-  if (s.type === 'text') {
+  if (system) {
+    // Estati byenvini an : logo a an gwo + tèks la nan lang itilizatè a.
+    const card = document.createElement('div');
+    card.className = 'welcome-status-card';
+    const img = document.createElement('img');
+    img.className = 'welcome-status-logo';
+    img.alt = 'NEVIATALK';
+    img.src = s.content || 'logo.png';
+    const title = document.createElement('div');
+    title.className = 'welcome-status-title';
+    title.textContent = trText(WELCOME_TEXT);
+    const tips = document.createElement('div');
+    tips.className = 'welcome-status-tips';
+    tips.textContent = trText(WELCOME_TIPS);
+    card.appendChild(img);
+    card.appendChild(title);
+    card.appendChild(tips);
+    box.appendChild(card);
+  } else if (s.type === 'text') {
     const card = document.createElement('div');
     card.className = 'status-text-card';
     card.textContent = s.content;
@@ -3915,6 +3991,21 @@ $('btn-create-channel').addEventListener('click', async () => {
 const viewedStatusIds = new Set();
 function updateStatusViewerExtras(s, mine) {
   const dlBtn = $('btn-viewer-download');
+  if (isSystemStatus(s)) {
+    dlBtn.classList.add('hidden');
+    $('btn-viewer-views').classList.add('hidden');
+    if (!store.get('welcome_status_seen', false)) {
+      store.set('welcome_status_seen', true);
+      refreshStatusDot();
+      renderStatuses(); // bag la vin gri
+    }
+    if (!viewedStatusIds.has(String(s.id))) {
+      viewedStatusIds.add(String(s.id));
+      api('/status/' + encodeURIComponent(s.id) + '/view', { method: 'POST' })
+        .catch(() => {});
+    }
+    return;
+  }
   dlBtn.classList.toggle('hidden', s.type === 'text');
   dlBtn.onclick = () => downloadStatusMedia(s);
   const viewsBtn = $('btn-viewer-views');
@@ -6071,7 +6162,7 @@ function handleStatusMention(msg) {
 $('btn-viewer-reshare').addEventListener('click', async () => {
   if (!viewerGroup) return;
   const s = viewerGroup.items[viewerIndex];
-  if (!s || (state.me && s.phone === state.me.phone)) return;
+  if (!s || isSystemStatus(s) || (state.me && s.phone === state.me.phone)) return;
   const btn = $('btn-viewer-reshare');
   btn.disabled = true;
   btn.textContent = 'Ap repataje…';
