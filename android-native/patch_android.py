@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NEVIATALK 2.3.0 — enjeksyon natif push / apèl an background.
+"""NEVIATALK — enjeksyon natif push / apèl / kontak telefòn (2.7.1).
 
 Workflow la jenere android/ fre chak build (cap add android),
 kidonk tout personnalizasyon natif yo fèt isit la, apre
@@ -140,7 +140,8 @@ def main():
 
     # 2. Fichye Java natif yo
     PACKAGE_DIR.mkdir(parents=True, exist_ok=True)
-    for name in ('NeviatalkMessagingService.java', 'NeviatalkChannels.java'):
+    for name in ('NeviatalkMessagingService.java', 'NeviatalkChannels.java',
+                 'NeviatalkContactsPlugin.java'):
         src = NATIVE_DIR / name
         if not src.exists():
             fail(f'{name} pa jwenn nan android-native/')
@@ -154,6 +155,7 @@ def main():
                       '<manifest xmlns:tools="http://schemas.android.com/tools" ',
                       1)
     perms = [
+        'android.permission.READ_CONTACTS',
         'android.permission.POST_NOTIFICATIONS',
         'android.permission.USE_FULL_SCREEN_INTENT',
         'android.permission.WAKE_LOCK',
@@ -208,6 +210,14 @@ def main():
     if not main_activity.exists():
         fail('MainActivity.java pa jwenn')
     java = main_activity.read_text()
+    if 'NeviatalkContactsPlugin' not in java:
+        if 'super.onCreate(savedInstanceState);' in java:
+            java = java.replace(
+                'super.onCreate(savedInstanceState);',
+                'registerPlugin(NeviatalkContactsPlugin.class);\n'
+                '        super.onCreate(savedInstanceState);', 1)
+            main_activity.write_text(java)
+            java = main_activity.read_text()
     if 'NeviatalkChannels' not in java:
         if 'import android.os.Bundle;' not in java:
             java = java.replace('import com.getcapacitor.BridgeActivity;',
@@ -220,6 +230,7 @@ def main():
             'public class MainActivity extends BridgeActivity {\n'
             '    @Override\n'
             '    protected void onCreate(Bundle savedInstanceState) {\n'
+            '        registerPlugin(NeviatalkContactsPlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        NeviatalkChannels.create(this);\n'
             '        NeviatalkChannels.cancelActiveCallNotifications(this);\n'
