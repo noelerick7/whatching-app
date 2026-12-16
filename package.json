@@ -1,6 +1,6 @@
 {
   "name": "neviatalk",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "description": "NEVIATALK — app mesaj (tèks, vwa, imaj, dokiman, apèl videyo) pou Android, bati ak Capacitor.",
   "private": true,
   "scripts": {
@@ -11,7 +11,6 @@
   "dependencies": {
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
-    "@capacitor-community/contacts": "^7.0.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/push-notifications": "^7.0.0"
   },
