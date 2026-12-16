@@ -59,8 +59,8 @@ jobs:
           import pathlib, re
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 10503', s)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5.3"', s)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 10504', s)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5.4"', s)
           signing = '''
               signingConfigs {
                   release {
@@ -100,5 +100,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.5.3 --yes --cleanup-tag || true
-          gh release create v1.5.3 Whatching.apk --title "Whatching 1.5.3" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
+          gh release delete v1.5.4 --yes --cleanup-tag || true
+          gh release create v1.5.4 Whatching.apk --title "Whatching 1.5.4" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
