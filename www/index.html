@@ -21,9 +21,18 @@
       <label>Non ou
         <input id="auth-name" type="text" autocomplete="name" placeholder="Egzanp : RICKS">
       </label>
-      <label>Nimewo telefòn ou
-        <input id="auth-phone" type="tel" autocomplete="tel" placeholder="Egzanp : +509 3456 7890">
+      <label>Peyi ou
+        <select id="auth-country" class="country-select" data-no-i18n></select>
       </label>
+      <div id="auth-country-code-wrap" class="hidden">
+        <label>Kòd peyi a
+          <input id="auth-country-code" type="tel" inputmode="tel" autocomplete="off" placeholder="Egzanp : +351">
+        </label>
+      </div>
+      <label>Nimewo telefòn ou
+        <input id="auth-phone" type="tel" autocomplete="tel-national" placeholder="Egzanp : 3456 7890">
+      </label>
+      <p class="auth-note country-helper">Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.</p>
       <label>Email ou
         <input id="auth-email" type="email" autocomplete="email" placeholder="Egzanp : non@egzanp.com">
       </label>
@@ -337,7 +346,7 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.
+      NEVIATALK vèsyon 1.8.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.1 : enskripsyon entènasyonal ak selektè peyi, pou moun nan tout peyi yo itilize nimewo ak email yo. Anvan : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.
     </p>
   </div>
 </section>
@@ -368,9 +377,18 @@
     <label>Non moun nan
       <input id="add-contact-name" type="text" placeholder="Egzanp : Marie">
     </label>
-    <label>Nimewo telefòn li
-      <input id="add-contact-phone" type="tel" placeholder="Egzanp : +509 3456 7890">
+    <label>Peyi moun nan
+      <select id="add-contact-country" class="country-select" data-no-i18n></select>
     </label>
+    <div id="add-contact-country-code-wrap" class="hidden">
+      <label>Kòd peyi a
+        <input id="add-contact-country-code" type="tel" inputmode="tel" autocomplete="off" placeholder="Egzanp : +351">
+      </label>
+    </div>
+    <label>Nimewo telefòn li
+      <input id="add-contact-phone" type="tel" autocomplete="tel-national" placeholder="Egzanp : 3456 7890">
+    </label>
+    <p class="settings-note country-helper">Ou ka ajoute yon moun depi nenpòt peyi ak nimewo li. Chwazi peyi moun nan, epi ekri nimewo li san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.</p>
     <button id="btn-add-contact" class="btn-primary">Ajoute kontak la</button>
     <p id="add-contact-msg" class="settings-note hidden"></p>
     <button id="btn-share-app" class="btn-secondary hidden">📤 Pataje lyen telechajman an</button>

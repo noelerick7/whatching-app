@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.8.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.8.0';
+const APP_VERSION = '1.8.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.8.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -75,6 +75,9 @@ Object.assign(I18N_DICT.en, {") ✅ Kòmanse live la nan app ": ") ✅ Start the
 /* 1.8.0 : nouvo tèks (lis nwa, vi prive, mansyon, modifye, polis, koulè) */
 Object.assign(I18N_DICT.fr, {"NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.": "NEVIATALK version 1.8.0 — discutez en temps réel avec les personnes qui ont la même application. Nouveau dans 1.8.0 : blocage de contacts et liste noire, confidentialité des statuts, repartage et mentions dans les statuts, modification des messages pendant 15 minutes, police du texte et couleur de l’app. Avant : logo NEVIATALK, paramètres de langue, seuls les noms s’affichent, sonnerie par contact, appels de groupe, conversations verrouillées, abonnés et live.", "🚫 Bloke kontak la": "🚫 Bloquer le contact", "✅ Debloke kontak la": "✅ Débloquer le contact", "🚫 Lis nwa": "🚫 Liste noire", "Debloke": "Débloquer", "🚫 Mesaj kache": "🚫 Message masqué", "Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.": "Les personnes que vous bloquez ne peuvent plus vous envoyer de messages ni vous appeler, et elles n’apparaissent plus dans vos contacts ni vos discussions.", "Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.": "Dans les groupes, les messages des personnes bloquées sont masqués uniquement sur votre écran ; les autres membres continueront de les voir.", "Poko gen moun ou bloke.": "Vous n’avez encore bloqué personne.", "Wè epi debloke moun ou te bloke yo.": "Voir et débloquer les personnes que vous avez bloquées.", " moun bloke": " personne(s) bloquée(s)", "Bloke ": "Bloquer ", " ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.": " ? Cette personne ne pourra plus vous envoyer de messages ni vous appeler, et elle n’apparaîtra plus dans vos contacts ni vos discussions. Dans les groupes, ses messages seront masqués sur votre écran. Vous pouvez la débloquer à tout moment dans Paramètres → 🚫 Liste noire.", "Debloke ": "Débloquer ", " ? Moun sa a ap ka voye w mesaj epi rele w ankò.": " ? Cette personne pourra de nouveau vous envoyer des messages et vous appeler.", "Ou bloke ": "Vous avez bloqué ", "Ou debloke ": "Vous avez débloqué ", ". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.": ". Débloquez cette personne dans Paramètres → 🚫 Liste noire pour lui reparler.", "👁 Vi prive estati": "👁 Confidentialité du statut", "👁 Vi prive estati : ": "👁 Confidentialité du statut : ", "👁 Odyans : ": "👁 Audience : ", "Chwazi odyans estati a": "Choisir l’audience du statut", "Tout moun": "Tout le monde", "Eksepte...": "Sauf...", "Sèlman...": "Seulement...", "Tout moun ki gen NEVIATALK ka wè estati w yo.": "Toutes les personnes qui ont NEVIATALK peuvent voir vos statuts.", "Sèlman kontak ou yo ka wè estati w yo.": "Seuls vos contacts peuvent voir vos statuts.", "Tout moun eksepte moun ou chwazi yo.": "Tout le monde sauf les personnes que vous choisissez.", "Sèlman moun ou chwazi yo ka wè estati w yo.": "Seules les personnes que vous choisissez peuvent voir vos statuts.", "Chwazi ki moun ki ka wè estati w yo.": "Choisissez qui peut voir vos statuts.", "Eksepte ": "Sauf ", "Sèlman ": "Seulement ", " kontak": " contact(s)", "Eksepte moun sa yo": "Sauf ces personnes", "Sèlman moun sa yo": "Seulement ces personnes", "Moun ou chwazi yo pa ap wè estati w yo.": "Les personnes choisies ne verront pas vos statuts.", "Sèlman moun ou chwazi yo ap wè estati w yo.": "Seules les personnes choisies verront vos statuts.", "Chwazi omwen yon kontak pou « Sèlman... ».": "Choisissez au moins un contact pour « Seulement... ».", "Vi prive estati a anrejistre ✅": "Confidentialité du statut enregistrée ✅", "Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.": "Publiez un statut texte, photo, audio ou vidéo (photo et vidéo depuis la galerie). Choisissez qui peut le voir avec le bouton Confidentialité, et il disparaîtra automatiquement après 24 heures.", "@ Mansyone": "@ Mentionner", "Mansyone nan estati a": "Mentionner dans le statut", "Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.": "Choisissez les contacts et groupes à mentionner. Ils recevront une notification.", "Retire mansyon an": "Retirer la mention", " mansyone w nan estati li 📣": " vous a mentionné dans son statut 📣", " mansyone gwoup ": " a mentionné le groupe ", " nan estati li 📣": " dans son statut 📣", "Gwoup sa a pa disponib.": "Ce groupe n’est pas disponible.", "↪️ Repataje": "↪️ Repartager", "↪️ Repataje depi": "↪️ Repartagé depuis", "Estati a repataje ✅ Li parèt nan estati pa w kounye a.": "Statut repartagé ✅ Il apparaît maintenant dans vos statuts.", "Ap repataje…": "Repartage…", "✏️ Modifye": "✏️ Modifier", "✏️ Modifye mesaj la": "✏️ Modifier le message", "Ou ka modifye yon mesaj pandan 15 minit apre w voye l.": "Vous pouvez modifier un message pendant 15 minutes après l’envoi.", "15 minit yo pase : ou pa ka modifye mesaj sa a ankò.": "Les 15 minutes sont passées : vous ne pouvez plus modifier ce message.", "Anrejistre": "Enregistrer", "Ap anrejistre…": "Enregistrement…", "Mesaj la pa ka vid.": "Le message ne peut pas être vide.", "Mesaj la modifye ✅": "Message modifié ✅", "modifye": "modifié", "🔤 Polis": "🔤 Police", "Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.": "Choisissez votre police et votre taille de texte préférées. Elles s’appliquent à toute l’app.", "Defò": "Par défaut", "Serif": "Serif", "Monospace": "Monospace", "Awondi": "Arrondie", "Elegan": "Élégante", "Gwosè tèks": "Taille du texte", "Gwosè tèks : Ti": "Taille du texte : Petit", "Gwosè tèks : Nòmal": "Taille du texte : Normal", "Gwosè tèks : Gwo": "Taille du texte : Grand", "Bonjou ! Sa a se yon egzanp tèks NEVIATALK.": "Bonjour ! Voici un exemple de texte NEVIATALK.", "🎨 Koulè app la": "🎨 Couleur de l’app", "Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.": "La couleur du clavier du téléphone dépend des paramètres de votre téléphone ; ici, vous changez la couleur de NEVIATALK, y compris la barre où vous écrivez vos messages.", "Mov": "Violet", "Vèt": "Vert", "Ble": "Bleu", "Woz": "Rose", "Oranj": "Orange", "Wouj": "Rouge", "Fini": "Terminé", " chwazi": " sélectionné(s)"});
 Object.assign(I18N_DICT.en, {"NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.": "NEVIATALK version 1.8.0 — talk in real time with people who have the same app. New in 1.8.0: blocking contacts and blacklist, status privacy, resharing and mentions in statuses, editing messages for 15 minutes, text font and app color. Before: NEVIATALK logo, language settings, only names shown, per-contact ringtone, group calls, locked conversations, followers and live.", "🚫 Bloke kontak la": "🚫 Block contact", "✅ Debloke kontak la": "✅ Unblock contact", "🚫 Lis nwa": "🚫 Blacklist", "Debloke": "Unblock", "🚫 Mesaj kache": "🚫 Hidden message", "Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.": "People you block can no longer message or call you, and they no longer appear in your contacts or chats.", "Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.": "In groups, messages from people you blocked are hidden on your screen only; other members will still see them.", "Poko gen moun ou bloke.": "You have not blocked anyone yet.", "Wè epi debloke moun ou te bloke yo.": "See and unblock the people you blocked.", " moun bloke": " blocked people", "Bloke ": "Block ", " ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.": "? This person will no longer be able to message or call you, and will no longer appear in your contacts or chats. In groups, their messages will be hidden on your screen. You can unblock them anytime in Settings → 🚫 Blacklist.", "Debloke ": "Unblock ", " ? Moun sa a ap ka voye w mesaj epi rele w ankò.": "? This person will be able to message and call you again.", "Ou bloke ": "You blocked ", "Ou debloke ": "You unblocked ", ". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.": ". Unblock them in Settings → 🚫 Blacklist to talk to them again.", "👁 Vi prive estati": "👁 Status privacy", "👁 Vi prive estati : ": "👁 Status privacy: ", "👁 Odyans : ": "👁 Audience: ", "Chwazi odyans estati a": "Choose status audience", "Tout moun": "Everyone", "Eksepte...": "Except...", "Sèlman...": "Only...", "Tout moun ki gen NEVIATALK ka wè estati w yo.": "Everyone with NEVIATALK can see your statuses.", "Sèlman kontak ou yo ka wè estati w yo.": "Only your contacts can see your statuses.", "Tout moun eksepte moun ou chwazi yo.": "Everyone except the people you choose.", "Sèlman moun ou chwazi yo ka wè estati w yo.": "Only the people you choose can see your statuses.", "Chwazi ki moun ki ka wè estati w yo.": "Choose who can see your statuses.", "Eksepte ": "Except ", "Sèlman ": "Only ", " kontak": " contact(s)", "Eksepte moun sa yo": "Except these people", "Sèlman moun sa yo": "Only these people", "Moun ou chwazi yo pa ap wè estati w yo.": "The people you choose will not see your statuses.", "Sèlman moun ou chwazi yo ap wè estati w yo.": "Only the people you choose will see your statuses.", "Chwazi omwen yon kontak pou « Sèlman... ».": "Choose at least one contact for “Only...”.", "Vi prive estati a anrejistre ✅": "Status privacy saved ✅", "Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.": "Post a text, photo, audio or video status (photo and video from the gallery). Choose who can see it with the Privacy button, and it will disappear automatically after 24 hours.", "@ Mansyone": "@ Mention", "Mansyone nan estati a": "Mention in status", "Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.": "Choose the contacts and groups you want to mention. They will get a notification.", "Retire mansyon an": "Remove mention", " mansyone w nan estati li 📣": " mentioned you in their status 📣", " mansyone gwoup ": " mentioned the group ", " nan estati li 📣": " in their status 📣", "Gwoup sa a pa disponib.": "This group is not available.", "↪️ Repataje": "↪️ Reshare", "↪️ Repataje depi": "↪️ Reshared from", "Estati a repataje ✅ Li parèt nan estati pa w kounye a.": "Status reshared ✅ It now appears in your statuses.", "Ap repataje…": "Resharing…", "✏️ Modifye": "✏️ Edit", "✏️ Modifye mesaj la": "✏️ Edit message", "Ou ka modifye yon mesaj pandan 15 minit apre w voye l.": "You can edit a message for 15 minutes after sending it.", "15 minit yo pase : ou pa ka modifye mesaj sa a ankò.": "The 15 minutes are over: you can no longer edit this message.", "Anrejistre": "Save", "Ap anrejistre…": "Saving…", "Mesaj la pa ka vid.": "The message cannot be empty.", "Mesaj la modifye ✅": "Message edited ✅", "modifye": "edited", "🔤 Polis": "🔤 Font", "Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.": "Choose your favorite font and text size. It applies across the whole app.", "Defò": "Default", "Serif": "Serif", "Monospace": "Monospace", "Awondi": "Rounded", "Elegan": "Elegant", "Gwosè tèks": "Text size", "Gwosè tèks : Ti": "Text size: Small", "Gwosè tèks : Nòmal": "Text size: Normal", "Gwosè tèks : Gwo": "Text size: Large", "Bonjou ! Sa a se yon egzanp tèks NEVIATALK.": "Hello! This is a sample of NEVIATALK text.", "🎨 Koulè app la": "🎨 App color", "Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.": "The phone keyboard color itself depends on your phone settings; here you change NEVIATALK's color, including the bar where you write messages.", "Mov": "Purple", "Vèt": "Green", "Ble": "Blue", "Woz": "Pink", "Oranj": "Orange", "Wouj": "Red", "Fini": "Done", " chwazi": " selected"});
+/* 1.8.1 : nouvo tèks (enskripsyon entènasyonal / selektè peyi) */
+Object.assign(I18N_DICT.fr, {"Peyi ou": "Votre pays", "Peyi moun nan": "Pays de la personne", "Kòd peyi a": "Indicatif du pays", "Egzanp : +351": "Exemple : +351", "Egzanp : 3456 7890": "Exemple : 3456 7890", "Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.": "Vous pouvez vous inscrire depuis n'importe quel pays avec votre numéro et votre e-mail. Choisissez votre pays, puis écrivez votre numéro sans l'indicatif. Si vous avez déjà écrit le numéro complet avec +, nous le respecterons.", "Ou ka ajoute yon moun depi nenpòt peyi ak nimewo li. Chwazi peyi moun nan, epi ekri nimewo li san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.": "Vous pouvez ajouter une personne depuis n'importe quel pays avec son numéro. Choisissez son pays, puis écrivez son numéro sans l'indicatif. Si vous avez déjà écrit le numéro complet avec +, nous le respecterons.", "Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.": "Écrivez un numéro de téléphone valide pour le pays choisi.", "Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.": "Écrivez l'indicatif du pays (exemple : +351) et un numéro de téléphone valide.", "Ekri non moun nan ak yon nimewo telefòn ki valab pou peyi w chwazi a.": "Écrivez le nom de la personne et un numéro de téléphone valide pour le pays choisi.", "Ekri kòd peyi a (egzanp : +351) epi nimewo moun nan.": "Écrivez l'indicatif du pays (exemple : +351) et le numéro de la personne.", "NEVIATALK vèsyon 1.8.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.1 : enskripsyon entènasyonal ak selektè peyi, pou moun nan tout peyi yo itilize nimewo ak email yo. Anvan : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.": "NEVIATALK version 1.8.1 — discutez en temps réel avec les personnes qui ont la même application. Nouveau dans 1.8.1 : inscription internationale avec sélecteur de pays, pour que les personnes de tous les pays utilisent leur numéro et leur e-mail. Avant : blocage de contacts et liste noire, confidentialité des statuts, repartage et mentions dans les statuts, modification des messages pendant 15 minutes, police du texte, couleur de l'application, logo NEVIATALK, paramètres de langue, seuls les noms s'affichent, sonnerie par contact, appels de groupe, conversations verrouillées, abonnés et live."});
+Object.assign(I18N_DICT.en, {"Peyi ou": "Your country", "Peyi moun nan": "Person's country", "Kòd peyi a": "Country code", "Egzanp : +351": "Example: +351", "Egzanp : 3456 7890": "Example: 3456 7890", "Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.": "You can register from any country with your number and your email. Choose your country, then enter your number without the country code. If you already entered the full number with +, we will respect it.", "Ou ka ajoute yon moun depi nenpòt peyi ak nimewo li. Chwazi peyi moun nan, epi ekri nimewo li san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.": "You can add a person from any country with their number. Choose the person's country, then enter their number without the country code. If you already entered the full number with +, we will respect it.", "Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.": "Enter a valid phone number for the country you chose.", "Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.": "Enter the country code (example: +351) and a valid phone number.", "Ekri non moun nan ak yon nimewo telefòn ki valab pou peyi w chwazi a.": "Enter the person's name and a valid phone number for the country you chose.", "Ekri kòd peyi a (egzanp : +351) epi nimewo moun nan.": "Enter the country code (example: +351) and the person's number.", "NEVIATALK vèsyon 1.8.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.1 : enskripsyon entènasyonal ak selektè peyi, pou moun nan tout peyi yo itilize nimewo ak email yo. Anvan : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.": "NEVIATALK version 1.8.1 — chat in real time with people who have the same app. New in 1.8.1: international registration with a country selector, so people in every country can use their number and email. Before: blocking contacts and blacklist, status privacy, resharing and mentions in statuses, editing messages for 15 minutes, text font, app color, NEVIATALK logo, language settings, only people's names are shown, ringtone per contact, group calls, locked conversations, followers and live."});
 let currentLang = store.get('lang', 'ht');
 if (!['ht','fr','en'].includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {
@@ -178,6 +181,108 @@ function initI18n() {
   observer.observe(document.body, { childList: true, subtree: true,
     characterData: true, attributes: true,
     attributeFilter: ['placeholder','title','aria-label'] });
+}
+
+
+/* ============================================================
+   ENSKRIPSYON ENTÈNASYONAL (1.8.1) : selektè peyi.
+   Moun nan nenpòt peyi ka enskri ak nimewo li + email li,
+   menm jan ak Ayiti. Kòd konfimasyon an ale pa email.
+   ============================================================ */
+/* COUNTRY_PHONE_START */
+const COUNTRIES = [
+  { flag: '🇭🇹', name: 'Ayiti', code: '509' },
+  { flag: '🇺🇸', name: 'Etazini', code: '1' },
+  { flag: '🇨🇦', name: 'Kanada', code: '1' },
+  { flag: '🇩🇴', name: 'Repiblik Dominikèn', code: '1' },
+  { flag: '🇫🇷', name: 'Frans', code: '33' },
+  { flag: '🇧🇷', name: 'Brezil', code: '55' },
+  { flag: '🇨🇱', name: 'Chili', code: '56' },
+  { flag: '🇲🇽', name: 'Meksik', code: '52' },
+  { flag: '🇧🇸', name: 'Bahamas', code: '1242' },
+  { flag: '🇯🇲', name: 'Jamayik', code: '1876' },
+  { flag: '🇬🇫', name: 'Giyàn fransèz', code: '594' },
+  { flag: '🇬🇵', name: 'Gwadloup', code: '590' },
+  { flag: '🇲🇶', name: 'Matinik', code: '596' },
+  { flag: '🇸🇳', name: 'Senegal', code: '221' },
+  { flag: '🇨🇮', name: 'Kòt divwa', code: '225' },
+  { flag: '🇨🇲', name: 'Kamewoun', code: '237' },
+  { flag: '🇨🇬', name: 'Kongo', code: '242' },
+  { flag: '🇨🇩', name: 'Kongo (RDC)', code: '243' },
+  { flag: '🇳🇬', name: 'Nijerya', code: '234' },
+  { flag: '🇪🇸', name: 'Espay', code: '34' },
+  { flag: '🇬🇧', name: 'Wayòm Ini', code: '44' },
+  { flag: '🇩🇪', name: 'Almay', code: '49' },
+  { flag: '🇮🇹', name: 'Itali', code: '39' },
+  { flag: '🇧🇪', name: 'Bèljik', code: '32' },
+  { flag: '🇨🇭', name: 'Swis', code: '41' },
+  { flag: '🌍', name: 'Lòt peyi', code: 'other' },
+];
+function combineInternationalPhone(countryCode, manualCode, rawPhone) {
+  const raw = String(rawPhone || '').trim();
+  if (!raw) return null;
+  // Nimewo konplè ak + : respekte l jan moun nan ekri l la.
+  if (raw.startsWith('+')) {
+    const digits = raw.replace(/\D/g, '');
+    return digits.length >= 7 && digits.length <= 15 ? '+' + digits : null;
+  }
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return null;
+  let candidate;
+  if (digits.startsWith('00')) {
+    // Fòma entènasyonal 00... -> +...
+    candidate = digits.slice(2);
+  } else {
+    let prefix = countryCode === 'other'
+      ? String(manualCode || '').replace(/\D/g, '')
+      : String(countryCode || '').replace(/\D/g, '');
+    if (prefix.startsWith('00')) prefix = prefix.slice(2);
+    if (!prefix) return null;
+    let national = digits;
+    // Retire 0 nasyonal la (egzanp Frans 06... -> +336...),
+    // sof Itali kote 0 a fè pati nimewo a.
+    if (national.startsWith('0') && prefix !== '39') national = national.slice(1);
+    if (!national) return null;
+    candidate = prefix + national;
+  }
+  return candidate.length >= 7 && candidate.length <= 15 ? '+' + candidate : null;
+}
+/* COUNTRY_PHONE_END */
+function populateCountrySelect(selectId, codeWrapId, codeInputId) {
+  const select = $(selectId);
+  if (!select) return;
+  select.innerHTML = '';
+  for (const country of COUNTRIES) {
+    const option = document.createElement('option');
+    option.value = country.code;
+    option.textContent = country.code === 'other'
+      ? country.flag + ' ' + country.name + ' (+kòd manyèl)'
+      : country.flag + ' ' + country.name + ' (+' + country.code + ')';
+    select.appendChild(option);
+  }
+  select.value = '509'; // Ayiti pa defo
+  select.addEventListener('change', () => {
+    const wrap = $(codeWrapId);
+    if (wrap) wrap.classList.toggle('hidden', select.value !== 'other');
+    if (select.value === 'other') {
+      const input = $(codeInputId);
+      if (input) input.focus();
+    }
+  });
+}
+function initCountrySelectors() {
+  populateCountrySelect('auth-country', 'auth-country-code-wrap', 'auth-country-code');
+  populateCountrySelect('add-contact-country', 'add-contact-country-code-wrap', 'add-contact-country-code');
+}
+function selectedInternationalPhone(selectId, codeInputId, phoneInputId) {
+  const select = $(selectId);
+  const codeInput = $(codeInputId);
+  const phoneInput = $(phoneInputId);
+  return combineInternationalPhone(
+    select ? select.value : '509',
+    codeInput ? codeInput.value : '',
+    phoneInput ? phoneInput.value : ''
+  );
 }
 
 /* Dekoneksyon otomatik apre 30 jou san itilizasyon (vèsyon 1.5.5) */
@@ -425,10 +530,16 @@ function authError(text) {
 
 $('btn-register').addEventListener('click', async () => {
   const name = $('auth-name').value.trim();
-  const phone = $('auth-phone').value.trim();
+  const rawPhone = $('auth-phone').value.trim();
+  const phone = selectedInternationalPhone('auth-country', 'auth-country-code', 'auth-phone');
   const email = $('auth-email').value.trim();
   authError('');
-  if (!name || !phone) return authError('Ekri non ou ak nimewo telefòn ou.');
+  if (!name || !rawPhone) return authError('Ekri non ou ak nimewo telefòn ou.');
+  if (!phone) {
+    return authError($('auth-country').value === 'other'
+      ? 'Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.'
+      : 'Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.');
+  }
   if (!email) return authError('Ekri email ou — se la kòd konfimasyon an ap rive.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return authError('Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).');
@@ -690,10 +801,13 @@ function renderApel() {
   }
   $('apel-empty').classList.toggle('hidden', shownApel > 0);
 }
-/* Nimewo telefòn : konpare dènye 8 chif yo (pou +509 elatriye) */
+/* Nimewo telefòn entènasyonal : match egzak anvan, apre konpare
+   dènye 8 chif yo pou sinkronizasyon kontak telefòn nan. */
 function digitsOnly(phone) { return String(phone || '').replace(/\D/g, ''); }
 function phoneKey(phone) { return digitsOnly(phone).slice(-8); }
 function samePhone(a, b) {
+  const da = digitsOnly(a), db = digitsOnly(b);
+  if (da && da === db) return true;
   const ka = phoneKey(a), kb = phoneKey(b);
   return ka.length >= 8 && ka === kb;
 }
@@ -858,12 +972,15 @@ function removeMyContact(contact) {
 }
 $('btn-add-contact').addEventListener('click', async () => {
   const name = $('add-contact-name').value.trim();
-  const phone = $('add-contact-phone').value.trim();
+  const phone = selectedInternationalPhone(
+    'add-contact-country', 'add-contact-country-code', 'add-contact-phone');
   const msg = $('add-contact-msg');
   msg.classList.add('hidden');
   $('btn-share-app').classList.add('hidden');
-  if (!name || digitsOnly(phone).length < 8) {
-    msg.textContent = 'Ekri non moun nan ak yon nimewo telefòn ki valab.';
+  if (!name || !phone) {
+    msg.textContent = $('add-contact-country').value === 'other'
+      ? 'Ekri kòd peyi a (egzanp : +351) epi nimewo moun nan.'
+      : 'Ekri non moun nan ak yon nimewo telefòn ki valab pou peyi w chwazi a.';
     msg.classList.remove('hidden');
     return;
   }
@@ -5773,4 +5890,5 @@ renderMentionChips();
 updateAppearanceUI();
 
 /* Lang : aplike lang ki sere a epi tradui ekran yo an dirèk */
+initCountrySelectors();
 initI18n();
