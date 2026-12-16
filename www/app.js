@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.7.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.1';
+const APP_VERSION = '2.7.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -324,6 +324,19 @@ Object.assign(I18N_DICT.zh, {"Aktive sinkronizasyon an": "启用同步", "Ap sin
 Object.assign(I18N_DICT.ja, {"Aktive sinkronizasyon an": "同期を有効にする", "Ap sinkronize kontak yo…": "連絡先を同期中…", "Dènye sinkronizasyon :": "最後の同期 :", "Envite lòt kontak yo": "他の連絡先を招待", "Erè sinkronizasyon. Eseye ankò.": "同期エラー。もう一度お試しください。", "Kontak telefòn mwen sou NEVIATALK": "NEVIATALK 上の私の電話連絡先", "Kontak telefòn ou yo poko sinkronize.": "電話の連絡先はまだ同期されていません。", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "連絡先の許可が拒否されました。電話の設定 > アプリ > NEVIATALK > 許可 > 連絡先 に移動し、有効にしてください。", "Sinkronizasyon aktive ✅": "同期が有効になりました ✅", "Sinkronizasyon an dezaktive.": "同期が無効になりました。", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "連絡先の同期は新しい Android アプリでのみ利用できます。最新の NEVIATALK APK をインストールしてください。", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "電話の連絡先の中ですでに NEVIATALK にいる全員を表示します。番号は非表示のままです。", "kontak telefòn jwenn": "件の電話連絡先が見つかりました", "poko sou NEVIATALK": "人はまだ NEVIATALK にいません", "📇 Sinkronize kontak telefòn mwen": "📇 電話の連絡先を同期", "🔄 Rafrechi kontak yo": "🔄 連絡先を更新"});
 Object.assign(I18N_DICT.ko, {"Aktive sinkronizasyon an": "동기화 활성화", "Ap sinkronize kontak yo…": "연락처 동기화 중…", "Dènye sinkronizasyon :": "마지막 동기화 :", "Envite lòt kontak yo": "다른 연락처 초대", "Erè sinkronizasyon. Eseye ankò.": "동기화 오류. 다시 시도하세요.", "Kontak telefòn mwen sou NEVIATALK": "NEVIATALK에 있는 내 전화 연락처", "Kontak telefòn ou yo poko sinkronize.": "전화 연락처가 아직 동기화되지 않았습니다.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "연락처 권한이 거부되었습니다. 휴대폰 설정 > 앱 > NEVIATALK > 권한 > 연락처로 이동하여 활성화하세요.", "Sinkronizasyon aktive ✅": "동기화가 활성화되었습니다 ✅", "Sinkronizasyon an dezaktive.": "동기화가 비활성화되었습니다.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "연락처 동기화는 새로운 Android 앱에서만 사용할 수 있습니다. 최신 NEVIATALK APK를 설치하세요.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "전화 연락처 중 이미 NEVIATALK에 있는 모든 사람을 확인하세요. 번호는 숨겨진 상태로 유지됩니다.", "kontak telefòn jwenn": "개의 전화 연락처를 찾음", "poko sou NEVIATALK": "명은 아직 NEVIATALK에 없음", "📇 Sinkronize kontak telefòn mwen": "📇 내 전화 연락처 동기화", "🔄 Rafrechi kontak yo": "🔄 연락처 새로고침"});
 Object.assign(I18N_DICT.ru, {"Aktive sinkronizasyon an": "Включить синхронизацию", "Ap sinkronize kontak yo…": "Синхронизация контактов…", "Dènye sinkronizasyon :": "Последняя синхронизация :", "Envite lòt kontak yo": "Пригласить другие контакты", "Erè sinkronizasyon. Eseye ankò.": "Ошибка синхронизации. Попробуйте ещё раз.", "Kontak telefòn mwen sou NEVIATALK": "Мои телефонные контакты в NEVIATALK", "Kontak telefòn ou yo poko sinkronize.": "Ваши телефонные контакты ещё не синхронизированы.", "Pèmisyon kontak yo refize. Ale nan Paramèt telefòn ou > Aplikasyon > NEVIATALK > Pèmisyon > Kontak, epi aktive l.": "Разрешение на доступ к контактам отклонено. Перейдите в Настройки телефона > Приложения > NEVIATALK > Разрешения > Контакты и включите его.", "Sinkronizasyon aktive ✅": "Синхронизация включена ✅", "Sinkronizasyon an dezaktive.": "Синхронизация отключена.", "Sinkronizasyon kontak la disponib sèlman nan nouvo app Android la. Enstale dènye APK NEVIATALK la.": "Синхронизация контактов доступна только в новом приложении Android. Установите последний APK NEVIATALK.", "Wè tout moun ki nan kontak telefòn ou epi ki deja sou NEVIATALK. Nimewo yo rete kache.": "Посмотрите всех людей из ваших телефонных контактов, которые уже есть в NEVIATALK. Номера остаются скрытыми.", "kontak telefòn jwenn": "телефонных контактов найдено", "poko sou NEVIATALK": "ещё не в NEVIATALK", "📇 Sinkronize kontak telefòn mwen": "📇 Синхронизировать мои телефонные контакты", "🔄 Rafrechi kontak yo": "🔄 Обновить контакты"});
+/* 2.7.2 : bouton koneksyon (moun ki gen kont deja) */
+Object.assign(I18N_DICT.fr, {"Mwen gen kont deja — Konekte": "J'ai déjà un compte — Me connecter", "Mwen poko gen kont — Kreye kont": "Je n'ai pas encore de compte — Créer un compte", "Voye kòd koneksyon an": "Envoyer le code de connexion", "Konfime epi konekte": "Confirmer et me connecter", "Voye kòd la ankò": "Renvoyer le code", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Connectez-vous avec votre numéro et l'email de votre compte. Nous enverrons un code de confirmation à cet email.", "Ekri nimewo telefòn ou ak email kont ou a.": "Écrivez votre numéro de téléphone et l'email de votre compte.", "Byenveni ankò sou NEVIATALK, ": "Bon retour sur NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "Nous n'avons pas trouvé de compte avec ce numéro. Vérifiez le numéro et le pays, ou créez un compte si vous n'en avez pas encore.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Cet email ne correspond pas au compte de ce numéro. Écrivez l'email que vous aviez utilisé lors de l'inscription.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Trop de demandes de code de connexion. Attendez quelques minutes puis réessayez.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Si vous avez déjà un compte, vous pouvez aussi vous connecter avec le bouton « J'ai déjà un compte — Me connecter ».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "Cet email a déjà un compte NEVIATALK. Utilisez un autre email, ou connectez-vous avec le numéro de votre compte.", "Kòd la voye ankò nan email ou a 📧": "Le code a été renvoyé à votre email 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Le numéro de téléphone et l'email de votre compte sont obligatoires pour vous connecter.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "Ce compte n'a pas d'email enregistré. Inscrivez-vous à nouveau avec le même numéro et votre email pour récupérer votre compte."});
+Object.assign(I18N_DICT.en, {"Mwen gen kont deja — Konekte": "I already have an account — Log in", "Mwen poko gen kont — Kreye kont": "I don't have an account yet — Create account", "Voye kòd koneksyon an": "Send the login code", "Konfime epi konekte": "Confirm and log in", "Voye kòd la ankò": "Resend the code", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Log in with your number and your account email. We will send a confirmation code to that email.", "Ekri nimewo telefòn ou ak email kont ou a.": "Enter your phone number and your account email.", "Byenveni ankò sou NEVIATALK, ": "Welcome back to NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "We could not find an account with this number. Check the number and country, or create an account if you don't have one yet.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "This email does not match the account for this number. Enter the email you used when you registered.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Too many login code requests. Wait a few minutes and try again.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "If you already have an account, you can also log in with the “I already have an account — Log in” button.", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "This email already has a NEVIATALK account. Use another email, or log in with your account number.", "Kòd la voye ankò nan email ou a 📧": "The code was sent again to your email 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Your phone number and account email are required to log in.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "This account has no email on file. Register again with the same number and your email to recover your account."});
+Object.assign(I18N_DICT.es, {"Mwen gen kont deja — Konekte": "Ya tengo una cuenta — Iniciar sesión", "Mwen poko gen kont — Kreye kont": "Aún no tengo cuenta — Crear cuenta", "Voye kòd koneksyon an": "Enviar el código de inicio de sesión", "Konfime epi konekte": "Confirmar e iniciar sesión", "Voye kòd la ankò": "Reenviar el código", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Inicia sesión con tu número y el correo de tu cuenta. Enviaremos un código de confirmación a ese correo.", "Ekri nimewo telefòn ou ak email kont ou a.": "Escribe tu número de teléfono y el correo de tu cuenta.", "Byenveni ankò sou NEVIATALK, ": "Bienvenido de nuevo a NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "No encontramos una cuenta con este número. Verifica el número y el país, o crea una cuenta si aún no tienes una.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Este correo no coincide con la cuenta de este número. Escribe el correo que usaste al registrarte.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Demasiadas solicitudes de código de inicio de sesión. Espera unos minutos e inténtalo de nuevo.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Si ya tienes una cuenta, también puedes iniciar sesión con el botón «Ya tengo una cuenta — Iniciar sesión».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "Este correo ya tiene una cuenta NEVIATALK. Usa otro correo, o inicia sesión con el número de tu cuenta.", "Kòd la voye ankò nan email ou a 📧": "El código se envió de nuevo a tu correo 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Tu número de teléfono y el correo de tu cuenta son obligatorios para iniciar sesión.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "Esta cuenta no tiene un correo registrado. Regístrate de nuevo con el mismo número y tu correo para recuperar tu cuenta."});
+Object.assign(I18N_DICT.pt, {"Mwen gen kont deja — Konekte": "Já tenho uma conta — Entrar", "Mwen poko gen kont — Kreye kont": "Ainda não tenho conta — Criar conta", "Voye kòd koneksyon an": "Enviar o código de login", "Konfime epi konekte": "Confirmar e entrar", "Voye kòd la ankò": "Reenviar o código", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Entre com o seu número e o email da sua conta. Enviaremos um código de confirmação para esse email.", "Ekri nimewo telefòn ou ak email kont ou a.": "Escreva o seu número de telefone e o email da sua conta.", "Byenveni ankò sou NEVIATALK, ": "Bem-vindo de volta ao NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "Não encontramos uma conta com este número. Verifique o número e o país, ou crie uma conta se ainda não tiver uma.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Este email não corresponde à conta deste número. Escreva o email que você usou ao se registrar.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Muitos pedidos de código de login. Aguarde alguns minutos e tente novamente.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Se você já tem uma conta, também pode entrar com o botão «Já tenho uma conta — Entrar».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "Este email já tem uma conta NEVIATALK. Use outro email, ou entre com o número da sua conta.", "Kòd la voye ankò nan email ou a 📧": "O código foi enviado novamente para o seu email 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "O seu número de telefone e o email da sua conta são obrigatórios para entrar.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "Esta conta não tem email registrado. Registre-se novamente com o mesmo número e o seu email para recuperar a sua conta."});
+Object.assign(I18N_DICT.de, {"Mwen gen kont deja — Konekte": "Ich habe schon ein Konto — Anmelden", "Mwen poko gen kont — Kreye kont": "Ich habe noch kein Konto — Konto erstellen", "Voye kòd koneksyon an": "Anmeldecode senden", "Konfime epi konekte": "Bestätigen und anmelden", "Voye kòd la ankò": "Code erneut senden", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Melden Sie sich mit Ihrer Nummer und der E-Mail Ihres Kontos an. Wir senden einen Bestätigungscode an diese E-Mail.", "Ekri nimewo telefòn ou ak email kont ou a.": "Geben Sie Ihre Telefonnummer und die E-Mail Ihres Kontos ein.", "Byenveni ankò sou NEVIATALK, ": "Willkommen zurück bei NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "Wir haben kein Konto mit dieser Nummer gefunden. Prüfen Sie Nummer und Land, oder erstellen Sie ein Konto, falls Sie noch keines haben.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Diese E-Mail gehört nicht zum Konto dieser Nummer. Geben Sie die E-Mail ein, die Sie bei der Registrierung verwendet haben.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Zu viele Anmeldecode-Anfragen. Warten Sie einige Minuten und versuchen Sie es erneut.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Wenn Sie schon ein Konto haben, können Sie sich auch mit der Schaltfläche „Ich habe schon ein Konto — Anmelden“ anmelden.", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "Diese E-Mail hat bereits ein NEVIATALK-Konto. Verwenden Sie eine andere E-Mail, oder melden Sie sich mit Ihrer Kontonummer an.", "Kòd la voye ankò nan email ou a 📧": "Der Code wurde erneut an Ihre E-Mail gesendet 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Ihre Telefonnummer und die E-Mail Ihres Kontos sind für die Anmeldung erforderlich.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "Dieses Konto hat keine gespeicherte E-Mail. Registrieren Sie sich erneut mit derselben Nummer und Ihrer E-Mail, um Ihr Konto wiederherzustellen."});
+Object.assign(I18N_DICT.it, {"Mwen gen kont deja — Konekte": "Ho già un account — Accedi", "Mwen poko gen kont — Kreye kont": "Non ho ancora un account — Crea account", "Voye kòd koneksyon an": "Invia il codice di accesso", "Konfime epi konekte": "Conferma e accedi", "Voye kòd la ankò": "Invia di nuovo il codice", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Accedi con il tuo numero e l'email del tuo account. Invieremo un codice di conferma a quell'email.", "Ekri nimewo telefòn ou ak email kont ou a.": "Scrivi il tuo numero di telefono e l'email del tuo account.", "Byenveni ankò sou NEVIATALK, ": "Bentornato su NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "Non abbiamo trovato un account con questo numero. Controlla numero e paese, oppure crea un account se non ne hai ancora uno.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Questa email non corrisponde all'account di questo numero. Scrivi l'email che hai usato quando ti sei registrato.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Troppe richieste di codice di accesso. Aspetta qualche minuto e riprova.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Se hai già un account, puoi anche accedere con il pulsante «Ho già un account — Accedi».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "Questa email ha già un account NEVIATALK. Usa un'altra email, oppure accedi con il numero del tuo account.", "Kòd la voye ankò nan email ou a 📧": "Il codice è stato inviato di nuovo alla tua email 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Il numero di telefono e l'email del tuo account sono obbligatori per accedere.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "Questo account non ha un'email registrata. Registrati di nuovo con lo stesso numero e la tua email per recuperare il tuo account."});
+Object.assign(I18N_DICT.nl, {"Mwen gen kont deja — Konekte": "Ik heb al een account — Inloggen", "Mwen poko gen kont — Kreye kont": "Ik heb nog geen account — Account maken", "Voye kòd koneksyon an": "Inlogcode verzenden", "Konfime epi konekte": "Bevestigen en inloggen", "Voye kòd la ankò": "Code opnieuw verzenden", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Log in met je nummer en het e-mailadres van je account. We sturen een bevestigingscode naar dat e-mailadres.", "Ekri nimewo telefòn ou ak email kont ou a.": "Voer je telefoonnummer en het e-mailadres van je account in.", "Byenveni ankò sou NEVIATALK, ": "Welkom terug bij NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "We konden geen account met dit nummer vinden. Controleer het nummer en het land, of maak een account als je er nog geen hebt.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Dit e-mailadres hoort niet bij het account van dit nummer. Voer het e-mailadres in dat je bij de registratie hebt gebruikt.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Te veel aanvragen voor een inlogcode. Wacht een paar minuten en probeer het opnieuw.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Als je al een account hebt, kun je ook inloggen met de knop “Ik heb al een account — Inloggen”.", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "Dit e-mailadres heeft al een NEVIATALK-account. Gebruik een ander e-mailadres, of log in met je accountnummer.", "Kòd la voye ankò nan email ou a 📧": "De code is opnieuw naar je e-mailadres gestuurd 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Je telefoonnummer en het e-mailadres van je account zijn verplicht om in te loggen.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "Dit account heeft geen geregistreerd e-mailadres. Registreer opnieuw met hetzelfde nummer en je e-mailadres om je account terug te krijgen."});
+Object.assign(I18N_DICT.ar, {"Mwen gen kont deja — Konekte": "لدي حساب بالفعل — تسجيل الدخول", "Mwen poko gen kont — Kreye kont": "ليس لدي حساب بعد — إنشاء حساب", "Voye kòd koneksyon an": "إرسال رمز تسجيل الدخول", "Konfime epi konekte": "تأكيد وتسجيل الدخول", "Voye kòd la ankò": "إعادة إرسال الرمز", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "سجّل الدخول برقمك وبريد حسابك الإلكتروني. سنرسل رمز تأكيد إلى ذلك البريد.", "Ekri nimewo telefòn ou ak email kont ou a.": "اكتب رقم هاتفك وبريد حسابك الإلكتروني.", "Byenveni ankò sou NEVIATALK, ": "مرحبًا بعودتك إلى NEVIATALK، ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "لم نعثر على حساب بهذا الرقم. تحقق من الرقم والبلد، أو أنشئ حسابًا إذا لم يكن لديك حساب بعد.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "هذا البريد لا يطابق حساب هذا الرقم. اكتب البريد الذي استخدمته عند التسجيل.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "طلبات كثيرة لرمز تسجيل الدخول. انتظر بضع دقائق ثم حاول مرة أخرى.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "إذا كان لديك حساب بالفعل، يمكنك أيضًا تسجيل الدخول بزر «لدي حساب بالفعل — تسجيل الدخول».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "هذا البريد لديه حساب NEVIATALK بالفعل. استخدم بريدًا آخر، أو سجّل الدخول برقم حسابك.", "Kòd la voye ankò nan email ou a 📧": "تم إرسال الرمز مرة أخرى إلى بريدك 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "رقم هاتفك وبريد حسابك الإلكتروني مطلوبان لتسجيل الدخول.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "هذا الحساب ليس لديه بريد مسجل. سجّل مرة أخرى بنفس الرقم وبريدك لاستعادة حسابك."});
+Object.assign(I18N_DICT.zh, {"Mwen gen kont deja — Konekte": "我已有账号 — 登录", "Mwen poko gen kont — Kreye kont": "我还没有账号 — 创建账号", "Voye kòd koneksyon an": "发送登录验证码", "Konfime epi konekte": "确认并登录", "Voye kòd la ankò": "重新发送验证码", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "使用您的号码和账号邮箱登录。我们会向该邮箱发送确认验证码。", "Ekri nimewo telefòn ou ak email kont ou a.": "请输入您的电话号码和账号邮箱。", "Byenveni ankò sou NEVIATALK, ": "欢迎回到 NEVIATALK，", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "未找到使用此号码的账号。请检查号码和国家，或在还没有账号时创建账号。", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "此邮箱与该号码的账号不匹配。请输入您注册时使用的邮箱。", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "登录验证码请求过多。请等几分钟后再试。", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "如果您已有账号，也可以使用“我已有账号 — 登录”按钮登录。", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "此邮箱已有 NEVIATALK 账号。请使用其他邮箱，或使用您的账号号码登录。", "Kòd la voye ankò nan email ou a 📧": "验证码已再次发送到您的邮箱 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "登录需要您的电话号码和账号邮箱。", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "此账号没有登记邮箱。请使用相同号码和您的邮箱重新注册以恢复账号。"});
+Object.assign(I18N_DICT.ja, {"Mwen gen kont deja — Konekte": "すでにアカウントがあります — ログイン", "Mwen poko gen kont — Kreye kont": "まだアカウントがありません — アカウントを作成", "Voye kòd koneksyon an": "ログインコードを送信", "Konfime epi konekte": "確認してログイン", "Voye kòd la ankò": "コードを再送信", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "番号とアカウントのメールアドレスでログインしてください。そのメールに確認コードを送信します。", "Ekri nimewo telefòn ou ak email kont ou a.": "電話番号とアカウントのメールアドレスを入力してください。", "Byenveni ankò sou NEVIATALK, ": "NEVIATALKへおかえりなさい、", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "この番号のアカウントが見つかりません。番号と国を確認するか、アカウントがない場合は作成してください。", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "このメールはこの番号のアカウントと一致しません。登録時に使ったメールアドレスを入力してください。", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "ログインコードのリクエストが多すぎます。数分待ってからもう一度お試しください。", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "すでにアカウントがある場合は、「すでにアカウントがあります — ログイン」ボタンからもログインできます。", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "このメールにはすでにNEVIATALKアカウントがあります。別のメールを使うか、アカウントの番号でログインしてください。", "Kòd la voye ankò nan email ou a 📧": "コードをメールに再送信しました 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "ログインには電話番号とアカウントのメールアドレスが必要です。", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "このアカウントにはメールが登録されていません。同じ番号とメールで再登録してアカウントを復旧してください。"});
+Object.assign(I18N_DICT.ko, {"Mwen gen kont deja — Konekte": "이미 계정이 있습니다 — 로그인", "Mwen poko gen kont — Kreye kont": "아직 계정이 없습니다 — 계정 만들기", "Voye kòd koneksyon an": "로그인 코드 보내기", "Konfime epi konekte": "확인하고 로그인", "Voye kòd la ankò": "코드 다시 보내기", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "번호와 계정 이메일로 로그인하세요. 해당 이메일로 확인 코드를 보내드립니다.", "Ekri nimewo telefòn ou ak email kont ou a.": "전화번호와 계정 이메일을 입력하세요.", "Byenveni ankò sou NEVIATALK, ": "NEVIATALK에 다시 오신 것을 환영합니다, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "이 번호로 된 계정을 찾을 수 없습니다. 번호와 국가를 확인하거나, 계정이 없으면 계정을 만드세요.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "이 이메일은 이 번호의 계정과 일치하지 않습니다. 가입할 때 사용한 이메일을 입력하세요.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "로그인 코드 요청이 너무 많습니다. 몇 분 기다린 후 다시 시도하세요.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "이미 계정이 있으면 “이미 계정이 있습니다 — 로그인” 버튼으로 로그인할 수도 있습니다.", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "이 이메일에는 이미 NEVIATALK 계정이 있습니다. 다른 이메일을 사용하거나 계정 번호로 로그인하세요.", "Kòd la voye ankò nan email ou a 📧": "코드를 이메일로 다시 보냈습니다 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "로그인하려면 전화번호와 계정 이메일이 필요합니다.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "이 계정에는 등록된 이메일이 없습니다. 같은 번호와 이메일로 다시 가입하여 계정을 복구하세요."});
+Object.assign(I18N_DICT.ru, {"Mwen gen kont deja — Konekte": "У меня уже есть аккаунт — Войти", "Mwen poko gen kont — Kreye kont": "У меня ещё нет аккаунта — Создать аккаунт", "Voye kòd koneksyon an": "Отправить код для входа", "Konfime epi konekte": "Подтвердить и войти", "Voye kòd la ankò": "Отправить код ещё раз", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Войдите с вашим номером и email аккаунта. Мы отправим код подтверждения на этот email.", "Ekri nimewo telefòn ou ak email kont ou a.": "Введите ваш номер телефона и email аккаунта.", "Byenveni ankò sou NEVIATALK, ": "С возвращением в NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "Мы не нашли аккаунт с этим номером. Проверьте номер и страну или создайте аккаунт, если у вас его ещё нет.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Этот email не соответствует аккаунту этого номера. Введите email, который вы использовали при регистрации.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Слишком много запросов кода для входа. Подождите несколько минут и попробуйте снова.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Если у вас уже есть аккаунт, вы также можете войти с помощью кнопки «У меня уже есть аккаунт — Войти».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "У этого email уже есть аккаунт NEVIATALK. Используйте другой email или войдите с номером вашего аккаунта.", "Kòd la voye ankò nan email ou a 📧": "Код отправлен ещё раз на ваш email 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Для входа нужны ваш номер телефона и email аккаунта.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "У этого аккаунта нет зарегистрированного email. Зарегистрируйтесь снова с тем же номером и вашим email, чтобы восстановить аккаунт."});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -784,18 +797,21 @@ async function api(path, options = {}) {
     const err = new Error(data.error || ('Erè sèvè (' + res.status + ')'));
     err.status = res.status;
     err.suspended = !!(res.status === 403 && data.suspended);
+    err.errorCode = data.errorCode || null; // 2.7.2 : login (no_account…)
     // Kont sispann (2.2.0) : montre erè kreyòl sèvè a epi dekonekte
     // pwòp nan ekran enskripsyon an, yon sèl fwa (sessionExpired gen
     // gad li ; san token, li pa ka re-deklanche an bouk).
     if (err.suspended && state.token &&
-        path !== '/register' && path !== '/verify') {
+        path !== '/register' && path !== '/verify' &&
+        path !== '/login' && path !== '/login/verify') {
       sessionExpired(data.error ||
         'Kont ou a sispann. Kontakte administrasyon NEVIATALK la.');
     }
     // Sesyon an ekspire (egzanp sèvè a redemare epi kont la efase) :
     // retounen nan ekran enskripsyon an otomatikman, yon sèl fwa.
     if (res.status === 401 && state.token &&
-        path !== '/register' && path !== '/verify') {
+        path !== '/register' && path !== '/verify' &&
+        path !== '/login' && path !== '/login/verify') {
       sessionExpired(data.error && data.error.includes('30 jou')
         ? data.error : undefined);
     }
@@ -831,8 +847,17 @@ function sessionExpired(message) {
   toast(text);
 }
 
-/* ---------------- Enskripsyon ---------------- */
+/* ---------------- Enskripsyon / Koneksyon (2.7.2) ----------------
+   De mòd sou menm ekran an (enjekte depi app.js, san chanjman
+   shell — OTA) : « Kreye kont » (non + peyi + nimewo + email) epi
+   « Mwen gen kont deja — Konekte » (peyi + nimewo + email kont la,
+   kòd konfimasyon pa email). Ekran kòd la pataje, ak bouton
+   « Voye kòd la ankò ». */
 let pendingPhone = null;
+let pendingEmail = null;
+let pendingName = null;
+let authMode = 'register';        // 'register' | 'login'
+let pendingAuthMode = 'register'; // mòd kòd an atant la
 
 function authError(text) {
   const el = $('auth-error');
@@ -840,50 +865,150 @@ function authError(text) {
   el.classList.toggle('hidden', !text);
 }
 
+/* Bouton toggle la + bouton resend la, enjekte nan shell la. */
+(function injectAuthModeUI() {
+  const step = $('auth-step-register');
+  const codeStep = $('auth-step-code');
+  if (!step || $('btn-auth-mode-toggle')) return;
+  const toggle = document.createElement('button');
+  toggle.id = 'btn-auth-mode-toggle';
+  toggle.type = 'button';
+  toggle.className = 'btn-link auth-mode-toggle';
+  toggle.textContent = 'Mwen gen kont deja — Konekte';
+  step.appendChild(toggle);
+  toggle.addEventListener('click', () => {
+    setAuthMode(authMode === 'login' ? 'register' : 'login');
+  });
+  if (codeStep && !$('btn-resend-code')) {
+    const resend = document.createElement('button');
+    resend.id = 'btn-resend-code';
+    resend.type = 'button';
+    resend.className = 'btn-link auth-mode-toggle';
+    resend.textContent = 'Voye kòd la ankò';
+    codeStep.appendChild(resend);
+    resend.addEventListener('click', resendAuthCode);
+  }
+})();
+
+function setAuthMode(mode) {
+  authMode = mode === 'login' ? 'login' : 'register';
+  const login = authMode === 'login';
+  const nameLabel = $('auth-name').closest('label');
+  if (nameLabel) nameLabel.classList.toggle('hidden', login);
+  const notes = document.querySelectorAll('#auth-step-register .auth-note');
+  // notes[0] = gid peyi a, notes[1] = kòd pa email, notes[2] = yon kont/email
+  if (notes[0]) {
+    notes[0].textContent = login
+      ? 'Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.'
+      : 'Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.';
+  }
+  if (notes[2]) notes[2].classList.toggle('hidden', login);
+  $('btn-register').textContent = login
+    ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
+  const toggle = $('btn-auth-mode-toggle');
+  if (toggle) {
+    toggle.textContent = login
+      ? 'Mwen poko gen kont — Kreye kont'
+      : 'Mwen gen kont deja — Konekte';
+  }
+  authError('');
+}
+
+async function requestAuthCode(mode, name, phone, email) {
+  return mode === 'login'
+    ? api('/login', { method: 'POST', body: { phone, email } })
+    : api('/register', { method: 'POST', body: { name, phone, email } });
+}
+
+function showAuthCodeStep(data, email) {
+  $('auth-step-register').classList.add('hidden');
+  $('auth-step-code').classList.remove('hidden');
+  $('auth-code').value = '';
+  $('auth-code').focus();
+  $('btn-verify').textContent = pendingAuthMode === 'login'
+    ? 'Konfime epi konekte' : 'Konfime epi kreye kont mwen';
+  if (data.channel === 'email') {
+    $('auth-code-note').textContent =
+      'Nou voye kòd la nan email ou a (' + email + '). ' +
+      'Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :';
+  } else {
+    // Sèvè a poko branche email la : kòd manyèl (mòd tès).
+    $('auth-code-note').textContent =
+      'Antre kòd 6 chif la isit la. Si w poko resevwa l, ' +
+      'mande administratè a ba w kòd la.';
+  }
+}
+
+let resendCooldownUntil = 0;
+async function resendAuthCode() {
+  if (!pendingPhone || Date.now() < resendCooldownUntil) return;
+  const btn = $('btn-resend-code');
+  authError('');
+  if (btn) btn.disabled = true;
+  try {
+    const data = await requestAuthCode(
+      pendingAuthMode, pendingName, pendingPhone, pendingEmail);
+    resendCooldownUntil = Date.now() + 30000; // 30 segonn ant resend yo
+    showAuthCodeStep(data, pendingEmail);
+    toast(data.channel === 'email'
+      ? 'Kòd la voye ankò nan email ou a 📧'
+      : 'Kòd konfimasyon an voye.');
+  } catch (e) { authError(e.message); }
+  if (btn) {
+    setTimeout(() => { btn.disabled = false; },
+      Math.max(0, resendCooldownUntil - Date.now()));
+  }
+}
+
 $('btn-register').addEventListener('click', async () => {
+  const login = authMode === 'login';
   const name = $('auth-name').value.trim();
   const rawPhone = $('auth-phone').value.trim();
   const phone = selectedInternationalPhone('auth-country', 'auth-country-code', 'auth-phone');
   const email = $('auth-email').value.trim();
   authError('');
-  if (!name || !rawPhone) return authError('Ekri non ou ak nimewo telefòn ou.');
+  if (login && !rawPhone) {
+    return authError('Ekri nimewo telefòn ou ak email kont ou a.');
+  }
+  if (!login && (!name || !rawPhone)) {
+    return authError('Ekri non ou ak nimewo telefòn ou.');
+  }
   if (!phone) {
     return authError($('auth-country').value === 'other'
       ? 'Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.'
       : 'Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.');
   }
   if (!email) return authError('Ekri email ou — se la kòd konfimasyon an ap rive.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return authError('Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).');
   }
   const btn = $('btn-register');
   btn.disabled = true; btn.textContent = 'Ap voye kòd la…';
   try {
-    const data = await api('/register', { method: 'POST', body: { name, phone, email } });
+    const data = await requestAuthCode(authMode, name, phone, email);
     pendingPhone = phone;
-    $('auth-step-register').classList.add('hidden');
-    $('auth-step-code').classList.remove('hidden');
-    $('auth-code').focus();
-    if (data.channel === 'email') {
-      $('auth-code-note').textContent =
-        'Nou voye kòd la nan email ou a (' + email + '). ' +
-        'Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :';
-      toast('Kòd la voye nan email ou a 📧');
-    } else {
-      // Sèvè a poko branche email la : kòd manyèl (mòd tès).
-      $('auth-code-note').textContent =
-        'Antre kòd 6 chif la isit la. Si w poko resevwa l, ' +
-        'mande administratè a ba w kòd la.';
-      toast('Kòd konfimasyon an voye.');
+    pendingEmail = email;
+    pendingName = name;
+    pendingAuthMode = authMode;
+    resendCooldownUntil = Date.now() + 30000;
+    showAuthCodeStep(data, email);
+    toast(data.channel === 'email'
+      ? 'Kòd la voye nan email ou a 📧' : 'Kòd konfimasyon an voye.');
+    // 2.7.2 : nimewo a te deja gen kont — lonje dwèt sou koneksyon an
+    if (!login && data.existingAccount) {
+      authError('Si w gen kont deja, ou ka konekte tou ak bouton ' +
+        '« Mwen gen kont deja — Konekte » a.');
     }
   } catch (e) { authError(e.message); }
-  btn.disabled = false; btn.textContent = 'Voye kòd konfimasyon an';
+  btn.disabled = false;
+  btn.textContent = login
+    ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
 });
 
 $('btn-back-register').addEventListener('click', () => {
   $('auth-step-code').classList.add('hidden');
   $('auth-step-register').classList.remove('hidden');
-  authError('');
+  setAuthMode(pendingAuthMode); // retounen nan menm mòd la
 });
 
 $('btn-verify').addEventListener('click', async () => {
@@ -891,9 +1016,10 @@ $('btn-verify').addEventListener('click', async () => {
   authError('');
   if (!/^\d{6}$/.test(code)) return authError('Kòd la dwe gen 6 chif.');
   const btn = $('btn-verify');
+  const login = pendingAuthMode === 'login';
   btn.disabled = true; btn.textContent = 'Ap konfime…';
   try {
-    const data = await api('/verify', {
+    const data = await api(login ? '/login/verify' : '/verify', {
       method: 'POST', body: { phone: pendingPhone, code },
     });
     sessionExpiryHandled = false;
@@ -902,10 +1028,14 @@ $('btn-verify').addEventListener('click', async () => {
     store.set('token', state.token);
     store.set('me', state.me);
     lastActivityWrite = 0; touchActivity();
-    toast('Byenveni sou NEVIATALK, ' + data.name + ' !');
+    toast(login
+      ? 'Byenveni ankò sou NEVIATALK, ' + data.name + ' !'
+      : 'Byenveni sou NEVIATALK, ' + data.name + ' !');
     await enterApp();
   } catch (e) { authError(e.message); }
-  btn.disabled = false; btn.textContent = 'Konfime epi kreye kont mwen';
+  btn.disabled = false;
+  btn.textContent = login
+    ? 'Konfime epi konekte' : 'Konfime epi kreye kont mwen';
 });
 
 $('btn-auth-settings').addEventListener('click', () => {
