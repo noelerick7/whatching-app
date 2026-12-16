@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.5.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.5.0';
+const APP_VERSION = '2.6.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.6.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -273,6 +273,18 @@ Object.assign(I18N_DICT.zh, {"🔒 Vi prive": "🔒 隐私", "Kache lè m an liy
 Object.assign(I18N_DICT.ja, {"🔒 Vi prive": "🔒 プライバシー", "Kache lè m an liy": "オンライン状態を隠す", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "他の人には、あなたがオンラインかどうかや最後にいた時刻は表示されません。", "Kache lè m li mesaj yo": "既読を隠す", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "既読を隠すと、他の人があなたのメッセージを読んだときも表示されません。", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "プライバシーを保存しました：オンライン状態は表示されません ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "プライバシーを保存しました：オンライン状態が表示されます ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "プライバシーを保存しました：既読は非表示です ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "プライバシーを保存しました：既読が表示されます ✅", "🔊 Son mesaj": "🔊 メッセージ音", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "メッセージを送信したときと新しいメッセージが届いたときの短い音。このスマホにのみ保存されます。", "Son lè m voye mesaj": "メッセージ送信時の音", "Ti son kout la lè mesaj ou a pati byen.": "メッセージが正常に送信されたときの短い音。", "Ton pou mesaj mwen voye": "送信メッセージのトーン", "▶ Teste son voye a": "▶ 送信音をテスト", "Son lè mesaj rive": "メッセージ受信時の音", "Son diferan an lè yon nouvo mesaj rive.": "新しいメッセージが届いたときの別の音。", "Ton pou mesaj k ap rive": "受信メッセージのトーン", "▶ Teste son rive a": "▶ 受信音をテスト", "Dous": "やわらかい", "✓✓ Ti tchèk mesaj yo": "✓✓ メッセージのチェック", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "相手がメッセージを読んだときのチェックの色と、ダブルかシングルかを選びます。このスマホにのみ保存されます。", "Koulè tchèk la lè mesaj la li": "メッセージが読まれたときのチェックの色", "Style tchèk la": "チェックのスタイル", "Doub": "ダブル", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ 送信済み · ✓✓ 配信済み · ✓✓ 既読で色付き", "Senp": "シングル", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ 送信済み · ✓✓ 配信済み · ✓ 既読で色付き", "Egzanp mesaj": "サンプルメッセージ", "Apèl manke": "不在着信", "Apèl soti": "発信", "Apèl antre": "着信", " · refize": " · 拒否", "Li pa ": "既読："});
 Object.assign(I18N_DICT.ko, {"🔒 Vi prive": "🔒 개인정보", "Kache lè m an liy": "온라인 상태 숨기기", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "다른 사람은 당신이 온라인인지, 마지막으로 언제 있었는지 볼 수 없습니다.", "Kache lè m li mesaj yo": "읽음 표시 숨기기", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "읽음 표시를 숨기면 다른 사람이 내 메시지를 읽은 것도 볼 수 없습니다.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "개인정보가 저장되었습니다: 온라인 상태가 보이지 않습니다 ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "개인정보가 저장되었습니다: 온라인 상태가 보입니다 ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "개인정보가 저장되었습니다: 읽음 표시가 숨겨졌습니다 ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "개인정보가 저장되었습니다: 읽음 표시가 나타납니다 ✅", "🔊 Son mesaj": "🔊 메시지 소리", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "메시지를 보낼 때와 새 메시지가 도착할 때의 짧은 소리. 이 휴대폰에만 저장됩니다.", "Son lè m voye mesaj": "메시지를 보낼 때 소리", "Ti son kout la lè mesaj ou a pati byen.": "메시지가 성공적으로 나갈 때의 짧은 소리.", "Ton pou mesaj mwen voye": "내가 보내는 메시지 톤", "▶ Teste son voye a": "▶ 전송 소리 테스트", "Son lè mesaj rive": "메시지가 도착할 때 소리", "Son diferan an lè yon nouvo mesaj rive.": "새 메시지가 도착할 때의 다른 소리.", "Ton pou mesaj k ap rive": "받는 메시지 톤", "▶ Teste son rive a": "▶ 도착 소리 테스트", "Dous": "부드러운", "✓✓ Ti tchèk mesaj yo": "✓✓ 메시지 체크", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "상대방이 메시지를 읽었을 때 체크 색상과 이중/단일 여부를 선택하세요. 이 휴대폰에만 저장됩니다.", "Koulè tchèk la lè mesaj la li": "메시지를 읽었을 때 체크 색상", "Style tchèk la": "체크 스타일", "Doub": "이중", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ 전송됨 · ✓✓ 전달됨 · ✓✓ 읽으면 색상", "Senp": "단일", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ 전송됨 · ✓✓ 전달됨 · ✓ 읽으면 색상", "Egzanp mesaj": "예시 메시지", "Apèl manke": "부재중 전화", "Apèl soti": "발신 전화", "Apèl antre": "수신 전화", " · refize": " · 거절됨", "Li pa ": "읽음: "});
 Object.assign(I18N_DICT.ru, {"🔒 Vi prive": "🔒 Конфиденциальность", "Kache lè m an liy": "Скрывать, когда я в сети", "Lòt moun pa ap wè si w an liy, ni dènye fwa w te la.": "Другие не увидят, в сети ли вы и когда были здесь в последний раз.", "Kache lè m li mesaj yo": "Скрывать, когда я читаю сообщения", "Si w kache lè w li mesaj yo, ou pa ap wè lè lòt moun li mesaj pa w yo nonplis.": "Если вы скроете уведомления о прочтении, вы также не увидите, когда другие читают ваши сообщения.", "Vi prive anrejistre : lòt moun pa ap wè lè w an liy ✅": "Конфиденциальность сохранена: другие не увидят, когда вы в сети ✅", "Vi prive anrejistre : lòt moun ap wè lè w an liy ✅": "Конфиденциальность сохранена: другие увидят, когда вы в сети ✅", "Vi prive anrejistre : lè w li mesaj yo kache ✅": "Конфиденциальность сохранена: уведомления о прочтении скрыты ✅", "Vi prive anrejistre : lè w li mesaj yo ap parèt ✅": "Конфиденциальность сохранена: уведомления о прочтении будут показываться ✅", "🔊 Son mesaj": "🔊 Звуки сообщений", "Son kout lè w voye yon mesaj epi lè yon nouvo mesaj rive. Yo sere sou telefòn sa a sèlman.": "Короткие звуки при отправке сообщения и при получении нового. Хранятся только на этом телефоне.", "Son lè m voye mesaj": "Звук при отправке сообщения", "Ti son kout la lè mesaj ou a pati byen.": "Короткий звук, когда ваше сообщение успешно уходит.", "Ton pou mesaj mwen voye": "Тон для отправляемых сообщений", "▶ Teste son voye a": "▶ Проверить звук отправки", "Son lè mesaj rive": "Звук при получении сообщения", "Son diferan an lè yon nouvo mesaj rive.": "Другой звук, когда приходит новое сообщение.", "Ton pou mesaj k ap rive": "Тон для входящих сообщений", "▶ Teste son rive a": "▶ Проверить звук получения", "Dous": "Мягкий", "✓✓ Ti tchèk mesaj yo": "✓✓ Галочки сообщений", "Chwazi koulè tchèk la lè moun nan li mesaj ou a, epi si l parèt doub oswa senp. Li sere sou telefòn sa a sèlman.": "Выберите цвет галочки, когда человек прочитает ваше сообщение, и будет ли она двойной или одинарной. Хранится только на этом телефоне.", "Koulè tchèk la lè mesaj la li": "Цвет галочки при прочтении сообщения", "Style tchèk la": "Стиль галочки", "Doub": "Двойная", "✓ voye · ✓✓ rive · ✓✓ koulè lè li li": "✓ отправлено · ✓✓ доставлено · ✓✓ цветная при прочтении", "Senp": "Одинарная", "✓ voye · ✓✓ rive · ✓ koulè lè li li": "✓ отправлено · ✓✓ доставлено · ✓ цветная при прочтении", "Egzanp mesaj": "Пример сообщения", "Apèl manke": "Пропущенный звонок", "Apèl soti": "Исходящий звонок", "Apèl antre": "Входящий звонок", " · refize": " · отклонён", "Li pa ": "Прочитано: "});
+Object.assign(I18N_DICT.fr, {"🛍️ Boutik": "🛍️ Boutique", "Boutik": "Boutique", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Découvrez les boutiques des personnes sur NEVIATALK, voyez leurs articles et passez votre commande.", "🏪 Biznis mwen": "🏪 Mon entreprise", "🧾 Kòmand mwen yo": "🧾 Mes commandes", "🔍 Chèche yon boutik…": "🔍 Rechercher une boutique…", "Ap chaje boutik yo…": "Chargement des boutiques…", "Ap chaje boutik la…": "Chargement de la boutique…", "Atik yo": "Articles", "Boutik sa a poko gen atik.": "Cette boutique n'a pas encore d'articles.", "🛒 Panye mwen": "🛒 Mon panier", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Votre panier est vide. Ajoutez des articles de la boutique avant de passer commande.", "Nòt pou pwopriyetè a (opsyonèl)": "Note pour le propriétaire (facultatif)", "Egzanp : m ap pase pran l demen maten…": "Exemple : je passerai le récupérer demain matin…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Paiement et livraison : arrangez-vous directement avec le propriétaire de l'entreprise (par téléphone ou par message). Il n'y a pas de paiement en ligne sur NEVIATALK.", "🧾 Plase kòmand": "🧾 Passer la commande", "🧾 Kòmand yo": "🧾 Commandes", "Kòmand mwen yo": "Mes commandes", "Kòmand resevwa": "Commandes reçues", "Ap chaje kòmand yo…": "Chargement des commandes…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Remplissez les informations de votre entreprise : les gens la verront dans Boutique et pourront passer commande.", "Ap chaje biznis ou a…": "Chargement de votre entreprise…", "Non biznis la *": "Nom de l'entreprise *", "Egzanp : Boutik Marie": "Exemple : Boutique Marie", "Di sa biznis ou a vann oswa sèvis ou bay…": "Dites ce que votre entreprise vend ou les services que vous offrez…", "Adrès biznis la": "Adresse de l'entreprise", "Egzanp : 12, Ri Prensipal, Okap": "Exemple : 12, Rue Principale, Okap", "Nimewo telefòn biznis la (piblik)": "Numéro de téléphone de l'entreprise (public)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Ce numéro apparaîtra publiquement sur la page de votre entreprise afin que les clients puissent vous appeler.", "Lè ouvèti": "Heure d'ouverture", "Lè fèmti": "Heure de fermeture", "Lokalizasyon (tèks)": "Localisation (texte)", "Egzanp : tou pre mache a, anfas legliz la": "Exemple : près du marché, en face de l'église", "Latitid (opsyonèl)": "Latitude (facultatif)", "Lonjitid (opsyonèl)": "Longitude (facultatif)", "📍 Itilize lokalizasyon mwen": "📍 Utiliser ma localisation", "Lajan prensipal la": "Devise principale", "Logo biznis la": "Logo de l'entreprise", "📷 Chwazi logo a": "📷 Choisir le logo", "Retire logo a": "Retirer le logo", "Biznis la aktif": "Entreprise active", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Lorsqu'elle est active, les gens voient votre entreprise dans Boutique et peuvent passer commande.", "💾 Anrejistre biznis la": "💾 Enregistrer l'entreprise", "🗑️ Efase biznis la": "🗑️ Supprimer l'entreprise", "🧾 Kòmand resevwa": "🧾 Commandes reçues", "Atik mwen yo": "Mes articles", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Enregistrez d'abord votre entreprise, ensuite vous pourrez ajouter des articles.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Pas encore d'articles. Ajoutez votre premier article ci-dessous.", "Ajoute yon atik": "Ajouter un article", "Non atik la *": "Nom de l'article *", "Egzanp : Diri 5 liv": "Exemple : Riz 5 livres", "Deskripsyon atik la (opsyonèl)…": "Description de l'article (facultatif)…", "Pri a *": "Prix *", "Lajan an": "Devise", "Foto atik la": "Photo de l'article", "📷 Chwazi foto a": "📷 Choisir la photo", "Atik la disponib": "Article disponible", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Lorsqu'il n'est pas disponible, les clients le voient mais ne peuvent pas le commander.", "➕ Ajoute atik la": "➕ Ajouter l'article", "Anile modifikasyon an": "Annuler la modification", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Découvrez les boutiques, voyez les articles et passez votre commande.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Créez votre entreprise et vendez vos articles sur NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Boutiques et entreprises", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Découvrez les boutiques des autres, créez votre entreprise et suivez vos commandes.", "🛍️ Dekouvri boutik": "🛍️ Découvrir les boutiques", "Nouvo": "Nouveau", "Pa aktif": "Inactif", "🟢 Louvri kounye a": "🟢 Ouvert maintenant", "🔴 Fèmen kounye a": "🔴 Fermé maintenant", "Total :": "Total :", " atik": " article", "Pa gen boutik ki koresponn ak rechèch la.": "Aucune boutique ne correspond à la recherche.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Pas encore de boutiques. Créez votre entreprise pour commencer à vendre !", "Orè :": "Horaires :", "📍 Louvri nan kat la": "📍 Ouvrir sur la carte", "Biznis la pa aktif kounye a.": "L'entreprise n'est pas active pour le moment.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "C'est votre entreprise. Appuyez sur « Gérer mon entreprise » pour la modifier.", "🏪 Jere biznis mwen": "🏪 Gérer mon entreprise", "Pa disponib": "Non disponible", "Retire youn": "Retirer un", "Ajoute youn": "Ajouter un", "🛒 Panye": "🛒 Panier", "Retire": "Retirer", "Ap voye kòmand la…": "Envoi de la commande…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Votre commande a été envoyée ! 🎉 Le propriétaire de l'entreprise la recevra.", "Kliyan :": "Client :", "Boutik :": "Boutique :", "Nòt :": "Note :", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Pas encore de commandes reçues. Lorsqu'une personne passera une commande dans votre entreprise, elle apparaîtra ici.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Pas encore de commandes. Allez dans Boutique pour passer votre première commande !", "Ou sèten ou vle anile kòmand sa a ?": "Êtes-vous sûr de vouloir annuler cette commande ?", "Eta kòmand la mete ajou ✅": "Statut de la commande mis à jour ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Ce téléphone ne fournit pas la localisation. Écrivez l'adresse manuellement.", "Lokalizasyon ou an mete ✅": "Votre localisation a été définie ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Impossible d'obtenir votre localisation. Vérifiez l'autorisation de localisation.", "Ekri non biznis la anvan w anrejistre.": "Écrivez le nom de l'entreprise avant d'enregistrer.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "La latitude et la longitude ne sont pas valides. Vérifiez-les ou laissez-les vides.", "Biznis ou a anrejistre ✅": "Votre entreprise a été enregistrée ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Êtes-vous sûr de vouloir supprimer votre entreprise et tous ses articles ? Cette action est irréversible.", "Biznis ou a efase.": "Votre entreprise a été supprimée.", "Modifye atik la": "Modifier l'article", "💾 Anrejistre chanjman yo": "💾 Enregistrer les modifications", "Ekri non atik la anvan w anrejistre.": "Écrivez le nom de l'article avant d'enregistrer.", "Ekri yon pri ki valab pou atik la.": "Écrivez un prix valide pour l'article.", "Atik la anrejistre ✅": "L'article a été enregistré ✅", "Ou sèten ou vle efase atik sa a ?": "Êtes-vous sûr de vouloir supprimer cet article ?", "Atik la efase.": "L'article a été supprimé.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Nouvelle commande reçue !", "🛍️ Eta kòmand la chanje : ": "🛍️ Le statut de la commande a changé : "});
+Object.assign(I18N_DICT.en, {"🛍️ Boutik": "🛍️ Shop", "Boutik": "Shop", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Discover the shops of people on NEVIATALK, see their items and place your order.", "🏪 Biznis mwen": "🏪 My business", "🧾 Kòmand mwen yo": "🧾 My orders", "🔍 Chèche yon boutik…": "🔍 Search for a shop…", "Ap chaje boutik yo…": "Loading shops…", "Ap chaje boutik la…": "Loading the shop…", "Atik yo": "Items", "Boutik sa a poko gen atik.": "This shop doesn't have any items yet.", "🛒 Panye mwen": "🛒 My cart", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Your cart is empty. Add items from the shop before placing an order.", "Nòt pou pwopriyetè a (opsyonèl)": "Note for the owner (optional)", "Egzanp : m ap pase pran l demen maten…": "Example: I'll come pick it up tomorrow morning…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Payment and delivery: arrange it directly with the business owner (by phone or message). There is no online payment on NEVIATALK.", "🧾 Plase kòmand": "🧾 Place order", "🧾 Kòmand yo": "🧾 Orders", "Kòmand mwen yo": "My orders", "Kòmand resevwa": "Orders received", "Ap chaje kòmand yo…": "Loading orders…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Fill in your business information: people will see it in Shop and can place orders.", "Ap chaje biznis ou a…": "Loading your business…", "Non biznis la *": "Business name *", "Egzanp : Boutik Marie": "Example: Marie's Shop", "Di sa biznis ou a vann oswa sèvis ou bay…": "Say what your business sells or the services you offer…", "Adrès biznis la": "Business address", "Egzanp : 12, Ri Prensipal, Okap": "Example: 12, Main Street, Okap", "Nimewo telefòn biznis la (piblik)": "Business phone number (public)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "This number will appear publicly on your business page so customers can call you.", "Lè ouvèti": "Opening time", "Lè fèmti": "Closing time", "Lokalizasyon (tèks)": "Location (text)", "Egzanp : tou pre mache a, anfas legliz la": "Example: near the market, across from the church", "Latitid (opsyonèl)": "Latitude (optional)", "Lonjitid (opsyonèl)": "Longitude (optional)", "📍 Itilize lokalizasyon mwen": "📍 Use my location", "Lajan prensipal la": "Main currency", "Logo biznis la": "Business logo", "📷 Chwazi logo a": "📷 Choose logo", "Retire logo a": "Remove logo", "Biznis la aktif": "Business active", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "When it's active, people see your business in Shop and can place orders.", "💾 Anrejistre biznis la": "💾 Save business", "🗑️ Efase biznis la": "🗑️ Delete business", "🧾 Kòmand resevwa": "🧾 Orders received", "Atik mwen yo": "My items", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Save your business first, then you'll be able to add items.", "Poko gen atik. Ajoute premye atik ou a anba a.": "No items yet. Add your first item below.", "Ajoute yon atik": "Add an item", "Non atik la *": "Item name *", "Egzanp : Diri 5 liv": "Example: Rice 5 lb", "Deskripsyon atik la (opsyonèl)…": "Item description (optional)…", "Pri a *": "Price *", "Lajan an": "Currency", "Foto atik la": "Item photo", "📷 Chwazi foto a": "📷 Choose photo", "Atik la disponib": "Item available", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "When it's not available, customers see it but cannot order it.", "➕ Ajoute atik la": "➕ Add item", "Anile modifikasyon an": "Cancel editing", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Discover shops, see items and place your order.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Create your business and sell your items on NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Shops and businesses", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Discover other people's shops, create your own business, and track your orders.", "🛍️ Dekouvri boutik": "🛍️ Discover shops", "Nouvo": "New", "Pa aktif": "Inactive", "🟢 Louvri kounye a": "🟢 Open now", "🔴 Fèmen kounye a": "🔴 Closed now", "Total :": "Total:", " atik": " item", "Pa gen boutik ki koresponn ak rechèch la.": "No shop matches the search.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "No shops yet. Create your business to start selling!", "Orè :": "Hours:", "📍 Louvri nan kat la": "📍 Open on map", "Biznis la pa aktif kounye a.": "The business is not active right now.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "This is your business. Tap “Manage my business” to edit it.", "🏪 Jere biznis mwen": "🏪 Manage my business", "Pa disponib": "Not available", "Retire youn": "Remove one", "Ajoute youn": "Add one", "🛒 Panye": "🛒 Cart", "Retire": "Remove", "Ap voye kòmand la…": "Sending order…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Your order has been sent! 🎉 The business owner will receive it.", "Kliyan :": "Customer:", "Boutik :": "Shop:", "Nòt :": "Note:", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "No orders received yet. When someone places an order with your business, it will appear here.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "No orders yet. Go to Shop to place your first order!", "Ou sèten ou vle anile kòmand sa a ?": "Are you sure you want to cancel this order?", "Eta kòmand la mete ajou ✅": "Order status updated ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "This phone doesn't provide location. Enter the address manually.", "Lokalizasyon ou an mete ✅": "Your location has been set ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Couldn't get your location. Check the location permission.", "Ekri non biznis la anvan w anrejistre.": "Enter the business name before saving.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "The latitude and longitude are not valid. Check them or leave them blank.", "Biznis ou a anrejistre ✅": "Your business has been saved ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Are you sure you want to delete your business and all its items? This action cannot be undone.", "Biznis ou a efase.": "Your business has been deleted.", "Modifye atik la": "Edit item", "💾 Anrejistre chanjman yo": "💾 Save changes", "Ekri non atik la anvan w anrejistre.": "Enter the item name before saving.", "Ekri yon pri ki valab pou atik la.": "Enter a valid price for the item.", "Atik la anrejistre ✅": "The item has been saved ✅", "Ou sèten ou vle efase atik sa a ?": "Are you sure you want to delete this item?", "Atik la efase.": "The item has been deleted.", "🛍️ Nouvo kòmand resevwa !": "🛍️ New order received!", "🛍️ Eta kòmand la chanje : ": "🛍️ Order status changed: "});
+Object.assign(I18N_DICT.es, {"🛍️ Boutik": "🛍️ Tienda", "Boutik": "Tienda", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Descubre las tiendas de las personas en NEVIATALK, mira sus artículos y haz tu pedido.", "🏪 Biznis mwen": "🏪 Mi negocio", "🧾 Kòmand mwen yo": "🧾 Mis pedidos", "🔍 Chèche yon boutik…": "🔍 Buscar una tienda…", "Ap chaje boutik yo…": "Cargando tiendas…", "Ap chaje boutik la…": "Cargando la tienda…", "Atik yo": "Artículos", "Boutik sa a poko gen atik.": "Esta tienda aún no tiene artículos.", "🛒 Panye mwen": "🛒 Mi carrito", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Tu carrito está vacío. Añade artículos de la tienda antes de hacer un pedido.", "Nòt pou pwopriyetè a (opsyonèl)": "Nota para el propietario (opcional)", "Egzanp : m ap pase pran l demen maten…": "Ejemplo: pasaré a recogerlo mañana por la mañana…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Pago y entrega: ponte de acuerdo directamente con el propietario del negocio (por teléfono o mensaje). No hay pago en línea en NEVIATALK.", "🧾 Plase kòmand": "🧾 Hacer pedido", "🧾 Kòmand yo": "🧾 Pedidos", "Kòmand mwen yo": "Mis pedidos", "Kòmand resevwa": "Pedidos recibidos", "Ap chaje kòmand yo…": "Cargando pedidos…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Completa la información de tu negocio: la gente lo verá en Tienda y podrá hacer pedidos.", "Ap chaje biznis ou a…": "Cargando tu negocio…", "Non biznis la *": "Nombre del negocio *", "Egzanp : Boutik Marie": "Ejemplo: Tienda Marie", "Di sa biznis ou a vann oswa sèvis ou bay…": "Di qué vende tu negocio o qué servicios ofreces…", "Adrès biznis la": "Dirección del negocio", "Egzanp : 12, Ri Prensipal, Okap": "Ejemplo: 12, Calle Principal, Okap", "Nimewo telefòn biznis la (piblik)": "Número de teléfono del negocio (público)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Este número aparecerá públicamente en la página de tu negocio para que los clientes puedan llamarte.", "Lè ouvèti": "Hora de apertura", "Lè fèmti": "Hora de cierre", "Lokalizasyon (tèks)": "Ubicación (texto)", "Egzanp : tou pre mache a, anfas legliz la": "Ejemplo: cerca del mercado, frente a la iglesia", "Latitid (opsyonèl)": "Latitud (opcional)", "Lonjitid (opsyonèl)": "Longitud (opcional)", "📍 Itilize lokalizasyon mwen": "📍 Usar mi ubicación", "Lajan prensipal la": "Moneda principal", "Logo biznis la": "Logo del negocio", "📷 Chwazi logo a": "📷 Elegir logo", "Retire logo a": "Quitar logo", "Biznis la aktif": "Negocio activo", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Cuando está activo, la gente ve tu negocio en Tienda y puede hacer pedidos.", "💾 Anrejistre biznis la": "💾 Guardar negocio", "🗑️ Efase biznis la": "🗑️ Eliminar negocio", "🧾 Kòmand resevwa": "🧾 Pedidos recibidos", "Atik mwen yo": "Mis artículos", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Guarda primero tu negocio, luego podrás añadir artículos.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Aún no hay artículos. Añade tu primer artículo abajo.", "Ajoute yon atik": "Añadir un artículo", "Non atik la *": "Nombre del artículo *", "Egzanp : Diri 5 liv": "Ejemplo: Arroz 5 libras", "Deskripsyon atik la (opsyonèl)…": "Descripción del artículo (opcional)…", "Pri a *": "Precio *", "Lajan an": "Moneda", "Foto atik la": "Foto del artículo", "📷 Chwazi foto a": "📷 Elegir foto", "Atik la disponib": "Artículo disponible", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Cuando no está disponible, los clientes lo ven pero no pueden pedirlo.", "➕ Ajoute atik la": "➕ Añadir artículo", "Anile modifikasyon an": "Cancelar edición", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Descubre tiendas, mira artículos y haz tu pedido.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Crea tu negocio y vende tus artículos en NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Tiendas y negocios", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Descubre las tiendas de otras personas, crea tu negocio y sigue tus pedidos.", "🛍️ Dekouvri boutik": "🛍️ Descubrir tiendas", "Nouvo": "Nuevo", "Pa aktif": "Inactivo", "🟢 Louvri kounye a": "🟢 Abierto ahora", "🔴 Fèmen kounye a": "🔴 Cerrado ahora", "Total :": "Total:", " atik": " artículo", "Pa gen boutik ki koresponn ak rechèch la.": "Ninguna tienda coincide con la búsqueda.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Aún no hay tiendas. ¡Crea tu negocio para empezar a vender!", "Orè :": "Horario:", "📍 Louvri nan kat la": "📍 Abrir en el mapa", "Biznis la pa aktif kounye a.": "El negocio no está activo en este momento.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "Este es tu negocio. Toca «Gestionar mi negocio» para editarlo.", "🏪 Jere biznis mwen": "🏪 Gestionar mi negocio", "Pa disponib": "No disponible", "Retire youn": "Quitar uno", "Ajoute youn": "Añadir uno", "🛒 Panye": "🛒 Carrito", "Retire": "Quitar", "Ap voye kòmand la…": "Enviando pedido…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "¡Tu pedido ha sido enviado! 🎉 El propietario del negocio lo recibirá.", "Kliyan :": "Cliente:", "Boutik :": "Tienda:", "Nòt :": "Nota:", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Aún no hay pedidos recibidos. Cuando alguien haga un pedido en tu negocio, aparecerá aquí.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Aún no hay pedidos. ¡Ve a Tienda para hacer tu primer pedido!", "Ou sèten ou vle anile kòmand sa a ?": "¿Seguro que quieres cancelar este pedido?", "Eta kòmand la mete ajou ✅": "Estado del pedido actualizado ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Este teléfono no proporciona la ubicación. Escribe la dirección manualmente.", "Lokalizasyon ou an mete ✅": "Tu ubicación se ha establecido ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "No se pudo obtener tu ubicación. Verifica el permiso de ubicación.", "Ekri non biznis la anvan w anrejistre.": "Escribe el nombre del negocio antes de guardar.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "La latitud y la longitud no son válidas. Verifícalas o déjalas en blanco.", "Biznis ou a anrejistre ✅": "Tu negocio se ha guardado ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "¿Seguro que quieres eliminar tu negocio y todos sus artículos? Esta acción no se puede deshacer.", "Biznis ou a efase.": "Tu negocio ha sido eliminado.", "Modifye atik la": "Editar artículo", "💾 Anrejistre chanjman yo": "💾 Guardar cambios", "Ekri non atik la anvan w anrejistre.": "Escribe el nombre del artículo antes de guardar.", "Ekri yon pri ki valab pou atik la.": "Escribe un precio válido para el artículo.", "Atik la anrejistre ✅": "El artículo se ha guardado ✅", "Ou sèten ou vle efase atik sa a ?": "¿Seguro que quieres eliminar este artículo?", "Atik la efase.": "El artículo ha sido eliminado.", "🛍️ Nouvo kòmand resevwa !": "🛍️ ¡Nuevo pedido recibido!", "🛍️ Eta kòmand la chanje : ": "🛍️ El estado del pedido cambió: "});
+Object.assign(I18N_DICT.pt, {"🛍️ Boutik": "🛍️ Loja", "Boutik": "Loja", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Descubra as lojas das pessoas no NEVIATALK, veja os itens delas e faça seu pedido.", "🏪 Biznis mwen": "🏪 Meu negócio", "🧾 Kòmand mwen yo": "🧾 Meus pedidos", "🔍 Chèche yon boutik…": "🔍 Buscar uma loja…", "Ap chaje boutik yo…": "Carregando lojas…", "Ap chaje boutik la…": "Carregando a loja…", "Atik yo": "Itens", "Boutik sa a poko gen atik.": "Esta loja ainda não tem itens.", "🛒 Panye mwen": "🛒 Meu carrinho", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Seu carrinho está vazio. Adicione itens da loja antes de fazer um pedido.", "Nòt pou pwopriyetè a (opsyonèl)": "Observação para o proprietário (opcional)", "Egzanp : m ap pase pran l demen maten…": "Exemplo: vou passar para pegar amanhã de manhã…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Pagamento e entrega: combine diretamente com o proprietário do negócio (por telefone ou mensagem). Não há pagamento on-line no NEVIATALK.", "🧾 Plase kòmand": "🧾 Fazer pedido", "🧾 Kòmand yo": "🧾 Pedidos", "Kòmand mwen yo": "Meus pedidos", "Kòmand resevwa": "Pedidos recebidos", "Ap chaje kòmand yo…": "Carregando pedidos…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Preencha as informações do seu negócio: as pessoas o verão em Loja e poderão fazer pedidos.", "Ap chaje biznis ou a…": "Carregando seu negócio…", "Non biznis la *": "Nome do negócio *", "Egzanp : Boutik Marie": "Exemplo: Loja Marie", "Di sa biznis ou a vann oswa sèvis ou bay…": "Diga o que seu negócio vende ou os serviços que você oferece…", "Adrès biznis la": "Endereço do negócio", "Egzanp : 12, Ri Prensipal, Okap": "Exemplo: 12, Rua Principal, Okap", "Nimewo telefòn biznis la (piblik)": "Número de telefone do negócio (público)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Este número aparecerá publicamente na página do seu negócio para que os clientes possam ligar para você.", "Lè ouvèti": "Horário de abertura", "Lè fèmti": "Horário de fechamento", "Lokalizasyon (tèks)": "Localização (texto)", "Egzanp : tou pre mache a, anfas legliz la": "Exemplo: perto do mercado, em frente à igreja", "Latitid (opsyonèl)": "Latitude (opcional)", "Lonjitid (opsyonèl)": "Longitude (opcional)", "📍 Itilize lokalizasyon mwen": "📍 Usar minha localização", "Lajan prensipal la": "Moeda principal", "Logo biznis la": "Logotipo do negócio", "📷 Chwazi logo a": "📷 Escolher logotipo", "Retire logo a": "Remover logotipo", "Biznis la aktif": "Negócio ativo", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Quando está ativo, as pessoas veem seu negócio em Loja e podem fazer pedidos.", "💾 Anrejistre biznis la": "💾 Salvar negócio", "🗑️ Efase biznis la": "🗑️ Excluir negócio", "🧾 Kòmand resevwa": "🧾 Pedidos recebidos", "Atik mwen yo": "Meus itens", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Salve seu negócio primeiro, depois você poderá adicionar itens.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Ainda não há itens. Adicione seu primeiro item abaixo.", "Ajoute yon atik": "Adicionar um item", "Non atik la *": "Nome do item *", "Egzanp : Diri 5 liv": "Exemplo: Arroz 5 libras", "Deskripsyon atik la (opsyonèl)…": "Descrição do item (opcional)…", "Pri a *": "Preço *", "Lajan an": "Moeda", "Foto atik la": "Foto do item", "📷 Chwazi foto a": "📷 Escolher foto", "Atik la disponib": "Item disponível", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Quando não está disponível, os clientes o veem, mas não podem pedi-lo.", "➕ Ajoute atik la": "➕ Adicionar item", "Anile modifikasyon an": "Cancelar edição", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Descubra lojas, veja itens e faça seu pedido.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Crie seu negócio e venda seus itens no NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Lojas e negócios", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Descubra as lojas de outras pessoas, crie seu negócio e acompanhe seus pedidos.", "🛍️ Dekouvri boutik": "🛍️ Descobrir lojas", "Nouvo": "Novo", "Pa aktif": "Inativo", "🟢 Louvri kounye a": "🟢 Aberto agora", "🔴 Fèmen kounye a": "🔴 Fechado agora", "Total :": "Total:", " atik": " item", "Pa gen boutik ki koresponn ak rechèch la.": "Nenhuma loja corresponde à busca.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Ainda não há lojas. Crie seu negócio para começar a vender!", "Orè :": "Horários:", "📍 Louvri nan kat la": "📍 Abrir no mapa", "Biznis la pa aktif kounye a.": "O negócio não está ativo no momento.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "Este é o seu negócio. Toque em «Gerenciar meu negócio» para editá-lo.", "🏪 Jere biznis mwen": "🏪 Gerenciar meu negócio", "Pa disponib": "Indisponível", "Retire youn": "Remover um", "Ajoute youn": "Adicionar um", "🛒 Panye": "🛒 Carrinho", "Retire": "Remover", "Ap voye kòmand la…": "Enviando pedido…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Seu pedido foi enviado! 🎉 O proprietário do negócio o receberá.", "Kliyan :": "Cliente:", "Boutik :": "Loja:", "Nòt :": "Observação:", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Ainda não há pedidos recebidos. Quando alguém fizer um pedido no seu negócio, ele aparecerá aqui.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Ainda não há pedidos. Vá para Loja para fazer seu primeiro pedido!", "Ou sèten ou vle anile kòmand sa a ?": "Tem certeza de que deseja cancelar este pedido?", "Eta kòmand la mete ajou ✅": "Status do pedido atualizado ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Este telefone não fornece localização. Digite o endereço manualmente.", "Lokalizasyon ou an mete ✅": "Sua localização foi definida ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Não foi possível obter sua localização. Verifique a permissão de localização.", "Ekri non biznis la anvan w anrejistre.": "Digite o nome do negócio antes de salvar.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "A latitude e a longitude não são válidas. Verifique-as ou deixe-as em branco.", "Biznis ou a anrejistre ✅": "Seu negócio foi salvo ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Tem certeza de que deseja excluir seu negócio e todos os itens dele? Esta ação não pode ser desfeita.", "Biznis ou a efase.": "Seu negócio foi excluído.", "Modifye atik la": "Editar item", "💾 Anrejistre chanjman yo": "💾 Salvar alterações", "Ekri non atik la anvan w anrejistre.": "Digite o nome do item antes de salvar.", "Ekri yon pri ki valab pou atik la.": "Digite um preço válido para o item.", "Atik la anrejistre ✅": "O item foi salvo ✅", "Ou sèten ou vle efase atik sa a ?": "Tem certeza de que deseja excluir este item?", "Atik la efase.": "O item foi excluído.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Novo pedido recebido!", "🛍️ Eta kòmand la chanje : ": "🛍️ O status do pedido mudou: "});
+Object.assign(I18N_DICT.de, {"🛍️ Boutik": "🛍️ Shop", "Boutik": "Shop", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Entdecke die Shops der Leute auf NEVIATALK, sieh dir ihre Artikel an und gib deine Bestellung auf.", "🏪 Biznis mwen": "🏪 Mein Unternehmen", "🧾 Kòmand mwen yo": "🧾 Meine Bestellungen", "🔍 Chèche yon boutik…": "🔍 Einen Shop suchen…", "Ap chaje boutik yo…": "Shops werden geladen…", "Ap chaje boutik la…": "Shop wird geladen…", "Atik yo": "Artikel", "Boutik sa a poko gen atik.": "Dieser Shop hat noch keine Artikel.", "🛒 Panye mwen": "🛒 Mein Warenkorb", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Dein Warenkorb ist leer. Füge Artikel aus dem Shop hinzu, bevor du eine Bestellung aufgibst.", "Nòt pou pwopriyetè a (opsyonèl)": "Notiz für den Inhaber (optional)", "Egzanp : m ap pase pran l demen maten…": "Beispiel: Ich hole es morgen früh ab…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Zahlung und Lieferung: Vereinbare alles direkt mit dem Geschäftsinhaber (per Telefon oder Nachricht). Es gibt keine Online-Zahlung auf NEVIATALK.", "🧾 Plase kòmand": "🧾 Bestellung aufgeben", "🧾 Kòmand yo": "🧾 Bestellungen", "Kòmand mwen yo": "Meine Bestellungen", "Kòmand resevwa": "Erhaltene Bestellungen", "Ap chaje kòmand yo…": "Bestellungen werden geladen…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Fülle deine Geschäftsinformationen aus: Die Leute sehen sie im Shop und können Bestellungen aufgeben.", "Ap chaje biznis ou a…": "Dein Unternehmen wird geladen…", "Non biznis la *": "Name des Unternehmens *", "Egzanp : Boutik Marie": "Beispiel: Maries Shop", "Di sa biznis ou a vann oswa sèvis ou bay…": "Sag, was dein Unternehmen verkauft oder welche Dienstleistungen du anbietest…", "Adrès biznis la": "Adresse des Unternehmens", "Egzanp : 12, Ri Prensipal, Okap": "Beispiel: 12, Hauptstraße, Cap-Haïtien", "Nimewo telefòn biznis la (piblik)": "Telefonnummer des Unternehmens (öffentlich)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Diese Nummer erscheint öffentlich auf deiner Geschäftsseite, damit Kunden dich anrufen können.", "Lè ouvèti": "Öffnungszeit", "Lè fèmti": "Schließzeit", "Lokalizasyon (tèks)": "Standort (Text)", "Egzanp : tou pre mache a, anfas legliz la": "Beispiel: in der Nähe des Marktes, gegenüber der Kirche", "Latitid (opsyonèl)": "Breitengrad (optional)", "Lonjitid (opsyonèl)": "Längengrad (optional)", "📍 Itilize lokalizasyon mwen": "📍 Meinen Standort verwenden", "Lajan prensipal la": "Hauptwährung", "Logo biznis la": "Logo des Unternehmens", "📷 Chwazi logo a": "📷 Logo auswählen", "Retire logo a": "Logo entfernen", "Biznis la aktif": "Unternehmen ist aktiv", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Wenn es aktiv ist, sehen die Leute dein Unternehmen im Shop und können Bestellungen aufgeben.", "💾 Anrejistre biznis la": "💾 Unternehmen speichern", "🗑️ Efase biznis la": "🗑️ Unternehmen löschen", "🧾 Kòmand resevwa": "🧾 Erhaltene Bestellungen", "Atik mwen yo": "Meine Artikel", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Speichere zuerst dein Unternehmen, danach kannst du Artikel hinzufügen.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Noch keine Artikel. Füge unten deinen ersten Artikel hinzu.", "Ajoute yon atik": "Artikel hinzufügen", "Non atik la *": "Name des Artikels *", "Egzanp : Diri 5 liv": "Beispiel: Reis 5 Pfund", "Deskripsyon atik la (opsyonèl)…": "Beschreibung des Artikels (optional)…", "Pri a *": "Preis *", "Lajan an": "Währung", "Foto atik la": "Foto des Artikels", "📷 Chwazi foto a": "📷 Foto auswählen", "Atik la disponib": "Artikel verfügbar", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Wenn er nicht verfügbar ist, sehen Kunden ihn, können ihn aber nicht bestellen.", "➕ Ajoute atik la": "➕ Artikel hinzufügen", "Anile modifikasyon an": "Bearbeitung abbrechen", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Entdecke die Shops, sieh dir die Artikel an und gib deine Bestellung auf.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Erstelle dein Unternehmen und verkaufe deine Artikel auf NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Shop und Unternehmen", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Entdecke die Shops anderer Leute, erstelle dein eigenes Unternehmen und verfolge deine Bestellungen.", "🛍️ Dekouvri boutik": "🛍️ Shops entdecken", "Nouvo": "Neu", "Pa aktif": "Nicht aktiv", "🟢 Louvri kounye a": "🟢 Jetzt geöffnet", "🔴 Fèmen kounye a": "🔴 Jetzt geschlossen", "Total :": "Gesamt :", " atik": " Artikel", "Pa gen boutik ki koresponn ak rechèch la.": "Kein Shop entspricht der Suche.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Noch keine Shops. Erstelle dein eigenes Unternehmen, um mit dem Verkauf zu beginnen!", "Orè :": "Öffnungszeiten :", "📍 Louvri nan kat la": "📍 Auf der Karte öffnen", "Biznis la pa aktif kounye a.": "Das Unternehmen ist derzeit nicht aktiv.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "Das ist dein Unternehmen. Tippe auf «Mein Unternehmen verwalten», um es zu bearbeiten.", "🏪 Jere biznis mwen": "🏪 Mein Unternehmen verwalten", "Pa disponib": "Nicht verfügbar", "Retire youn": "Einen entfernen", "Ajoute youn": "Einen hinzufügen", "🛒 Panye": "🛒 Warenkorb", "Retire": "Entfernen", "Ap voye kòmand la…": "Bestellung wird gesendet…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Deine Bestellung wurde gesendet! 🎉 Der Geschäftsinhaber wird sie erhalten.", "Kliyan :": "Kunde :", "Boutik :": "Shop :", "Nòt :": "Notiz :", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Noch keine erhaltenen Bestellungen. Wenn jemand eine Bestellung in deinem Unternehmen aufgibt, erscheint sie hier.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Noch keine Bestellungen. Geh zum Shop, um deine erste Bestellung aufzugeben!", "Ou sèten ou vle anile kòmand sa a ?": "Bist du sicher, dass du diese Bestellung stornieren möchtest?", "Eta kòmand la mete ajou ✅": "Bestellstatus aktualisiert ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Dieses Telefon liefert keinen Standort. Gib die Adresse manuell ein.", "Lokalizasyon ou an mete ✅": "Dein Standort wurde festgelegt ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Dein Standort konnte nicht ermittelt werden. Überprüfe die Standortberechtigung.", "Ekri non biznis la anvan w anrejistre.": "Gib den Namen des Unternehmens ein, bevor du speicherst.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "Breiten- und Längengrad sind ungültig. Überprüfe sie oder lass sie leer.", "Biznis ou a anrejistre ✅": "Dein Unternehmen wurde gespeichert ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Bist du sicher, dass du dein Unternehmen und alle seine Artikel löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.", "Biznis ou a efase.": "Dein Unternehmen wurde gelöscht.", "Modifye atik la": "Artikel bearbeiten", "💾 Anrejistre chanjman yo": "💾 Änderungen speichern", "Ekri non atik la anvan w anrejistre.": "Gib den Namen des Artikels ein, bevor du speicherst.", "Ekri yon pri ki valab pou atik la.": "Gib einen gültigen Preis für den Artikel ein.", "Atik la anrejistre ✅": "Artikel gespeichert ✅", "Ou sèten ou vle efase atik sa a ?": "Bist du sicher, dass du diesen Artikel löschen möchtest?", "Atik la efase.": "Artikel gelöscht.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Neue Bestellung erhalten!", "🛍️ Eta kòmand la chanje : ": "🛍️ Bestellstatus geändert : "});
+Object.assign(I18N_DICT.it, {"🛍️ Boutik": "🛍️ Negozio", "Boutik": "Negozio", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Scopri i negozi delle persone su NEVIATALK, guarda i loro articoli e fai il tuo ordine.", "🏪 Biznis mwen": "🏪 La mia attività", "🧾 Kòmand mwen yo": "🧾 I miei ordini", "🔍 Chèche yon boutik…": "🔍 Cerca un negozio…", "Ap chaje boutik yo…": "Caricamento dei negozi…", "Ap chaje boutik la…": "Caricamento del negozio…", "Atik yo": "Articoli", "Boutik sa a poko gen atik.": "Questo negozio non ha ancora articoli.", "🛒 Panye mwen": "🛒 Il mio carrello", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Il tuo carrello è vuoto. Aggiungi articoli dal negozio prima di fare un ordine.", "Nòt pou pwopriyetè a (opsyonèl)": "Nota per il proprietario (facoltativo)", "Egzanp : m ap pase pran l demen maten…": "Esempio: passo a prenderlo domani mattina…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Pagamento e consegna: accordati direttamente con il proprietario dell'attività (per telefono o messaggio). Non c'è pagamento online su NEVIATALK.", "🧾 Plase kòmand": "🧾 Fai un ordine", "🧾 Kòmand yo": "🧾 Ordini", "Kòmand mwen yo": "I miei ordini", "Kòmand resevwa": "Ordini ricevuti", "Ap chaje kòmand yo…": "Caricamento degli ordini…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Compila le informazioni della tua attività: le persone le vedranno nel Negozio e potranno fare ordini.", "Ap chaje biznis ou a…": "Caricamento della tua attività…", "Non biznis la *": "Nome dell'attività *", "Egzanp : Boutik Marie": "Esempio: Negozio di Marie", "Di sa biznis ou a vann oswa sèvis ou bay…": "Di' cosa vende la tua attività o quali servizi offri…", "Adrès biznis la": "Indirizzo dell'attività", "Egzanp : 12, Ri Prensipal, Okap": "Esempio: 12, Via Principale, Cap-Haïtien", "Nimewo telefòn biznis la (piblik)": "Numero di telefono dell'attività (pubblico)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Questo numero apparirà pubblicamente sulla pagina della tua attività così i clienti potranno chiamarti.", "Lè ouvèti": "Orario di apertura", "Lè fèmti": "Orario di chiusura", "Lokalizasyon (tèks)": "Posizione (testo)", "Egzanp : tou pre mache a, anfas legliz la": "Esempio: vicino al mercato, di fronte alla chiesa", "Latitid (opsyonèl)": "Latitudine (facoltativo)", "Lonjitid (opsyonèl)": "Longitudine (facoltativo)", "📍 Itilize lokalizasyon mwen": "📍 Usa la mia posizione", "Lajan prensipal la": "Valuta principale", "Logo biznis la": "Logo dell'attività", "📷 Chwazi logo a": "📷 Scegli il logo", "Retire logo a": "Rimuovi il logo", "Biznis la aktif": "Attività attiva", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Quando è attiva, le persone vedono la tua attività nel Negozio e possono fare ordini.", "💾 Anrejistre biznis la": "💾 Salva l'attività", "🗑️ Efase biznis la": "🗑️ Elimina l'attività", "🧾 Kòmand resevwa": "🧾 Ordini ricevuti", "Atik mwen yo": "I miei articoli", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Salva prima la tua attività, poi potrai aggiungere articoli.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Ancora nessun articolo. Aggiungi qui sotto il tuo primo articolo.", "Ajoute yon atik": "Aggiungi un articolo", "Non atik la *": "Nome dell'articolo *", "Egzanp : Diri 5 liv": "Esempio: Riso 5 libbre", "Deskripsyon atik la (opsyonèl)…": "Descrizione dell'articolo (facoltativo)…", "Pri a *": "Prezzo *", "Lajan an": "Valuta", "Foto atik la": "Foto dell'articolo", "📷 Chwazi foto a": "📷 Scegli una foto", "Atik la disponib": "Articolo disponibile", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Quando non è disponibile, i clienti lo vedono ma non possono ordinarlo.", "➕ Ajoute atik la": "➕ Aggiungi l'articolo", "Anile modifikasyon an": "Annulla la modifica", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Scopri i negozi, guarda gli articoli e fai il tuo ordine.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Crea la tua attività e vendi i tuoi articoli su NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Negozio e attività", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Scopri i negozi degli altri, crea la tua attività e segui i tuoi ordini.", "🛍️ Dekouvri boutik": "🛍️ Scopri i negozi", "Nouvo": "Nuovo", "Pa aktif": "Non attivo", "🟢 Louvri kounye a": "🟢 Aperto ora", "🔴 Fèmen kounye a": "🔴 Chiuso ora", "Total :": "Totale :", " atik": " articolo", "Pa gen boutik ki koresponn ak rechèch la.": "Nessun negozio corrisponde alla ricerca.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Ancora nessun negozio. Crea la tua attività per iniziare a vendere!", "Orè :": "Orari :", "📍 Louvri nan kat la": "📍 Apri sulla mappa", "Biznis la pa aktif kounye a.": "L'attività non è attiva al momento.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "È la tua attività. Tocca «Gestisci la mia attività» per modificarla.", "🏪 Jere biznis mwen": "🏪 Gestisci la mia attività", "Pa disponib": "Non disponibile", "Retire youn": "Rimuovine uno", "Ajoute youn": "Aggiungine uno", "🛒 Panye": "🛒 Carrello", "Retire": "Rimuovi", "Ap voye kòmand la…": "Invio dell'ordine in corso…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Il tuo ordine è stato inviato! 🎉 Il proprietario dell'attività lo riceverà.", "Kliyan :": "Cliente :", "Boutik :": "Negozio :", "Nòt :": "Nota :", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Ancora nessun ordine ricevuto. Quando qualcuno fa un ordine nella tua attività, apparirà qui.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Ancora nessun ordine. Vai al Negozio per fare il tuo primo ordine!", "Ou sèten ou vle anile kòmand sa a ?": "Sei sicuro di voler annullare questo ordine?", "Eta kòmand la mete ajou ✅": "Stato dell'ordine aggiornato ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Questo telefono non fornisce la posizione. Scrivi l'indirizzo manualmente.", "Lokalizasyon ou an mete ✅": "La tua posizione è stata impostata ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Impossibile ottenere la tua posizione. Controlla l'autorizzazione alla posizione.", "Ekri non biznis la anvan w anrejistre.": "Scrivi il nome dell'attività prima di salvare.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "Latitudine e longitudine non sono valide. Controllale o lasciale vuote.", "Biznis ou a anrejistre ✅": "La tua attività è stata salvata ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Sei sicuro di voler eliminare la tua attività e tutti i suoi articoli? Questa azione non può essere annullata.", "Biznis ou a efase.": "La tua attività è stata eliminata.", "Modifye atik la": "Modifica l'articolo", "💾 Anrejistre chanjman yo": "💾 Salva le modifiche", "Ekri non atik la anvan w anrejistre.": "Scrivi il nome dell'articolo prima di salvare.", "Ekri yon pri ki valab pou atik la.": "Scrivi un prezzo valido per l'articolo.", "Atik la anrejistre ✅": "Articolo salvato ✅", "Ou sèten ou vle efase atik sa a ?": "Sei sicuro di voler eliminare questo articolo?", "Atik la efase.": "Articolo eliminato.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Nuovo ordine ricevuto!", "🛍️ Eta kòmand la chanje : ": "🛍️ Stato dell'ordine cambiato : "});
+Object.assign(I18N_DICT.nl, {"🛍️ Boutik": "🛍️ Winkel", "Boutik": "Winkel", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Ontdek de winkels van mensen op NEVIATALK, bekijk hun artikelen en plaats je bestelling.", "🏪 Biznis mwen": "🏪 Mijn bedrijf", "🧾 Kòmand mwen yo": "🧾 Mijn bestellingen", "🔍 Chèche yon boutik…": "🔍 Zoek een winkel…", "Ap chaje boutik yo…": "Winkels laden…", "Ap chaje boutik la…": "Winkel laden…", "Atik yo": "Artikelen", "Boutik sa a poko gen atik.": "Deze winkel heeft nog geen artikelen.", "🛒 Panye mwen": "🛒 Mijn winkelwagen", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Je winkelwagen is leeg. Voeg artikelen uit de winkel toe voordat je een bestelling plaatst.", "Nòt pou pwopriyetè a (opsyonèl)": "Notitie voor de eigenaar (optioneel)", "Egzanp : m ap pase pran l demen maten…": "Voorbeeld: ik kom het morgenochtend ophalen…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Betaling en levering: regel het rechtstreeks met de bedrijfseigenaar (per telefoon of bericht). Er is geen online betaling op NEVIATALK.", "🧾 Plase kòmand": "🧾 Bestelling plaatsen", "🧾 Kòmand yo": "🧾 Bestellingen", "Kòmand mwen yo": "Mijn bestellingen", "Kòmand resevwa": "Ontvangen bestellingen", "Ap chaje kòmand yo…": "Bestellingen laden…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Vul de informatie van je bedrijf in: mensen zien het in de Winkel en kunnen bestellingen plaatsen.", "Ap chaje biznis ou a…": "Je bedrijf laden…", "Non biznis la *": "Naam van het bedrijf *", "Egzanp : Boutik Marie": "Voorbeeld: Winkel van Marie", "Di sa biznis ou a vann oswa sèvis ou bay…": "Vertel wat je bedrijf verkoopt of welke diensten je aanbiedt…", "Adrès biznis la": "Adres van het bedrijf", "Egzanp : 12, Ri Prensipal, Okap": "Voorbeeld: 12, Hoofdstraat, Cap-Haïtien", "Nimewo telefòn biznis la (piblik)": "Telefoonnummer van het bedrijf (openbaar)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Dit nummer verschijnt openbaar op je bedrijfspagina zodat klanten je kunnen bellen.", "Lè ouvèti": "Openingstijd", "Lè fèmti": "Sluitingstijd", "Lokalizasyon (tèks)": "Locatie (tekst)", "Egzanp : tou pre mache a, anfas legliz la": "Voorbeeld: vlak bij de markt, tegenover de kerk", "Latitid (opsyonèl)": "Breedtegraad (optioneel)", "Lonjitid (opsyonèl)": "Lengtegraad (optioneel)", "📍 Itilize lokalizasyon mwen": "📍 Mijn locatie gebruiken", "Lajan prensipal la": "Hoofdvaluta", "Logo biznis la": "Logo van het bedrijf", "📷 Chwazi logo a": "📷 Logo kiezen", "Retire logo a": "Logo verwijderen", "Biznis la aktif": "Bedrijf is actief", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Wanneer het actief is, zien mensen je bedrijf in de Winkel en kunnen ze bestellingen plaatsen.", "💾 Anrejistre biznis la": "💾 Bedrijf opslaan", "🗑️ Efase biznis la": "🗑️ Bedrijf verwijderen", "🧾 Kòmand resevwa": "🧾 Ontvangen bestellingen", "Atik mwen yo": "Mijn artikelen", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Sla eerst je bedrijf op, daarna kun je artikelen toevoegen.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Nog geen artikelen. Voeg hieronder je eerste artikel toe.", "Ajoute yon atik": "Artikel toevoegen", "Non atik la *": "Naam van het artikel *", "Egzanp : Diri 5 liv": "Voorbeeld: Rijst 5 pond", "Deskripsyon atik la (opsyonèl)…": "Beschrijving van het artikel (optioneel)…", "Pri a *": "Prijs *", "Lajan an": "Valuta", "Foto atik la": "Foto van het artikel", "📷 Chwazi foto a": "📷 Foto kiezen", "Atik la disponib": "Artikel beschikbaar", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Wanneer het niet beschikbaar is, zien klanten het maar kunnen ze het niet bestellen.", "➕ Ajoute atik la": "➕ Artikel toevoegen", "Anile modifikasyon an": "Bewerking annuleren", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Ontdek de winkels, bekijk de artikelen en plaats je bestelling.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Maak je bedrijf aan en verkoop je artikelen op NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Winkel en bedrijf", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Ontdek de winkels van anderen, maak je eigen bedrijf en volg je bestellingen.", "🛍️ Dekouvri boutik": "🛍️ Winkels ontdekken", "Nouvo": "Nieuw", "Pa aktif": "Niet actief", "🟢 Louvri kounye a": "🟢 Nu open", "🔴 Fèmen kounye a": "🔴 Nu gesloten", "Total :": "Totaal :", " atik": " artikel", "Pa gen boutik ki koresponn ak rechèch la.": "Geen winkel komt overeen met de zoekopdracht.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Nog geen winkels. Maak je eigen bedrijf om te beginnen met verkopen!", "Orè :": "Openingstijden :", "📍 Louvri nan kat la": "📍 Openen op de kaart", "Biznis la pa aktif kounye a.": "Het bedrijf is momenteel niet actief.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "Dit is jouw bedrijf. Tik op «Mijn bedrijf beheren» om het te wijzigen.", "🏪 Jere biznis mwen": "🏪 Mijn bedrijf beheren", "Pa disponib": "Niet beschikbaar", "Retire youn": "Eén verwijderen", "Ajoute youn": "Eén toevoegen", "🛒 Panye": "🛒 Winkelwagen", "Retire": "Verwijderen", "Ap voye kòmand la…": "Bestelling verzenden…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Je bestelling is verzonden! 🎉 De bedrijfseigenaar ontvangt hem.", "Kliyan :": "Klant :", "Boutik :": "Winkel :", "Nòt :": "Notitie :", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Nog geen ontvangen bestellingen. Wanneer iemand een bestelling plaatst bij je bedrijf, verschijnt die hier.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Nog geen bestellingen. Ga naar de Winkel om je eerste bestelling te plaatsen!", "Ou sèten ou vle anile kòmand sa a ?": "Weet je zeker dat je deze bestelling wilt annuleren?", "Eta kòmand la mete ajou ✅": "Bestelstatus bijgewerkt ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Deze telefoon geeft geen locatie. Schrijf het adres handmatig.", "Lokalizasyon ou an mete ✅": "Je locatie is ingesteld ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Kan je locatie niet ophalen. Controleer de locatietoestemming.", "Ekri non biznis la anvan w anrejistre.": "Schrijf de naam van het bedrijf voordat je opslaat.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "Breedte- en lengtegraad zijn ongeldig. Controleer ze of laat ze leeg.", "Biznis ou a anrejistre ✅": "Je bedrijf is opgeslagen ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Weet je zeker dat je je bedrijf en al zijn artikelen wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.", "Biznis ou a efase.": "Je bedrijf is verwijderd.", "Modifye atik la": "Artikel bewerken", "💾 Anrejistre chanjman yo": "💾 Wijzigingen opslaan", "Ekri non atik la anvan w anrejistre.": "Schrijf de naam van het artikel voordat je opslaat.", "Ekri yon pri ki valab pou atik la.": "Schrijf een geldige prijs voor het artikel.", "Atik la anrejistre ✅": "Artikel opgeslagen ✅", "Ou sèten ou vle efase atik sa a ?": "Weet je zeker dat je dit artikel wilt verwijderen?", "Atik la efase.": "Artikel verwijderd.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Nieuwe bestelling ontvangen!", "🛍️ Eta kòmand la chanje : ": "🛍️ Bestelstatus gewijzigd : "});
+Object.assign(I18N_DICT.ar, {"🛍️ Boutik": "🛍️ المتجر", "Boutik": "المتجر", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "اكتشف متاجر الأشخاص على NEVIATALK، وشاهد منتجاتهم وقدّم طلبك.", "🏪 Biznis mwen": "🏪 عملي التجاري", "🧾 Kòmand mwen yo": "🧾 طلباتي", "🔍 Chèche yon boutik…": "🔍 ابحث عن متجر…", "Ap chaje boutik yo…": "جارٍ تحميل المتاجر…", "Ap chaje boutik la…": "جارٍ تحميل المتجر…", "Atik yo": "المنتجات", "Boutik sa a poko gen atik.": "لا يحتوي هذا المتجر على منتجات بعد.", "🛒 Panye mwen": "🛒 سلة التسوق الخاصة بي", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "سلة التسوق الخاصة بك فارغة. أضف منتجات من المتجر قبل تقديم الطلب.", "Nòt pou pwopriyetè a (opsyonèl)": "ملاحظة للمالك (اختياري)", "Egzanp : m ap pase pran l demen maten…": "مثال: سأمر لاستلامه غدًا صباحًا…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "الدفع والتوصيل: اتفق مباشرة مع صاحب العمل (عبر الهاتف أو الرسائل). لا يوجد دفع عبر الإنترنت على NEVIATALK.", "🧾 Plase kòmand": "🧾 تقديم الطلب", "🧾 Kòmand yo": "🧾 الطلبات", "Kòmand mwen yo": "طلباتي", "Kòmand resevwa": "الطلبات المستلمة", "Ap chaje kòmand yo…": "جارٍ تحميل الطلبات…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "املأ معلومات عملك التجاري: سيراها الأشخاص في المتجر ويمكنهم تقديم الطلبات.", "Ap chaje biznis ou a…": "جارٍ تحميل عملك التجاري…", "Non biznis la *": "اسم العمل التجاري *", "Egzanp : Boutik Marie": "مثال: متجر ماري", "Di sa biznis ou a vann oswa sèvis ou bay…": "صِف ما يبيعه عملك التجاري أو الخدمات التي تقدمها…", "Adrès biznis la": "عنوان العمل التجاري", "Egzanp : 12, Ri Prensipal, Okap": "مثال: 12، الشارع الرئيسي، أوكاب", "Nimewo telefòn biznis la (piblik)": "رقم هاتف العمل التجاري (عام)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "سيظهر هذا الرقم علنًا في صفحة عملك التجاري حتى يتمكن العملاء من الاتصال بك.", "Lè ouvèti": "وقت الافتتاح", "Lè fèmti": "وقت الإغلاق", "Lokalizasyon (tèks)": "الموقع (نص)", "Egzanp : tou pre mache a, anfas legliz la": "مثال: بالقرب من السوق، مقابل الكنيسة", "Latitid (opsyonèl)": "خط العرض (اختياري)", "Lonjitid (opsyonèl)": "خط الطول (اختياري)", "📍 Itilize lokalizasyon mwen": "📍 استخدام موقعي", "Lajan prensipal la": "العملة الرئيسية", "Logo biznis la": "شعار العمل التجاري", "📷 Chwazi logo a": "📷 اختيار الشعار", "Retire logo a": "إزالة الشعار", "Biznis la aktif": "العمل التجاري نشط", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "عندما يكون نشطًا، يرى الأشخاص عملك التجاري في المتجر ويمكنهم تقديم الطلبات.", "💾 Anrejistre biznis la": "💾 حفظ العمل التجاري", "🗑️ Efase biznis la": "🗑️ حذف العمل التجاري", "🧾 Kòmand resevwa": "🧾 الطلبات المستلمة", "Atik mwen yo": "منتجاتي", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "احفظ عملك التجاري أولًا، وبعد ذلك يمكنك إضافة المنتجات.", "Poko gen atik. Ajoute premye atik ou a anba a.": "لا توجد منتجات بعد. أضف أول منتج لك أدناه.", "Ajoute yon atik": "إضافة منتج", "Non atik la *": "اسم المنتج *", "Egzanp : Diri 5 liv": "مثال: أرز 5 أرطال", "Deskripsyon atik la (opsyonèl)…": "وصف المنتج (اختياري)…", "Pri a *": "السعر *", "Lajan an": "العملة", "Foto atik la": "صورة المنتج", "📷 Chwazi foto a": "📷 اختيار الصورة", "Atik la disponib": "المنتج متوفر", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "عندما لا يكون متوفرًا، يراه العملاء لكن لا يمكنهم طلبه.", "➕ Ajoute atik la": "➕ إضافة المنتج", "Anile modifikasyon an": "إلغاء التعديل", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "اكتشف المتاجر، وشاهد المنتجات وقدّم طلبك.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "أنشئ عملك التجاري وبِع منتجاتك على NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ المتجر والأعمال التجارية", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "اكتشف متاجر الآخرين، وأنشئ عملك التجاري الخاص، وتابع طلباتك.", "🛍️ Dekouvri boutik": "🛍️ اكتشاف المتاجر", "Nouvo": "جديد", "Pa aktif": "غير نشط", "🟢 Louvri kounye a": "🟢 مفتوح الآن", "🔴 Fèmen kounye a": "🔴 مغلق الآن", "Total :": "المجموع:", " atik": " منتج", "Pa gen boutik ki koresponn ak rechèch la.": "لا توجد متاجر تطابق البحث.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "لا توجد متاجر بعد. أنشئ عملك التجاري لتبدأ البيع!", "Orè :": "ساعات العمل:", "📍 Louvri nan kat la": "📍 فتح في الخريطة", "Biznis la pa aktif kounye a.": "العمل التجاري غير نشط حاليًا.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "هذا هو عملك التجاري. اضغط على «إدارة عملي التجاري» لتعديله.", "🏪 Jere biznis mwen": "🏪 إدارة عملي التجاري", "Pa disponib": "غير متوفر", "Retire youn": "إزالة واحد", "Ajoute youn": "إضافة واحد", "🛒 Panye": "🛒 سلة التسوق", "Retire": "إزالة", "Ap voye kòmand la…": "جارٍ إرسال الطلب…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "تم إرسال طلبك! 🎉 سيستلمه صاحب العمل التجاري.", "Kliyan :": "العميل:", "Boutik :": "المتجر:", "Nòt :": "ملاحظة:", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "لا توجد طلبات مستلمة بعد. عندما يقدم شخص طلبًا في عملك التجاري، سيظهر هنا.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "لا توجد طلبات بعد. اذهب إلى المتجر لتقديم أول طلب لك!", "Ou sèten ou vle anile kòmand sa a ?": "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟", "Eta kòmand la mete ajou ✅": "تم تحديث حالة الطلب ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "هذا الهاتف لا يوفر الموقع. أدخل العنوان يدويًا.", "Lokalizasyon ou an mete ✅": "تم تعيين موقعك ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "لا يمكن العثور على موقعك. تحقق من إذن الموقع.", "Ekri non biznis la anvan w anrejistre.": "أدخل اسم العمل التجاري قبل الحفظ.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "خط العرض وخط الطول غير صالحين. تحقق منهما أو اتركهما فارغين.", "Biznis ou a anrejistre ✅": "تم حفظ عملك التجاري ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "هل أنت متأكد أنك تريد حذف عملك التجاري وجميع منتجاته؟ لا يمكن التراجع عن هذا الإجراء.", "Biznis ou a efase.": "تم حذف عملك التجاري.", "Modifye atik la": "تعديل المنتج", "💾 Anrejistre chanjman yo": "💾 حفظ التغييرات", "Ekri non atik la anvan w anrejistre.": "أدخل اسم المنتج قبل الحفظ.", "Ekri yon pri ki valab pou atik la.": "أدخل سعرًا صالحًا للمنتج.", "Atik la anrejistre ✅": "تم حفظ المنتج ✅", "Ou sèten ou vle efase atik sa a ?": "هل أنت متأكد أنك تريد حذف هذا المنتج؟", "Atik la efase.": "تم حذف المنتج.", "🛍️ Nouvo kòmand resevwa !": "🛍️ تم استلام طلب جديد!", "🛍️ Eta kòmand la chanje : ": "🛍️ تغيرت حالة الطلب: "});
+Object.assign(I18N_DICT.zh, {"🛍️ Boutik": "🛍️ 商店", "Boutik": "商店", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "发现 NEVIATALK 上人们的商店，查看他们的商品并下单。", "🏪 Biznis mwen": "🏪 我的商家", "🧾 Kòmand mwen yo": "🧾 我的订单", "🔍 Chèche yon boutik…": "🔍 搜索商店…", "Ap chaje boutik yo…": "正在加载商店…", "Ap chaje boutik la…": "正在加载商店…", "Atik yo": "商品", "Boutik sa a poko gen atik.": "这家商店还没有商品。", "🛒 Panye mwen": "🛒 我的购物车", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "您的购物车是空的。下单前请先从商店添加商品。", "Nòt pou pwopriyetè a (opsyonèl)": "给店主的备注（可选）", "Egzanp : m ap pase pran l demen maten…": "例如：我明天早上来取…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "付款和配送：请直接与商家店主协商（通过电话或消息）。NEVIATALK 上没有在线付款。", "🧾 Plase kòmand": "🧾 下单", "🧾 Kòmand yo": "🧾 订单", "Kòmand mwen yo": "我的订单", "Kòmand resevwa": "收到的订单", "Ap chaje kòmand yo…": "正在加载订单…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "填写您的商家信息：人们将在商店中看到它，并可以下单。", "Ap chaje biznis ou a…": "正在加载您的商家…", "Non biznis la *": "商家名称 *", "Egzanp : Boutik Marie": "例如：Marie 商店", "Di sa biznis ou a vann oswa sèvis ou bay…": "说明您的商家销售什么或提供什么服务…", "Adrès biznis la": "商家地址", "Egzanp : 12, Ri Prensipal, Okap": "例如：12, 主街, 海地角", "Nimewo telefòn biznis la (piblik)": "商家电话号码（公开）", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "此号码将公开显示在您的商家页面上，以便客户可以致电您。", "Lè ouvèti": "营业开始时间", "Lè fèmti": "营业结束时间", "Lokalizasyon (tèks)": "位置（文本）", "Egzanp : tou pre mache a, anfas legliz la": "例如：市场附近，教堂对面", "Latitid (opsyonèl)": "纬度（可选）", "Lonjitid (opsyonèl)": "经度（可选）", "📍 Itilize lokalizasyon mwen": "📍 使用我的位置", "Lajan prensipal la": "主要货币", "Logo biznis la": "商家标志", "📷 Chwazi logo a": "📷 选择标志", "Retire logo a": "移除标志", "Biznis la aktif": "商家已启用", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "启用后，人们将在商店中看到您的商家，并可以下单。", "💾 Anrejistre biznis la": "💾 保存商家", "🗑️ Efase biznis la": "🗑️ 删除商家", "🧾 Kòmand resevwa": "🧾 收到的订单", "Atik mwen yo": "我的商品", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "请先保存您的商家，然后您就可以添加商品了。", "Poko gen atik. Ajoute premye atik ou a anba a.": "还没有商品。在下方添加您的第一件商品。", "Ajoute yon atik": "添加商品", "Non atik la *": "商品名称 *", "Egzanp : Diri 5 liv": "例如：5磅大米", "Deskripsyon atik la (opsyonèl)…": "商品描述（可选）…", "Pri a *": "价格 *", "Lajan an": "货币", "Foto atik la": "商品照片", "📷 Chwazi foto a": "📷 选择照片", "Atik la disponib": "商品有货", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "无货时，客户可以看到它，但不能订购。", "➕ Ajoute atik la": "➕ 添加商品", "Anile modifikasyon an": "取消修改", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "发现商店，查看商品并下单。", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "创建您的商家，在 NEVIATALK 上销售您的商品。", "🛍️ Boutik ak biznis": "🛍️ 商店与商家", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "发现他人的商店，创建您自己的商家，并跟踪您的订单。", "🛍️ Dekouvri boutik": "🛍️ 发现商店", "Nouvo": "新", "Pa aktif": "未启用", "🟢 Louvri kounye a": "🟢 现在营业中", "🔴 Fèmen kounye a": "🔴 现在已打烊", "Total :": "总计：", " atik": " 件商品", "Pa gen boutik ki koresponn ak rechèch la.": "没有与搜索匹配的商店。", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "还没有商店。创建您的商家，开始销售吧！", "Orè :": "营业时间：", "📍 Louvri nan kat la": "📍 在地图中打开", "Biznis la pa aktif kounye a.": "该商家目前未启用。", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "这是您的商家。点击「管理我的商家」进行修改。", "🏪 Jere biznis mwen": "🏪 管理我的商家", "Pa disponib": "无货", "Retire youn": "减少一个", "Ajoute youn": "增加一个", "🛒 Panye": "🛒 购物车", "Retire": "移除", "Ap voye kòmand la…": "正在发送订单…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "您的订单已发送！🎉 商家店主将收到它。", "Kliyan :": "客户：", "Boutik :": "商店：", "Nòt :": "备注：", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "还没有收到的订单。当有人在您的商家下单时，它将显示在这里。", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "还没有订单。前往商店下您的第一单吧！", "Ou sèten ou vle anile kòmand sa a ?": "您确定要取消此订单吗？", "Eta kòmand la mete ajou ✅": "订单状态已更新 ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "此手机不提供位置信息。请手动输入地址。", "Lokalizasyon ou an mete ✅": "您的位置已设置 ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "无法找到您的位置。请检查位置权限。", "Ekri non biznis la anvan w anrejistre.": "保存前请输入商家名称。", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "纬度和经度无效。请检查或将其留空。", "Biznis ou a anrejistre ✅": "您的商家已保存 ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "您确定要删除您的商家及其所有商品吗？此操作无法撤销。", "Biznis ou a efase.": "您的商家已删除。", "Modifye atik la": "修改商品", "💾 Anrejistre chanjman yo": "💾 保存更改", "Ekri non atik la anvan w anrejistre.": "保存前请输入商品名称。", "Ekri yon pri ki valab pou atik la.": "请输入有效的商品价格。", "Atik la anrejistre ✅": "商品已保存 ✅", "Ou sèten ou vle efase atik sa a ?": "您确定要删除此商品吗？", "Atik la efase.": "商品已删除。", "🛍️ Nouvo kòmand resevwa !": "🛍️ 收到新订单！", "🛍️ Eta kòmand la chanje : ": "🛍️ 订单状态已更改： "});
+Object.assign(I18N_DICT.ja, {"🛍️ Boutik": "🛍️ ショップ", "Boutik": "ショップ", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "NEVIATALK の人々のショップを見つけ、商品を見て注文しましょう。", "🏪 Biznis mwen": "🏪 マイビジネス", "🧾 Kòmand mwen yo": "🧾 私の注文", "🔍 Chèche yon boutik…": "🔍 ショップを検索…", "Ap chaje boutik yo…": "ショップを読み込み中…", "Ap chaje boutik la…": "ショップを読み込み中…", "Atik yo": "商品", "Boutik sa a poko gen atik.": "このショップにはまだ商品がありません。", "🛒 Panye mwen": "🛒 マイカート", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "カートは空です。注文する前にショップから商品を追加してください。", "Nòt pou pwopriyetè a (opsyonèl)": "オーナーへのメモ（任意）", "Egzanp : m ap pase pran l demen maten…": "例：明日朝、受け取りに行きます…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "支払いと配送：ビジネスオーナーと直接取り決めてください（電話またはメッセージで）。NEVIATALK にはオンライン決済はありません。", "🧾 Plase kòmand": "🧾 注文する", "🧾 Kòmand yo": "🧾 注文", "Kòmand mwen yo": "私の注文", "Kòmand resevwa": "受信した注文", "Ap chaje kòmand yo…": "注文を読み込み中…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "ビジネスの情報を入力してください：人々がショップで見て注文できます。", "Ap chaje biznis ou a…": "ビジネスを読み込み中…", "Non biznis la *": "ビジネス名 *", "Egzanp : Boutik Marie": "例：Marie ショップ", "Di sa biznis ou a vann oswa sèvis ou bay…": "ビジネスで販売しているものや提供しているサービスを説明してください…", "Adrès biznis la": "ビジネスの住所", "Egzanp : 12, Ri Prensipal, Okap": "例：12, メインストリート, オカプ", "Nimewo telefòn biznis la (piblik)": "ビジネスの電話番号（公開）", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "この番号はビジネスのページに公開され、顧客が電話できるようになります。", "Lè ouvèti": "開店時間", "Lè fèmti": "閉店時間", "Lokalizasyon (tèks)": "場所（テキスト）", "Egzanp : tou pre mache a, anfas legliz la": "例：市場の近く、教会の向かい", "Latitid (opsyonèl)": "緯度（任意）", "Lonjitid (opsyonèl)": "経度（任意）", "📍 Itilize lokalizasyon mwen": "📍 現在地を使用", "Lajan prensipal la": "主な通貨", "Logo biznis la": "ビジネスのロゴ", "📷 Chwazi logo a": "📷 ロゴを選択", "Retire logo a": "ロゴを削除", "Biznis la aktif": "ビジネスが有効", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "有効な場合、人々がショップでビジネスを見て注文できます。", "💾 Anrejistre biznis la": "💾 ビジネスを保存", "🗑️ Efase biznis la": "🗑️ ビジネスを削除", "🧾 Kòmand resevwa": "🧾 受信した注文", "Atik mwen yo": "私の商品", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "まずビジネスを保存してください。その後、商品を追加できます。", "Poko gen atik. Ajoute premye atik ou a anba a.": "まだ商品がありません。下で最初の商品を追加してください。", "Ajoute yon atik": "商品を追加", "Non atik la *": "商品名 *", "Egzanp : Diri 5 liv": "例：米 5ポンド", "Deskripsyon atik la (opsyonèl)…": "商品の説明（任意）…", "Pri a *": "価格 *", "Lajan an": "通貨", "Foto atik la": "商品の写真", "📷 Chwazi foto a": "📷 写真を選択", "Atik la disponib": "商品は在庫あり", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "在庫がない場合、顧客は見ることができますが注文できません。", "➕ Ajoute atik la": "➕ 商品を追加", "Anile modifikasyon an": "編集をキャンセル", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "ショップを見つけ、商品を見て注文しましょう。", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "ビジネスを作成し、NEVIATALK で商品を販売しましょう。", "🛍️ Boutik ak biznis": "🛍️ ショップとビジネス", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "他の人のショップを見つけ、自分のビジネスを作成し、注文を追跡しましょう。", "🛍️ Dekouvri boutik": "🛍️ ショップを見つける", "Nouvo": "新着", "Pa aktif": "無効", "🟢 Louvri kounye a": "🟢 現在営業中", "🔴 Fèmen kounye a": "🔴 現在閉店中", "Total :": "合計：", " atik": " 商品", "Pa gen boutik ki koresponn ak rechèch la.": "検索に一致するショップはありません。", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "まだショップがありません。ビジネスを作成して販売を始めましょう！", "Orè :": "営業時間：", "📍 Louvri nan kat la": "📍 地図で開く", "Biznis la pa aktif kounye a.": "ビジネスは現在有効ではありません。", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "これはあなたのビジネスです。変更するには「マイビジネスを管理」をタップしてください。", "🏪 Jere biznis mwen": "🏪 マイビジネスを管理", "Pa disponib": "在庫なし", "Retire youn": "1つ減らす", "Ajoute youn": "1つ増やす", "🛒 Panye": "🛒 カート", "Retire": "削除", "Ap voye kòmand la…": "注文を送信中…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "注文が送信されました！🎉 ビジネスオーナーが受け取ります。", "Kliyan :": "顧客：", "Boutik :": "ショップ：", "Nòt :": "メモ：", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "受信した注文はまだありません。誰かがあなたのビジネスに注文すると、ここに表示されます。", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "まだ注文がありません。ショップに行って最初の注文をしましょう！", "Ou sèten ou vle anile kòmand sa a ?": "この注文をキャンセルしてもよろしいですか？", "Eta kòmand la mete ajou ✅": "注文ステータスが更新されました ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "このスマートフォンは位置情報を提供しません。住所を手動で入力してください。", "Lokalizasyon ou an mete ✅": "位置が設定されました ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "位置が見つかりません。位置情報の許可を確認してください。", "Ekri non biznis la anvan w anrejistre.": "保存する前にビジネス名を入力してください。", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "緯度と経度が無効です。確認するか、空欄にしてください。", "Biznis ou a anrejistre ✅": "ビジネスが保存されました ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "ビジネスとそのすべての商品を削除してもよろしいですか？この操作は元に戻せません。", "Biznis ou a efase.": "ビジネスが削除されました。", "Modifye atik la": "商品を編集", "💾 Anrejistre chanjman yo": "💾 変更を保存", "Ekri non atik la anvan w anrejistre.": "保存する前に商品名を入力してください。", "Ekri yon pri ki valab pou atik la.": "商品の有効な価格を入力してください。", "Atik la anrejistre ✅": "商品が保存されました ✅", "Ou sèten ou vle efase atik sa a ?": "この商品を削除してもよろしいですか？", "Atik la efase.": "商品が削除されました。", "🛍️ Nouvo kòmand resevwa !": "🛍️ 新しい注文を受信しました！", "🛍️ Eta kòmand la chanje : ": "🛍️ 注文ステータスが変更されました： "});
+Object.assign(I18N_DICT.ko, {"🛍️ Boutik": "🛍️ 상점", "Boutik": "상점", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "NEVIATALK에 있는 사람들의 상점을 둘러보고, 상품을 보고 주문하세요.", "🏪 Biznis mwen": "🏪 내 비즈니스", "🧾 Kòmand mwen yo": "🧾 내 주문", "🔍 Chèche yon boutik…": "🔍 상점 검색…", "Ap chaje boutik yo…": "상점을 불러오는 중…", "Ap chaje boutik la…": "상점을 불러오는 중…", "Atik yo": "상품", "Boutik sa a poko gen atik.": "이 상점에는 아직 상품이 없습니다.", "🛒 Panye mwen": "🛒 내 장바구니", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "장바구니가 비어 있습니다. 주문하기 전에 상점에서 상품을 추가하세요.", "Nòt pou pwopriyetè a (opsyonèl)": "소유자에게 메모 (선택 사항)", "Egzanp : m ap pase pran l demen maten…": "예: 내일 아침에 가지러 갈게요…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "결제 및 배송: 비즈니스 소유자와 직접 협의하세요(전화 또는 메시지로). NEVIATALK에는 온라인 결제가 없습니다.", "🧾 Plase kòmand": "🧾 주문하기", "🧾 Kòmand yo": "🧾 주문", "Kòmand mwen yo": "내 주문", "Kòmand resevwa": "받은 주문", "Ap chaje kòmand yo…": "주문을 불러오는 중…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "비즈니스 정보를 입력하세요: 사람들이 상점에서 보고 주문할 수 있습니다.", "Ap chaje biznis ou a…": "비즈니스를 불러오는 중…", "Non biznis la *": "비즈니스 이름 *", "Egzanp : Boutik Marie": "예: Marie 상점", "Di sa biznis ou a vann oswa sèvis ou bay…": "비즈니스가 판매하는 것 또는 제공하는 서비스를 설명하세요…", "Adrès biznis la": "비즈니스 주소", "Egzanp : 12, Ri Prensipal, Okap": "예: 12, 메인 스트리트, 오캅", "Nimewo telefòn biznis la (piblik)": "비즈니스 전화번호 (공개)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "이 번호는 비즈니스 페이지에 공개적으로 표시되어 고객이 전화할 수 있습니다.", "Lè ouvèti": "영업 시작 시간", "Lè fèmti": "영업 종료 시간", "Lokalizasyon (tèks)": "위치 (텍스트)", "Egzanp : tou pre mache a, anfas legliz la": "예: 시장 근처, 교회 맞은편", "Latitid (opsyonèl)": "위도 (선택 사항)", "Lonjitid (opsyonèl)": "경도 (선택 사항)", "📍 Itilize lokalizasyon mwen": "📍 내 위치 사용", "Lajan prensipal la": "주요 통화", "Logo biznis la": "비즈니스 로고", "📷 Chwazi logo a": "📷 로고 선택", "Retire logo a": "로고 제거", "Biznis la aktif": "비즈니스 활성화됨", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "활성화되면 사람들이 상점에서 비즈니스를 보고 주문할 수 있습니다.", "💾 Anrejistre biznis la": "💾 비즈니스 저장", "🗑️ Efase biznis la": "🗑️ 비즈니스 삭제", "🧾 Kòmand resevwa": "🧾 받은 주문", "Atik mwen yo": "내 상품", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "먼저 비즈니스를 저장하면 상품을 추가할 수 있습니다.", "Poko gen atik. Ajoute premye atik ou a anba a.": "아직 상품이 없습니다. 아래에서 첫 번째 상품을 추가하세요.", "Ajoute yon atik": "상품 추가", "Non atik la *": "상품 이름 *", "Egzanp : Diri 5 liv": "예: 쌀 5파운드", "Deskripsyon atik la (opsyonèl)…": "상품 설명 (선택 사항)…", "Pri a *": "가격 *", "Lajan an": "통화", "Foto atik la": "상품 사진", "📷 Chwazi foto a": "📷 사진 선택", "Atik la disponib": "상품 구매 가능", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "구매할 수 없을 때 고객은 볼 수 있지만 주문할 수는 없습니다.", "➕ Ajoute atik la": "➕ 상품 추가", "Anile modifikasyon an": "수정 취소", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "상점을 둘러보고, 상품을 보고 주문하세요.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "비즈니스를 만들고 NEVIATALK에서 상품을 판매하세요.", "🛍️ Boutik ak biznis": "🛍️ 상점 및 비즈니스", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "다른 사람들의 상점을 둘러보고, 내 비즈니스를 만들고, 주문을 추적하세요.", "🛍️ Dekouvri boutik": "🛍️ 상점 둘러보기", "Nouvo": "새 항목", "Pa aktif": "비활성화됨", "🟢 Louvri kounye a": "🟢 지금 영업 중", "🔴 Fèmen kounye a": "🔴 지금 영업 종료", "Total :": "합계:", " atik": " 개 상품", "Pa gen boutik ki koresponn ak rechèch la.": "검색과 일치하는 상점이 없습니다.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "아직 상점이 없습니다. 비즈니스를 만들어 판매를 시작하세요!", "Orè :": "영업 시간:", "📍 Louvri nan kat la": "📍 지도에서 열기", "Biznis la pa aktif kounye a.": "비즈니스가 현재 활성화되어 있지 않습니다.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "이것은 귀하의 비즈니스입니다. 수정하려면 «내 비즈니스 관리»를 누르세요.", "🏪 Jere biznis mwen": "🏪 내 비즈니스 관리", "Pa disponib": "구매 불가", "Retire youn": "하나 빼기", "Ajoute youn": "하나 추가", "🛒 Panye": "🛒 장바구니", "Retire": "제거", "Ap voye kòmand la…": "주문을 보내는 중…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "주문이 전송되었습니다! 🎉 비즈니스 소유자가 받게 됩니다.", "Kliyan :": "고객:", "Boutik :": "상점:", "Nòt :": "메모:", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "아직 받은 주문이 없습니다. 누군가 귀하의 비즈니스에 주문하면 여기에 표시됩니다.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "아직 주문이 없습니다. 상점에 가서 첫 주문을 하세요!", "Ou sèten ou vle anile kòmand sa a ?": "이 주문을 취소하시겠습니까?", "Eta kòmand la mete ajou ✅": "주문 상태가 업데이트되었습니다 ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "이 휴대폰은 위치를 제공하지 않습니다. 주소를 수동으로 입력하세요.", "Lokalizasyon ou an mete ✅": "위치가 설정되었습니다 ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "위치를 찾을 수 없습니다. 위치 권한을 확인하세요.", "Ekri non biznis la anvan w anrejistre.": "저장하기 전에 비즈니스 이름을 입력하세요.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "위도와 경도가 유효하지 않습니다. 확인하거나 비워 두세요.", "Biznis ou a anrejistre ✅": "비즈니스가 저장되었습니다 ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "비즈니스와 모든 상품을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.", "Biznis ou a efase.": "비즈니스가 삭제되었습니다.", "Modifye atik la": "상품 수정", "💾 Anrejistre chanjman yo": "💾 변경 사항 저장", "Ekri non atik la anvan w anrejistre.": "저장하기 전에 상품 이름을 입력하세요.", "Ekri yon pri ki valab pou atik la.": "상품의 유효한 가격을 입력하세요.", "Atik la anrejistre ✅": "상품이 저장되었습니다 ✅", "Ou sèten ou vle efase atik sa a ?": "이 상품을 삭제하시겠습니까?", "Atik la efase.": "상품이 삭제되었습니다.", "🛍️ Nouvo kòmand resevwa !": "🛍️ 새 주문을 받았습니다!", "🛍️ Eta kòmand la chanje : ": "🛍️ 주문 상태가 변경되었습니다: "});
+Object.assign(I18N_DICT.ru, {"🛍️ Boutik": "🛍️ Магазин", "Boutik": "Магазин", "Dekouvri boutik moun ki sou NEVIATALK yo, wè atik yo epi plase kòmand ou.": "Откройте магазины людей в NEVIATALK, посмотрите их товары и оформите заказ.", "🏪 Biznis mwen": "🏪 Мой бизнес", "🧾 Kòmand mwen yo": "🧾 Мои заказы", "🔍 Chèche yon boutik…": "🔍 Найти магазин…", "Ap chaje boutik yo…": "Загрузка магазинов…", "Ap chaje boutik la…": "Загрузка магазина…", "Atik yo": "Товары", "Boutik sa a poko gen atik.": "В этом магазине пока нет товаров.", "🛒 Panye mwen": "🛒 Моя корзина", "Panye w la vid. Ajoute atik nan boutik la anvan w plase kòmand.": "Ваша корзина пуста. Добавьте товары из магазина, прежде чем оформить заказ.", "Nòt pou pwopriyetè a (opsyonèl)": "Примечание для владельца (необязательно)", "Egzanp : m ap pase pran l demen maten…": "Пример: я заберу это завтра утром…", "Peman ak livrezon : antann ou dirèkteman ak pwopriyetè biznis la (pa telefòn oswa mesaj). Pa gen peman an liy sou NEVIATALK.": "Оплата и доставка: договаривайтесь напрямую с владельцем бизнеса (по телефону или сообщением). Онлайн-оплаты в NEVIATALK нет.", "🧾 Plase kòmand": "🧾 Оформить заказ", "🧾 Kòmand yo": "🧾 Заказы", "Kòmand mwen yo": "Мои заказы", "Kòmand resevwa": "Полученные заказы", "Ap chaje kòmand yo…": "Загрузка заказов…", "Ranpli enfòmasyon biznis ou a : moun yo ap wè l nan Boutik epi yo ka plase kòmand.": "Заполните информацию о своём бизнесе: люди увидят его в Магазине и смогут оформить заказ.", "Ap chaje biznis ou a…": "Загрузка вашего бизнеса…", "Non biznis la *": "Название бизнеса *", "Egzanp : Boutik Marie": "Пример: Магазин Мари", "Di sa biznis ou a vann oswa sèvis ou bay…": "Расскажите, что продаёт ваш бизнес или какие услуги вы оказываете…", "Adrès biznis la": "Адрес бизнеса", "Egzanp : 12, Ri Prensipal, Okap": "Пример: 12, Главная улица, Кап-Аитьен", "Nimewo telefòn biznis la (piblik)": "Телефон бизнеса (публичный)", "Nimewo sa a ap parèt piblikman sou paj biznis ou a pou kliyan yo ka rele w.": "Этот номер будет публично отображаться на странице вашего бизнеса, чтобы клиенты могли вам позвонить.", "Lè ouvèti": "Время открытия", "Lè fèmti": "Время закрытия", "Lokalizasyon (tèks)": "Местоположение (текст)", "Egzanp : tou pre mache a, anfas legliz la": "Пример: рядом с рынком, напротив церкви", "Latitid (opsyonèl)": "Широта (необязательно)", "Lonjitid (opsyonèl)": "Долгота (необязательно)", "📍 Itilize lokalizasyon mwen": "📍 Использовать моё местоположение", "Lajan prensipal la": "Основная валюта", "Logo biznis la": "Логотип бизнеса", "📷 Chwazi logo a": "📷 Выбрать логотип", "Retire logo a": "Удалить логотип", "Biznis la aktif": "Бизнес активен", "Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ka plase kòmand.": "Когда он активен, люди видят ваш бизнес в Магазине и могут оформить заказ.", "💾 Anrejistre biznis la": "💾 Сохранить бизнес", "🗑️ Efase biznis la": "🗑️ Удалить бизнес", "🧾 Kòmand resevwa": "🧾 Полученные заказы", "Atik mwen yo": "Мои товары", "Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.": "Сначала сохраните свой бизнес, затем вы сможете добавлять товары.", "Poko gen atik. Ajoute premye atik ou a anba a.": "Товаров пока нет. Добавьте свой первый товар ниже.", "Ajoute yon atik": "Добавить товар", "Non atik la *": "Название товара *", "Egzanp : Diri 5 liv": "Пример: Рис 5 фунтов", "Deskripsyon atik la (opsyonèl)…": "Описание товара (необязательно)…", "Pri a *": "Цена *", "Lajan an": "Валюта", "Foto atik la": "Фото товара", "📷 Chwazi foto a": "📷 Выбрать фото", "Atik la disponib": "Товар доступен", "Lè li pa disponib, kliyan yo wè l men yo pa ka kòmande l.": "Когда он недоступен, клиенты его видят, но не могут заказать.", "➕ Ajoute atik la": "➕ Добавить товар", "Anile modifikasyon an": "Отменить редактирование", "Dekouvri boutik yo, wè atik yo epi plase kòmand ou.": "Откройте магазины, посмотрите товары и оформите заказ.", "Kreye biznis ou epi vann atik ou yo sou NEVIATALK.": "Создайте свой бизнес и продавайте свои товары в NEVIATALK.", "🛍️ Boutik ak biznis": "🛍️ Магазин и бизнес", "Dekouvri boutik lòt moun, kreye biznis pa w, epi swiv kòmand ou yo.": "Откройте магазины других людей, создайте свой бизнес и отслеживайте свои заказы.", "🛍️ Dekouvri boutik": "🛍️ Открыть магазины", "Nouvo": "Новое", "Pa aktif": "Неактивно", "🟢 Louvri kounye a": "🟢 Сейчас открыто", "🔴 Fèmen kounye a": "🔴 Сейчас закрыто", "Total :": "Итого :", " atik": " товар", "Pa gen boutik ki koresponn ak rechèch la.": "Нет магазинов, соответствующих поиску.", "Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !": "Магазинов пока нет. Создайте свой бизнес, чтобы начать продавать!", "Orè :": "Часы работы :", "📍 Louvri nan kat la": "📍 Открыть на карте", "Biznis la pa aktif kounye a.": "Бизнес сейчас неактивен.", "Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.": "Это ваш бизнес. Нажмите «Управлять моим бизнесом», чтобы изменить его.", "🏪 Jere biznis mwen": "🏪 Управлять моим бизнесом", "Pa disponib": "Недоступно", "Retire youn": "Убрать один", "Ajoute youn": "Добавить один", "🛒 Panye": "🛒 Корзина", "Retire": "Убрать", "Ap voye kòmand la…": "Отправка заказа…", "Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.": "Ваш заказ отправлен! 🎉 Владелец бизнеса его получит.", "Kliyan :": "Клиент :", "Boutik :": "Магазин :", "Nòt :": "Примечание :", "Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan biznis ou, l ap parèt isit la.": "Полученных заказов пока нет. Когда кто-то оформит заказ в вашем бизнесе, он появится здесь.", "Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !": "Заказов пока нет. Перейдите в Магазин, чтобы оформить свой первый заказ!", "Ou sèten ou vle anile kòmand sa a ?": "Вы уверены, что хотите отменить этот заказ?", "Eta kòmand la mete ajou ✅": "Статус заказа обновлён ✅", "Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.": "Этот телефон не определяет местоположение. Введите адрес вручную.", "Lokalizasyon ou an mete ✅": "Ваше местоположение установлено ✅", "Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.": "Не удалось получить ваше местоположение. Проверьте разрешение на местоположение.", "Ekri non biznis la anvan w anrejistre.": "Введите название бизнеса перед сохранением.", "Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.": "Широта и долгота недействительны. Проверьте их или оставьте пустыми.", "Biznis ou a anrejistre ✅": "Ваш бизнес сохранён ✅", "Ou sèten ou vle efase biznis ou a ak tout atik li yo ? Aksyon sa a pa ka defèt.": "Вы уверены, что хотите удалить свой бизнес и все его товары? Это действие нельзя отменить.", "Biznis ou a efase.": "Ваш бизнес удалён.", "Modifye atik la": "Изменить товар", "💾 Anrejistre chanjman yo": "💾 Сохранить изменения", "Ekri non atik la anvan w anrejistre.": "Введите название товара перед сохранением.", "Ekri yon pri ki valab pou atik la.": "Введите действительную цену товара.", "Atik la anrejistre ✅": "Товар сохранён ✅", "Ou sèten ou vle efase atik sa a ?": "Вы уверены, что хотите удалить этот товар?", "Atik la efase.": "Товар удалён.", "🛍️ Nouvo kòmand resevwa !": "🛍️ Получен новый заказ!", "🛍️ Eta kòmand la chanje : ": "🛍️ Статус заказа изменён : "});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -363,6 +375,7 @@ function setLang(lang) {
     if (adminStats) renderAdminStats();
     if (adminUsers.length) renderAdminUsers();
     if (adminContentItems.length) renderAdminContent();
+    renderShopViewsForLang(); // 2.6.0 : boutik / kòmand yo
   } catch {}
 }
 function initI18n() {
@@ -577,7 +590,8 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends']) {
+  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends',
+      'shops', 'shop', 'cart', 'orders', 'my-business']) {
     const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
     if (el) el.classList.toggle('hidden', s !== name);
   }
@@ -1834,6 +1848,8 @@ function connectWs() {
         toast(trText('📣 Anons NEVIATALK : ') + text, null, true);
       }
       loadStatuses().catch(() => {}); // estati anons la + pwen vèt la
+    } else if (msg.kind === 'new-order' || msg.kind === 'order-status') {
+      handleShopWs(msg); // 2.6.0 : kòmand boutik yo
     } else if (msg.kind === 'call-log') {
       handleCallLogWs(msg); // 2.5.0 : nouvo apèl nan fil la
     } else if (msg.kind === 'signal') {
@@ -5807,7 +5823,8 @@ let profileReturnTo = 'kontak';
 let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
 function visibleScreenName() {
   for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status', 'blocked',
-      'channels', 'channel', 'locked', 'live', 'reviews', 'admin', 'discover', 'friends', 'kontak', 'apel', 'contacts', 'home']) {
+      'channels', 'channel', 'locked', 'live', 'reviews', 'admin', 'discover', 'friends',
+      'shops', 'shop', 'cart', 'orders', 'my-business', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
@@ -5888,6 +5905,8 @@ function renderUserProfile() {
   if (pushWarn) {
     pushWarn.classList.toggle('hidden', mine || p.hasPush !== false);
   }
+  // 2.6.0 : bouton boutik la si moun nan gen yon biznis.
+  renderProfileBusinessButton(p);
   const list = $('user-profile-channels');
   list.innerHTML = '';
   const channels = p.channels || [];
@@ -8722,6 +8741,1389 @@ function handleNewFriend(msg) {
 }
 injectFriendsUI();
 
+/* ============================================================
+   2.6.0 : BOUTIK / BIZNIS (🛍️)
+   Ekran yo + kat Akèy yo + antre Anviwònman an enjekte depi
+   app.js sèlman (OTA, san chanjman shell index.html), menm jan
+   ak avi yo (2.1.4), admin (2.2.0) ak Dekouvri moun (2.4.0).
+   API sèvè a :
+     POST   /business                 kreye / modifye biznis mwen
+     GET    /business                 biznis mwen (oswa null)
+     DELETE /business                 efase biznis mwen
+     GET    /businesses?q=&limit=&offset=   lis boutik yo
+     GET    /business/:phone          yon boutik + atik li yo
+     POST   /business/items           ajoute yon atik
+     PUT    /business/items/:id       modifye yon atik
+     DELETE /business/items/:id       efase yon atik
+     POST   /orders                   plase yon kòmand
+     GET    /orders                   kòmand mwen + kòmand resevwa
+     POST   /orders/:id/status        chanje eta yon kòmand
+   Siyal WS : { kind:'new-order' } , { kind:'order-status' }.
+   Règ non sèlman : nimewo pèsonèl achtè/pwopriyetè pa janm
+   parèt ; sèlman nimewo biznis la (pwopriyetè a ekri l pou
+   piblik la) ki parèt, ak lyen tel: pou rele l.
+   Tout kontni itilizatè pase nan escapeHtml + data-no-i18n.
+   ============================================================ */
+const SHOP_CURRENCIES = [
+  { code: 'HTG', symbol: 'G', suffix: true },
+  { code: 'USD', symbol: '$' },
+  { code: 'CAD', symbol: '$' },
+  { code: 'EUR', symbol: '€' },
+  { code: 'DOP', symbol: 'RD$' },
+  { code: 'GBP', symbol: '£' },
+  { code: 'BRL', symbol: 'R$' },
+  { code: 'MXN', symbol: '$' },
+  { code: 'XOF', symbol: 'CFA', suffix: true },
+  { code: 'NGN', symbol: '₦' },
+];
+const SHOP_CURRENCY_MAP = {};
+for (const c of SHOP_CURRENCIES) SHOP_CURRENCY_MAP[c.code] = c;
+function shopCurrency(code) {
+  return SHOP_CURRENCY_MAP[String(code || 'HTG').toUpperCase()] ||
+    { code: String(code || 'HTG').toUpperCase(), symbol: String(code || 'HTG').toUpperCase() };
+}
+function fmtPrice(amount, currency) {
+  const cur = shopCurrency(currency);
+  let n = Number(amount);
+  if (!isFinite(n)) n = 0;
+  const frac = Number.isInteger(n) ? 0 : 2;
+  const num = n.toLocaleString(undefined, {
+    minimumFractionDigits: frac, maximumFractionDigits: 2,
+  });
+  return cur.suffix ? num + ' ' + cur.symbol : cur.symbol + num;
+}
+function shopCurrencyOptionsHtml(selected) {
+  const sel = shopCurrency(selected).code;
+  return SHOP_CURRENCIES.map((c) =>
+    '<option value="' + c.code + '"' +
+    (c.code === sel ? ' selected' : '') + '>' +
+    c.code + ' (' + escapeHtml(c.symbol) + ')</option>').join('');
+}
+/* Eta kòmand yo : sèvè a voye new / accepted / done / cancelled.
+   Nou aksepte lòt ekriti tou (pending, completed, canceled…)
+   pou kliyan an pa janm bloke sou yon eta li pa konnen. */
+function normalizeOrderStatus(status) {
+  const s = String(status || '').toLowerCase();
+  if (['accepted', 'aksepte', 'confirmed'].includes(s)) return 'accepted';
+  if (['done', 'completed', 'complete', 'fini', 'delivered'].includes(s)) return 'done';
+  if (['cancelled', 'canceled', 'anile', 'rejected', 'refused'].includes(s)) return 'cancelled';
+  return 'new';
+}
+function orderStatusLabel(status) {
+  const labels = {
+    new: 'Nouvo', accepted: 'Aksepte', done: 'Fini', cancelled: 'Anile',
+  };
+  return trText(labels[normalizeOrderStatus(status)]);
+}
+/* Orè ouvèti : "08:00" -> minit depi minwi, sinon null. */
+function parseShopTime(value) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(value || '').trim());
+  if (!m) return null;
+  const h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+  if (h > 23 || min > 59) return null;
+  return h * 60 + min;
+}
+/* true = louvri kounye a, false = fèmen, null = orè pa konnen.
+   Jere orè lannwit (egzanp 18:00 – 02:00) ; menm lè ouvèti ak
+   fèmti = louvri tout jounen an. */
+function businessOpenNow(business, now) {
+  if (!business) return null;
+  const open = parseShopTime(business.openTime);
+  const close = parseShopTime(business.closeTime);
+  if (open === null || close === null) return null;
+  if (open === close) return true;
+  const d = now || new Date();
+  const cur = d.getHours() * 60 + d.getMinutes();
+  if (close > open) return cur >= open && cur < close;
+  return cur >= open || cur < close; // pase minwi
+}
+function shopOpenBadgeHtml(business) {
+  if (business && business.active === false) {
+    return '<span class="shop-badge inactive">' +
+      escapeHtml(trText('Pa aktif')) + '</span>';
+  }
+  const open = businessOpenNow(business);
+  if (open === null) return '';
+  return open
+    ? '<span class="shop-badge open">' +
+      escapeHtml(trText('🟢 Louvri kounye a')) + '</span>'
+    : '<span class="shop-badge closed">' +
+      escapeHtml(trText('🔴 Fèmen kounye a')) + '</span>';
+}
+function shopSafeImgSrc(src) {
+  const s = typeof src === 'string' ? src.trim() : '';
+  if (/^data:image\//i.test(s) || /^https?:\/\//i.test(s)) return s;
+  return '';
+}
+function shopImgHtml(src, className, fallbackEmoji) {
+  const safe = shopSafeImgSrc(src);
+  if (safe) {
+    return '<img class="' + className + '" alt="" src="' +
+      escapeHtml(safe) + '">';
+  }
+  return '<span class="' + className + ' shop-img-fallback">' +
+    escapeHtml(fallbackEmoji || '🏪') + '</span>';
+}
+function shopGoBack(returnTo) {
+  if (!returnTo || returnTo === 'home') { switchTab('akey'); return; }
+  if (returnTo === 'kontak') { switchTab('kontak'); return; }
+  if (returnTo === 'contacts') { switchTab('chat'); return; }
+  if (returnTo === 'status') { switchTab('estati'); return; }
+  if (returnTo === 'apel') { switchTab('apel'); return; }
+  showScreen(returnTo);
+}
+function shopRequireLogin() {
+  if (state.token && state.me) return true;
+  toast('Konekte anvan.');
+  return false;
+}
+
+/* ---- Panye (cart) : yon panye pa boutik, sere sou telefòn la ---- */
+function getShopCarts() {
+  const carts = store.get('shop_carts', {});
+  return (carts && typeof carts === 'object' && !Array.isArray(carts))
+    ? carts : {};
+}
+function getShopCart(owner) {
+  const cart = getShopCarts()[String(owner || '')];
+  if (cart && cart.items && typeof cart.items === 'object') return cart;
+  return { businessName: '', items: {} };
+}
+function saveShopCart(owner, cart) {
+  const carts = getShopCarts();
+  if (!cart || !Object.keys(cart.items || {}).length) {
+    delete carts[String(owner || '')];
+  } else {
+    carts[String(owner || '')] = cart;
+  }
+  store.set('shop_carts', carts);
+}
+function shopCartEntries(cart) {
+  return Object.values((cart && cart.items) || {})
+    .filter((it) => it && Number(it.qty) > 0);
+}
+function shopCartCount(cart) {
+  return shopCartEntries(cart)
+    .reduce((sum, it) => sum + (Number(it.qty) || 0), 0);
+}
+function shopCartTotals(entries) {
+  const totals = {};
+  for (const it of entries) {
+    const cur = shopCurrency(it.currency).code;
+    totals[cur] = (totals[cur] || 0) +
+      (Number(it.price) || 0) * (Number(it.qty) || 0);
+  }
+  return totals;
+}
+function shopTotalsHtml(totals) {
+  return Object.keys(totals || {}).sort().map((cur) =>
+    '<div class="shop-total-line"><span>' +
+    escapeHtml(trText('Total :')) + '</span><strong data-no-i18n>' +
+    escapeHtml(fmtPrice(totals[cur], cur)) + '</strong></div>').join('');
+}
+function setShopCartQty(owner, businessName, item, qty) {
+  const cart = getShopCart(owner);
+  if (businessName) cart.businessName = businessName;
+  const id = String(item.id);
+  const q = Math.max(0, Math.min(999, Math.floor(Number(qty) || 0)));
+  if (q <= 0) delete cart.items[id];
+  else {
+    cart.items[id] = {
+      itemId: item.id, name: item.name || '',
+      price: Number(item.price) || 0,
+      currency: shopCurrency(item.currency).code, qty: q,
+    };
+  }
+  saveShopCart(owner, cart);
+  return cart;
+}
+
+/* ---- Redwi yon foto (rapò orijinal la) : atik ~800px ---- */
+function downscalePhotoMax(file, maxDim, onDone) {
+  if (!file || !file.type || !file.type.startsWith('image/')) {
+    toast('Chwazi yon foto (imaj).');
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const scale = Math.min(1, maxDim /
+      Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    onDone(canvas.toDataURL('image/jpeg', 0.85));
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    toast('Foto sa a pa ka li. Chwazi yon lòt foto.');
+  };
+  img.src = url;
+}
+
+/* ---- Eta ekran boutik yo ---- */
+let shopsState = { businesses: [], q: '', offset: 0, hasMore: false, loading: false };
+let shopsReturnTo = 'home';
+let currentShop = null;      // { business, items }
+let shopOwnerPhone = null;
+let shopReturnTo = 'shops';
+let cartOwnerPhone = null;
+let cartReturnTo = 'shop';
+let ordersData = [];
+let ordersTab = 'mine';      // mine | received
+let ordersReturnTo = 'home';
+let myBusiness = null;
+let myBusinessItems = [];
+let myBusinessReturnTo = 'home';
+let bizLogoData = null;
+let itemPhotoData = null;
+let editingItemId = null;
+
+function injectShopUI() {
+  if ($('screen-shops')) return;
+  const mk = (id, titleHtml, bodyHtml) => {
+    const section = document.createElement('section');
+    section.id = id;
+    section.className = 'screen hidden';
+    section.innerHTML =
+      '<header class="topbar">' +
+        '<button id="btn-back-' + id.replace('screen-', '') +
+          '" class="icon-btn" aria-label="Retounen">←</button>' +
+        '<div class="topbar-title" id="' + id + '-title">' +
+          titleHtml + '</div>' +
+      '</header>' + bodyHtml;
+    document.body.appendChild(section);
+    return section;
+  };
+
+  /* Dekouvri boutik */
+  mk('screen-shops', '🛍️ Boutik',
+    '<div class="shop-body">' +
+      '<p class="settings-note">Dekouvri boutik moun ki sou NEVIATALK yo, ' +
+        'wè atik yo epi plase kòmand ou.</p>' +
+      '<div class="shop-top-actions">' +
+        '<button id="btn-shops-my-business" type="button" ' +
+          'class="btn-secondary">🏪 Biznis mwen</button>' +
+        '<button id="btn-shops-orders" type="button" ' +
+          'class="btn-secondary">🧾 Kòmand mwen yo</button>' +
+      '</div>' +
+      '<input id="shops-search" class="admin-search-input discover-search" ' +
+        'type="search" placeholder="🔍 Chèche yon boutik…">' +
+      '<p id="shops-loading" class="settings-note hidden">Ap chaje boutik yo…</p>' +
+      '<div id="shops-list"></div>' +
+      '<p id="shops-empty" class="empty-note hidden"></p>' +
+      '<button id="btn-shops-more" type="button" ' +
+        'class="btn-secondary btn-block hidden">Chaje plis</button>' +
+    '</div>');
+
+  /* Paj yon boutik */
+  mk('screen-shop', '🛍️ Boutik',
+    '<div class="shop-body">' +
+      '<p id="shop-loading" class="settings-note hidden">Ap chaje boutik la…</p>' +
+      '<p id="shop-error" class="empty-note hidden" data-no-i18n></p>' +
+      '<div id="shop-header"></div>' +
+      '<h2 class="reviews-section-title">Atik yo</h2>' +
+      '<div id="shop-items" class="shop-grid"></div>' +
+      '<p id="shop-items-empty" class="empty-note hidden">' +
+        'Boutik sa a poko gen atik.</p>' +
+    '</div>' +
+    '<button id="btn-shop-cart" type="button" class="shop-cart-bar hidden"></button>');
+
+  /* Panye */
+  mk('screen-cart', '🛒 Panye mwen',
+    '<div class="shop-body">' +
+      '<h2 id="cart-business-name" class="shop-cart-business" data-no-i18n></h2>' +
+      '<div id="cart-list"></div>' +
+      '<p id="cart-empty" class="empty-note hidden">Panye w la vid. ' +
+        'Ajoute atik nan boutik la anvan w plase kòmand.</p>' +
+      '<div id="cart-totals"></div>' +
+      '<label class="shop-form-label">Nòt pou pwopriyetè a (opsyonèl)' +
+        '<textarea id="cart-note" class="shop-input" rows="3" maxlength="500" ' +
+          'placeholder="Egzanp : m ap pase pran l demen maten…"></textarea>' +
+      '</label>' +
+      '<p class="settings-note">Peman ak livrezon : antann ou dirèkteman ' +
+        'ak pwopriyetè biznis la (pa telefòn oswa mesaj). ' +
+        'Pa gen peman an liy sou NEVIATALK.</p>' +
+      '<button id="btn-place-order" type="button" class="btn-primary btn-block">' +
+        '🧾 Plase kòmand</button>' +
+    '</div>');
+
+  /* Kòmand yo */
+  mk('screen-orders', '🧾 Kòmand yo',
+    '<div class="shop-body">' +
+      '<div class="admin-tabs" role="tablist">' +
+        '<button type="button" class="admin-tab" data-orders-tab="mine">' +
+          'Kòmand mwen yo</button>' +
+        '<button type="button" class="admin-tab" data-orders-tab="received">' +
+          'Kòmand resevwa</button>' +
+      '</div>' +
+      '<p id="orders-loading" class="settings-note hidden">Ap chaje kòmand yo…</p>' +
+      '<div id="orders-list"></div>' +
+      '<p id="orders-empty" class="empty-note hidden"></p>' +
+    '</div>');
+
+  /* Biznis mwen */
+  mk('screen-my-business', '🏪 Biznis mwen',
+    '<div class="shop-body">' +
+      '<p class="settings-note">Ranpli enfòmasyon biznis ou a : moun yo ap ' +
+        'wè l nan Boutik epi yo ka plase kòmand.</p>' +
+      '<p id="my-business-loading" class="settings-note hidden">' +
+        'Ap chaje biznis ou a…</p>' +
+      '<label class="shop-form-label">Non biznis la *' +
+        '<input id="biz-name" class="shop-input" type="text" maxlength="80" ' +
+          'placeholder="Egzanp : Boutik Marie"></label>' +
+      '<label class="shop-form-label">Deskripsyon' +
+        '<textarea id="biz-description" class="shop-input" rows="3" ' +
+          'maxlength="500" placeholder="Di sa biznis ou a vann oswa ' +
+          'sèvis ou bay…"></textarea></label>' +
+      '<label class="shop-form-label">Adrès biznis la' +
+        '<input id="biz-address" class="shop-input" type="text" maxlength="160" ' +
+          'placeholder="Egzanp : 12, Ri Prensipal, Okap"></label>' +
+      '<label class="shop-form-label">Nimewo telefòn biznis la (piblik)' +
+        '<input id="biz-phone" class="shop-input" type="tel" maxlength="24" ' +
+          'placeholder="Egzanp : +509 3456 7890"></label>' +
+      '<p class="settings-note">Nimewo sa a ap parèt piblikman sou paj ' +
+        'biznis ou a pou kliyan yo ka rele w.</p>' +
+      '<div class="shop-form-row">' +
+        '<label class="shop-form-label">Lè ouvèti' +
+          '<input id="biz-open-time" class="shop-input" type="time"></label>' +
+        '<label class="shop-form-label">Lè fèmti' +
+          '<input id="biz-close-time" class="shop-input" type="time"></label>' +
+      '</div>' +
+      '<label class="shop-form-label">Lokalizasyon (tèks)' +
+        '<input id="biz-location" class="shop-input" type="text" maxlength="160" ' +
+          'placeholder="Egzanp : tou pre mache a, anfas legliz la"></label>' +
+      '<div class="shop-form-row">' +
+        '<label class="shop-form-label">Latitid (opsyonèl)' +
+          '<input id="biz-lat" class="shop-input" type="number" step="any" ' +
+            'inputmode="decimal" placeholder="19.76"></label>' +
+        '<label class="shop-form-label">Lonjitid (opsyonèl)' +
+          '<input id="biz-lng" class="shop-input" type="number" step="any" ' +
+            'inputmode="decimal" placeholder="-72.20"></label>' +
+      '</div>' +
+      '<button id="btn-biz-geolocate" type="button" ' +
+        'class="btn-secondary btn-block">📍 Itilize lokalizasyon mwen</button>' +
+      '<label class="shop-form-label">Lajan prensipal la' +
+        '<select id="biz-currency" class="shop-input"></select></label>' +
+      '<div class="shop-form-label">Logo biznis la</div>' +
+      '<div class="shop-photo-row">' +
+        '<span id="biz-logo-preview"></span>' +
+        '<span class="shop-photo-actions">' +
+          '<button id="btn-biz-logo" type="button" class="btn-secondary">' +
+            '📷 Chwazi logo a</button>' +
+          '<button id="btn-biz-logo-remove" type="button" ' +
+            'class="btn-danger hidden">Retire logo a</button>' +
+        '</span>' +
+      '</div>' +
+      '<input id="biz-logo-input" type="file" accept="image/*" class="hidden">' +
+      '<label class="switch-row"><span>Biznis la aktif' +
+        '<small>Lè li aktif, moun yo wè biznis ou a nan Boutik epi yo ' +
+        'ka plase kòmand.</small></span>' +
+        '<input id="biz-active" type="checkbox" class="switch" checked></label>' +
+      '<button id="btn-save-business" type="button" class="btn-primary btn-block">' +
+        '💾 Anrejistre biznis la</button>' +
+      '<button id="btn-delete-business" type="button" ' +
+        'class="btn-danger btn-block hidden">🗑️ Efase biznis la</button>' +
+      '<button id="btn-my-business-orders" type="button" ' +
+        'class="btn-secondary btn-block">🧾 Kòmand resevwa</button>' +
+
+      '<h2 class="reviews-section-title">Atik mwen yo</h2>' +
+      '<p id="my-items-note" class="settings-note hidden">Anrejistre biznis ' +
+        'ou a anvan, apre w ap ka ajoute atik.</p>' +
+      '<div id="my-items-list"></div>' +
+      '<p id="my-items-empty" class="empty-note hidden">Poko gen atik. ' +
+        'Ajoute premye atik ou a anba a.</p>' +
+      '<div id="item-form-wrap">' +
+        '<h2 id="item-form-title" class="reviews-section-title">' +
+          'Ajoute yon atik</h2>' +
+        '<label class="shop-form-label">Non atik la *' +
+          '<input id="item-name" class="shop-input" type="text" maxlength="100" ' +
+            'placeholder="Egzanp : Diri 5 liv"></label>' +
+        '<label class="shop-form-label">Deskripsyon' +
+          '<textarea id="item-description" class="shop-input" rows="2" ' +
+            'maxlength="400" placeholder="Deskripsyon atik la ' +
+            '(opsyonèl)…"></textarea></label>' +
+        '<div class="shop-form-row">' +
+          '<label class="shop-form-label">Pri a *' +
+            '<input id="item-price" class="shop-input" type="number" min="0" ' +
+              'step="any" inputmode="decimal" placeholder="500"></label>' +
+          '<label class="shop-form-label">Lajan an' +
+            '<select id="item-currency" class="shop-input"></select></label>' +
+        '</div>' +
+        '<div class="shop-form-label">Foto atik la</div>' +
+        '<div class="shop-photo-row">' +
+          '<span id="item-photo-preview"></span>' +
+          '<span class="shop-photo-actions">' +
+            '<button id="btn-item-photo" type="button" class="btn-secondary">' +
+              '📷 Chwazi foto a</button>' +
+            '<button id="btn-item-photo-remove" type="button" ' +
+              'class="btn-danger hidden">Retire foto a</button>' +
+          '</span>' +
+        '</div>' +
+        '<input id="item-photo-input" type="file" accept="image/*" class="hidden">' +
+        '<label class="switch-row"><span>Atik la disponib' +
+          '<small>Lè li pa disponib, kliyan yo wè l men yo pa ka ' +
+          'kòmande l.</small></span>' +
+          '<input id="item-available" type="checkbox" class="switch" checked></label>' +
+        '<button id="btn-save-item" type="button" class="btn-primary btn-block">' +
+          '➕ Ajoute atik la</button>' +
+        '<button id="btn-cancel-item-edit" type="button" ' +
+          'class="btn-secondary btn-block hidden">Anile modifikasyon an</button>' +
+      '</div>' +
+    '</div>');
+
+  $('biz-currency').innerHTML = shopCurrencyOptionsHtml('HTG');
+  $('item-currency').innerHTML = shopCurrencyOptionsHtml('HTG');
+
+  // Kat 🛍️ Boutik + 🏪 Biznis mwen sou Akèy la
+  const homeBody = document.querySelector('.home-body');
+  if (homeBody && !$('home-shop-card')) {
+    const card = document.createElement('button');
+    card.id = 'home-shop-card';
+    card.className = 'home-reviews-card';
+    card.innerHTML =
+      '<span class="home-reviews-main">' +
+        '<span class="home-reviews-title">🛍️ Boutik</span>' +
+        '<span class="home-profile-sub">Dekouvri boutik yo, wè atik yo ' +
+          'epi plase kòmand ou.</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(card);
+    card.addEventListener('click', () => openShops('home'));
+    const bcard = document.createElement('button');
+    bcard.id = 'home-my-business-card';
+    bcard.className = 'home-reviews-card';
+    bcard.innerHTML =
+      '<span class="home-reviews-main">' +
+        '<span class="home-reviews-title">🏪 Biznis mwen</span>' +
+        '<span class="home-profile-sub">Kreye biznis ou epi vann atik ' +
+          'ou yo sou NEVIATALK.</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(bcard);
+    bcard.addEventListener('click', () => openMyBusiness('home'));
+  }
+
+  // Antre nan Anviwònman (anvan seksyon Konsènan an si l la)
+  const settingsBody = document.querySelector('.settings-body');
+  if (settingsBody && !$('shop-settings-entry')) {
+    const wrap = document.createElement('div');
+    wrap.id = 'shop-settings-entry';
+    wrap.innerHTML =
+      '<h2>🛍️ Boutik ak biznis</h2>' +
+      '<p class="settings-note">Dekouvri boutik lòt moun, kreye biznis ' +
+        'pa w, epi swiv kòmand ou yo.</p>' +
+      '<button id="btn-open-shops-settings" type="button" ' +
+        'class="btn-secondary btn-block">🛍️ Dekouvri boutik</button>' +
+      '<button id="btn-open-my-business-settings" type="button" ' +
+        'class="btn-secondary btn-block">🏪 Biznis mwen</button>' +
+      '<button id="btn-open-orders-settings" type="button" ' +
+        'class="btn-secondary btn-block">🧾 Kòmand mwen yo</button>';
+    const headings = settingsBody.querySelectorAll('h2');
+    let before = null;
+    for (const h of headings) if (h.textContent.trim() === 'Konsènan') before = h;
+    if (before) settingsBody.insertBefore(wrap, before);
+    else settingsBody.appendChild(wrap);
+    $('btn-open-shops-settings')
+      .addEventListener('click', () => openShops('settings'));
+    $('btn-open-my-business-settings')
+      .addEventListener('click', () => openMyBusiness('settings'));
+    $('btn-open-orders-settings')
+      .addEventListener('click', () => openOrders('mine', 'settings'));
+  }
+
+  // Bouton retour chak ekran
+  $('btn-back-shops').addEventListener('click', () => shopGoBack(shopsReturnTo));
+  $('btn-back-shop').addEventListener('click', () => shopGoBack(shopReturnTo));
+  $('btn-back-cart').addEventListener('click', () => {
+    if (cartReturnTo === 'shop') {
+      renderShopCatalogue();
+      updateShopCartBar();
+      showScreen('shop');
+    } else shopGoBack(cartReturnTo);
+  });
+  $('btn-back-orders').addEventListener('click', () => shopGoBack(ordersReturnTo));
+  $('btn-back-my-business')
+    .addEventListener('click', () => shopGoBack(myBusinessReturnTo));
+
+  // Dekouvri boutik : rechèch + plis + aksyon anlè yo
+  let shopsTimer = null;
+  $('shops-search').addEventListener('input', (e) => {
+    clearTimeout(shopsTimer);
+    shopsTimer = setTimeout(() => {
+      shopsState.q = e.target.value.trim();
+      loadShops(true).catch((err) => toast(err.message));
+    }, 300);
+  });
+  $('btn-shops-more').addEventListener('click', () =>
+    loadShops(false).catch((err) => toast(err.message)));
+  $('btn-shops-my-business')
+    .addEventListener('click', () => openMyBusiness('shops'));
+  $('btn-shops-orders')
+    .addEventListener('click', () => openOrders('mine', 'shops'));
+  $('shops-list').addEventListener('click', (e) => {
+    const card = e.target.closest('[data-shop-owner]');
+    if (card) openShop(card.dataset.shopOwner, 'shops');
+  });
+
+  // Paj boutik : kantite +/- (delegasyon) + bouton panye
+  $('shop-items').addEventListener('click', (e) => {
+    const inc = e.target.closest('[data-shop-inc]');
+    const dec = e.target.closest('[data-shop-dec]');
+    if (!inc && !dec) return;
+    if (!currentShop || !currentShop.business) return;
+    const id = (inc || dec).dataset.shopInc || (inc || dec).dataset.shopDec;
+    const item = (currentShop.items || [])
+      .find((it) => String(it.id) === String(id));
+    if (!item) return;
+    const cart = getShopCart(shopOwnerPhone);
+    const qty = ((cart.items[String(item.id)] || {}).qty || 0) +
+      (inc ? 1 : -1);
+    setShopCartQty(shopOwnerPhone, currentShop.business.name, item, qty);
+    renderShopCatalogue();
+    updateShopCartBar();
+  });
+  $('btn-shop-cart').addEventListener('click', () =>
+    openCart(shopOwnerPhone, 'shop'));
+
+  // Panye : kantite / retire / plase kòmand
+  $('cart-list').addEventListener('click', (e) => {
+    const inc = e.target.closest('[data-cart-inc]');
+    const dec = e.target.closest('[data-cart-dec]');
+    const rem = e.target.closest('[data-cart-remove]');
+    if (!inc && !dec && !rem) return;
+    const id = (inc && inc.dataset.cartInc) ||
+      (dec && dec.dataset.cartDec) || (rem && rem.dataset.cartRemove);
+    const cart = getShopCart(cartOwnerPhone);
+    const entry = cart.items[String(id)];
+    if (!entry) return;
+    const qty = rem ? 0 : (Number(entry.qty) || 0) + (inc ? 1 : -1);
+    setShopCartQty(cartOwnerPhone, cart.businessName,
+      { id: entry.itemId, name: entry.name, price: entry.price,
+        currency: entry.currency }, qty);
+    renderCart();
+  });
+  $('btn-place-order').addEventListener('click', placeOrder);
+
+  // Kòmand yo : onglet + bouton eta yo (delegasyon)
+  for (const btn of document.querySelectorAll('[data-orders-tab]')) {
+    btn.addEventListener('click', () => {
+      ordersTab = btn.dataset.ordersTab;
+      renderOrders();
+    });
+  }
+  $('orders-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-order-status-btn]');
+    if (!btn || btn.disabled) return;
+    const order = ordersData
+      .find((o) => String(o.id) === String(btn.dataset.orderId));
+    if (order) changeOrderStatus(order, btn.dataset.orderStatusBtn, btn);
+  });
+
+  // Biznis mwen : fòm, logo, lokalizasyon, atik yo
+  $('btn-save-business').addEventListener('click', saveMyBusiness);
+  $('btn-delete-business').addEventListener('click', deleteMyBusiness);
+  $('btn-my-business-orders')
+    .addEventListener('click', () => openOrders('received', 'my-business'));
+  $('btn-biz-geolocate').addEventListener('click', useMyLocation);
+  $('btn-biz-logo').addEventListener('click', () => $('biz-logo-input').click());
+  $('biz-logo-input').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (file) downscaleSquarePhoto(file, (dataUrl) => {
+      bizLogoData = dataUrl;
+      renderBizLogoPreview();
+    });
+  });
+  $('btn-biz-logo-remove').addEventListener('click', () => {
+    bizLogoData = null;
+    renderBizLogoPreview();
+  });
+  $('btn-save-item').addEventListener('click', saveMyItem);
+  $('btn-cancel-item-edit').addEventListener('click', () => resetItemForm());
+  $('btn-item-photo').addEventListener('click', () => $('item-photo-input').click());
+  $('item-photo-input').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (file) downscalePhotoMax(file, 800, (dataUrl) => {
+      itemPhotoData = dataUrl;
+      renderItemPhotoPreview();
+    });
+  });
+  $('btn-item-photo-remove').addEventListener('click', () => {
+    itemPhotoData = null;
+    renderItemPhotoPreview();
+  });
+  $('my-items-list').addEventListener('click', (e) => {
+    const edit = e.target.closest('[data-item-edit]');
+    const del = e.target.closest('[data-item-delete]');
+    if (edit) {
+      const item = myBusinessItems
+        .find((it) => String(it.id) === String(edit.dataset.itemEdit));
+      if (item) fillItemForm(item);
+    } else if (del) {
+      const item = myBusinessItems
+        .find((it) => String(it.id) === String(del.dataset.itemDelete));
+      if (item) deleteMyItem(item, del);
+    }
+  });
+  renderBizLogoPreview();
+  renderItemPhotoPreview();
+}
+
+/* ---------- Dekouvri boutik ---------- */
+function openShops(returnTo) {
+  if (!shopRequireLogin()) return;
+  injectShopUI();
+  if (returnTo && returnTo !== 'shops') shopsReturnTo = returnTo;
+  showScreen('shops');
+  loadShops(true).catch((e) => { if (e.status !== 401) toast(e.message); });
+}
+async function loadShops(reset) {
+  if (shopsState.loading) return;
+  shopsState.loading = true;
+  if (reset) { shopsState.offset = 0; shopsState.businesses = []; }
+  $('shops-loading').classList.remove('hidden');
+  try {
+    const params = new URLSearchParams({
+      limit: '50', offset: String(shopsState.offset),
+    });
+    if (shopsState.q) params.set('q', shopsState.q);
+    const data = await api('/businesses?' + params.toString());
+    const list = data.businesses || [];
+    shopsState.businesses = reset ? list : [...shopsState.businesses, ...list];
+    shopsState.offset += list.length;
+    shopsState.hasMore = list.length >= 50;
+    renderShops();
+  } finally {
+    shopsState.loading = false;
+    const loading = $('shops-loading');
+    if (loading) loading.classList.add('hidden');
+  }
+}
+function renderShops() {
+  const list = $('shops-list');
+  if (!list) return;
+  list.innerHTML = shopsState.businesses.map((b) =>
+    '<button type="button" class="shop-card" data-shop-owner="' +
+      escapeHtml(String(b.owner || '')) + '">' +
+      shopImgHtml(b.logo || b.ownerAvatar, 'shop-logo', '🏪') +
+      '<span class="shop-card-main">' +
+        '<span class="shop-name" data-no-i18n>' +
+          escapeHtml(b.name || '') + '</span>' +
+        (b.description
+          ? '<span class="shop-desc" data-no-i18n>' +
+            escapeHtml(b.description) + '</span>' : '') +
+        (b.address
+          ? '<span class="shop-meta" data-no-i18n>📍 ' +
+            escapeHtml(b.address) + '</span>' : '') +
+        (b.ownerName
+          ? '<span class="shop-meta" data-no-i18n>👤 ' +
+            escapeHtml(b.ownerName) + '</span>' : '') +
+        '<span class="shop-badges">' + shopOpenBadgeHtml(b) +
+          '<span class="shop-badge count" data-no-i18n>' +
+            (Number(b.itemCount) || 0) + escapeHtml(trText(' atik')) +
+          '</span>' +
+          '<span class="shop-badge currency" data-no-i18n>' +
+            escapeHtml(shopCurrency(b.currency).code) + '</span>' +
+        '</span>' +
+      '</span><span class="status-entry-arrow">›</span>' +
+    '</button>').join('');
+  const empty = $('shops-empty');
+  empty.classList.toggle('hidden', shopsState.businesses.length > 0);
+  if (!shopsState.businesses.length) {
+    empty.textContent = shopsState.q
+      ? 'Pa gen boutik ki koresponn ak rechèch la.'
+      : 'Poko gen boutik. Kreye biznis pa w pou w kòmanse vann !';
+  }
+  $('btn-shops-more').classList.toggle('hidden', !shopsState.hasMore);
+}
+
+/* ---------- Paj yon boutik ---------- */
+async function openShop(ownerPhone, returnTo) {
+  if (!ownerPhone || !shopRequireLogin()) return;
+  injectShopUI();
+  if (returnTo && returnTo !== 'shop') shopReturnTo = returnTo;
+  shopOwnerPhone = String(ownerPhone);
+  currentShop = null;
+  $('screen-shop-title').textContent = trText('🛍️ Boutik');
+  $('screen-shop-title').setAttribute('data-no-i18n', '');
+  $('shop-header').innerHTML = '';
+  $('shop-items').innerHTML = '';
+  $('shop-items-empty').classList.add('hidden');
+  $('shop-error').classList.add('hidden');
+  $('shop-loading').classList.remove('hidden');
+  updateShopCartBar();
+  showScreen('shop');
+  try {
+    const data = await api('/business/' + encodeURIComponent(shopOwnerPhone));
+    currentShop = {
+      business: data.business || {},
+      items: data.items || [],
+    };
+    if (currentShop.business.owner) {
+      shopOwnerPhone = String(currentShop.business.owner);
+    }
+    renderShop();
+  } catch (e) {
+    if (e.status !== 401) {
+      const err = $('shop-error');
+      err.textContent = trText(e.message);
+      err.classList.remove('hidden');
+    }
+  } finally {
+    const loading = $('shop-loading');
+    if (loading) loading.classList.add('hidden');
+  }
+}
+function renderShop() {
+  if (!currentShop) return;
+  const b = currentShop.business || {};
+  const mine = isMyPhone(shopOwnerPhone) || isMyPhone(b.owner);
+  $('screen-shop-title').textContent = b.name || trText('🛍️ Boutik');
+  const hours = (b.openTime && b.closeTime)
+    ? '<div class="shop-info-line"><span>🕐 ' +
+      escapeHtml(trText('Orè :')) + '</span> <span data-no-i18n>' +
+      escapeHtml(b.openTime) + ' – ' + escapeHtml(b.closeTime) +
+      '</span> ' + shopOpenBadgeHtml(b) + '</div>'
+    : (shopOpenBadgeHtml(b)
+      ? '<div class="shop-info-line">' + shopOpenBadgeHtml(b) + '</div>' : '');
+  const tel = String(b.phone || '').replace(/[^\d+]/g, '');
+  const mapQuery = (b.lat != null && b.lng != null &&
+      isFinite(Number(b.lat)) && isFinite(Number(b.lng)))
+    ? Number(b.lat) + ',' + Number(b.lng)
+    : (b.address || b.location || b.name || '');
+  $('shop-header').innerHTML =
+    '<div class="shop-header-card">' +
+      shopImgHtml(b.logo || b.ownerAvatar, 'shop-header-logo', '🏪') +
+      '<div class="shop-header-main">' +
+        '<div class="shop-header-name" data-no-i18n>' +
+          escapeHtml(b.name || '') + '</div>' +
+        (b.ownerName
+          ? '<div class="shop-meta" data-no-i18n>👤 ' +
+            escapeHtml(b.ownerName) + '</div>' : '') +
+        (b.description
+          ? '<div class="shop-header-desc" data-no-i18n>' +
+            escapeHtml(b.description) + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="shop-info">' +
+      (b.address
+        ? '<div class="shop-info-line" data-no-i18n>📍 ' +
+          escapeHtml(b.address) + '</div>' : '') +
+      (b.location
+        ? '<div class="shop-info-line" data-no-i18n>🧭 ' +
+          escapeHtml(b.location) + '</div>' : '') +
+      (b.phone
+        ? '<div class="shop-info-line">📞 <a class="shop-tel-link" ' +
+          'href="tel:' + escapeHtml(tel) + '" data-no-i18n>' +
+          escapeHtml(b.phone) + '</a></div>' : '') +
+      hours +
+      (mapQuery
+        ? '<a class="btn-secondary btn-block shop-map-link" target="_blank" ' +
+          'rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+          escapeHtml(encodeURIComponent(mapQuery)) + '">' +
+          escapeHtml(trText('📍 Louvri nan kat la')) + '</a>' : '') +
+      (b.active === false
+        ? '<p class="settings-note">' +
+          escapeHtml(trText('Biznis la pa aktif kounye a.')) + '</p>' : '') +
+      (mine
+        ? '<p class="settings-note">' + escapeHtml(trText(
+            'Se biznis ou a. Peze « Jere biznis mwen » pou w modifye l.')) +
+          '</p>' +
+          '<button id="btn-shop-manage" type="button" ' +
+            'class="btn-secondary btn-block">' +
+            escapeHtml(trText('🏪 Jere biznis mwen')) + '</button>'
+        : '') +
+    '</div>';
+  const manage = $('btn-shop-manage');
+  if (manage) {
+    manage.addEventListener('click', () => openMyBusiness('shop'));
+  }
+  renderShopCatalogue();
+  updateShopCartBar();
+}
+function renderShopCatalogue() {
+  const grid = $('shop-items');
+  if (!grid || !currentShop) return;
+  const b = currentShop.business || {};
+  const mine = isMyPhone(shopOwnerPhone) || isMyPhone(b.owner);
+  const canOrder = !mine && b.active !== false;
+  const cart = getShopCart(shopOwnerPhone);
+  const items = currentShop.items || [];
+  grid.innerHTML = items.map((item) => {
+    const qty = ((cart.items[String(item.id)] || {}).qty) || 0;
+    const available = item.available !== false;
+    return '<div class="shop-item-card">' +
+      shopImgHtml(item.photo, 'shop-item-photo', '🛍️') +
+      '<div class="shop-item-body">' +
+        '<div class="shop-item-name" data-no-i18n>' +
+          escapeHtml(item.name || '') + '</div>' +
+        (item.description
+          ? '<div class="shop-item-desc" data-no-i18n>' +
+            escapeHtml(item.description) + '</div>' : '') +
+        '<div class="shop-item-price" data-no-i18n>' +
+          escapeHtml(fmtPrice(item.price, item.currency || b.currency)) +
+        '</div>' +
+        (!available
+          ? '<span class="shop-badge closed">' +
+            escapeHtml(trText('Pa disponib')) + '</span>'
+          : (canOrder
+            ? '<div class="qty-stepper">' +
+                '<button type="button" class="qty-btn" data-shop-dec="' +
+                  escapeHtml(String(item.id)) + '" aria-label="' +
+                  escapeHtml(trText('Retire youn')) + '"' +
+                  (qty <= 0 ? ' disabled' : '') + '>−</button>' +
+                '<span class="qty-value" data-no-i18n>' + qty + '</span>' +
+                '<button type="button" class="qty-btn" data-shop-inc="' +
+                  escapeHtml(String(item.id)) + '" aria-label="' +
+                  escapeHtml(trText('Ajoute youn')) + '">+</button>' +
+              '</div>'
+            : '')) +
+      '</div>' +
+    '</div>';
+  }).join('');
+  $('shop-items-empty').classList.toggle('hidden', items.length > 0);
+}
+function updateShopCartBar() {
+  const btn = $('btn-shop-cart');
+  if (!btn) return;
+  const b = currentShop && currentShop.business;
+  const mine = b && (isMyPhone(shopOwnerPhone) || isMyPhone(b.owner));
+  const count = shopCartCount(getShopCart(shopOwnerPhone));
+  btn.classList.toggle('hidden', !count || !!mine);
+  if (count) {
+    btn.textContent = trText('🛒 Panye') + ' (' + count + ')';
+  }
+}
+
+/* ---------- Panye + plase kòmand ---------- */
+function openCart(ownerPhone, returnTo) {
+  if (!ownerPhone || !shopRequireLogin()) return;
+  injectShopUI();
+  if (returnTo && returnTo !== 'cart') cartReturnTo = returnTo;
+  cartOwnerPhone = String(ownerPhone);
+  $('cart-note').value = '';
+  renderCart();
+  showScreen('cart');
+}
+function renderCart() {
+  const list = $('cart-list');
+  if (!list) return;
+  const cart = getShopCart(cartOwnerPhone);
+  const entries = shopCartEntries(cart);
+  $('cart-business-name').textContent = cart.businessName || '';
+  list.innerHTML = entries.map((it) =>
+    '<div class="cart-row">' +
+      '<span class="cart-row-main">' +
+        '<span class="cart-row-name" data-no-i18n>' +
+          escapeHtml(it.name || '') + '</span>' +
+        '<span class="cart-row-price" data-no-i18n>' +
+          escapeHtml(fmtPrice(it.price, it.currency)) + ' × ' + it.qty +
+          ' = ' + escapeHtml(fmtPrice(
+            (Number(it.price) || 0) * (Number(it.qty) || 0), it.currency)) +
+        '</span>' +
+      '</span>' +
+      '<span class="qty-stepper">' +
+        '<button type="button" class="qty-btn" data-cart-dec="' +
+          escapeHtml(String(it.itemId)) + '" aria-label="' +
+          escapeHtml(trText('Retire youn')) + '">−</button>' +
+        '<span class="qty-value" data-no-i18n>' + it.qty + '</span>' +
+        '<button type="button" class="qty-btn" data-cart-inc="' +
+          escapeHtml(String(it.itemId)) + '" aria-label="' +
+          escapeHtml(trText('Ajoute youn')) + '">+</button>' +
+      '</span>' +
+      '<button type="button" class="cart-remove-btn" data-cart-remove="' +
+        escapeHtml(String(it.itemId)) + '">' +
+        escapeHtml(trText('Retire')) + '</button>' +
+    '</div>').join('');
+  $('cart-empty').classList.toggle('hidden', entries.length > 0);
+  $('cart-totals').innerHTML = shopTotalsHtml(shopCartTotals(entries));
+  $('btn-place-order').disabled = !entries.length;
+}
+async function placeOrder() {
+  const cart = getShopCart(cartOwnerPhone);
+  const entries = shopCartEntries(cart);
+  if (!entries.length) return;
+  const btn = $('btn-place-order');
+  btn.disabled = true;
+  btn.textContent = trText('Ap voye kòmand la…');
+  try {
+    await api('/orders', {
+      method: 'POST',
+      body: {
+        owner: cartOwnerPhone,
+        items: entries.map((it) => ({ itemId: it.itemId, qty: it.qty })),
+        note: $('cart-note').value.trim(),
+      },
+    });
+    saveShopCart(cartOwnerPhone, null);
+    $('cart-note').value = '';
+    toast('Kòmand ou a voye ! 🎉 Pwopriyetè biznis la ap resevwa l.');
+    openOrders('mine', shopReturnTo || 'shops');
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+  }
+  btn.disabled = false;
+  btn.textContent = trText('🧾 Plase kòmand');
+}
+
+/* ---------- Kòmand yo ---------- */
+function openOrders(tab, returnTo) {
+  if (!shopRequireLogin()) return;
+  injectShopUI();
+  ordersTab = tab === 'received' ? 'received' : 'mine';
+  if (returnTo && returnTo !== 'orders') ordersReturnTo = returnTo;
+  renderOrders();
+  showScreen('orders');
+  loadOrders().catch((e) => { if (e.status !== 401) toast(e.message); });
+}
+async function loadOrders() {
+  const loading = $('orders-loading');
+  if (loading) loading.classList.remove('hidden');
+  try {
+    const data = await api('/orders');
+    ordersData = data.orders || [];
+    renderOrders();
+  } finally {
+    if (loading) loading.classList.add('hidden');
+  }
+}
+function renderOrders() {
+  const list = $('orders-list');
+  if (!list) return;
+  for (const btn of document.querySelectorAll('[data-orders-tab]')) {
+    btn.classList.toggle('active', btn.dataset.ordersTab === ordersTab);
+  }
+  const me = state.me && state.me.phone;
+  const orders = ordersData.filter((o) => ordersTab === 'received'
+    ? samePhone(o.owner, me)
+    : samePhone(o.buyer, me));
+  list.innerHTML = orders.map((o) => {
+    const status = normalizeOrderStatus(o.status);
+    const items = o.items || [];
+    let totals = o.totals;
+    if (!totals || !Object.keys(totals).length) {
+      totals = shopCartTotals(items.map((it) => ({
+        price: it.price, qty: it.qty, currency: it.currency,
+      })));
+    }
+    const headName = ordersTab === 'received'
+      ? (o.buyerName || personName(null))
+      : (o.businessName || o.ownerName || '');
+    const headLabel = ordersTab === 'received' ? 'Kliyan :' : 'Boutik :';
+    let actions = '';
+    if (ordersTab === 'received') {
+      if (status === 'new') {
+        actions =
+          '<button type="button" class="btn-primary btn-small" ' +
+            'data-order-status-btn="accepted" data-order-id="' +
+            escapeHtml(String(o.id)) + '">' +
+            escapeHtml(trText('Aksepte')) + '</button>' +
+          '<button type="button" class="btn-danger" ' +
+            'data-order-status-btn="cancelled" data-order-id="' +
+            escapeHtml(String(o.id)) + '">' +
+            escapeHtml(trText('Anile')) + '</button>';
+      } else if (status === 'accepted') {
+        actions =
+          '<button type="button" class="btn-primary btn-small" ' +
+            'data-order-status-btn="done" data-order-id="' +
+            escapeHtml(String(o.id)) + '">' +
+            escapeHtml(trText('Fini')) + '</button>' +
+          '<button type="button" class="btn-danger" ' +
+            'data-order-status-btn="cancelled" data-order-id="' +
+            escapeHtml(String(o.id)) + '">' +
+            escapeHtml(trText('Anile')) + '</button>';
+      }
+    } else if (status === 'new' || status === 'accepted') {
+      actions =
+        '<button type="button" class="btn-danger" ' +
+          'data-order-status-btn="cancelled" data-order-id="' +
+          escapeHtml(String(o.id)) + '">' +
+          escapeHtml(trText('Anile')) + '</button>';
+    }
+    return '<div class="order-card">' +
+      '<div class="order-head">' +
+        '<span class="order-head-main">' +
+          '<span class="order-head-label">' +
+            escapeHtml(trText(headLabel)) + '</span> ' +
+          '<strong data-no-i18n>' + escapeHtml(headName) + '</strong>' +
+          '<span class="order-date">' +
+            escapeHtml(fmtDateTime(o.createdAt)) + '</span>' +
+        '</span>' +
+        '<span class="shop-badge order-status-' + status + '">' +
+          escapeHtml(orderStatusLabel(status)) + '</span>' +
+      '</div>' +
+      '<div class="order-items">' + items.map((it) =>
+        '<div class="order-item-line">' +
+          '<span data-no-i18n>' + escapeHtml(it.name || '') +
+            ' × ' + (Number(it.qty) || 0) + '</span>' +
+          '<span data-no-i18n>' + escapeHtml(fmtPrice(
+            (Number(it.price) || 0) * (Number(it.qty) || 0),
+            it.currency)) + '</span>' +
+        '</div>').join('') +
+      '</div>' +
+      shopTotalsHtml(totals) +
+      (o.note
+        ? '<p class="order-note"><span>' +
+          escapeHtml(trText('Nòt :')) + '</span> ' +
+          '<span data-no-i18n>' + escapeHtml(o.note) + '</span></p>'
+        : '') +
+      (actions ? '<div class="order-actions">' + actions + '</div>' : '') +
+    '</div>';
+  }).join('');
+  const empty = $('orders-empty');
+  empty.classList.toggle('hidden', orders.length > 0);
+  if (!orders.length) {
+    empty.textContent = ordersTab === 'received'
+      ? 'Poko gen kòmand resevwa. Lè yon moun plase yon kòmand nan ' +
+        'biznis ou, l ap parèt isit la.'
+      : 'Poko gen kòmand. Ale nan Boutik pou w plase premye kòmand ou a !';
+  }
+}
+async function changeOrderStatus(order, status, btn) {
+  if (status === 'cancelled' &&
+      !confirm(trText('Ou sèten ou vle anile kòmand sa a ?'))) return;
+  if (btn) btn.disabled = true;
+  try {
+    const data = await api('/orders/' + encodeURIComponent(order.id) +
+      '/status', { method: 'POST', body: { status } });
+    if (data && data.order) {
+      const i = ordersData.findIndex(
+        (o) => String(o.id) === String(data.order.id));
+      if (i >= 0) ordersData[i] = { ...ordersData[i], ...data.order };
+      else ordersData.unshift(data.order);
+      renderOrders();
+    } else {
+      await loadOrders();
+    }
+    toast('Eta kòmand la mete ajou ✅');
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* ---------- Biznis mwen ---------- */
+function openMyBusiness(returnTo) {
+  if (!shopRequireLogin()) return;
+  injectShopUI();
+  if (returnTo && returnTo !== 'my-business') myBusinessReturnTo = returnTo;
+  showScreen('my-business');
+  loadMyBusiness().catch((e) => { if (e.status !== 401) toast(e.message); });
+}
+async function loadMyBusiness() {
+  const loading = $('my-business-loading');
+  if (loading) loading.classList.remove('hidden');
+  try {
+    const data = await api('/business');
+    myBusiness = data.business || null;
+    fillMyBusinessForm(myBusiness);
+    await loadMyItems();
+  } finally {
+    if (loading) loading.classList.add('hidden');
+  }
+}
+async function loadMyItems() {
+  myBusinessItems = [];
+  if (myBusiness) {
+    const owner = myBusiness.owner || (state.me && state.me.phone);
+    if (owner) {
+      try {
+        const data = await api('/business/' + encodeURIComponent(owner));
+        myBusinessItems = data.items || [];
+        if (data.business) myBusiness = { ...myBusiness, ...data.business };
+      } catch (e) {
+        if (e.status === 401) throw e;
+      }
+    }
+  }
+  renderMyItems();
+}
+function fillMyBusinessForm(b) {
+  $('biz-name').value = (b && b.name) || '';
+  $('biz-description').value = (b && b.description) || '';
+  $('biz-address').value = (b && b.address) || '';
+  $('biz-phone').value = (b && b.phone) || '';
+  $('biz-open-time').value = (b && b.openTime) || '08:00';
+  $('biz-close-time').value = (b && b.closeTime) || '17:00';
+  $('biz-location').value = (b && b.location) || '';
+  $('biz-lat').value = (b && b.lat != null) ? b.lat : '';
+  $('biz-lng').value = (b && b.lng != null) ? b.lng : '';
+  $('biz-currency').innerHTML =
+    shopCurrencyOptionsHtml((b && b.currency) || 'HTG');
+  $('biz-active').checked = !b || b.active !== false;
+  bizLogoData = (b && shopSafeImgSrc(b.logo)) || null;
+  renderBizLogoPreview();
+  $('btn-delete-business').classList.toggle('hidden', !b);
+  if (!editingItemId) {
+    $('item-currency').innerHTML =
+      shopCurrencyOptionsHtml((b && b.currency) || 'HTG');
+  }
+}
+function renderBizLogoPreview() {
+  const el = $('biz-logo-preview');
+  if (!el) return;
+  el.innerHTML = shopImgHtml(bizLogoData, 'shop-logo-preview', '🏪');
+  $('btn-biz-logo-remove').classList.toggle('hidden', !bizLogoData);
+}
+function renderItemPhotoPreview() {
+  const el = $('item-photo-preview');
+  if (!el) return;
+  el.innerHTML = shopImgHtml(itemPhotoData, 'shop-item-preview', '🛍️');
+  $('btn-item-photo-remove').classList.toggle('hidden', !itemPhotoData);
+}
+function useMyLocation() {
+  if (!navigator.geolocation) {
+    toast('Telefòn sa a pa bay lokalizasyon. Ekri adrès la manyèlman.');
+    return;
+  }
+  const btn = $('btn-biz-geolocate');
+  btn.disabled = true;
+  navigator.geolocation.getCurrentPosition((pos) => {
+    btn.disabled = false;
+    $('biz-lat').value = pos.coords.latitude.toFixed(6);
+    $('biz-lng').value = pos.coords.longitude.toFixed(6);
+    toast('Lokalizasyon ou an mete ✅');
+  }, () => {
+    btn.disabled = false;
+    toast('Pa ka jwenn lokalizasyon ou a. Verifye otorizasyon lokalizasyon an.');
+  }, { timeout: 15000, maximumAge: 60000 });
+}
+async function saveMyBusiness() {
+  const name = $('biz-name').value.trim();
+  if (!name) return toast('Ekri non biznis la anvan w anrejistre.');
+  const latRaw = $('biz-lat').value.trim();
+  const lngRaw = $('biz-lng').value.trim();
+  const lat = latRaw === '' ? null : Number(latRaw.replace(',', '.'));
+  const lng = lngRaw === '' ? null : Number(lngRaw.replace(',', '.'));
+  if ((lat !== null && (!isFinite(lat) || lat < -90 || lat > 90)) ||
+      (lng !== null && (!isFinite(lng) || lng < -180 || lng > 180))) {
+    return toast('Latitid ak lonjitid yo pa valab. Verifye yo oswa kite yo vid.');
+  }
+  const payload = {
+    name,
+    description: $('biz-description').value.trim(),
+    address: $('biz-address').value.trim(),
+    phone: $('biz-phone').value.trim(),
+    openTime: $('biz-open-time').value || '',
+    closeTime: $('biz-close-time').value || '',
+    location: $('biz-location').value.trim(),
+    lat, lng,
+    currency: $('biz-currency').value || 'HTG',
+    logo: bizLogoData || null,
+    active: $('biz-active').checked,
+  };
+  const btn = $('btn-save-business');
+  btn.disabled = true;
+  btn.textContent = trText('Ap anrejistre…');
+  try {
+    const data = await api('/business', { method: 'POST', body: payload });
+    myBusiness = data.business || { ...payload, owner: state.me.phone };
+    fillMyBusinessForm(myBusiness);
+    await loadMyItems();
+    toast('Biznis ou a anrejistre ✅');
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+  }
+  btn.disabled = false;
+  btn.textContent = trText('💾 Anrejistre biznis la');
+}
+async function deleteMyBusiness() {
+  if (!myBusiness) return;
+  if (!confirm(trText('Ou sèten ou vle efase biznis ou a ak tout atik ' +
+      'li yo ? Aksyon sa a pa ka defèt.'))) return;
+  const btn = $('btn-delete-business');
+  btn.disabled = true;
+  try {
+    await api('/business', { method: 'DELETE' });
+    myBusiness = null;
+    myBusinessItems = [];
+    resetItemForm();
+    fillMyBusinessForm(null);
+    renderMyItems();
+    toast('Biznis ou a efase.');
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+  }
+  btn.disabled = false;
+}
+function renderMyItems() {
+  const list = $('my-items-list');
+  if (!list) return;
+  $('my-items-note').classList.toggle('hidden', !!myBusiness);
+  $('item-form-wrap').classList.toggle('hidden', !myBusiness);
+  list.innerHTML = myBusinessItems.map((item) =>
+    '<div class="shop-item-row">' +
+      shopImgHtml(item.photo, 'shop-item-thumb', '🛍️') +
+      '<span class="shop-item-row-main">' +
+        '<span class="shop-item-name" data-no-i18n>' +
+          escapeHtml(item.name || '') + '</span>' +
+        (item.description
+          ? '<span class="shop-item-desc" data-no-i18n>' +
+            escapeHtml(item.description) + '</span>' : '') +
+        '<span class="shop-item-price" data-no-i18n>' +
+          escapeHtml(fmtPrice(item.price,
+            item.currency || (myBusiness && myBusiness.currency))) +
+        '</span>' +
+        (item.available === false
+          ? '<span class="shop-badge closed">' +
+            escapeHtml(trText('Pa disponib')) + '</span>' : '') +
+      '</span>' +
+      '<span class="shop-item-row-actions">' +
+        '<button type="button" class="btn-secondary" data-item-edit="' +
+          escapeHtml(String(item.id)) + '">' +
+          escapeHtml(trText('✏️ Modifye')) + '</button>' +
+        '<button type="button" class="btn-danger" data-item-delete="' +
+          escapeHtml(String(item.id)) + '">' +
+          escapeHtml(trText('🗑️ Efase')) + '</button>' +
+      '</span>' +
+    '</div>').join('');
+  $('my-items-empty').classList.toggle('hidden',
+    !myBusiness || myBusinessItems.length > 0);
+}
+function updateItemFormMode() {
+  const title = $('item-form-title');
+  const save = $('btn-save-item');
+  if (!title || !save) return;
+  title.textContent = trText(editingItemId ? 'Modifye atik la' : 'Ajoute yon atik');
+  save.textContent = trText(editingItemId
+    ? '💾 Anrejistre chanjman yo' : '➕ Ajoute atik la');
+  $('btn-cancel-item-edit').classList.toggle('hidden', !editingItemId);
+}
+function fillItemForm(item) {
+  editingItemId = item.id;
+  $('item-name').value = item.name || '';
+  $('item-description').value = item.description || '';
+  $('item-price').value = item.price != null ? item.price : '';
+  $('item-currency').innerHTML = shopCurrencyOptionsHtml(
+    item.currency || (myBusiness && myBusiness.currency) || 'HTG');
+  $('item-available').checked = item.available !== false;
+  itemPhotoData = shopSafeImgSrc(item.photo) || null;
+  renderItemPhotoPreview();
+  updateItemFormMode();
+  $('item-form-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function resetItemForm() {
+  editingItemId = null;
+  if (!$('item-name')) return;
+  $('item-name').value = '';
+  $('item-description').value = '';
+  $('item-price').value = '';
+  $('item-currency').innerHTML = shopCurrencyOptionsHtml(
+    (myBusiness && myBusiness.currency) || 'HTG');
+  $('item-available').checked = true;
+  itemPhotoData = null;
+  renderItemPhotoPreview();
+  updateItemFormMode();
+}
+async function saveMyItem() {
+  if (!myBusiness) {
+    return toast('Anrejistre biznis ou a anvan, apre w ap ka ajoute atik.');
+  }
+  const name = $('item-name').value.trim();
+  if (!name) return toast('Ekri non atik la anvan w anrejistre.');
+  const price = Number(String($('item-price').value).replace(',', '.'));
+  if ($('item-price').value.trim() === '' || !isFinite(price) || price < 0) {
+    return toast('Ekri yon pri ki valab pou atik la.');
+  }
+  const payload = {
+    name,
+    description: $('item-description').value.trim(),
+    price,
+    currency: $('item-currency').value ||
+      (myBusiness && myBusiness.currency) || 'HTG',
+    photo: itemPhotoData || null,
+    available: $('item-available').checked,
+  };
+  const btn = $('btn-save-item');
+  btn.disabled = true;
+  try {
+    if (editingItemId) {
+      await api('/business/items/' + encodeURIComponent(editingItemId),
+        { method: 'PUT', body: payload });
+    } else {
+      await api('/business/items', { method: 'POST', body: payload });
+    }
+    resetItemForm();
+    await loadMyItems();
+    toast('Atik la anrejistre ✅');
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+  }
+  btn.disabled = false;
+  updateItemFormMode();
+}
+async function deleteMyItem(item, btn) {
+  if (!confirm(trText('Ou sèten ou vle efase atik sa a ?'))) return;
+  if (btn) btn.disabled = true;
+  try {
+    await api('/business/items/' + encodeURIComponent(item.id),
+      { method: 'DELETE' });
+    if (String(editingItemId) === String(item.id)) resetItemForm();
+    await loadMyItems();
+    toast('Atik la efase.');
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* ---------- Profil : bouton boutik la ---------- */
+function renderProfileBusinessButton(p) {
+  const followBtn = $('btn-profile-follow');
+  if (!followBtn || !followBtn.parentNode) return;
+  let btn = $('user-profile-business-btn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'user-profile-business-btn';
+    btn.type = 'button';
+    btn.className = 'btn-secondary btn-block shop-profile-btn';
+    btn.setAttribute('data-no-i18n', '');
+    followBtn.parentNode.insertBefore(btn, followBtn);
+  }
+  const show = !!(p && p.hasBusiness);
+  btn.classList.toggle('hidden', !show);
+  if (show) {
+    btn.textContent = '🛍️ ' + (p.businessName || trText('Boutik'));
+    btn.onclick = () => openShop(p.phone, 'user-profile');
+  }
+}
+
+/* ---------- Siyal WS kòmand yo ---------- */
+function handleShopWs(msg) {
+  const order = (msg && msg.order) || {};
+  const ordersVisible = $('screen-orders') &&
+    !$('screen-orders').classList.contains('hidden');
+  if (msg.kind === 'new-order') {
+    const who = order.buyerName || msg.buyerName || '';
+    toast(trText('🛍️ Nouvo kòmand resevwa !') +
+      (who ? ' — ' + who : ''),
+      () => openOrders('received', visibleScreenName()), true);
+    if (ordersVisible) loadOrders().catch(() => {});
+  } else if (msg.kind === 'order-status') {
+    const status = order.status || msg.status;
+    toast(trText('🛍️ Eta kòmand la chanje : ') +
+      orderStatusLabel(status),
+      () => openOrders('mine', visibleScreenName()), true);
+    if (ordersVisible) loadOrders().catch(() => {});
+  }
+}
+/* Lè lang la chanje, re-rann kontni dinamik boutik yo. */
+function renderShopViewsForLang() {
+  if (!$('screen-shops')) return;
+  renderShops();
+  if (currentShop) renderShop();
+  renderCart();
+  renderOrders();
+  renderMyItems();
+  updateItemFormMode();
+  updateShopCartBar();
+}
+injectShopUI();
+
+
 /* Lang : aplike lang ki sere a epi tradui ekran yo an dirèk */
 initCountrySelectors();
 initI18n();
@@ -8754,6 +10156,11 @@ function backDecision(ctx) {
     'admin': 'btn-back-admin',
     'discover': 'btn-back-discover',
     'friends': 'btn-back-friends',
+    'shops': 'btn-back-shops',
+    'shop': 'btn-back-shop',
+    'cart': 'btn-back-cart',
+    'orders': 'btn-back-orders',
+    'my-business': 'btn-back-my-business',
   };
   if (backButtons[ctx.screen]) return 'click:' + backButtons[ctx.screen];
   if (['contacts', 'status', 'kontak', 'apel'].includes(ctx.screen)) return 'tab:akey';
@@ -8790,7 +10197,9 @@ const BACK_OVERLAYS = [
 function currentScreenName() {
   for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
       'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
-      'live', 'reviews', 'admin', 'discover', 'friends', 'status', 'kontak', 'apel', 'contacts', 'home']) {
+      'live', 'reviews', 'admin', 'discover', 'friends',
+      'shops', 'shop', 'cart', 'orders', 'my-business',
+      'status', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
