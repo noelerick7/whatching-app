@@ -352,3 +352,22 @@ img.status-preview { max-height: 52dvh; object-fit: contain; background: #000; }
   border-radius: 16px; object-fit: contain; }
 .status-viewer-nav { display: flex; align-items: center;
   justify-content: space-between; gap: 12px; }
+
+/* Aktalizasyon : banyè + gwo bouton vèt (1.5.6) */
+.update-banner { background: #00a884; color: #fff; padding: 14px 16px 12px;
+  cursor: pointer; }
+.update-banner-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.btn-update-big { display: block; width: 100%; padding: 18px; border: none;
+  border-radius: 14px; background: #25d366; color: #06281a; font-size: 20px;
+  font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.btn-update-big:active { filter: brightness(.92); }
+.update-banner .btn-update-big { background: #fff; color: #046c4e; }
+.update-banner-help { margin-top: 8px; font-size: 14px; opacity: .95; }
+.btn-update-later { display: block; margin: 10px auto 0; padding: 8px 22px;
+  border: none; border-radius: 10px; background: transparent; color: var(--muted);
+  font-size: 15px; cursor: pointer; }
+.update-dialog-help { text-align: center; margin-top: 8px; }
+#btn-settings-update { margin: 10px 0 6px; }
+.icon-btn { position: relative; }
+.update-dot { position: absolute; top: 4px; right: 4px; width: 11px; height: 11px;
+  border-radius: 50%; background: #ff3b30; border: 2px solid var(--bg, #0b141a); }

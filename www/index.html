@@ -57,8 +57,13 @@
       </div>
     </div>
     <button id="btn-top-camera" class="icon-btn" title="Estati foto" aria-label="Estati foto">📷</button>
-    <button id="btn-overflow" class="icon-btn" title="Meni" aria-label="Meni" aria-haspopup="true">⋮</button>
+    <button id="btn-overflow" class="icon-btn" title="Meni" aria-label="Meni" aria-haspopup="true">⋮<span id="overflow-update-dot" class="update-dot hidden"></span></button>
   </header>
+  <div id="update-banner" class="update-banner hidden" role="button" tabindex="0">
+    <div id="update-banner-title" class="update-banner-title">🆕 Nouvo vèsyon disponib</div>
+    <button id="btn-banner-update" class="btn-update-big">⬇️ Mete ajou kounye a</button>
+    <div class="update-banner-help">Peze bouton an, telechaje fichye a, epi enstale l.</div>
+  </div>
   <div class="search-bar">
     <input id="chats-search" type="search" placeholder="🔍 Chèche…">
   </div>
@@ -232,11 +237,13 @@
     <h2>Aktalizasyon</h2>
     <p id="update-info" class="settings-line">Ap verifye…</p>
     <ul id="update-changelog" class="changelog"></ul>
+    <button id="btn-settings-update" class="btn-update-big hidden">⬇️ Mete ajou kounye a</button>
+    <p id="settings-update-help" class="settings-note hidden">Peze bouton vèt la, telechaje fichye a, epi enstale l.</p>
     <button id="btn-check-update" class="btn-secondary">Verifye aktyalizasyon</button>
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      Whatching vèsyon 1.5.5 — pale an tan reyèl ak moun ki gen menm app la.
+      Whatching vèsyon 1.5.6 — pale an tan reyèl ak moun ki gen menm app la.
       Apèl vwa ak videyo yo pase dirèkteman ant telefòn yo (WebRTC) ;
       sèvè a jis ede yo jwenn youn lòt.
     </p>
@@ -252,8 +259,9 @@
     <p class="settings-note">Mete app la ajou pou w jwenn nouvo fonksyon yo.
       Kont ou ak mesaj ou yo ap rete jan yo ye a.</p>
     <ul id="update-dialog-changelog" class="changelog"></ul>
-    <button id="btn-update-now" class="btn-primary">⬇️ Mete ajou kounye a</button>
-    <button id="btn-update-later" class="btn-secondary">Pita</button>
+    <button id="btn-update-now" class="btn-update-big">⬇️ Mete ajou kounye a</button>
+    <p class="settings-note update-dialog-help">Peze bouton vèt la, telechaje fichye a, epi enstale l.</p>
+    <button id="btn-update-later" class="btn-update-later">Pita</button>
   </div>
 </div>
 

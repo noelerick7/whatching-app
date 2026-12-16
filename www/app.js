@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.5';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.5';
+const APP_VERSION = '1.5.6';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.6';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -95,7 +95,7 @@ function showScreen(name) {
 }
 function switchTab(tab) {
   showScreen(TAB_SCREENS[tab]);
-  if (tab === 'diskisyon') loadConversations().catch(() => {});
+  if (tab === 'diskisyon') { loadConversations().catch(() => {}); if (typeof checkUpdate === 'function') checkUpdate(false); }
   else if (tab === 'estati') {
     $('status-loading').classList.remove('hidden');
     loadStatuses().catch((e) => toast(e.message))
@@ -1747,8 +1747,32 @@ function apkDownloadUrl(version) {
   return 'https://github.com/noelerick7/whatching-app/releases/download/v' +
     version + '/Whatching.apk';
 }
-let updateDismissed = false;   // « Pita » : kache l pou sesyon sa a
+let updateDismissed = false;   // « Pita » : kache dyalòg la, men banyè a rete
 let latestVersion = null;
+let updateAvailable = false;
+let lastUpdateCheckAt = 0;
+function openUpdateDownload() {
+  const url = apkDownloadUrl(latestVersion || APP_VERSION);
+  toast('Telechajman nouvo vèsyon an ap kòmanse…');
+  // _system : louvri nan navigatè telefòn nan pou telechajman an fèt
+  const win = window.open(url, '_system');
+  if (!win) location.href = url;
+}
+/* Banyè pèmanan anlè Diskisyon + gwo bouton nan Anviwònman + pwen wouj
+   sou meni ⋮ la : bouton aktyalizasyon an dwe enposib pou rate. */
+function renderUpdateUI() {
+  const show = updateAvailable && !!latestVersion;
+  $('update-banner').classList.toggle('hidden', !show);
+  $('btn-settings-update').classList.toggle('hidden', !show);
+  $('settings-update-help').classList.toggle('hidden', !show);
+  $('overflow-update-dot').classList.toggle('hidden', !show);
+  if (show) {
+    $('update-banner-title').textContent =
+      '🆕 Nouvo vèsyon ' + latestVersion + ' disponib';
+    $('btn-settings-update').textContent =
+      '⬇️ Mete ajou kounye a (vèsyon ' + latestVersion + ')';
+  }
+}
 function showUpdateDialog(data) {
   latestVersion = data.version;
   $('update-dialog-title').textContent =
@@ -1762,29 +1786,40 @@ function showUpdateDialog(data) {
   }
   $('update-overlay').classList.remove('hidden');
 }
-$('btn-update-now').addEventListener('click', () => {
-  const url = apkDownloadUrl(latestVersion || APP_VERSION);
-  toast('Telechajman nouvo vèsyon an ap kòmanse…');
-  // _system : louvri nan navigatè telefòn nan pou telechajman an fèt
-  const win = window.open(url, '_system');
-  if (!win) location.href = url;
+$('btn-update-now').addEventListener('click', openUpdateDownload);
+$('btn-banner-update').addEventListener('click', (e) => {
+  e.stopPropagation();
+  openUpdateDownload();
 });
+$('update-banner').addEventListener('click', openUpdateDownload);
+$('btn-settings-update').addEventListener('click', openUpdateDownload);
 $('btn-update-later').addEventListener('click', () => {
-  updateDismissed = true;
+  updateDismissed = true;   // banyè a rete parèt jiskaske yo mete ajou
   $('update-overlay').classList.add('hidden');
+  renderUpdateUI();
 });
 async function checkUpdate(manual) {
+  // Limit rezo a : maksimòm 1 verifikasyon chak 5 minit (sof manyèl),
+  // men banyè a toujou parèt si nou deja konnen gen nouvo vèsyon.
+  if (!manual && Date.now() - lastUpdateCheckAt < 5 * 60 * 1000) {
+    renderUpdateUI();
+    return null;
+  }
+  lastUpdateCheckAt = Date.now();
   const info = $('update-info');
   const list = $('update-changelog');
   if (manual) { info.textContent = 'Ap verifye…'; list.innerHTML = ''; }
   try {
     const data = await api('/app-info');
     const newer = compareVersions(APP_VERSION, data.version) < 0;
+    updateAvailable = newer;
+    if (newer) latestVersion = data.version;
+    renderUpdateUI();
     info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION + '</strong>' +
       '<br>Dènye vèsyon an : <strong>' + escapeHtml(data.version) + '</strong>' +
       ' · Dènye modifikasyon : ' + escapeHtml(data.updatedAt) +
       (newer
-        ? '<br>🆕 Gen yon nouvo vèsyon ! Peze « Verifye aktyalizasyon » pou mete ajou.'
+        ? '<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la.'
         : '<br>Ou gen dènye vèsyon an ✅');
     list.innerHTML = '';
     for (const line of data.changelog || []) {
@@ -1804,6 +1839,10 @@ async function checkUpdate(manual) {
   }
 }
 $('btn-check-update').addEventListener('click', () => checkUpdate(true));
+/* Verifye ankò lè app la retounen devan (limite 5 minit nan checkUpdate) */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.token) checkUpdate(false);
+});
 
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {
