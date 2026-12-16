@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.4.2';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.4.2';
+const APP_VERSION = '2.4.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.4.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -248,6 +248,19 @@ Object.assign(I18N_DICT.ja, {" moun ap gade": " 人が視聴中", " moun ap gade
 Object.assign(I18N_DICT.ko, {" moun ap gade": "명이 시청 중", " moun ap gade · maksimòm ": "명 시청 중 · 최대 ", "Moun k ap gade live la": "라이브 시청자", "Poko gen moun k ap gade live la.": "아직 시청자가 없어요.", "Gade live la": "라이브 보기", "🔴 An dirèk": "🔴 라이브 중"});
 Object.assign(I18N_DICT.ru, {" moun ap gade": " смотрят", " moun ap gade · maksimòm ": " смотрят · максимум ", "Moun k ap gade live la": "Зрители эфира", "Poko gen moun k ap gade live la.": "Эфир пока никто не смотрит.", "Gade live la": "Смотреть эфир", "🔴 An dirèk": "🔴 Прямой эфир"});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
+/* 2.4.3 : dyagnostik notifikasyon push */
+Object.assign(I18N_DICT.fr, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Cette personne n’a pas encore activé les notifications — l’appel risque de ne pas s’afficher si l’application est fermée. Demande-lui d’installer la dernière version et d’accepter les notifications.", "Teste notifikasyon an": "Tester la notification", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Notification de test envoyée ✅ Vérifie si elle apparaît sur ton téléphone.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Ton téléphone n’est pas encore enregistré pour les notifications. Active d’abord les notifications.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Le test a échoué. Vérifie ta connexion Internet et réessaie.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "État : autorisation accordée, jeton enregistré sur le serveur ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "État : autorisation accordée, mais le jeton n’est pas encore enregistré sur le serveur ⚠️", "Eta : pèmisyon poko bay ⚠️": "État : autorisation pas encore accordée ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Sur Android 14+, pour que l’appel s’affiche sur l’écran verrouillé : Paramètres → Applications → NEVIATALK → Notifications → active « Notifications plein écran »."});
+Object.assign(I18N_DICT.en, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "This person hasn't enabled notifications yet — the call may not ring if the app is closed. Ask them to install the latest version and accept notifications.", "Teste notifikasyon an": "Test notification", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Test notification sent ✅ Check if it appears on your phone.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Your phone isn't registered for notifications yet. Enable notifications first.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "The test failed. Check your Internet connection and try again.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Status: permission granted, token registered on the server ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Status: permission granted, but the token isn't registered on the server yet ⚠️", "Eta : pèmisyon poko bay ⚠️": "Status: permission not granted yet ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "On Android 14+, so calls appear on the lock screen: Settings → Apps → NEVIATALK → Notifications → turn on “Full-screen notifications”."});
+Object.assign(I18N_DICT.es, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Esta persona aún no ha activado las notificaciones: la llamada puede no sonar si la app está cerrada. Pídele que instale la última versión y acepte las notificaciones.", "Teste notifikasyon an": "Probar la notificación", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Notificación de prueba enviada ✅ Mira si aparece en tu teléfono.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Tu teléfono aún no está registrado para notificaciones. Activa primero las notificaciones.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "La prueba falló. Revisa tu conexión a Internet e inténtalo de nuevo.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Estado: permiso concedido, token registrado en el servidor ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Estado: permiso concedido, pero el token aún no está registrado en el servidor ⚠️", "Eta : pèmisyon poko bay ⚠️": "Estado: permiso aún no concedido ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "En Android 14+, para que la llamada aparezca en la pantalla de bloqueo: Ajustes → Aplicaciones → NEVIATALK → Notificaciones → activa «Notificaciones a pantalla completa»."});
+Object.assign(I18N_DICT.pt, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Esta pessoa ainda não ativou as notificações — a chamada pode não tocar se o app estiver fechado. Peça para instalar a versão mais recente e aceitar as notificações.", "Teste notifikasyon an": "Testar a notificação", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Notificação de teste enviada ✅ Veja se aparece no seu telefone.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Seu telefone ainda não está registrado para notificações. Ative as notificações primeiro.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "O teste falhou. Verifique sua conexão com a Internet e tente de novo.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Estado: permissão concedida, token registrado no servidor ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Estado: permissão concedida, mas o token ainda não está registrado no servidor ⚠️", "Eta : pèmisyon poko bay ⚠️": "Estado: permissão ainda não concedida ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "No Android 14+, para a chamada aparecer na tela de bloqueio: Configurações → Apps → NEVIATALK → Notificações → ative “Notificações em tela cheia”."});
+Object.assign(I18N_DICT.de, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Diese Person hat Benachrichtigungen noch nicht aktiviert — der Anruf klingelt möglicherweise nicht, wenn die App geschlossen ist. Bitte sie, die neueste Version zu installieren und Benachrichtigungen zu erlauben.", "Teste notifikasyon an": "Benachrichtigung testen", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Testbenachrichtigung gesendet ✅ Prüfe, ob sie auf deinem Telefon erscheint.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Dein Telefon ist noch nicht für Benachrichtigungen registriert. Aktiviere zuerst die Benachrichtigungen.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Der Test ist fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Status: Erlaubnis erteilt, Token auf dem Server registriert ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Status: Erlaubnis erteilt, aber der Token ist noch nicht auf dem Server registriert ⚠️", "Eta : pèmisyon poko bay ⚠️": "Status: Erlaubnis noch nicht erteilt ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Auf Android 14+, damit Anrufe auf dem Sperrbildschirm erscheinen: Einstellungen → Apps → NEVIATALK → Benachrichtigungen → „Vollbild-Benachrichtigungen“ einschalten."});
+Object.assign(I18N_DICT.it, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Questa persona non ha ancora attivato le notifiche: la chiamata potrebbe non squillare se l’app è chiusa. Chiedile di installare l’ultima versione e accettare le notifiche.", "Teste notifikasyon an": "Prova la notifica", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Notifica di prova inviata ✅ Controlla se appare sul tuo telefono.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Il tuo telefono non è ancora registrato per le notifiche. Attiva prima le notifiche.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Il test non è riuscito. Controlla la connessione Internet e riprova.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Stato: autorizzazione concessa, token registrato sul server ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Stato: autorizzazione concessa, ma il token non è ancora registrato sul server ⚠️", "Eta : pèmisyon poko bay ⚠️": "Stato: autorizzazione non ancora concessa ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Su Android 14+, perché la chiamata appaia sulla schermata di blocco: Impostazioni → App → NEVIATALK → Notifiche → attiva «Notifiche a schermo intero»."});
+Object.assign(I18N_DICT.nl, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Deze persoon heeft meldingen nog niet ingeschakeld — de oproep gaat mogelijk niet over als de app gesloten is. Vraag hen de nieuwste versie te installeren en meldingen te accepteren.", "Teste notifikasyon an": "Melding testen", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Testmelding verzonden ✅ Kijk of hij op je telefoon verschijnt.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Je telefoon is nog niet geregistreerd voor meldingen. Schakel eerst meldingen in.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "De test is mislukt. Controleer je internetverbinding en probeer opnieuw.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Status: toestemming gegeven, token geregistreerd op de server ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Status: toestemming gegeven, maar het token is nog niet geregistreerd op de server ⚠️", "Eta : pèmisyon poko bay ⚠️": "Status: toestemming nog niet gegeven ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Op Android 14+, zodat oproepen op het vergrendelscherm verschijnen: Instellingen → Apps → NEVIATALK → Meldingen → zet “Meldingen op volledig scherm” aan."});
+Object.assign(I18N_DICT.ar, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "لم يفعّل هذا الشخص الإشعارات بعد — قد لا يرنّ الاتصال إذا كان التطبيق مغلقًا. اطلب منه تثبيت أحدث إصدار وقبول الإشعارات.", "Teste notifikasyon an": "اختبار الإشعار", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "تم إرسال إشعار الاختبار ✅ تحقق مما إذا ظهر على هاتفك.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "هاتفك غير مسجّل بعد للإشعارات. فعّل الإشعارات أولًا.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "فشل الاختبار. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "الحالة: تم منح الإذن، والرمز مسجّل على الخادم ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "الحالة: تم منح الإذن، لكن الرمز غير مسجّل بعد على الخادم ⚠️", "Eta : pèmisyon poko bay ⚠️": "الحالة: لم يتم منح الإذن بعد ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "على Android 14+، لكي يظهر الاتصال على شاشة القفل: الإعدادات ← التطبيقات ← NEVIATALK ← الإشعارات ← فعّل «إشعارات ملء الشاشة»."});
+Object.assign(I18N_DICT.zh, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "此人尚未启用通知——如果应用已关闭，来电可能不会响铃。请让对方安装最新版本并允许通知。", "Teste notifikasyon an": "测试通知", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "测试通知已发送 ✅ 请查看是否出现在你的手机上。", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "你的手机尚未注册通知。请先启用通知。", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "测试失败。请检查网络连接后重试。", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "状态：已授权，令牌已注册到服务器 ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "状态：已授权，但令牌尚未注册到服务器 ⚠️", "Eta : pèmisyon poko bay ⚠️": "状态：尚未授权 ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "在 Android 14+ 上，要让来电显示在锁屏上：设置 → 应用 → NEVIATALK → 通知 → 打开“全屏通知”。"});
+Object.assign(I18N_DICT.ja, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "この人はまだ通知を有効にしていません。アプリが閉じていると着信が鳴らない場合があります。最新版をインストールして通知を許可するよう伝えてください。", "Teste notifikasyon an": "通知をテスト", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "テスト通知を送信しました ✅ スマホに表示されるか確認してください。", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "スマホがまだ通知に登録されていません。まず通知を有効にしてください。", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "テストに失敗しました。インターネット接続を確認して再試行してください。", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "状態：許可済み、トークンはサーバーに登録済み ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "状態：許可済みですが、トークンがまだサーバーに登録されていません ⚠️", "Eta : pèmisyon poko bay ⚠️": "状態：まだ許可されていません ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Android 14以降でロック画面に着信を表示するには：設定 → アプリ → NEVIATALK → 通知 →「フルスクリーン通知」をオンにしてください。"});
+Object.assign(I18N_DICT.ko, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "이 사람은 아직 알림을 켜지 않았어요. 앱이 닫혀 있으면 전화가 울리지 않을 수 있어요. 최신 버전을 설치하고 알림을 허용해 달라고 하세요.", "Teste notifikasyon an": "알림 테스트", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "테스트 알림을 보냈어요 ✅ 휴대폰에 나타나는지 확인하세요.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "휴대폰이 아직 알림에 등록되지 않았어요. 먼저 알림을 켜세요.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "테스트에 실패했어요. 인터넷 연결을 확인하고 다시 시도하세요.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "상태: 권한 허용됨, 토큰이 서버에 등록됨 ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "상태: 권한은 허용됐지만 토큰이 아직 서버에 등록되지 않았어요 ⚠️", "Eta : pèmisyon poko bay ⚠️": "상태: 아직 권한이 허용되지 않았어요 ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Android 14 이상에서 잠금 화면에 전화가 표시되려면: 설정 → 앱 → NEVIATALK → 알림 → “전체 화면 알림”을 켜세요."});
+Object.assign(I18N_DICT.ru, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Этот человек ещё не включил уведомления — звонок может не прозвенеть, если приложение закрыто. Попросите его установить последнюю версию и разрешить уведомления.", "Teste notifikasyon an": "Проверить уведомление", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Тестовое уведомление отправлено ✅ Проверьте, появилось ли оно на телефоне.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Ваш телефон ещё не зарегистрирован для уведомлений. Сначала включите уведомления.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Тест не удался. Проверьте подключение к Интернету и попробуйте снова.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "Состояние: разрешение дано, токен зарегистрирован на сервере ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "Состояние: разрешение дано, но токен ещё не зарегистрирован на сервере ⚠️", "Eta : pèmisyon poko bay ⚠️": "Состояние: разрешение ещё не дано ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "На Android 14+, чтобы звонок появлялся на экране блокировки: Настройки → Приложения → NEVIATALK → Уведомления → включите «Уведомления на весь экран»."});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -1988,9 +2001,36 @@ function newPeerConnection(peerPhone) {
   };
   return pc;
 }
+const PUSH_OFF_WARNING =
+  'Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte ' +
+  'si app la fèmen. Mande l enstale dènye vèsyon an epi ' +
+  'aksepte notifikasyon yo.';
+function pushOffWarningEl(id, parent) {
+  let el = $(id);
+  if (!el && parent) {
+    el = document.createElement('p');
+    el.id = id;
+    el.className = 'push-off-warning hidden';
+    el.textContent = PUSH_OFF_WARNING;
+    parent.appendChild(el);
+  }
+  return el;
+}
 function showCallScreen(peerPhone, status) {
   $('call-peer-name').textContent = contactName(peerPhone);
   $('call-status').textContent = status;
+  // 2.4.3 : avèti si moun nan pa gen token push (apèl la ka
+  // pa monte si app li fèmen).
+  const peer = state.currentPeer &&
+      samePhone(state.currentPeer.phone, peerPhone)
+    ? state.currentPeer
+    : (state.contacts.find((c) => samePhone(c.phone, peerPhone)) ||
+       state.conversations.find((c) => samePhone(c.phone, peerPhone)));
+  const warn = pushOffWarningEl('call-push-warning', $('call-screen'));
+  if (warn) {
+    warn.classList.toggle('hidden',
+      !(peer && peer.hasPush === false && !peer.online));
+  }
   $('call-screen').classList.remove('hidden');
 }
 async function startCall(video) {
@@ -5288,6 +5328,12 @@ function renderUserProfile() {
       (activeLive.title ? ' · ' + activeLive.title : '');
     liveBadge.onclick = () => openLiveViewers(activeLive, { join: !mine });
   }
+  // 2.4.3 : avètisman si moun nan poko aktive notifikasyon yo.
+  const pushWarn = pushOffWarningEl('user-profile-push-warning',
+    followBtn.parentNode);
+  if (pushWarn) {
+    pushWarn.classList.toggle('hidden', mine || p.hasPush !== false);
+  }
   const list = $('user-profile-channels');
   list.innerHTML = '';
   const channels = p.channels || [];
@@ -8259,6 +8305,7 @@ function handleHardwareBack() {
    ============================================================ */
 let pushListenersReady = false;
 let pushRegistrationStarted = false;
+let lastPushRegisterAt = 0;
 let pendingDeepLink = null;
 let pushAutoAcceptCallId = null;
 let pushAutoAcceptGroupId = null;
@@ -8302,6 +8349,39 @@ function ensurePushSettings() {
   const note = document.createElement('p');
   note.id = 'push-status';
   note.className = 'settings-note';
+  const testBtn = document.createElement('button');
+  testBtn.id = 'btn-push-test';
+  testBtn.className = 'btn-secondary btn-block';
+  testBtn.textContent = 'Teste notifikasyon an';
+  testBtn.addEventListener('click', async () => {
+    testBtn.disabled = true;
+    try {
+      // Re-anrejistre token an anvan tès la si l poko sou sèvè a.
+      const stored = store.get('push_token', null);
+      if (stored && !store.get('push_token_saved', false)) {
+        await savePushToken(stored);
+      }
+      const data = await api('/push-test', { method: 'POST', body: {} });
+      if (data && data.ok) {
+        toast('Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.');
+      } else if (data && (data.skipped === 'no-token' || !data.tokens)) {
+        toast('Telefòn ou poko anrejistre pou notifikasyon. ' +
+          'Aktive notifikasyon yo anvan.');
+      } else {
+        toast('Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.');
+      }
+    } catch {
+      toast('Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.');
+    }
+    testBtn.disabled = false;
+    updatePushSettingsUI();
+  });
+  const fsNote = document.createElement('p');
+  fsNote.id = 'push-fullscreen-note';
+  fsNote.className = 'settings-note';
+  fsNote.textContent = 'Sou Android 14+, pou apèl la monte sou ' +
+    'ekran verouye a : Paramètres → Applications → NEVIATALK → ' +
+    'Notifications → aktive « Notifications plein écran ».';
   const btn = document.createElement('button');
   btn.id = 'btn-push-enable';
   btn.className = 'btn-secondary btn-block';
@@ -8321,9 +8401,12 @@ function ensurePushSettings() {
     body.insertBefore(label, anchor);
     body.insertBefore(note, anchor);
     body.insertBefore(btn, anchor);
+    body.insertBefore(testBtn, anchor);
+    body.insertBefore(fsNote, anchor);
   } else {
     body.appendChild(h); body.appendChild(label);
     body.appendChild(note); body.appendChild(btn);
+    body.appendChild(testBtn); body.appendChild(fsNote);
   }
 }
 
@@ -8341,16 +8424,16 @@ async function updatePushSettingsUI() {
   try {
     const perm = await plugin.checkPermissions();
     if (perm && perm.receive === 'granted') {
-      note.textContent = store.get('push_token', null)
-        ? 'Notifikasyon yo aktive : apèl ak mesaj ap rive menm si app la fèmen.'
-        : 'Pèmisyon an bay. Apèl ak mesaj ap rive menm si app la fèmen.';
+      note.textContent = store.get('push_token_saved', false)
+        ? 'Eta : pèmisyon bay, token anrejistre sou sèvè a ✅'
+        : 'Eta : pèmisyon bay, men token an poko anrejistre ' +
+          'sou sèvè a ⚠️';
     } else if (perm && perm.receive === 'denied') {
       note.textContent = 'Pèmisyon notifikasyon an refize. Aktive l nan ' +
         'paramèt telefòn nan (Paramètres → Applications → NEVIATALK → ' +
         'Notifications) pou apèl yo ka monte lè app la fèmen.';
     } else {
-      note.textContent = 'Peze « Aktive notifikasyon yo » epi bay pèmisyon an ' +
-        'pou apèl yo ka sonnen menm si app la fèmen.';
+      note.textContent = 'Eta : pèmisyon poko bay ⚠️';
     }
   } catch {
     note.textContent = '';
@@ -8358,13 +8441,20 @@ async function updatePushSettingsUI() {
 }
 
 async function savePushToken(token) {
-  if (!token || !state.token) return;
+  if (!token || !state.token) return false;
   store.set('push_token', token);
   try {
     await api('/push-token', {
       method: 'POST', body: { token, platform: 'android' },
     });
-  } catch {}
+    // 2.4.3 : sèlman lè sèvè a konfime nou make token an
+    // anrejistre — sinon nou reeseye nan pwochen ouvèti a.
+    store.set('push_token_saved', true);
+    return true;
+  } catch {
+    store.set('push_token_saved', false);
+    return false;
+  }
 }
 
 async function unregisterPushToken() {
@@ -8375,6 +8465,7 @@ async function unregisterPushToken() {
     } catch {}
   }
   store.del('push_token');
+  store.del('push_token_saved');
 }
 
 function handlePushData(data, tapped) {
@@ -8439,8 +8530,14 @@ async function initPushNotifications(manual) {
     updatePushSettingsUI();
     return;
   }
-  if (pushRegistrationStarted && !manual) return;
+  // 2.4.3 : re-anrejistre token an chak ouvèti / retou devan
+  // (limite 5 minit si token an deja konfime sou sèvè a) — yon
+  // token ki pa t janm rive sou sèvè a pa bloke apèl yo ankò.
+  if (!manual && pushRegistrationStarted &&
+      store.get('push_token_saved', false) &&
+      Date.now() - lastPushRegisterAt < 5 * 60 * 1000) return;
   pushRegistrationStarted = true;
+  lastPushRegisterAt = Date.now();
   try {
     if (!pushListenersReady) {
       pushListenersReady = true;
@@ -8449,6 +8546,7 @@ async function initPushNotifications(manual) {
         updatePushSettingsUI();
       });
       await plugin.addListener('registrationError', () => {
+        store.set('push_token_saved', false);
         // San google-services.json / Firebase, anrejistreman an
         // echwe an silans : app la kontinye mache an dirèk.
         if (manual) {
@@ -8485,6 +8583,10 @@ async function initPushNotifications(manual) {
       }
     }
     if (perm && perm.receive === 'granted') {
+      const storedToken = store.get('push_token', null);
+      if (storedToken && !store.get('push_token_saved', false)) {
+        savePushToken(storedToken).then(() => updatePushSettingsUI());
+      }
       await plugin.register();
       if (manual) toast('Notifikasyon yo aktive 🔔');
     } else if (manual) {
@@ -8629,12 +8731,16 @@ function processPendingDeepLink() {
   appPlugin.addListener('appStateChange', (stateChange) => {
     if (stateChange && stateChange.isActive && state.token) {
       checkPendingCalls().catch(() => {});
+      initPushNotifications(); // 2.4.3 : re-anrejistre token an
     }
   });
 })();
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && state.token) checkPendingCalls().catch(() => {});
+  if (!document.hidden && state.token) {
+    checkPendingCalls().catch(() => {});
+    initPushNotifications(); // 2.4.3 : re-anrejistre token an
+  }
 });
 
 ensurePushSettings();
