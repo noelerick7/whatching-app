@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.1.3';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.3';
+const APP_VERSION = '2.1.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -182,6 +182,19 @@ Object.assign(I18N_DICT.zh, {"Li estati yo otomatikman (5 segonn)": "自动播�
 Object.assign(I18N_DICT.ja, {"Li estati yo otomatikman (5 segonn)": "ステータスを自動再生（各5秒）", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "写真・テキスト・ウェルカムのステータスはそれぞれ5秒表示され、自動で次へ進みます。音声と動画は再生が終わると次へ進みます。"});
 Object.assign(I18N_DICT.ko, {"Li estati yo otomatikman (5 segonn)": "스토리 자동 재생(각 5초)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "사진, 텍스트, 환영 스토리는 각각 5초간 표시된 뒤 자동으로 다음으로 넘어갑니다. 오디오와 동영상은 재생이 끝나면 넘어갑니다."});
 Object.assign(I18N_DICT.ru, {"Li estati yo otomatikman (5 segonn)": "Автоматически показывать статусы (по 5 секунд)", "Chak estati foto, tèks oswa byenvini rete 5 segonn, apre sa li pase nan pwochen an otomatikman. Audio ak videyo yo pase lè yo fini.": "Каждый фото-, текстовый или приветственный статус показывается 5 секунд, затем автоматически переходит к следующему. Аудио и видео переходят после завершения."});
+/* 2.1.4 : avi itilizatè yo, 1 a 5 etwal + ti mesaj (13 lang) */
+Object.assign(I18N_DICT.fr, {"⭐ Avi itilizatè yo": "⭐ Avis des utilisateurs", "Bay avi w sou app la": "Donnez votre avis sur l’app", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Dites-nous ce que vous pensez de NEVIATALK : choisissez de 1 à 5 étoiles et écrivez un petit message.", "Avi mwen": "Mon avis", "Chwazi kantite etwal la": "Choisissez le nombre d’étoiles", "Ekri avi w la isit la (opsyonèl)…": "Écrivez votre avis ici (facultatif)…", "Voye avi mwen": "Envoyer mon avis", "Modifye avi mwen": "Modifier mon avis", "Efase avi mwen": "Supprimer mon avis", "Mèsi pou avi w la ! ⭐": "Merci pour votre avis ! ⭐", "Avi w la efase.": "Votre avis a été supprimé.", "Poko gen avi. Se ou ki ka bay premye a !": "Aucun avis pour le moment. Soyez le premier !", "Chwazi omwen yon etwal anvan w voye avi w la.": "Choisissez au moins une étoile avant d’envoyer votre avis.", "Ap voye avi a…": "Envoi de l’avis…", "Ap chaje avi yo…": "Chargement des avis…", "Etwal yo dwe ant 1 ak 5.": "Les étoiles doivent être entre 1 et 5.", "Avi a twò long (500 karaktè maksimòm).": "L’avis est trop long (500 caractères maximum).", "Peze pou w wè avi yo epi bay pa w la": "Appuyez pour voir les avis et donner le vôtre", "Mwayèn avi yo": "Note moyenne", " avi": " avis"});
+Object.assign(I18N_DICT.en, {"⭐ Avi itilizatè yo": "⭐ User reviews", "Bay avi w sou app la": "Rate the app", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Tell us what you think of NEVIATALK: choose 1 to 5 stars and write a short message.", "Avi mwen": "My review", "Chwazi kantite etwal la": "Choose the number of stars", "Ekri avi w la isit la (opsyonèl)…": "Write your review here (optional)…", "Voye avi mwen": "Send my review", "Modifye avi mwen": "Update my review", "Efase avi mwen": "Delete my review", "Mèsi pou avi w la ! ⭐": "Thank you for your review! ⭐", "Avi w la efase.": "Your review was deleted.", "Poko gen avi. Se ou ki ka bay premye a !": "No reviews yet. Be the first to leave one!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Choose at least one star before sending your review.", "Ap voye avi a…": "Sending your review…", "Ap chaje avi yo…": "Loading reviews…", "Etwal yo dwe ant 1 ak 5.": "Stars must be between 1 and 5.", "Avi a twò long (500 karaktè maksimòm).": "The review is too long (500 characters maximum).", "Peze pou w wè avi yo epi bay pa w la": "Tap to see reviews and leave yours", "Mwayèn avi yo": "Average rating", " avi": " reviews"});
+Object.assign(I18N_DICT.es, {"⭐ Avi itilizatè yo": "⭐ Opiniones de los usuarios", "Bay avi w sou app la": "Califica la app", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Cuéntanos qué piensas de NEVIATALK: elige de 1 a 5 estrellas y escribe un mensaje corto.", "Avi mwen": "Mi opinión", "Chwazi kantite etwal la": "Elige la cantidad de estrellas", "Ekri avi w la isit la (opsyonèl)…": "Escribe tu opinión aquí (opcional)…", "Voye avi mwen": "Enviar mi opinión", "Modifye avi mwen": "Modificar mi opinión", "Efase avi mwen": "Eliminar mi opinión", "Mèsi pou avi w la ! ⭐": "¡Gracias por tu opinión! ⭐", "Avi w la efase.": "Tu opinión fue eliminada.", "Poko gen avi. Se ou ki ka bay premye a !": "Todavía no hay opiniones. ¡Sé el primero!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Elige al menos una estrella antes de enviar tu opinión.", "Ap voye avi a…": "Enviando tu opinión…", "Ap chaje avi yo…": "Cargando opiniones…", "Etwal yo dwe ant 1 ak 5.": "Las estrellas deben estar entre 1 y 5.", "Avi a twò long (500 karaktè maksimòm).": "La opinión es demasiado larga (máximo 500 caracteres).", "Peze pou w wè avi yo epi bay pa w la": "Toca para ver las opiniones y dejar la tuya", "Mwayèn avi yo": "Calificación promedio", " avi": " reseñas"});
+Object.assign(I18N_DICT.pt, {"⭐ Avi itilizatè yo": "⭐ Avaliações dos usuários", "Bay avi w sou app la": "Avalie o app", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Conte o que você acha do NEVIATALK: escolha de 1 a 5 estrelas e escreva uma mensagem curta.", "Avi mwen": "Minha avaliação", "Chwazi kantite etwal la": "Escolha a quantidade de estrelas", "Ekri avi w la isit la (opsyonèl)…": "Escreva sua avaliação aqui (opcional)…", "Voye avi mwen": "Enviar minha avaliação", "Modifye avi mwen": "Modificar minha avaliação", "Efase avi mwen": "Excluir minha avaliação", "Mèsi pou avi w la ! ⭐": "Obrigado pela sua avaliação! ⭐", "Avi w la efase.": "Sua avaliação foi excluída.", "Poko gen avi. Se ou ki ka bay premye a !": "Ainda não há avaliações. Seja o primeiro!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Escolha pelo menos uma estrela antes de enviar sua avaliação.", "Ap voye avi a…": "Enviando sua avaliação…", "Ap chaje avi yo…": "Carregando avaliações…", "Etwal yo dwe ant 1 ak 5.": "As estrelas devem estar entre 1 e 5.", "Avi a twò long (500 karaktè maksimòm).": "A avaliação é longa demais (máximo de 500 caracteres).", "Peze pou w wè avi yo epi bay pa w la": "Toque para ver as avaliações e deixar a sua", "Mwayèn avi yo": "Nota média", " avi": " avaliações"});
+Object.assign(I18N_DICT.de, {"⭐ Avi itilizatè yo": "⭐ Nutzerbewertungen", "Bay avi w sou app la": "Bewerte die App", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Sag uns, was du von NEVIATALK hältst: Wähle 1 bis 5 Sterne und schreibe eine kurze Nachricht.", "Avi mwen": "Meine Bewertung", "Chwazi kantite etwal la": "Wähle die Anzahl der Sterne", "Ekri avi w la isit la (opsyonèl)…": "Schreibe deine Bewertung hier (optional)…", "Voye avi mwen": "Meine Bewertung senden", "Modifye avi mwen": "Meine Bewertung ändern", "Efase avi mwen": "Meine Bewertung löschen", "Mèsi pou avi w la ! ⭐": "Danke für deine Bewertung! ⭐", "Avi w la efase.": "Deine Bewertung wurde gelöscht.", "Poko gen avi. Se ou ki ka bay premye a !": "Noch keine Bewertungen. Sei der Erste!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Wähle mindestens einen Stern, bevor du deine Bewertung sendest.", "Ap voye avi a…": "Bewertung wird gesendet…", "Ap chaje avi yo…": "Bewertungen werden geladen…", "Etwal yo dwe ant 1 ak 5.": "Die Sterne müssen zwischen 1 und 5 liegen.", "Avi a twò long (500 karaktè maksimòm).": "Die Bewertung ist zu lang (maximal 500 Zeichen).", "Peze pou w wè avi yo epi bay pa w la": "Tippe, um Bewertungen zu sehen und deine abzugeben", "Mwayèn avi yo": "Durchschnittsbewertung", " avi": " Bewertungen"});
+Object.assign(I18N_DICT.it, {"⭐ Avi itilizatè yo": "⭐ Recensioni degli utenti", "Bay avi w sou app la": "Valuta l’app", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Dicci cosa pensi di NEVIATALK: scegli da 1 a 5 stelle e scrivi un breve messaggio.", "Avi mwen": "La mia recensione", "Chwazi kantite etwal la": "Scegli il numero di stelle", "Ekri avi w la isit la (opsyonèl)…": "Scrivi qui la tua recensione (facoltativo)…", "Voye avi mwen": "Invia la mia recensione", "Modifye avi mwen": "Modifica la mia recensione", "Efase avi mwen": "Elimina la mia recensione", "Mèsi pou avi w la ! ⭐": "Grazie per la tua recensione! ⭐", "Avi w la efase.": "La tua recensione è stata eliminata.", "Poko gen avi. Se ou ki ka bay premye a !": "Ancora nessuna recensione. Sii il primo!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Scegli almeno una stella prima di inviare la tua recensione.", "Ap voye avi a…": "Invio della recensione…", "Ap chaje avi yo…": "Caricamento recensioni…", "Etwal yo dwe ant 1 ak 5.": "Le stelle devono essere tra 1 e 5.", "Avi a twò long (500 karaktè maksimòm).": "La recensione è troppo lunga (massimo 500 caratteri).", "Peze pou w wè avi yo epi bay pa w la": "Tocca per vedere le recensioni e lasciare la tua", "Mwayèn avi yo": "Valutazione media", " avi": " recensioni"});
+Object.assign(I18N_DICT.nl, {"⭐ Avi itilizatè yo": "⭐ Gebruikersbeoordelingen", "Bay avi w sou app la": "Beoordeel de app", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Vertel ons wat je van NEVIATALK vindt: kies 1 tot 5 sterren en schrijf een kort bericht.", "Avi mwen": "Mijn beoordeling", "Chwazi kantite etwal la": "Kies het aantal sterren", "Ekri avi w la isit la (opsyonèl)…": "Schrijf je beoordeling hier (optioneel)…", "Voye avi mwen": "Mijn beoordeling versturen", "Modifye avi mwen": "Mijn beoordeling wijzigen", "Efase avi mwen": "Mijn beoordeling verwijderen", "Mèsi pou avi w la ! ⭐": "Bedankt voor je beoordeling! ⭐", "Avi w la efase.": "Je beoordeling is verwijderd.", "Poko gen avi. Se ou ki ka bay premye a !": "Nog geen beoordelingen. Wees de eerste!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Kies minstens één ster voordat je je beoordeling verstuurt.", "Ap voye avi a…": "Beoordeling versturen…", "Ap chaje avi yo…": "Beoordelingen laden…", "Etwal yo dwe ant 1 ak 5.": "De sterren moeten tussen 1 en 5 liggen.", "Avi a twò long (500 karaktè maksimòm).": "De beoordeling is te lang (maximaal 500 tekens).", "Peze pou w wè avi yo epi bay pa w la": "Tik om beoordelingen te zien en de jouwe achter te laten", "Mwayèn avi yo": "Gemiddelde beoordeling", " avi": " beoordelingen"});
+Object.assign(I18N_DICT.ar, {"⭐ Avi itilizatè yo": "⭐ آراء المستخدمين", "Bay avi w sou app la": "قيّم التطبيق", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "أخبرنا برأيك في NEVIATALK: اختر من 1 إلى 5 نجوم واكتب رسالة قصيرة.", "Avi mwen": "رأيي", "Chwazi kantite etwal la": "اختر عدد النجوم", "Ekri avi w la isit la (opsyonèl)…": "اكتب رأيك هنا (اختياري)…", "Voye avi mwen": "إرسال رأيي", "Modifye avi mwen": "تعديل رأيي", "Efase avi mwen": "حذف رأيي", "Mèsi pou avi w la ! ⭐": "شكرًا على رأيك! ⭐", "Avi w la efase.": "تم حذف رأيك.", "Poko gen avi. Se ou ki ka bay premye a !": "لا توجد آراء بعد. كن أول من يترك رأيًا!", "Chwazi omwen yon etwal anvan w voye avi w la.": "اختر نجمة واحدة على الأقل قبل إرسال رأيك.", "Ap voye avi a…": "جارٍ إرسال رأيك…", "Ap chaje avi yo…": "جارٍ تحميل الآراء…", "Etwal yo dwe ant 1 ak 5.": "يجب أن تكون النجوم بين 1 و5.", "Avi a twò long (500 karaktè maksimòm).": "الرأي طويل جدًا (500 حرف كحد أقصى).", "Peze pou w wè avi yo epi bay pa w la": "اضغط لعرض الآراء وترك رأيك", "Mwayèn avi yo": "متوسط التقييم", " avi": " تقييم"});
+Object.assign(I18N_DICT.zh, {"⭐ Avi itilizatè yo": "⭐ 用户评价", "Bay avi w sou app la": "评价这个应用", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "告诉我们你对 NEVIATALK 的看法：选择 1 到 5 颗星，并写一条简短留言。", "Avi mwen": "我的评价", "Chwazi kantite etwal la": "选择星星数量", "Ekri avi w la isit la (opsyonèl)…": "在这里写下你的评价（可选）…", "Voye avi mwen": "发送我的评价", "Modifye avi mwen": "修改我的评价", "Efase avi mwen": "删除我的评价", "Mèsi pou avi w la ! ⭐": "感谢你的评价！⭐", "Avi w la efase.": "你的评价已删除。", "Poko gen avi. Se ou ki ka bay premye a !": "还没有评价。来发表第一条吧！", "Chwazi omwen yon etwal anvan w voye avi w la.": "发送评价前请至少选择一颗星。", "Ap voye avi a…": "正在发送评价…", "Ap chaje avi yo…": "正在加载评价…", "Etwal yo dwe ant 1 ak 5.": "星星必须在 1 到 5 之间。", "Avi a twò long (500 karaktè maksimòm).": "评价太长了（最多 500 个字符）。", "Peze pou w wè avi yo epi bay pa w la": "点击查看评价并发表你的评价", "Mwayèn avi yo": "平均评分", " avi": " 条评价"});
+Object.assign(I18N_DICT.ja, {"⭐ Avi itilizatè yo": "⭐ ユーザーレビュー", "Bay avi w sou app la": "アプリを評価する", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "NEVIATALK についての感想を教えてください。1〜5つ星を選んで短いメッセージを書いてください。", "Avi mwen": "私のレビュー", "Chwazi kantite etwal la": "星の数を選ぶ", "Ekri avi w la isit la (opsyonèl)…": "ここにレビューを書いてください（任意）…", "Voye avi mwen": "レビューを送信", "Modifye avi mwen": "レビューを変更", "Efase avi mwen": "レビューを削除", "Mèsi pou avi w la ! ⭐": "レビューありがとうございます！⭐", "Avi w la efase.": "レビューを削除しました。", "Poko gen avi. Se ou ki ka bay premye a !": "まだレビューがありません。最初のレビューを書きましょう！", "Chwazi omwen yon etwal anvan w voye avi w la.": "レビューを送信する前に星を少なくとも1つ選んでください。", "Ap voye avi a…": "レビューを送信中…", "Ap chaje avi yo…": "レビューを読み込み中…", "Etwal yo dwe ant 1 ak 5.": "星は1から5の間で選んでください。", "Avi a twò long (500 karaktè maksimòm).": "レビューが長すぎます（最大500文字）。", "Peze pou w wè avi yo epi bay pa w la": "タップしてレビューを見たり書いたりできます", "Mwayèn avi yo": "平均評価", " avi": " 件のレビュー"});
+Object.assign(I18N_DICT.ko, {"⭐ Avi itilizatè yo": "⭐ 사용자 리뷰", "Bay avi w sou app la": "앱 평가하기", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "NEVIATALK에 대한 생각을 알려주세요. 별 1~5개를 선택하고 짧은 메시지를 남겨주세요.", "Avi mwen": "내 리뷰", "Chwazi kantite etwal la": "별 개수 선택", "Ekri avi w la isit la (opsyonèl)…": "여기에 리뷰를 작성하세요(선택 사항)…", "Voye avi mwen": "내 리뷰 보내기", "Modifye avi mwen": "내 리뷰 수정", "Efase avi mwen": "내 리뷰 삭제", "Mèsi pou avi w la ! ⭐": "리뷰 감사합니다! ⭐", "Avi w la efase.": "리뷰가 삭제되었습니다.", "Poko gen avi. Se ou ki ka bay premye a !": "아직 리뷰가 없습니다. 첫 리뷰를 남겨보세요!", "Chwazi omwen yon etwal anvan w voye avi w la.": "리뷰를 보내기 전에 별을 최소 1개 선택하세요.", "Ap voye avi a…": "리뷰 보내는 중…", "Ap chaje avi yo…": "리뷰 불러오는 중…", "Etwal yo dwe ant 1 ak 5.": "별은 1개에서 5개 사이여야 합니다.", "Avi a twò long (500 karaktè maksimòm).": "리뷰가 너무 깁니다(최대 500자).", "Peze pou w wè avi yo epi bay pa w la": "눌러서 리뷰를 보고 내 리뷰를 남기세요", "Mwayèn avi yo": "평균 평점", " avi": "개의 리뷰"});
+Object.assign(I18N_DICT.ru, {"⭐ Avi itilizatè yo": "⭐ Отзывы пользователей", "Bay avi w sou app la": "Оцените приложение", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Расскажите, что вы думаете о NEVIATALK: выберите от 1 до 5 звёзд и напишите короткое сообщение.", "Avi mwen": "Мой отзыв", "Chwazi kantite etwal la": "Выберите количество звёзд", "Ekri avi w la isit la (opsyonèl)…": "Напишите свой отзыв здесь (необязательно)…", "Voye avi mwen": "Отправить мой отзыв", "Modifye avi mwen": "Изменить мой отзыв", "Efase avi mwen": "Удалить мой отзыв", "Mèsi pou avi w la ! ⭐": "Спасибо за ваш отзыв! ⭐", "Avi w la efase.": "Ваш отзыв удалён.", "Poko gen avi. Se ou ki ka bay premye a !": "Отзывов пока нет. Оставьте первый!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Выберите хотя бы одну звезду перед отправкой отзыва.", "Ap voye avi a…": "Отправка отзыва…", "Ap chaje avi yo…": "Загрузка отзывов…", "Etwal yo dwe ant 1 ak 5.": "Количество звёзд должно быть от 1 до 5.", "Avi a twò long (500 karaktè maksimòm).": "Отзыв слишком длинный (максимум 500 символов).", "Peze pou w wè avi yo epi bay pa w la": "Нажмите, чтобы посмотреть отзывы и оставить свой", "Mwayèn avi yo": "Средняя оценка", " avi": " отзывов"});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -205,7 +218,7 @@ function trText(text) {
 }
 const I18N_SKIP = '.bubble, .contact-name, .bubble-sender, .avatar, #chat-name, ' +
   '#profile-name, #settings-me, #me-label, #home-name, #viewer-name, #viewer-content, ' +
-  '#channel-desc, .channel-name, .live-title-text, [data-no-i18n], script, style';
+  '#channel-desc, .channel-name, .live-title-text, .review-name, .review-text, [data-no-i18n], script, style';
 const i18nOrigText = new WeakMap();
 const i18nOrigAttr = new WeakMap();
 let i18nApplying = false;
@@ -267,6 +280,8 @@ function setLang(lang) {
       renderStatusViewer();
     }
     if (state.statuses && state.statuses.length) renderStatuses();
+    if (reviewsData) renderReviews(reviewsData);
+    renderHomeReviewsSummary();
   } catch {}
 }
 function initI18n() {
@@ -468,8 +483,9 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked']) {
-    $('screen-' + s).classList.toggle('hidden', s !== name);
+  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews']) {
+    const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
+    if (el) el.classList.toggle('hidden', s !== name);
   }
   const tab = Object.keys(TAB_SCREENS).find((t) => TAB_SCREENS[t] === name);
   $('bottom-nav').classList.toggle('hidden', !tab);
@@ -4950,8 +4966,9 @@ let profileReturnTo = 'kontak';
 let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
 function visibleScreenName() {
   for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status', 'blocked',
-      'channels', 'channel', 'locked', 'live', 'kontak', 'apel', 'contacts', 'home']) {
-    if (!$('screen-' + s).classList.contains('hidden')) return s;
+      'channels', 'channel', 'locked', 'live', 'reviews', 'kontak', 'apel', 'contacts', 'home']) {
+    const el = $('screen-' + s);
+    if (el && !el.classList.contains('hidden')) return s;
   }
   return 'home';
 }
@@ -5604,6 +5621,7 @@ async function loadHome() {
       renderHomeStats();
     }).catch(() => { homeLiveChecked = true; renderHomeStats(); }),
     loadActiveLives().catch(() => {}),
+    loadReviewsSummary().catch(() => {}),
   ];
   await Promise.all(jobs);
 }
@@ -6645,6 +6663,214 @@ updateAudienceLabels();
 renderMentionChips();
 updateAppearanceUI();
 
+
+/* ============================================================
+   2.1.4 : AVI ITILIZATÈ YO (1 a 5 etwal + ti mesaj tèks)
+   Ekran an + kat Akèy la + antre Anviwònman an enjekte depi
+   app.js sèlman (OTA, san chanjman shell index.html).
+   Yon sèl avi pa moun ; sèvè a pa janm voye nimewo telefòn.
+   ============================================================ */
+let reviewsData = null;      // { average, count, distribution, reviews, myReview }
+let reviewsReturnTo = 'home';
+let reviewStarsPicked = 0;
+function starsText(n) {
+  const full = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+  return '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+}
+function injectReviewsUI() {
+  if ($('screen-reviews')) return;
+  const section = document.createElement('section');
+  section.id = 'screen-reviews';
+  section.className = 'screen hidden';
+  section.innerHTML =
+    '<header class="topbar">' +
+      '<button id="btn-back-reviews" class="icon-btn" aria-label="Retounen">←</button>' +
+      '<div class="topbar-title">⭐ Avi itilizatè yo</div>' +
+    '</header>' +
+    '<div class="reviews-body">' +
+      '<div class="reviews-summary">' +
+        '<div id="reviews-average" class="reviews-average">—</div>' +
+        '<div id="reviews-stars" class="reviews-stars">☆☆☆☆☆</div>' +
+        '<div id="reviews-count" class="settings-note"></div>' +
+        '<div id="reviews-distribution" class="reviews-distribution"></div>' +
+      '</div>' +
+      '<h2 class="reviews-section-title">Bay avi w sou app la</h2>' +
+      '<p class="settings-note">Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.</p>' +
+      '<div id="review-star-picker" class="review-star-picker" role="radiogroup" aria-label="Chwazi kantite etwal la">' +
+        [1,2,3,4,5].map((n) =>
+          '<button type="button" class="review-star-btn" data-stars="' + n +
+          '" aria-label="' + n + '">☆</button>').join('') +
+      '</div>' +
+      '<textarea id="review-text" class="review-text-input" maxlength="500" rows="3" ' +
+        'placeholder="Ekri avi w la isit la (opsyonèl)…"></textarea>' +
+      '<button id="btn-submit-review" class="btn-primary">Voye avi mwen</button>' +
+      '<button id="btn-delete-review" class="btn-danger btn-block hidden">Efase avi mwen</button>' +
+      '<h2 class="reviews-section-title">⭐ Avi itilizatè yo</h2>' +
+      '<p id="reviews-loading" class="settings-note hidden">Ap chaje avi yo…</p>' +
+      '<div id="reviews-list"></div>' +
+      '<p id="reviews-empty" class="empty-note hidden">Poko gen avi. Se ou ki ka bay premye a !</p>' +
+    '</div>';
+  document.body.appendChild(section);
+
+  // Kat sou Akèy la (anba Estati/Chèn)
+  const homeBody = document.querySelector('.home-body');
+  if (homeBody && !$('home-reviews-card')) {
+    const card = document.createElement('button');
+    card.id = 'home-reviews-card';
+    card.className = 'home-reviews-card';
+    card.innerHTML =
+      '<span class="home-reviews-main">' +
+        '<span class="home-reviews-title">⭐ Avi itilizatè yo</span>' +
+        '<span id="home-reviews-summary" class="home-profile-sub">Peze pou w wè avi yo epi bay pa w la</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(card);
+    card.addEventListener('click', () => openReviews('home'));
+  }
+  // Antre nan Anviwònman (anvan seksyon Konsènan an si l la)
+  const settingsBody = document.querySelector('.settings-body');
+  if (settingsBody && !$('btn-open-reviews-settings')) {
+    const wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<h2>⭐ Avi itilizatè yo</h2>' +
+      '<p class="settings-note">Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.</p>' +
+      '<button id="btn-open-reviews-settings" class="btn-secondary btn-block">Bay avi w sou app la</button>';
+    const headings = settingsBody.querySelectorAll('h2');
+    let before = null;
+    for (const h of headings) if (h.textContent.trim() === 'Konsènan') before = h;
+    if (before) settingsBody.insertBefore(wrap, before);
+    else settingsBody.appendChild(wrap);
+    $('btn-open-reviews-settings').addEventListener('click', () => openReviews('settings'));
+  }
+  $('btn-back-reviews').addEventListener('click', () => {
+    if (reviewsReturnTo === 'home') switchTab('akey');
+    else showScreen(reviewsReturnTo);
+  });
+  for (const btn of document.querySelectorAll('.review-star-btn')) {
+    btn.addEventListener('click', () => {
+      reviewStarsPicked = parseInt(btn.dataset.stars, 10) || 0;
+      renderReviewStarPicker();
+    });
+  }
+  $('btn-submit-review').addEventListener('click', submitReview);
+  $('btn-delete-review').addEventListener('click', deleteMyReview);
+  renderHomeReviewsSummary();
+}
+function renderReviewStarPicker() {
+  for (const btn of document.querySelectorAll('.review-star-btn')) {
+    const n = parseInt(btn.dataset.stars, 10) || 0;
+    btn.textContent = n <= reviewStarsPicked ? '★' : '☆';
+    btn.classList.toggle('picked', n <= reviewStarsPicked);
+  }
+}
+function renderHomeReviewsSummary() {
+  const el = $('home-reviews-summary');
+  if (!el) return;
+  const d = reviewsData || store.get('reviewsSummary', null);
+  if (d && d.count > 0) {
+    el.textContent = starsText(d.average) + ' ' + Number(d.average).toFixed(1) +
+      ' · ' + d.count + trText(' avi');
+  } else {
+    el.textContent = trText('Peze pou w wè avi yo epi bay pa w la');
+  }
+}
+async function loadReviewsSummary() {
+  if (!state.token) return;
+  const data = await api('/reviews');
+  reviewsData = data;
+  store.set('reviewsSummary', { average: data.average, count: data.count });
+  renderHomeReviewsSummary();
+}
+function renderReviews(data) {
+  if (!data || !$('screen-reviews')) return;
+  reviewsData = data;
+  store.set('reviewsSummary', { average: data.average, count: data.count });
+  $('reviews-average').textContent = data.count > 0
+    ? Number(data.average).toFixed(1) : '—';
+  $('reviews-stars').textContent = starsText(data.average);
+  $('reviews-count').textContent = trText('Mwayèn avi yo') + ' · ' +
+    data.count + trText(' avi');
+  const dist = data.distribution || {};
+  $('reviews-distribution').innerHTML = [5,4,3,2,1].map((n) => {
+    const c = dist[n] || dist[String(n)] || 0;
+    const pct = data.count > 0 ? Math.round(c * 100 / data.count) : 0;
+    return '<div class="reviews-dist-row"><span>' + n + ' ★</span>' +
+      '<span class="reviews-dist-bar"><span style="width:' + pct + '%"></span></span>' +
+      '<span>' + c + '</span></div>';
+  }).join('');
+  const mine = data.myReview || null;
+  reviewStarsPicked = mine ? mine.stars : reviewStarsPicked;
+  renderReviewStarPicker();
+  if (mine && document.activeElement !== $('review-text')) {
+    $('review-text').value = mine.text || '';
+  }
+  $('btn-submit-review').textContent = trText(mine ? 'Modifye avi mwen' : 'Voye avi mwen');
+  $('btn-delete-review').classList.toggle('hidden', !mine);
+  const list = data.reviews || [];
+  $('reviews-empty').classList.toggle('hidden', list.length > 0);
+  $('reviews-list').innerHTML = list.map((r) =>
+    '<div class="review-row">' +
+      '<span class="avatar-wrap"><span class="avatar">' + avatarInner(r) + '</span></span>' +
+      '<span class="review-main">' +
+        '<span class="review-head"><span class="review-name" data-no-i18n>' +
+          escapeHtml(personName(r)) + '</span>' +
+          (r.mine ? '<span class="review-mine">' + escapeHtml(trText('Avi mwen')) + '</span>' : '') +
+        '</span>' +
+        '<span class="review-stars">' + starsText(r.stars) + '</span>' +
+        (r.text ? '<span class="review-text" data-no-i18n>' + escapeHtml(r.text) + '</span>' : '') +
+        '<span class="review-date">' + fmtDateTime(r.updatedAt || r.createdAt) + '</span>' +
+      '</span>' +
+    '</div>').join('');
+  renderHomeReviewsSummary();
+}
+async function loadReviews() {
+  $('reviews-loading').classList.remove('hidden');
+  try {
+    const data = await api('/reviews');
+    renderReviews(data);
+  } finally {
+    $('reviews-loading').classList.add('hidden');
+  }
+}
+function openReviews(returnTo) {
+  reviewsReturnTo = returnTo || visibleScreenName();
+  if (reviewsReturnTo === 'reviews') reviewsReturnTo = 'home';
+  showScreen('reviews');
+  loadReviews().catch((e) => toast(e.message));
+}
+async function submitReview() {
+  if (!reviewStarsPicked) {
+    return toast('Chwazi omwen yon etwal anvan w voye avi w la.');
+  }
+  const btn = $('btn-submit-review');
+  btn.disabled = true;
+  btn.textContent = trText('Ap voye avi a…');
+  try {
+    const data = await api('/reviews', {
+      method: 'POST',
+      body: { stars: reviewStarsPicked, text: $('review-text').value.trim() },
+    });
+    renderReviews(data);
+    toast('Mèsi pou avi w la ! ⭐');
+  } catch (e) {
+    toast(e.message);
+    renderReviews(reviewsData);
+  }
+  btn.disabled = false;
+}
+async function deleteMyReview() {
+  const btn = $('btn-delete-review');
+  btn.disabled = true;
+  try {
+    const data = await api('/reviews', { method: 'DELETE' });
+    reviewStarsPicked = 0;
+    $('review-text').value = '';
+    renderReviews(data);
+    toast('Avi w la efase.');
+  } catch (e) { toast(e.message); }
+  btn.disabled = false;
+}
+injectReviewsUI();
+
 /* Lang : aplike lang ki sere a epi tradui ekran yo an dirèk */
 initCountrySelectors();
 initI18n();
@@ -6673,6 +6899,7 @@ function backDecision(ctx) {
     'blocked': 'btn-back-blocked',
     'locked': 'btn-back-locked',
     'live': 'btn-back-live',
+    'reviews': 'btn-back-reviews',
   };
   if (backButtons[ctx.screen]) return 'click:' + backButtons[ctx.screen];
   if (['contacts', 'status', 'kontak', 'apel'].includes(ctx.screen)) return 'tab:akey';
@@ -6708,7 +6935,7 @@ const BACK_OVERLAYS = [
 function currentScreenName() {
   for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
       'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
-      'live', 'status', 'kontak', 'apel', 'contacts', 'home']) {
+      'live', 'reviews', 'status', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
