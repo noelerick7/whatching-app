@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.7.2';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.2';
+const APP_VERSION = '2.7.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -502,8 +502,11 @@ function combineInternationalPhone(countryCode, manualCode, rawPhone) {
   const raw = String(rawPhone || '').trim();
   if (!raw) return null;
   // Nimewo konplè ak + : respekte l jan moun nan ekri l la.
+  // 2.7.3 : doub prefiks Ayiti (+509509xxxxxxxx) -> +509xxxxxxxx.
   if (raw.startsWith('+')) {
-    const digits = raw.replace(/\D/g, '');
+    let digits = raw.replace(/\D/g, '');
+    const dbl = digits.match(/^509509(\d{8})$/);
+    if (dbl) digits = '509' + dbl[1];
     return digits.length >= 7 && digits.length <= 15 ? '+' + digits : null;
   }
   const digits = raw.replace(/\D/g, '');
@@ -523,7 +526,16 @@ function combineInternationalPhone(countryCode, manualCode, rawPhone) {
     // sof Itali kote 0 a fè pati nimewo a.
     if (national.startsWith('0') && prefix !== '39') national = national.slice(1);
     if (!national) return null;
-    candidate = prefix + national;
+    // 2.7.3 : moun nan ekri nimewo konplè a san « + » (egzanp
+    // 50933257736 ak Ayiti chwazi) — pa ajoute kòd peyi a ankò,
+    // sinon sa bay +50950933257736, yon lòt kont doub.
+    if (prefix === '509' && /^509\d{8}$/.test(national)) {
+      candidate = national;
+    } else if (prefix === '1' && /^1\d{10}$/.test(national)) {
+      candidate = national;
+    } else {
+      candidate = prefix + national;
+    }
   }
   return candidate.length >= 7 && candidate.length <= 15 ? '+' + candidate : null;
 }
@@ -3915,6 +3927,8 @@ function openSettings(returnTo) {
         applyPrivacySettings(d); // 2.5.0 : hideOnline/hideReadReceipts
         if (state.me && 'avatar' in d) {
           state.me.avatar = d.avatar || null;
+          if (d.name) state.me.name = d.name;
+          if (d.phone) state.me.phone = d.phone; // 2.7.3 kanonik
           store.set('me', state.me);
           renderProfile();
         }
@@ -4331,6 +4345,10 @@ async function enterApp() {
     applyPrivacySettings(d); // 2.5.0 : vi prive
     if (state.me && 'avatar' in d) {
       state.me.avatar = d.avatar || null;
+      // 2.7.3 : sèvè a se sous verite a pou non + nimewo kanonik
+      // la (apre fizyon kont doub yo, nimewo lokal la chanje).
+      if (d.name) state.me.name = d.name;
+      if (d.phone) state.me.phone = d.phone;
       store.set('me', state.me);
     }
   }).catch(() => {});
