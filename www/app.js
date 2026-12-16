@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.4';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.4';
+const APP_VERSION = '1.5.5';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.5';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -20,6 +20,18 @@ const store = {
   set(k, v) { try { localStorage.setItem('whatching_' + k, JSON.stringify(v)); } catch {} },
   del(k) { try { localStorage.removeItem('whatching_' + k); } catch {} },
 };
+
+/* Dekoneksyon otomatik apre 30 jou san itilizasyon (vèsyon 1.5.5) */
+const INACTIVITY_MS = 30 * 24 * 60 * 60 * 1000;
+let lastActivityWrite = 0;
+function touchActivity() {
+  const now = Date.now();
+  if (now - lastActivityWrite < 60 * 1000) return; // maksimòm 1 fwa/minit
+  lastActivityWrite = now;
+  store.set('lastActiveAt', now);
+}
+document.addEventListener('pointerdown', touchActivity);
+document.addEventListener('keydown', touchActivity);
 
 function serverUrl() {
   const saved = store.get('serverUrl', '');
@@ -193,7 +205,8 @@ async function api(path, options = {}) {
     // retounen nan ekran enskripsyon an otomatikman, yon sèl fwa.
     if (res.status === 401 && state.token &&
         path !== '/register' && path !== '/verify') {
-      sessionExpired();
+      sessionExpired(data.error && data.error.includes('30 jou')
+        ? data.error : undefined);
     }
     throw err;
   }
@@ -202,18 +215,18 @@ async function api(path, options = {}) {
 
 /* Sesyon ekspire : netwaye token an epi retounen enskri ankò */
 let sessionExpiryHandled = false;
-function sessionExpired() {
+function sessionExpired(message) {
   if (sessionExpiryHandled) return;
   sessionExpiryHandled = true;
   endCall(false);
   if (state.ws) { state.ws.onclose = null; try { state.ws.close(); } catch {} state.ws = null; }
   state.token = null; state.me = null; state.contacts = [];
   state.conversations = []; state.statuses = []; state.currentPeer = null;
-  store.del('token'); store.del('me');
+  store.del('token'); store.del('me'); store.del('lastActiveAt');
   $('auth-step-code').classList.add('hidden');
   $('auth-step-register').classList.remove('hidden');
   showScreen('auth');
-  const text = 'Sesyon w ekspire. Enskri ankò pou kontinye.';
+  const text = message || 'Sesyon w ekspire. Enskri ankò pou kontinye.';
   authError(text);
   toast(text);
 }
@@ -282,6 +295,7 @@ $('btn-verify').addEventListener('click', async () => {
     state.me = { name: data.name, phone: data.phone, avatar: data.avatar || null };
     store.set('token', state.token);
     store.set('me', state.me);
+    lastActivityWrite = 0; touchActivity();
     toast('Byenveni sou Whatching, ' + data.name + ' !');
     await enterApp();
   } catch (e) { authError(e.message); }
@@ -1712,7 +1726,7 @@ $('btn-logout').addEventListener('click', () => {
   state.token = null; state.me = null; state.contacts = []; state.currentPeer = null;
   state.statuses = []; state.conversations = [];
   sessionExpiryHandled = false;
-  store.del('token'); store.del('me');
+  store.del('token'); store.del('me'); store.del('lastActiveAt');
   showScreen('auth');
   toast('Ou dekonekte.');
 });
@@ -1794,6 +1808,7 @@ $('btn-check-update').addEventListener('click', () => checkUpdate(true));
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {
   sessionExpiryHandled = false;
+  touchActivity();
   $('me-label').textContent = state.me.name + ' · ' + state.me.phone;
   showScreen('contacts');
   connectWs();
@@ -1813,6 +1828,16 @@ async function enterApp() {
 }
 (async function boot() {
   if (state.token && state.me) {
+    const lastActiveAt = store.get('lastActiveAt', null);
+    if (lastActiveAt && Date.now() - lastActiveAt > INACTIVITY_MS) {
+      state.token = null; state.me = null;
+      store.del('token'); store.del('me'); store.del('lastActiveAt');
+      showScreen('auth');
+      const text = 'Ou pa t itilize Whatching depi 30 jou. Enskri ankò pou kontinye.';
+      authError(text); toast(text);
+      return;
+    }
+    if (!lastActiveAt) touchActivity(); // ansyen vèsyon : kontè a kòmanse kounye a
     // Verifye token an toujou valab anvan n antre
     try {
       await api('/contacts');
