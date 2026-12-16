@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.7.4';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.4';
+const APP_VERSION = '2.8.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.8.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -350,6 +350,19 @@ Object.assign(I18N_DICT.zh, {"Sa w ap wè a se sa espektatè yo wè": "你看到
 Object.assign(I18N_DICT.ja, {"Sa w ap wè a se sa espektatè yo wè": "あなたが見ているものが視聴者の見るものです", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "カメラプレビューは鏡像です。視聴者には通常どおり見えます"});
 Object.assign(I18N_DICT.ko, {"Sa w ap wè a se sa espektatè yo wè": "내가 보는 화면이 시청자가 보는 화면이에요", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "카메라 미리보기는 거울 모드예요. 시청자에게는 정상으로 보여요"});
 Object.assign(I18N_DICT.ru, {"Sa w ap wè a se sa espektatè yo wè": "Вы видите то же, что и зрители", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Предпросмотр камеры зеркальный; зрители видят вас обычно"});
+/* 2.8.0 : NEVIATALK LIVE (admin) + estatistik + emisyon fini */
+Object.assign(I18N_DICT.fr, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "Le live officiel NEVIATALK pour tout le monde (admin uniquement)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Appuyez pour lancer le live officiel (admin uniquement)", "Tit emisyon an": "Titre de l'émission", "Ekri tit live ofisyèl la…": "Écrivez le titre du live officiel…", "Mòd 1 🎬 Videyo nan galri": "Mode 1 🎬 Vidéo de la galerie", "Mòd 2 📷 Kamera an dirèk": "Mode 2 📷 Caméra en direct", "Mòd 3 🖥️ Pataje ekran": "Mode 3 🖥️ Partage d'écran", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Choisissez une vidéo dans la galerie, regardez-la avant, puis appuyez sur COMMENCER LE LIVE. Vous pouvez mettre en pause, avancer, reculer ou la répéter en boucle pendant le live.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "La caméra de votre téléphone sera diffusée en direct pour tout le monde.", "🔴 KÒMANSE LIVE": "🔴 COMMENCER LE LIVE", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Quand vous appuyez sur COMMENCER LE LIVE, tous les utilisateurs NEVIATALK recevront une notification : « NEVIATALK LIVE MAINTENANT ! »", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE MAINTENANT !", "Estatistik live la": "Statistiques du live", "Gade / kache estatistik yo": "Afficher / masquer les statistiques", "Espektatè kounye a": "Spectateurs maintenant", "Pi gwo kantite espektatè": "Pic de spectateurs", "Kè yo": "J'aime", "Kòmantè yo": "Commentaires", "Kado yo": "Cadeaux", "Kòmanse a": "Commencé à", "Dire a": "Durée", "⛔ FINI LIVE": "⛔ TERMINER LE LIVE", "Emisyon an fini": "L'émission est terminée", "Mèsi paske w te gade live la !": "Merci d'avoir regardé le live !", "Retounen Akèy": "Retour à l'accueil", "Istorik live ofisyèl yo": "Historique des lives officiels", "Poko gen live ofisyèl ki fini.": "Aucun live officiel terminé pour le moment.", "Pa ka chaje istorik live yo kounye a.": "Impossible de charger l'historique des lives pour le moment.", "Ap chaje istorik la…": "Chargement de l'historique…", "Live la pa disponib ankò.": "Ce live n'est plus disponible.", "Ap louvri live la…": "Ouverture du live…", "Ou deja nan live sa a.": "Vous êtes déjà dans ce live.", "Repete an bouk": "Répéter en boucle", "Moun k ap gade yo": "Personnes qui regardent", "🎬 Chwazi videyo nan galri a": "🎬 Choisir une vidéo dans la galerie"});
+Object.assign(I18N_DICT.en, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "The official NEVIATALK live for everyone (admin only)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Tap to start the official live (admin only)", "Tit emisyon an": "Broadcast title", "Ekri tit live ofisyèl la…": "Write the official live title…", "Mòd 1 🎬 Videyo nan galri": "Mode 1 🎬 Video from gallery", "Mòd 2 📷 Kamera an dirèk": "Mode 2 📷 Live camera", "Mòd 3 🖥️ Pataje ekran": "Mode 3 🖥️ Share screen", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Choose a video from the gallery, preview it, then tap START LIVE. You can pause, skip forward/back or loop it during the live.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "Your phone camera will stream live to everyone.", "🔴 KÒMANSE LIVE": "🔴 START LIVE", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "When you tap START LIVE, all NEVIATALK users will get a notification: “NEVIATALK LIVE NOW!”", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE NOW!", "Estatistik live la": "Live statistics", "Gade / kache estatistik yo": "Show / hide statistics", "Espektatè kounye a": "Viewers now", "Pi gwo kantite espektatè": "Peak viewers", "Kè yo": "Likes", "Kòmantè yo": "Comments", "Kado yo": "Gifts", "Kòmanse a": "Started at", "Dire a": "Duration", "⛔ FINI LIVE": "⛔ END LIVE", "Emisyon an fini": "The broadcast has ended", "Mèsi paske w te gade live la !": "Thanks for watching the live!", "Retounen Akèy": "Back to Home", "Istorik live ofisyèl yo": "Official live history", "Poko gen live ofisyèl ki fini.": "No finished official lives yet.", "Pa ka chaje istorik live yo kounye a.": "Couldn't load the live history right now.", "Ap chaje istorik la…": "Loading history…", "Live la pa disponib ankò.": "This live is no longer available.", "Ap louvri live la…": "Opening the live…", "Ou deja nan live sa a.": "You're already in this live.", "Repete an bouk": "Loop", "Moun k ap gade yo": "People watching", "🎬 Chwazi videyo nan galri a": "🎬 Choose a video from the gallery"});
+Object.assign(I18N_DICT.es, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "El live oficial de NEVIATALK para todos (solo admin)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Toca para iniciar el live oficial (solo admin)", "Tit emisyon an": "Título de la emisión", "Ekri tit live ofisyèl la…": "Escribe el título del live oficial…", "Mòd 1 🎬 Videyo nan galri": "Modo 1 🎬 Video de la galería", "Mòd 2 📷 Kamera an dirèk": "Modo 2 📷 Cámara en directo", "Mòd 3 🖥️ Pataje ekran": "Modo 3 🖥️ Compartir pantalla", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Elige un video de la galería, míralo antes y toca INICIAR LIVE. Puedes pausarlo, adelantarlo, retrocederlo o repetirlo en bucle durante el live.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "La cámara de tu teléfono se transmitirá en directo para todos.", "🔴 KÒMANSE LIVE": "🔴 INICIAR LIVE", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Al tocar INICIAR LIVE, todos los usuarios de NEVIATALK recibirán una notificación: «¡NEVIATALK LIVE AHORA!»", "NEVIATALK LIVE KOUNYE A !": "¡NEVIATALK LIVE AHORA!", "Estatistik live la": "Estadísticas del live", "Gade / kache estatistik yo": "Mostrar / ocultar estadísticas", "Espektatè kounye a": "Espectadores ahora", "Pi gwo kantite espektatè": "Pico de espectadores", "Kè yo": "Me gusta", "Kòmantè yo": "Comentarios", "Kado yo": "Regalos", "Kòmanse a": "Comenzó a las", "Dire a": "Duración", "⛔ FINI LIVE": "⛔ TERMINAR LIVE", "Emisyon an fini": "La emisión ha terminado", "Mèsi paske w te gade live la !": "¡Gracias por ver el live!", "Retounen Akèy": "Volver al inicio", "Istorik live ofisyèl yo": "Historial de lives oficiales", "Poko gen live ofisyèl ki fini.": "Aún no hay lives oficiales terminados.", "Pa ka chaje istorik live yo kounye a.": "No se pudo cargar el historial de lives ahora.", "Ap chaje istorik la…": "Cargando el historial…", "Live la pa disponib ankò.": "Este live ya no está disponible.", "Ap louvri live la…": "Abriendo el live…", "Ou deja nan live sa a.": "Ya estás en este live.", "Repete an bouk": "Repetir en bucle", "Moun k ap gade yo": "Personas mirando", "🎬 Chwazi videyo nan galri a": "🎬 Elegir un video de la galería"});
+Object.assign(I18N_DICT.pt, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "A live oficial do NEVIATALK para todos (só admin)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Toque para iniciar a live oficial (só admin)", "Tit emisyon an": "Título da transmissão", "Ekri tit live ofisyèl la…": "Escreva o título da live oficial…", "Mòd 1 🎬 Videyo nan galri": "Modo 1 🎬 Vídeo da galeria", "Mòd 2 📷 Kamera an dirèk": "Modo 2 📷 Câmera ao vivo", "Mòd 3 🖥️ Pataje ekran": "Modo 3 🖥️ Compartilhar tela", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Escolha um vídeo da galeria, veja antes e toque em INICIAR LIVE. Você pode pausar, avançar, voltar ou repetir em loop durante a live.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "A câmera do seu telefone será transmitida ao vivo para todos.", "🔴 KÒMANSE LIVE": "🔴 INICIAR LIVE", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Ao tocar em INICIAR LIVE, todos os usuários do NEVIATALK receberão uma notificação: «NEVIATALK LIVE AGORA!»", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE AGORA!", "Estatistik live la": "Estatísticas da live", "Gade / kache estatistik yo": "Mostrar / ocultar estatísticas", "Espektatè kounye a": "Espectadores agora", "Pi gwo kantite espektatè": "Pico de espectadores", "Kè yo": "Curtidas", "Kòmantè yo": "Comentários", "Kado yo": "Presentes", "Kòmanse a": "Começou às", "Dire a": "Duração", "⛔ FINI LIVE": "⛔ ENCERRAR LIVE", "Emisyon an fini": "A transmissão terminou", "Mèsi paske w te gade live la !": "Obrigado por assistir à live!", "Retounen Akèy": "Voltar ao início", "Istorik live ofisyèl yo": "Histórico de lives oficiais", "Poko gen live ofisyèl ki fini.": "Ainda não há lives oficiais encerradas.", "Pa ka chaje istorik live yo kounye a.": "Não foi possível carregar o histórico de lives agora.", "Ap chaje istorik la…": "Carregando o histórico…", "Live la pa disponib ankò.": "Esta live não está mais disponível.", "Ap louvri live la…": "Abrindo a live…", "Ou deja nan live sa a.": "Você já está nesta live.", "Repete an bouk": "Repetir em loop", "Moun k ap gade yo": "Pessoas assistindo", "🎬 Chwazi videyo nan galri a": "🎬 Escolher um vídeo da galeria"});
+Object.assign(I18N_DICT.de, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "Der offizielle NEVIATALK-Live für alle (nur Admin)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Tippen, um den offiziellen Live zu starten (nur Admin)", "Tit emisyon an": "Titel der Sendung", "Ekri tit live ofisyèl la…": "Titel des offiziellen Lives schreiben…", "Mòd 1 🎬 Videyo nan galri": "Modus 1 🎬 Video aus der Galerie", "Mòd 2 📷 Kamera an dirèk": "Modus 2 📷 Live-Kamera", "Mòd 3 🖥️ Pataje ekran": "Modus 3 🖥️ Bildschirm teilen", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Wähle ein Video aus der Galerie, sieh es dir vorher an und tippe auf LIVE STARTEN. Während des Lives kannst du pausieren, vor-/zurückspulen oder es in Schleife wiederholen.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "Deine Handykamera wird live für alle übertragen.", "🔴 KÒMANSE LIVE": "🔴 LIVE STARTEN", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Wenn du auf LIVE STARTEN tippst, erhalten alle NEVIATALK-Nutzer eine Benachrichtigung: „NEVIATALK LIVE JETZT!“", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE JETZT!", "Estatistik live la": "Live-Statistiken", "Gade / kache estatistik yo": "Statistiken anzeigen / ausblenden", "Espektatè kounye a": "Zuschauer jetzt", "Pi gwo kantite espektatè": "Zuschauerrekord", "Kè yo": "Likes", "Kòmantè yo": "Kommentare", "Kado yo": "Geschenke", "Kòmanse a": "Gestartet um", "Dire a": "Dauer", "⛔ FINI LIVE": "⛔ LIVE BEENDEN", "Emisyon an fini": "Die Sendung ist beendet", "Mèsi paske w te gade live la !": "Danke fürs Zuschauen!", "Retounen Akèy": "Zurück zur Startseite", "Istorik live ofisyèl yo": "Verlauf der offiziellen Lives", "Poko gen live ofisyèl ki fini.": "Noch keine beendeten offiziellen Lives.", "Pa ka chaje istorik live yo kounye a.": "Der Live-Verlauf konnte gerade nicht geladen werden.", "Ap chaje istorik la…": "Verlauf wird geladen…", "Live la pa disponib ankò.": "Dieser Live ist nicht mehr verfügbar.", "Ap louvri live la…": "Live wird geöffnet…", "Ou deja nan live sa a.": "Du bist schon in diesem Live.", "Repete an bouk": "In Schleife wiederholen", "Moun k ap gade yo": "Zuschauer", "🎬 Chwazi videyo nan galri a": "🎬 Video aus der Galerie wählen"});
+Object.assign(I18N_DICT.it, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "La live ufficiale NEVIATALK per tutti (solo admin)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Tocca per avviare la live ufficiale (solo admin)", "Tit emisyon an": "Titolo della trasmissione", "Ekri tit live ofisyèl la…": "Scrivi il titolo della live ufficiale…", "Mòd 1 🎬 Videyo nan galri": "Modalità 1 🎬 Video dalla galleria", "Mòd 2 📷 Kamera an dirèk": "Modalità 2 📷 Fotocamera in diretta", "Mòd 3 🖥️ Pataje ekran": "Modalità 3 🖥️ Condividi schermo", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Scegli un video dalla galleria, guardalo prima e tocca AVVIA LIVE. Puoi mettere in pausa, andare avanti/indietro o ripeterlo in loop durante la live.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "La fotocamera del telefono andrà in diretta per tutti.", "🔴 KÒMANSE LIVE": "🔴 AVVIA LIVE", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Quando tocchi AVVIA LIVE, tutti gli utenti NEVIATALK riceveranno una notifica: «NEVIATALK LIVE ORA!»", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE ORA!", "Estatistik live la": "Statistiche della live", "Gade / kache estatistik yo": "Mostra / nascondi statistiche", "Espektatè kounye a": "Spettatori ora", "Pi gwo kantite espektatè": "Picco di spettatori", "Kè yo": "Mi piace", "Kòmantè yo": "Commenti", "Kado yo": "Regali", "Kòmanse a": "Iniziata alle", "Dire a": "Durata", "⛔ FINI LIVE": "⛔ TERMINA LIVE", "Emisyon an fini": "La trasmissione è finita", "Mèsi paske w te gade live la !": "Grazie per aver guardato la live!", "Retounen Akèy": "Torna alla home", "Istorik live ofisyèl yo": "Cronologia delle live ufficiali", "Poko gen live ofisyèl ki fini.": "Nessuna live ufficiale terminata per ora.", "Pa ka chaje istorik live yo kounye a.": "Impossibile caricare la cronologia delle live ora.", "Ap chaje istorik la…": "Caricamento cronologia…", "Live la pa disponib ankò.": "Questa live non è più disponibile.", "Ap louvri live la…": "Apertura della live…", "Ou deja nan live sa a.": "Sei già in questa live.", "Repete an bouk": "Ripeti in loop", "Moun k ap gade yo": "Persone che guardano", "🎬 Chwazi videyo nan galri a": "🎬 Scegli un video dalla galleria"});
+Object.assign(I18N_DICT.nl, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "De officiële NEVIATALK-live voor iedereen (alleen admin)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Tik om de officiële live te starten (alleen admin)", "Tit emisyon an": "Titel van de uitzending", "Ekri tit live ofisyèl la…": "Schrijf de titel van de officiële live…", "Mòd 1 🎬 Videyo nan galri": "Modus 1 🎬 Video uit galerij", "Mòd 2 📷 Kamera an dirèk": "Modus 2 📷 Live camera", "Mòd 3 🖥️ Pataje ekran": "Modus 3 🖥️ Scherm delen", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Kies een video uit de galerij, bekijk hem vooraf en tik op START LIVE. Je kunt pauzeren, vooruit-/terugspoelen of herhalen tijdens de live.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "Je telefooncamera streamt live naar iedereen.", "🔴 KÒMANSE LIVE": "🔴 START LIVE", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Als je op START LIVE tikt, krijgen alle NEVIATALK-gebruikers een melding: „NEVIATALK LIVE NU!“", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE NU!", "Estatistik live la": "Live-statistieken", "Gade / kache estatistik yo": "Statistieken tonen / verbergen", "Espektatè kounye a": "Kijkers nu", "Pi gwo kantite espektatè": "Piekkijkers", "Kè yo": "Likes", "Kòmantè yo": "Reacties", "Kado yo": "Cadeaus", "Kòmanse a": "Gestart om", "Dire a": "Duur", "⛔ FINI LIVE": "⛔ LIVE BEËINDIGEN", "Emisyon an fini": "De uitzending is afgelopen", "Mèsi paske w te gade live la !": "Bedankt voor het kijken!", "Retounen Akèy": "Terug naar home", "Istorik live ofisyèl yo": "Geschiedenis van officiële lives", "Poko gen live ofisyèl ki fini.": "Nog geen beëindigde officiële lives.", "Pa ka chaje istorik live yo kounye a.": "Kan de livegeschiedenis nu niet laden.", "Ap chaje istorik la…": "Geschiedenis laden…", "Live la pa disponib ankò.": "Deze live is niet meer beschikbaar.", "Ap louvri live la…": "Live openen…", "Ou deja nan live sa a.": "Je zit al in deze live.", "Repete an bouk": "Herhalen", "Moun k ap gade yo": "Mensen die kijken", "🎬 Chwazi videyo nan galri a": "🎬 Kies een video uit de galerij"});
+Object.assign(I18N_DICT.ar, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "البث الرسمي NEVIATALK للجميع (للمسؤول فقط)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "اضغط لبدء البث الرسمي (للمسؤول فقط)", "Tit emisyon an": "عنوان البث", "Ekri tit live ofisyèl la…": "اكتب عنوان البث الرسمي…", "Mòd 1 🎬 Videyo nan galri": "الوضع 1 🎬 فيديو من المعرض", "Mòd 2 📷 Kamera an dirèk": "الوضع 2 📷 كاميرا مباشرة", "Mòd 3 🖥️ Pataje ekran": "الوضع 3 🖥️ مشاركة الشاشة", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "اختر فيديو من المعرض، شاهده قبلًا، ثم اضغط بدء البث. يمكنك الإيقاف المؤقت أو التقديم أو الترجيع أو التكرار أثناء البث.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "ستبث كاميرا هاتفك مباشرة للجميع.", "🔴 KÒMANSE LIVE": "🔴 بدء البث", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "عند الضغط على بدء البث، سيتلقى جميع مستخدمي NEVIATALK إشعارًا: «NEVIATALK LIVE الآن!»", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE الآن!", "Estatistik live la": "إحصائيات البث", "Gade / kache estatistik yo": "إظهار / إخفاء الإحصائيات", "Espektatè kounye a": "المشاهدون الآن", "Pi gwo kantite espektatè": "ذروة المشاهدين", "Kè yo": "الإعجاب", "Kòmantè yo": "التعليقات", "Kado yo": "الهدايا", "Kòmanse a": "بدأ في", "Dire a": "المدة", "⛔ FINI LIVE": "⛔ إنهاء البث", "Emisyon an fini": "انتهى البث", "Mèsi paske w te gade live la !": "شكرًا لمشاهدة البث!", "Retounen Akèy": "العودة إلى الرئيسية", "Istorik live ofisyèl yo": "سجل البثوث الرسمية", "Poko gen live ofisyèl ki fini.": "لا توجد بثوث رسمية منتهية بعد.", "Pa ka chaje istorik live yo kounye a.": "تعذر تحميل سجل البث الآن.", "Ap chaje istorik la…": "جارٍ تحميل السجل…", "Live la pa disponib ankò.": "هذا البث لم يعد متاحًا.", "Ap louvri live la…": "جارٍ فتح البث…", "Ou deja nan live sa a.": "أنت بالفعل في هذا البث.", "Repete an bouk": "تكرار", "Moun k ap gade yo": "الأشخاص الذين يشاهدون", "🎬 Chwazi videyo nan galri a": "🎬 اختيار فيديو من المعرض"});
+Object.assign(I18N_DICT.zh, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "面向所有人的 NEVIATALK 官方直播（仅管理员）", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "点按开始官方直播（仅管理员）", "Tit emisyon an": "直播标题", "Ekri tit live ofisyèl la…": "填写官方直播标题…", "Mòd 1 🎬 Videyo nan galri": "模式 1 🎬 相册视频", "Mòd 2 📷 Kamera an dirèk": "模式 2 📷 实时摄像头", "Mòd 3 🖥️ Pataje ekran": "模式 3 🖥️ 分享屏幕", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "从相册选择视频，先预览，然后点按开始直播。直播中可以暂停、快进、快退或循环播放。", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "你的手机摄像头将向所有人直播。", "🔴 KÒMANSE LIVE": "🔴 开始直播", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "点按开始直播后，所有 NEVIATALK 用户都会收到通知：“NEVIATALK 正在直播！”", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK 正在直播！", "Estatistik live la": "直播数据", "Gade / kache estatistik yo": "显示 / 隐藏数据", "Espektatè kounye a": "当前观众", "Pi gwo kantite espektatè": "观众峰值", "Kè yo": "点赞", "Kòmantè yo": "评论", "Kado yo": "礼物", "Kòmanse a": "开始时间", "Dire a": "时长", "⛔ FINI LIVE": "⛔ 结束直播", "Emisyon an fini": "直播已结束", "Mèsi paske w te gade live la !": "感谢观看直播！", "Retounen Akèy": "返回主页", "Istorik live ofisyèl yo": "官方直播历史", "Poko gen live ofisyèl ki fini.": "暂无已结束的官方直播。", "Pa ka chaje istorik live yo kounye a.": "现在无法加载直播历史。", "Ap chaje istorik la…": "正在加载历史…", "Live la pa disponib ankò.": "此直播已不可用。", "Ap louvri live la…": "正在打开直播…", "Ou deja nan live sa a.": "你已在此直播中。", "Repete an bouk": "循环播放", "Moun k ap gade yo": "正在观看的人", "🎬 Chwazi videyo nan galri a": "🎬 从相册选择视频"});
+Object.assign(I18N_DICT.ja, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "全員向け NEVIATALK 公式ライブ（管理者のみ）", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "タップして公式ライブを開始（管理者のみ）", "Tit emisyon an": "配信タイトル", "Ekri tit live ofisyèl la…": "公式ライブのタイトルを入力…", "Mòd 1 🎬 Videyo nan galri": "モード1 🎬 ギャラリーの動画", "Mòd 2 📷 Kamera an dirèk": "モード2 📷 ライブカメラ", "Mòd 3 🖥️ Pataje ekran": "モード3 🖥️ 画面共有", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "ギャラリーから動画を選び、プレビューしてからライブ開始をタップ。配信中は一時停止、早送り、巻き戻し、ループ再生ができます。", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "スマホのカメラが全員にライブ配信されます。", "🔴 KÒMANSE LIVE": "🔴 ライブ開始", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "ライブ開始をタップすると、全 NEVIATALK ユーザーに「NEVIATALK LIVE 配信中！」と通知されます。", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE 配信中！", "Estatistik live la": "ライブ統計", "Gade / kache estatistik yo": "統計を表示 / 非表示", "Espektatè kounye a": "現在の視聴者", "Pi gwo kantite espektatè": "視聴者ピーク", "Kè yo": "いいね", "Kòmantè yo": "コメント", "Kado yo": "ギフト", "Kòmanse a": "開始時刻", "Dire a": "時間", "⛔ FINI LIVE": "⛔ ライブ終了", "Emisyon an fini": "配信は終了しました", "Mèsi paske w te gade live la !": "ご視聴ありがとうございました！", "Retounen Akèy": "ホームに戻る", "Istorik live ofisyèl yo": "公式ライブ履歴", "Poko gen live ofisyèl ki fini.": "終了した公式ライブはまだありません。", "Pa ka chaje istorik live yo kounye a.": "ライブ履歴を読み込めません。", "Ap chaje istorik la…": "履歴を読み込み中…", "Live la pa disponib ankò.": "このライブはもう利用できません。", "Ap louvri live la…": "ライブを開いています…", "Ou deja nan live sa a.": "すでにこのライブに参加しています。", "Repete an bouk": "ループ再生", "Moun k ap gade yo": "視聴中の人", "🎬 Chwazi videyo nan galri a": "🎬 ギャラリーから動画を選ぶ"});
+Object.assign(I18N_DICT.ko, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "모두를 위한 NEVIATALK 공식 라이브 (관리자 전용)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "탭하여 공식 라이브 시작 (관리자 전용)", "Tit emisyon an": "방송 제목", "Ekri tit live ofisyèl la…": "공식 라이브 제목 입력…", "Mòd 1 🎬 Videyo nan galri": "모드 1 🎬 갤러리 동영상", "Mòd 2 📷 Kamera an dirèk": "모드 2 📷 실시간 카메라", "Mòd 3 🖥️ Pataje ekran": "모드 3 🖥️ 화면 공유", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "갤러리에서 동영상을 골라 미리 보고 라이브 시작을 누르세요. 라이브 중 일시정지, 앞으로/뒤로, 반복 재생이 가능합니다.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "휴대폰 카메라가 모두에게 실시간 방송됩니다.", "🔴 KÒMANSE LIVE": "🔴 라이브 시작", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "라이브 시작을 누르면 모든 NEVIATALK 사용자에게 “NEVIATALK LIVE 지금!” 알림이 갑니다.", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE 지금!", "Estatistik live la": "라이브 통계", "Gade / kache estatistik yo": "통계 보기 / 숨기기", "Espektatè kounye a": "현재 시청자", "Pi gwo kantite espektatè": "최대 시청자", "Kè yo": "좋아요", "Kòmantè yo": "댓글", "Kado yo": "선물", "Kòmanse a": "시작 시간", "Dire a": "길이", "⛔ FINI LIVE": "⛔ 라이브 종료", "Emisyon an fini": "방송이 끝났어요", "Mèsi paske w te gade live la !": "시청해 주셔서 감사합니다!", "Retounen Akèy": "홈으로 돌아가기", "Istorik live ofisyèl yo": "공식 라이브 기록", "Poko gen live ofisyèl ki fini.": "종료된 공식 라이브가 아직 없어요.", "Pa ka chaje istorik live yo kounye a.": "라이브 기록을 불러올 수 없어요.", "Ap chaje istorik la…": "기록 불러오는 중…", "Live la pa disponib ankò.": "이 라이브는 더 이상 이용할 수 없어요.", "Ap louvri live la…": "라이브 여는 중…", "Ou deja nan live sa a.": "이미 이 라이브에 있어요.", "Repete an bouk": "반복 재생", "Moun k ap gade yo": "시청 중인 사람", "🎬 Chwazi videyo nan galri a": "🎬 갤러리에서 동영상 선택"});
+Object.assign(I18N_DICT.ru, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "Официальный эфир NEVIATALK для всех (только админ)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Нажмите, чтобы начать официальный эфир (только админ)", "Tit emisyon an": "Название эфира", "Ekri tit live ofisyèl la…": "Введите название официального эфира…", "Mòd 1 🎬 Videyo nan galri": "Режим 1 🎬 Видео из галереи", "Mòd 2 📷 Kamera an dirèk": "Режим 2 📷 Камера в прямом эфире", "Mòd 3 🖥️ Pataje ekran": "Режим 3 🖥️ Демонстрация экрана", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Выберите видео из галереи, посмотрите его заранее и нажмите НАЧАТЬ ЭФИР. Во время эфира можно ставить паузу, перематывать и повторять по кругу.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "Камера телефона будет транслироваться всем в прямом эфире.", "🔴 KÒMANSE LIVE": "🔴 НАЧАТЬ ЭФИР", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Когда вы нажмёте НАЧАТЬ ЭФИР, все пользователи NEVIATALK получат уведомление: «NEVIATALK LIVE СЕЙЧАС!»", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE СЕЙЧАС!", "Estatistik live la": "Статистика эфира", "Gade / kache estatistik yo": "Показать / скрыть статистику", "Espektatè kounye a": "Зрители сейчас", "Pi gwo kantite espektatè": "Пик зрителей", "Kè yo": "Лайки", "Kòmantè yo": "Комментарии", "Kado yo": "Подарки", "Kòmanse a": "Начало в", "Dire a": "Длительность", "⛔ FINI LIVE": "⛔ ЗАВЕРШИТЬ ЭФИР", "Emisyon an fini": "Эфир завершён", "Mèsi paske w te gade live la !": "Спасибо за просмотр эфира!", "Retounen Akèy": "Вернуться на главную", "Istorik live ofisyèl yo": "История официальных эфиров", "Poko gen live ofisyèl ki fini.": "Завершённых официальных эфиров пока нет.", "Pa ka chaje istorik live yo kounye a.": "Не удалось загрузить историю эфиров.", "Ap chaje istorik la…": "Загрузка истории…", "Live la pa disponib ankò.": "Этот эфир больше недоступен.", "Ap louvri live la…": "Открытие эфира…", "Ou deja nan live sa a.": "Вы уже в этом эфире.", "Repete an bouk": "Повтор по кругу", "Moun k ap gade yo": "Кто смотрит", "🎬 Chwazi videyo nan galri a": "🎬 Выбрать видео из галереи"});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -444,6 +457,9 @@ function setLang(lang) {
     renderActiveLives(); // 2.7.0 : badj ofisyèl + kè/kado nan lis la
     if (currentProfile) renderUserProfile();
     if (liveSession) { renderLiveInteractMeta(); renderLiveComments(); }
+    renderLiveStats(); // 2.8.0
+    renderAdminLiveHistory(); // 2.8.0
+    renderNeviatalkLiveMode(); // 2.8.0
     updateLiveSourceUI();
   } catch {}
 }
@@ -672,7 +688,7 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends',
+  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'neviatalk-live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends',
       'shops', 'shop', 'cart', 'orders', 'my-business']) {
     const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
     if (el) el.classList.toggle('hidden', s !== name);
@@ -823,6 +839,7 @@ async function api(path, options = {}) {
     err.status = res.status;
     err.suspended = !!(res.status === 403 && data.suspended);
     err.errorCode = data.errorCode || null; // 2.7.2 : login (no_account…)
+    err.data = data; // 2.8.0 : egzanp 410 live_ended pote { live }
     // Kont sispann (2.2.0) : montre erè kreyòl sèvè a epi dekonekte
     // pwòp nan ekran enskripsyon an, yon sèl fwa (sessionExpired gen
     // gad li ; san token, li pa ka re-deklanche an bouk).
@@ -2200,8 +2217,16 @@ function connectWs() {
       // 2.2.0 : anons ofisyèl admin lan pou tout moun. Tèks la se
       // kontni itilizatè : li pa tradui (toast raw + #toast nan skip).
       const text = typeof msg.text === 'string' ? msg.text.trim() : '';
+      const annLiveId = msg.liveId ||
+        parseLiveDeepLink(msg.deepLink || '');
       if (text) {
-        toast(trText('📣 Anons NEVIATALK : ') + text, null, true);
+        toast(trText('📣 Anons NEVIATALK : ') + text,
+          annLiveId != null
+            ? () => openLiveById(annLiveId) : null, true);
+      } else if (annLiveId != null) {
+        handleLiveStarted({ live: { id: annLiveId, official: true,
+          title: msg.title || 'NEVIATALK LIVE',
+          platform: 'neviatalk' } });
       }
       loadStatuses().catch(() => {}); // estati anons la + pwen vèt la
     } else if (msg.kind === 'new-order' || msg.kind === 'order-status') {
@@ -6183,7 +6208,7 @@ let profileReturnTo = 'kontak';
 let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
 function visibleScreenName() {
   for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status', 'blocked',
-      'channels', 'channel', 'locked', 'live', 'reviews', 'admin', 'discover', 'friends',
+      'channels', 'channel', 'locked', 'live', 'neviatalk-live', 'reviews', 'admin', 'discover', 'friends',
       'shops', 'shop', 'cart', 'orders', 'my-business', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
@@ -7214,6 +7239,7 @@ function updateLiveHud() {
   }
   hud.classList.toggle('hidden', !liveSession);
   applyLivePreviewMode();
+  renderLiveStats(); // 2.8.0 : dire + estatistik animatè a
 }
 function startLiveHudTimer() {
   if (liveHudTimer) clearInterval(liveHudTimer);
@@ -7256,6 +7282,8 @@ function updateLiveSessionViewers(count, viewers) {
     liveSession.viewers = viewers;
     if (count == null) liveSession.viewerCount = viewers.length;
   }
+  liveSession.peakViewers = Math.max(
+    Number(liveSession.peakViewers) || 0, liveSession.viewerCount || 0);
   const countBtn = ensureLiveCountButton();
   const previousCount = countBtn.dataset.count;
   countBtn.textContent = liveCountLabel(liveSession.viewerCount || 0);
@@ -7272,6 +7300,7 @@ function updateLiveSessionViewers(count, viewers) {
     $('live-screen-status').textContent =
       '🔴 An dirèk · ' + liveCountLabel(liveSession.viewerCount || 0);
   }
+  renderLiveStats(); // 2.8.0
   // Si modèl lis la louvri sou live sa a, rafrechi l an dirèk.
   if (liveViewersModalLive &&
       String(liveViewersModalLive.id) === String(liveSession.id)) {
@@ -7320,6 +7349,235 @@ function handleLiveViewers(msg) {
   }
 }
 
+/* ============================================================
+   2.8.0 : NEVIATALK LIVE — estatistik an dirèk + ekran
+   « Emisyon an fini ». Sèvè a ka voye peakViewers,
+   commentCount, giftTotal, giftCount, likeCount, startedAt,
+   endedAt, durationSec, status (publicLive / WS live-ended /
+   410 live_ended) ; tout kòd la defansif si yo manke (ansyen
+   sèvè) : nou kalkile sa nou ka depi sesyon lokal la.
+   ============================================================ */
+function liveIsEnded(live) {
+  return !!(live && (live.status === 'ended' || live.endedAt));
+}
+function liveStatsSummary(live) {
+  const src = live || {};
+  const started = Number(src.startedAt) || 0;
+  const ended = Number(src.endedAt) || 0;
+  let durationSec = Number(src.durationSec);
+  if (!isFinite(durationSec) || durationSec < 0) {
+    durationSec = started
+      ? Math.max(0, Math.round(((ended || Date.now()) - started) / 1000))
+      : 0;
+  }
+  const viewers = src.viewerCount != null ? Number(src.viewerCount) || 0
+    : (Array.isArray(src.viewers) ? src.viewers.length : 0);
+  const comments = src.commentCount != null
+    ? Number(src.commentCount) || 0
+    : (Array.isArray(src.comments)
+      ? src.comments.filter((c) => c && !c.system).length : 0);
+  return {
+    title: src.title || 'Live',
+    hostName: src.hostName || src.name ||
+      (src.host && src.host.name) || '',
+    startedAt: started || null,
+    endedAt: ended || null,
+    durationSec,
+    viewerCount: viewers,
+    peakViewers: Math.max(Number(src.peakViewers) || 0, viewers),
+    likeCount: Number(src.likeCount) || 0,
+    commentCount: comments,
+    giftTotal: Number(src.giftTotal) || 0,
+    giftCount: Number(src.giftCount) || 0,
+  };
+}
+function liveStatsGridHtml(stats) {
+  const cell = (icon, label, value) =>
+    '<div class="nvlive-stat"><div class="nvlive-stat-value">' +
+    icon + ' ' + escapeHtml(String(value)) + '</div>' +
+    '<div class="nvlive-stat-label">' +
+    escapeHtml(trText(label)) + '</div></div>';
+  return cell('👁', 'Pi gwo kantite espektatè', stats.peakViewers) +
+    cell('❤️', 'Kè yo', stats.likeCount) +
+    cell('💬', 'Kòmantè yo', stats.commentCount) +
+    cell('🎁', 'Kado yo', stats.giftTotal) +
+    cell('⏱️', 'Dire a', formatLiveDuration(stats.durationSec * 1000));
+}
+function ensureLiveEndedOverlay() {
+  let overlay = $('live-ended-overlay');
+  if (overlay) return overlay;
+  overlay = document.createElement('div');
+  overlay.id = 'live-ended-overlay';
+  overlay.className = 'live-ended-overlay hidden';
+  overlay.innerHTML =
+    '<div class="live-ended-card">' +
+    '<div class="live-ended-icon">🔴</div>' +
+    '<h2 class="live-ended-title">Emisyon an fini</h2>' +
+    '<p id="live-ended-live-title" class="live-ended-live-title" ' +
+    'data-no-i18n></p>' +
+    '<p id="live-ended-host" class="live-ended-host" data-no-i18n></p>' +
+    '<div id="live-ended-stats" class="nvlive-stats-grid"></div>' +
+    '<p class="live-ended-thanks">Mèsi paske w te gade live la !</p>' +
+    '<button id="btn-live-ended-home" type="button" ' +
+    'class="btn-live-start">🏠 Retounen Akèy</button></div>';
+  document.body.appendChild(overlay);
+  $('btn-live-ended-home').addEventListener('click', () => {
+    overlay.classList.add('hidden');
+    switchTab('akey');
+  });
+  return overlay;
+}
+function showLiveEndedScreen(live) {
+  const stats = liveStatsSummary(live);
+  const overlay = ensureLiveEndedOverlay();
+  $('live-ended-live-title').textContent = stats.title;
+  $('live-ended-host').textContent = stats.hostName
+    ? '👑 ' + stats.hostName : '';
+  $('live-ended-stats').innerHTML = liveStatsGridHtml(stats);
+  overlay.classList.remove('hidden');
+  return stats;
+}
+/* Panèl estatistik animatè ofisyèl la : anba HUD la, li ka
+   pliye pou l pa kouvri preview a. */
+let liveStatsOpen = true;
+let liveStatsViewersSig = '';
+function ensureLiveStatsPanel() {
+  let panel = $('live-stats-panel');
+  if (panel) return panel;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  panel = document.createElement('div');
+  panel.id = 'live-stats-panel';
+  panel.className = 'live-stats-panel hidden';
+  panel.innerHTML =
+    '<button id="btn-live-stats-toggle" type="button" ' +
+    'aria-expanded="true">' +
+    '<span>📊 Estatistik live la</span>' +
+    '<span id="live-stats-chevron" data-no-i18n>▲</span></button>' +
+    '<div id="live-stats-body">' +
+    '<div id="live-stats-grid" class="nvlive-stats-grid"></div>' +
+    '<p id="live-stats-started" class="live-stats-started"></p>' +
+    '<div class="live-stats-viewers-title">👁 Moun k ap gade yo</div>' +
+    '<div id="live-stats-viewers" class="live-stats-viewers"></div>' +
+    '<button id="btn-live-finish" type="button" ' +
+    'class="btn-live-finish">⛔ FINI LIVE</button></div>';
+  screen.appendChild(panel);
+  $('btn-live-stats-toggle').addEventListener('click', () => {
+    liveStatsOpen = !liveStatsOpen;
+    renderLiveStats();
+  });
+  $('btn-live-finish').addEventListener('click', finishLiveFromUi);
+  return panel;
+}
+function renderLiveStats() {
+  const panel = $('live-stats-panel');
+  const show = !!(liveSession && liveSession.role === 'host' &&
+    liveSession.official);
+  if (!panel) { if (show) ensureLiveStatsPanel(); else return; }
+  const el = $('live-stats-panel');
+  if (!el) return;
+  el.classList.toggle('hidden', !show);
+  if (!show) return;
+  const body = $('live-stats-body');
+  if (body) body.classList.toggle('hidden', !liveStatsOpen);
+  const toggle = $('btn-live-stats-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', liveStatsOpen ? 'true' : 'false');
+    toggle.setAttribute('aria-label', trText('Gade / kache estatistik yo'));
+  }
+  const chevron = $('live-stats-chevron');
+  if (chevron) chevron.textContent = liveStatsOpen ? '▲' : '▼';
+  if (!liveStatsOpen) return;
+  const stats = liveStatsSummary(liveSession);
+  const grid = $('live-stats-grid');
+  if (grid) {
+    grid.innerHTML =
+      '<div class="nvlive-stat"><div class="nvlive-stat-value">👁 ' +
+      stats.viewerCount + '</div><div class="nvlive-stat-label">' +
+      escapeHtml(trText('Espektatè kounye a')) + '</div></div>' +
+      liveStatsGridHtml(stats);
+  }
+  const started = $('live-stats-started');
+  if (started) {
+    started.textContent = trText('Kòmanse a') + ' ' +
+      (stats.startedAt ? fmtDateTime(stats.startedAt) : '—') +
+      ' · ' + trText('Dire a') + ' ' +
+      formatLiveDuration(stats.durationSec * 1000);
+  }
+  const viewers = Array.isArray(liveSession.viewers)
+    ? liveSession.viewers : [];
+  const sig = viewers.map((v) => personName(v)).join('|');
+  if (sig !== liveStatsViewersSig) {
+    liveStatsViewersSig = sig;
+    const list = $('live-stats-viewers');
+    if (list) {
+      list.innerHTML = viewers.length
+        ? viewers.map((v) =>
+          '<span class="live-stats-viewer">' +
+          '<span class="avatar live-stats-viewer-avatar">' +
+          avatarInner(v) + '</span><span data-no-i18n>' +
+          escapeHtml(personName(v)) + '</span></span>').join('')
+        : '<span class="live-stats-none">' +
+          escapeHtml(trText('Poko gen moun k ap gade live la.')) +
+          '</span>';
+    }
+  }
+}
+/* Rafrechi estatistik yo depi sèvè a detanzantan (anplis WS la) :
+   animatè ofisyèl chak 10s, espektatè ofisyèl chak 15s (pou l
+   wè fen emisyon an menm si WS live-ended la rate). */
+let liveStatsPollTimer = null;
+let liveStatsPollBusy = false;
+function stopLiveStatsPolling() {
+  if (liveStatsPollTimer) clearInterval(liveStatsPollTimer);
+  liveStatsPollTimer = null;
+}
+function startLiveStatsPolling() {
+  stopLiveStatsPolling();
+  if (!liveSession || !liveSession.official) return;
+  const session = liveSession;
+  const delay = session.role === 'host' ? 10000 : 15000;
+  liveStatsPollTimer = setInterval(async () => {
+    if (liveSession !== session || liveStatsPollBusy) return;
+    liveStatsPollBusy = true;
+    try {
+      const data = await api('/live/' + encodeURIComponent(session.id));
+      if (liveSession !== session) return;
+      const live = (data && data.live) || data;
+      if (!live) return;
+      mergeLiveMeta(session, live);
+      if (live.viewerCount != null || Array.isArray(live.viewers)) {
+        updateLiveSessionViewers(
+          live.viewerCount != null ? live.viewerCount : null,
+          Array.isArray(live.viewers) ? live.viewers : null);
+      }
+      renderLiveInteractMeta();
+      renderLiveStats();
+      if (liveIsEnded(live)) {
+        handleLiveEnded({ liveId: session.id, live });
+      }
+    } catch (e) {
+      if (liveSession === session &&
+          (e.status === 410 || e.errorCode === 'live_ended')) {
+        handleLiveEnded({ liveId: session.id,
+          live: (e.data && e.data.live) || null });
+      }
+    } finally { liveStatsPollBusy = false; }
+  }, delay);
+}
+function finishLiveFromUi() {
+  const session = liveSession;
+  const wasHost = !!(session && session.role === 'host');
+  const official = !!(session && session.official);
+  const summary = session ? { ...session } : null;
+  endLiveSession(true);
+  if (wasHost && official && summary) {
+    showLiveEndedScreen(summary);
+  } else {
+    toast(wasHost ? 'Live la fini.' : 'Ou kite live la.');
+  }
+}
+
 function showLiveOverlay(title, status, actionLabel) {
   $('live-screen-title').textContent =
     (liveSession && liveSession.official ? '👑 ' : '') + '🔴 ' + title;
@@ -7331,6 +7589,16 @@ function showLiveOverlay(title, status, actionLabel) {
     String(liveSession ? (liveSession.viewerCount || 0) : 0);
   startLiveHudTimer();
   $('live-screen-action-label').textContent = actionLabel;
+  const hostHead = $('live-host-header');
+  if (hostHead && liveSession) {
+    const hostName = liveSession.hostName || liveSession.name || '';
+    hostHead.textContent = hostName
+      ? (liveSession.official ? '👑 ' : '🔴 ') + hostName : '';
+    hostHead.classList.toggle('hidden', !hostName);
+  }
+  ensureLiveStatsPanel();
+  renderLiveStats();
+  startLiveStatsPolling(); // 2.8.0
   $('live-screen').classList.remove('hidden');
 }
 function updateLiveHostStatus() {
@@ -7372,6 +7640,11 @@ async function startLive() {
       topGifters: live.topGifters || [],
       maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
       startedAt: live.startedAt || Date.now(),
+      peakViewers: live.peakViewers || 0,
+      commentCount: live.commentCount || 0,
+      giftCount: live.giftCount || 0, status: live.status || 'live',
+      hostName: live.hostName || live.name ||
+        (state.me ? personName(state.me) : ''),
     };
     const video = $('live-video');
     video.muted = true;
@@ -7396,8 +7669,13 @@ async function startLive() {
 }
 
 async function joinLive(live) {
+  if (!live || live.id == null) return toast('Live la pa disponib ankò.');
+  if (liveSession && String(liveSession.id) === String(live.id)) {
+    return toast('Ou deja nan live sa a.');
+  }
   if (groupCallBusy()) return toast('Ou deja nan yon apèl oswa yon live.');
-  const hostPhone = liveHostPhone(live);
+  if (liveIsEnded(live)) return showLiveEndedScreen(live);
+  let hostPhone = liveHostPhone(live);
   liveSession = {
     role: 'viewer', id: live.id, title: live.title || 'Live',
     stream: null, peers: new Map(), pc: null, hostPhone, iceQueue: [],
@@ -7408,6 +7686,11 @@ async function joinLive(live) {
     topGifters: live.topGifters || [],
     maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
     startedAt: live.startedAt || Date.now(),
+    peakViewers: live.peakViewers || 0,
+    commentCount: live.commentCount || 0,
+    giftCount: live.giftCount || 0, status: live.status || 'live',
+    hostName: live.hostName || live.name || '',
+    name: live.name || live.hostName || '',
   };
   try {
     const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
@@ -7416,16 +7699,24 @@ async function joinLive(live) {
     video.muted = false;
     video.srcObject = null;
     if (data.live) {
+      if (liveIsEnded(data.live)) {
+        const endedLive = { ...live, ...data.live };
+        cleanupLiveLocal();
+        return showLiveEndedScreen(endedLive);
+      }
       liveSession.viewerCount = liveViewerCount(data.live);
       liveSession.viewers = data.live.viewers || liveSession.viewers;
       mergeLiveMeta(liveSession, data.live); // 2.7.0
+      hostPhone = liveHostPhone(data.live) || hostPhone;
+      liveSession.hostPhone = hostPhone;
     } else if (data.viewerCount != null) {
       liveSession.viewerCount = data.viewerCount;
       if (data.viewers) liveSession.viewers = data.viewers;
       mergeLiveMeta(liveSession, data);
     }
     showLiveOverlay(liveSession.title,
-      'Ap konekte ak live ' + liveHostName(live) + '… · ' +
+      'Ap konekte ak live ' +
+      (liveSession.hostName || liveHostName(live)) + '… · ' +
       liveCountLabel(liveSession.viewerCount || 0),
       'Kite live la');
     initLiveInteract(); // 2.7.0 : kè/kòmantè/kado
@@ -7435,7 +7726,11 @@ async function joinLive(live) {
     }
   } catch (e) {
     cleanupLiveLocal();
-    toast(e.message);
+    // 2.8.0 : live la deja fini (410 live_ended) -> ekran estatistik
+    if (e.status === 410 || e.errorCode === 'live_ended') {
+      showLiveEndedScreen({ ...live,
+        ...((e.data && e.data.live) || {}) });
+    } else toast(e.message);
   }
 }
 
@@ -7554,13 +7849,19 @@ async function handleLiveSignal(msg) {
     toast('Live la plen (maksimòm ' + liveMaxViewers() + ' espektatè).');
     endLiveSession(true);
   } else if (signal.type === 'ended') {
-    toast('Live la fini.');
+    const summary = liveSession ? { ...liveSession } : null;
     cleanupLiveLocal();
+    if (summary) showLiveEndedScreen(summary);
+    else toast('Live la fini.');
     if (!$('screen-live').classList.contains('hidden')) loadActiveLives().catch(() => {});
   }
 }
 function cleanupLiveLocal() {
   stopLiveHudTimer();
+  stopLiveStatsPolling(); // 2.8.0
+  liveStatsViewersSig = '';
+  const statsPanel = $('live-stats-panel');
+  if (statsPanel) statsPanel.classList.add('hidden');
   $('live-screen').classList.add('hidden');
   $('live-video').srcObject = null;
   // 2.7.0 : netwaye UI entèaksyon an + remete videyo fichye a an plas
@@ -7617,11 +7918,7 @@ function endLiveSession(notify = true) {
     loadLiveEligibility().catch(() => {});
   }
 }
-$('btn-live-end').addEventListener('click', () => {
-  const wasHost = liveSession && liveSession.role === 'host';
-  endLiveSession(true);
-  toast(wasHost ? 'Live la fini.' : 'Ou kite live la.');
-});
+$('btn-live-end').addEventListener('click', finishLiveFromUi);
 $('btn-start-live').addEventListener('click', startLive);
 $('btn-back-live').addEventListener('click', () => switchTab('akey'));
 $('btn-refresh-live').addEventListener('click', refreshLiveScreen);
@@ -7674,8 +7971,10 @@ function liveOfficialBadgeHtml(live) {
 function mergeLiveMeta(target, src) {
   if (!target || !src) return target;
   for (const k of ['official', 'source', 'likeCount', 'giftTotal',
-      'topGifters', 'maxViewers', 'startedAt']) {
-    if (src[k] != null) target[k] = src[k];
+      'topGifters', 'maxViewers', 'startedAt', 'peakViewers',
+      'commentCount', 'giftCount', 'endedAt', 'durationSec', 'status',
+      'title', 'name', 'hostName', 'avatar', 'hostPhone']) {
+    if (src[k] != null && src[k] !== '') target[k] = src[k];
   }
   return target;
 }
@@ -7879,6 +8178,9 @@ async function onLiveFileChosen(file) {
   const nameEl = $('live-file-name');
   if (nameEl) { nameEl.textContent = file.name; }
   try { await el.play(); } catch {}
+  if (typeof syncNeviatalkLivePreview === 'function') {
+    syncNeviatalkLivePreview(file.name); // 2.8.0
+  }
   updateLiveSourceUI();
   // Pandan live la : pase sou nouvo videyo a touswit.
   if (liveSession && liveSession.role === 'host') {
@@ -7919,6 +8221,16 @@ function updateLiveOfficialVisibility() {
   if (panel) panel.classList.toggle('hidden', !isAdminUser);
   const entry = $('admin-official-live-entry');
   if (entry) entry.classList.toggle('hidden', !isAdminUser);
+  const homeCard = $('home-nvlive-card'); // 2.8.0
+  if (homeCard) {
+    homeCard.classList.toggle('hidden',
+      !(isAdminUser && state.token));
+  }
+  const nvScreen = $('screen-neviatalk-live'); // 2.8.0
+  if (nvScreen && !isAdminUser &&
+      !nvScreen.classList.contains('hidden')) {
+    showScreen('home');
+  }
   const btn = $('btn-live-official-toggle');
   if (btn) {
     btn.setAttribute('aria-pressed', liveOfficialNext ? 'true' : 'false');
@@ -7940,17 +8252,14 @@ function injectAdminOfficialLiveEntry() {
   wrap.id = 'admin-official-live-entry';
   wrap.className = 'live-official-panel hidden';
   wrap.innerHTML =
-    '<h2 class="reviews-section-title">👑 Live ofisyèl (admin)</h2>' +
-    '<p class="settings-note">Chwazi sous la (kamera, videyo oswa ' +
-    'ekran) epi kòmanse live ofisyèl la pou tout moun resevwa ' +
-    'envitasyon an.</p>' +
+    '<h2 class="reviews-section-title">🔴 NEVIATALK LIVE</h2>' +
+    '<p class="settings-note">Live ofisyèl NEVIATALK la pou tout ' +
+    'moun (admin sèlman)</p>' +
     '<button id="btn-admin-official-live" type="button" ' +
-    'class="btn-live-start">👑 Louvri live ofisyèl la</button>';
+    'class="btn-live-start">🔴 NEVIATALK LIVE</button>';
   body.insertBefore(wrap, body.children[1] || null);
-  $('btn-admin-official-live').addEventListener('click', () => {
-    setLiveOfficialNext(true);
-    openLiveScreen();
-  });
+  $('btn-admin-official-live').addEventListener('click',
+    openNeviatalkLive); // 2.8.0 : ekran dedye a
   updateLiveOfficialVisibility();
 }
 
@@ -7991,7 +8300,9 @@ function renderLiveInteractMeta() {
   const badge = $('live-official-overlay-badge');
   if (badge) {
     badge.classList.toggle('hidden',
-      !(liveSession && liveSession.official));
+      !(liveSession && liveSession.official) ||
+      // 2.8.0 : panèl estatistik la ranplase badj la pou animatè a
+      !!(liveSession && liveSession.role === 'host'));
     badge.textContent = trText('👑 OFISYÈL');
   }
 }
@@ -8030,7 +8341,12 @@ function appendLiveComment(comment) {
   if (comment.id != null && liveSession.comments.some(
       (c) => String(c.id) === String(comment.id))) return;
   liveSession.comments.push(comment);
+  if (!comment.system) {
+    liveSession.commentCount =
+      (Number(liveSession.commentCount) || 0) + 1;
+  }
   renderLiveComments();
+  renderLiveStats(); // 2.8.0
 }
 function renderLiveComments() {
   const list = $('live-comments-list');
@@ -8079,7 +8395,13 @@ async function loadLiveComments() {
     const system = (liveSession.comments || []).filter((c) => c.system);
     liveSession.comments = [...list, ...system].sort((a, b) =>
       (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+    if (data.commentCount != null) {
+      liveSession.commentCount = data.commentCount;
+    } else if (!liveSession.commentCount) {
+      liveSession.commentCount = list.length;
+    }
     renderLiveComments();
+    renderLiveStats(); // 2.8.0
   } catch (e) {
     if (e.status !== 401 && liveSession &&
         String(liveSession.id) === String(id)) {
@@ -8098,6 +8420,7 @@ async function sendLiveComment() {
       '/live/' + encodeURIComponent(liveSession.id) + '/comments',
       { method: 'POST', body: { text } });
     if (data && data.comment) appendLiveComment(data.comment);
+    if (data && liveSession) mergeLiveMeta(liveSession, data);
   } catch (e) {
     input.value = text;
     toast(e.message);
@@ -8123,9 +8446,10 @@ async function sendLiveLike() {
     const data = await api(
       '/live/' + encodeURIComponent(liveSession.id) + '/like',
       { method: 'POST' });
-    if (data && data.likeCount != null && liveSession) {
-      liveSession.likeCount = data.likeCount;
+    if (data && liveSession) {
+      mergeLiveMeta(liveSession, data);
       renderLiveInteractMeta();
+      renderLiveStats(); // 2.8.0
     }
   } catch (e) { toast(e.message); }
 }
@@ -8141,7 +8465,11 @@ async function sendLiveGift(gift) {
       { method: 'POST', body: { gift: gift.id } });
     if (liveSession) {
       mergeLiveMeta(liveSession, data);
+      if (!data || data.giftCount == null) {
+        liveSession.giftCount = (Number(liveSession.giftCount) || 0) + 1;
+      }
       renderLiveInteractMeta();
+      renderLiveStats(); // 2.8.0
       const points = data && data.points != null
         ? data.points : gift.points;
       addLiveSystemLine(personName(state.me) + trText(' voye ') +
@@ -8156,15 +8484,19 @@ function liveSessionMatches(msg) {
 }
 function handleLiveLike(msg) {
   if (!liveSessionMatches(msg)) return;
+  mergeLiveMeta(liveSession, msg);
   if (msg.likeCount != null) liveSession.likeCount = msg.likeCount;
   renderLiveInteractMeta();
+  renderLiveStats(); // 2.8.0
   const mineRecent = Date.now() - lastLocalLiveLikeAt < 1000 &&
     msg.fromName && msg.fromName === personName(state.me);
   if (!mineRecent) animateLiveHeart();
 }
 function handleLiveComment(msg) {
-  if (liveSessionMatches(msg) && msg.comment) {
-    appendLiveComment(msg.comment);
+  if (liveSessionMatches(msg)) {
+    if (msg.comment) appendLiveComment(msg.comment);
+    mergeLiveMeta(liveSession, msg); // commentCount sèvè a gen priyorite
+    renderLiveStats(); // 2.8.0
   }
 }
 function handleLiveCommentDeleted(msg) {
@@ -8175,12 +8507,16 @@ function handleLiveCommentDeleted(msg) {
 }
 function handleLiveGift(msg) {
   if (!liveSessionMatches(msg)) return;
-  mergeLiveMeta(liveSession, msg);
-  renderLiveInteractMeta();
   const gift = liveGiftById(msg.gift);
   const mineRecent = lastLocalLiveGift.id === msg.gift &&
     Date.now() - lastLocalLiveGift.at < 3000 &&
     msg.fromName && msg.fromName === personName(state.me);
+  mergeLiveMeta(liveSession, msg);
+  if (msg.giftCount == null && !mineRecent) {
+    liveSession.giftCount = (Number(liveSession.giftCount) || 0) + 1;
+  }
+  renderLiveInteractMeta();
+  renderLiveStats(); // 2.8.0
   if (mineRecent) return;
   animateLiveGift(msg.emoji || (gift && gift.emoji));
   const points = msg.points != null ? msg.points
@@ -8207,6 +8543,17 @@ function ensureLiveInteractUI() {
   const screen = $('live-screen');
   if (!screen) return;
   $('live-screen-title').setAttribute('data-no-i18n', '');
+  // 2.8.0 : degradé anlè/anba + non animatè a (pwofesyonèl)
+  for (const cls of ['live-gradient-top', 'live-gradient-bottom']) {
+    const grad = document.createElement('div');
+    grad.className = cls;
+    screen.appendChild(grad);
+  }
+  const hostHead = document.createElement('div');
+  hostHead.id = 'live-host-header';
+  hostHead.className = 'live-host-header hidden';
+  hostHead.setAttribute('data-no-i18n', '');
+  screen.appendChild(hostHead);
   const badge = document.createElement('div');
   badge.id = 'live-official-overlay-badge';
   badge.className = 'live-official-badge live-official-overlay hidden';
@@ -8322,7 +8669,12 @@ function ensureLiveInteractUI() {
 function injectLive270UI() {
   ensureLiveInteractUI();
   const startBtn = $('btn-start-live');
-  if (!startBtn || $('live-source-panel')) return;
+  if (!startBtn || $('live-source-panel')) {
+    if (typeof injectNeviatalkLiveUI === 'function') {
+      injectNeviatalkLiveUI(); // 2.8.0
+    }
+    return;
+  }
   const official = document.createElement('div');
   official.id = 'live-official-panel';
   official.className = 'live-official-panel hidden';
@@ -8333,7 +8685,9 @@ function injectLive270UI() {
     'pa abòne w.</p>' +
     '<button id="btn-live-official-toggle" type="button" ' +
     'class="btn-secondary btn-block" aria-pressed="false">' +
-    'Aktive live ofisyèl la</button>';
+    'Aktive live ofisyèl la</button>' +
+    '<button id="btn-open-nvlive" type="button" ' +
+    'class="btn-live-start nvlive-open-btn">🔴 NEVIATALK LIVE</button>';
   startBtn.parentNode.insertBefore(official, startBtn);
   const panel = document.createElement('div');
   panel.id = 'live-source-panel';
@@ -8364,6 +8718,7 @@ function injectLive270UI() {
   }
   $('btn-live-official-toggle').addEventListener('click', () =>
     setLiveOfficialNext(!liveOfficialNext));
+  $('btn-open-nvlive').addEventListener('click', openNeviatalkLive);
   $('btn-live-choose-video').addEventListener('click', () =>
     $('live-file-input').click());
   $('live-file-input').addEventListener('change', (e) => {
@@ -8382,6 +8737,257 @@ function injectLive270UI() {
 }
 injectLive270UI();
 
+/* ============================================================
+   2.8.0 : SEKSYON « 🔴 NEVIATALK LIVE » (admin sèlman)
+   Ekran dedye a + kat Akèy la enjekte depi app.js (OTA).
+   Li reitilize menm machin sous la (liveSource, fichye videyo
+   captureStream, kamera, ekran) ak menm startLive() ofisyèl
+   la — live nòmal la pa chanje. Moun ki pa admin pa janm wè
+   kat la ni ekran an (isAdminUser, sèvè a deside).
+   ============================================================ */
+let adminLiveHistory = null; // null = poko chaje
+let adminLiveHistoryError = false;
+function canOpenNeviatalkLive(isAdmin, hasToken) {
+  return !!(isAdmin && hasToken);
+}
+function injectNeviatalkLiveUI() {
+  // Kat 🔴 NEVIATALK LIVE sou Akèy (admin sèlman, kache pa defo)
+  const homeBody = document.querySelector('.home-body');
+  if (homeBody && !$('home-nvlive-card')) {
+    const card = document.createElement('button');
+    card.id = 'home-nvlive-card';
+    card.className = 'home-reviews-card home-nvlive-card hidden';
+    card.innerHTML =
+      '<span class="home-reviews-main">' +
+      '<span class="home-reviews-title">🔴 NEVIATALK LIVE</span>' +
+      '<span class="home-profile-sub">' +
+      'Peze pou w kòmanse live ofisyèl la (admin sèlman)</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(card);
+    card.addEventListener('click', openNeviatalkLive);
+  }
+  if ($('screen-neviatalk-live')) { updateLiveOfficialVisibility(); return; }
+  const section = document.createElement('section');
+  section.id = 'screen-neviatalk-live';
+  section.className = 'screen hidden';
+  section.innerHTML =
+    '<header class="topbar">' +
+    '<button id="btn-back-nvlive" class="icon-btn" ' +
+    'aria-label="Retounen">←</button>' +
+    '<div class="topbar-title">🔴 NEVIATALK LIVE</div></header>' +
+    '<div class="admin-body nvlive-body">' +
+    '<p class="settings-note">Live ofisyèl NEVIATALK la pou tout ' +
+    'moun (admin sèlman)</p>' +
+    '<label class="nvlive-label" for="nvlive-title">Tit emisyon an</label>' +
+    '<input id="nvlive-title" class="admin-search-input nvlive-title" ' +
+    'type="text" maxlength="120" ' +
+    'placeholder="Ekri tit live ofisyèl la…" autocomplete="off">' +
+    '<div class="nvlive-modes" role="tablist">' +
+    '<button type="button" class="nvlive-mode-btn" ' +
+    'data-nvlive-mode="video">Mòd 1 🎬 Videyo nan galri</button>' +
+    '<button type="button" class="nvlive-mode-btn" ' +
+    'data-nvlive-mode="camera">Mòd 2 📷 Kamera an dirèk</button>' +
+    '<button type="button" class="nvlive-mode-btn" ' +
+    'data-nvlive-mode="screen">Mòd 3 🖥️ Pataje ekran</button></div>' +
+    '<div id="nvlive-video-panel" class="nvlive-panel hidden">' +
+    '<p class="settings-note">Chwazi yon videyo nan galri a, gade l ' +
+    'anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile ' +
+    'oswa repete l an bouk pandan live la.</p>' +
+    '<video id="nvlive-preview" class="live-file-video hidden" ' +
+    'controls loop playsinline muted></video>' +
+    '<p id="nvlive-file-name" class="settings-note" data-no-i18n></p>' +
+    '<button id="btn-nvlive-choose" type="button" ' +
+    'class="btn-secondary btn-block">🎬 Chwazi videyo nan galri a</button>' +
+    '<button id="btn-nvlive-loop" type="button" ' +
+    'class="btn-secondary btn-block nvlive-loop-btn active">' +
+    '🔁 Repete an bouk</button>' +
+    '<input id="nvlive-file-input" type="file" class="hidden" ' +
+    'accept="video/*"></div>' +
+    '<div id="nvlive-camera-panel" class="nvlive-panel hidden">' +
+    '<p class="settings-note">Kamera telefòn ou a ap pase an dirèk ' +
+    'pou tout moun.</p></div>' +
+    '<div id="nvlive-screen-panel" class="nvlive-panel hidden">' +
+    '<p class="settings-note">Pataje ekran an mache pi byen sou ' +
+    'òdinatè (navigatè). Sou telefòn Android, app la ka pa ' +
+    'sipòte l.</p></div>' +
+    '<button id="btn-nvlive-start" type="button" ' +
+    'class="btn-nvlive-start">🔴 KÒMANSE LIVE</button>' +
+    '<p class="settings-note nvlive-notify-note">Lè w peze ' +
+    'KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon ' +
+    'notifikasyon : « NEVIATALK LIVE KOUNYE A ! »</p>' +
+    '<div class="admin-section-head">' +
+    '<h2 class="reviews-section-title">🗂️ Istorik live ofisyèl yo</h2>' +
+    '<button type="button" id="btn-nvlive-history-refresh" ' +
+    'class="btn-secondary admin-refresh-btn">🔄 Rafrechi</button></div>' +
+    '<p id="nvlive-history-loading" class="settings-note hidden">' +
+    'Ap chaje istorik la…</p>' +
+    '<div id="nvlive-history-list"></div>' +
+    '<p id="nvlive-history-empty" class="empty-note hidden">' +
+    'Poko gen live ofisyèl ki fini.</p>' +
+    '<p id="nvlive-history-error" class="empty-note hidden">' +
+    'Pa ka chaje istorik live yo kounye a.</p>' +
+    '</div>';
+  document.body.appendChild(section);
+  $('btn-back-nvlive').addEventListener('click', () => {
+    setLiveOfficialNext(false);
+    switchTab('akey');
+  });
+  for (const btn of section.querySelectorAll('[data-nvlive-mode]')) {
+    btn.addEventListener('click', () =>
+      selectNeviatalkLiveMode(btn.dataset.nvliveMode));
+  }
+  $('btn-nvlive-choose').addEventListener('click', () =>
+    $('nvlive-file-input').click());
+  $('nvlive-file-input').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (file) onLiveFileChosen(file);
+  });
+  $('btn-nvlive-loop').addEventListener('click', () => {
+    const preview = $('nvlive-preview');
+    const fileEl = $('live-file-video');
+    const loop = !(preview && preview.loop);
+    if (preview) preview.loop = loop;
+    if (fileEl) fileEl.loop = loop;
+    $('btn-nvlive-loop').classList.toggle('active', loop);
+    updateLiveSourceUI();
+  });
+  $('btn-nvlive-start').addEventListener('click', startNeviatalkLive);
+  $('btn-nvlive-history-refresh').addEventListener('click',
+    loadAdminLiveHistory);
+  renderNeviatalkLiveMode();
+  updateLiveOfficialVisibility();
+}
+function renderNeviatalkLiveMode() {
+  const mode = liveSource || 'camera';
+  for (const btn of document.querySelectorAll('[data-nvlive-mode]')) {
+    btn.classList.toggle('active', btn.dataset.nvliveMode === mode);
+    btn.setAttribute('aria-pressed',
+      btn.dataset.nvliveMode === mode ? 'true' : 'false');
+  }
+  for (const m of ['video', 'camera', 'screen']) {
+    const panel = $('nvlive-' + m + '-panel');
+    if (panel) panel.classList.toggle('hidden', m !== mode);
+  }
+}
+function selectNeviatalkLiveMode(mode) {
+  if (!canOpenNeviatalkLive(isAdminUser, state.token)) return;
+  liveSource = mode;
+  updateLiveSourceUI();
+  renderNeviatalkLiveMode();
+}
+function syncNeviatalkLivePreview(fileName) {
+  const preview = $('nvlive-preview');
+  if (!preview) return;
+  if (liveFileObjectUrl) {
+    if (preview.src !== liveFileObjectUrl) {
+      preview.src = liveFileObjectUrl;
+    }
+    preview.loop = true;
+    preview.classList.remove('hidden');
+    preview.play().catch(() => {});
+  }
+  const nameEl = $('nvlive-file-name');
+  if (nameEl && fileName) nameEl.textContent = fileName;
+  const loopBtn = $('btn-nvlive-loop');
+  if (loopBtn) loopBtn.classList.toggle('active', !!preview.loop);
+}
+function openNeviatalkLive() {
+  if (!canOpenNeviatalkLive(isAdminUser, state.token)) return;
+  injectLive270UI();
+  injectNeviatalkLiveUI();
+  const title = $('nvlive-title');
+  const liveTitle = $('live-title');
+  if (title && liveTitle && !title.value && liveTitle.value) {
+    title.value = liveTitle.value;
+  }
+  setLiveOfficialNext(true);
+  renderNeviatalkLiveMode();
+  syncNeviatalkLivePreview();
+  showScreen('neviatalk-live');
+  loadAdminLiveHistory();
+}
+async function startNeviatalkLive() {
+  if (!canOpenNeviatalkLive(isAdminUser, state.token)) return;
+  if (liveSource === 'video' && !liveFileObjectUrl) {
+    return toast('Chwazi yon videyo anvan w kòmanse live la.');
+  }
+  const title = $('nvlive-title');
+  const liveTitle = $('live-title');
+  if (liveTitle) {
+    liveTitle.value = (title && title.value.trim()) || 'NEVIATALK LIVE';
+  }
+  setLiveOfficialNext(true);
+  const btn = $('btn-nvlive-start');
+  if (btn) { btn.disabled = true; btn.textContent = 'Ap kòmanse live la…'; }
+  try {
+    await startLive();
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = trText('🔴 KÒMANSE LIVE');
+    }
+  }
+  if (liveSession && liveSession.role === 'host' &&
+      liveSession.official) {
+    const preview = $('nvlive-preview');
+    if (preview) preview.pause();
+    renderLiveStats();
+  }
+}
+async function loadAdminLiveHistory() {
+  if (!canOpenNeviatalkLive(isAdminUser, state.token)) return;
+  injectNeviatalkLiveUI();
+  const loading = $('nvlive-history-loading');
+  if (loading) loading.classList.remove('hidden');
+  try {
+    const data = await api('/admin/lives');
+    adminLiveHistory = (data && (data.lives || data.list)) || [];
+    adminLiveHistoryError = false;
+  } catch (e) {
+    if (e.status !== 401 && !e.suspended) {
+      adminLiveHistoryError = true;
+      if (!adminLiveHistory) adminLiveHistory = [];
+    }
+  }
+  if (loading) loading.classList.add('hidden');
+  renderAdminLiveHistory();
+}
+function renderAdminLiveHistory() {
+  const list = $('nvlive-history-list');
+  if (!list) return;
+  const lives = Array.isArray(adminLiveHistory) ? adminLiveHistory : [];
+  list.innerHTML = lives.map((live) => {
+    const stats = liveStatsSummary(live);
+    return '<div class="nvlive-history-row">' +
+      '<div class="nvlive-history-head">' +
+      '<span class="nvlive-history-title" data-no-i18n>' +
+      escapeHtml(stats.title) + '</span>' +
+      '<span class="nvlive-history-date">' +
+      escapeHtml(stats.startedAt ? fmtDateTime(stats.startedAt) : '') +
+      '</span></div>' +
+      '<div class="nvlive-history-stats">' +
+      '⏱️ ' + formatLiveDuration(stats.durationSec * 1000) +
+      ' · 👁 ' + stats.peakViewers +
+      ' · ❤️ ' + stats.likeCount +
+      ' · 💬 ' + stats.commentCount +
+      ' · 🎁 ' + stats.giftTotal +
+      (liveIsEnded(live) ? '' : ' · 🔴') +
+      '</div></div>';
+  }).join('');
+  const empty = $('nvlive-history-empty');
+  if (empty) {
+    empty.classList.toggle('hidden',
+      lives.length > 0 || adminLiveHistoryError ||
+      adminLiveHistory === null);
+  }
+  const error = $('nvlive-history-error');
+  if (error) error.classList.toggle('hidden', !adminLiveHistoryError);
+}
+
+injectNeviatalkLiveUI();
+
+let liveBannerLive = null; // 2.8.0 : peze banyè a = antre nan live la
 function handleLiveStarted(msg) {
   const live = msg.live || msg;
   if (isMyPhone(liveHostPhone(live)) || isBlockedPhone(liveHostPhone(live))) return;
@@ -8393,9 +8999,11 @@ function handleLiveStarted(msg) {
   if (groupCallBusy()) return;
   const banner = $('live-banner');
   banner.setAttribute('data-no-i18n', '');
-  // 2.7.0 : live ofisyèl la anonse pou tout moun.
+  liveBannerLive = live;
+  // 2.8.0 : live ofisyèl la = « NEVIATALK LIVE KOUNYE A ! »
   banner.textContent = live.official
-    ? '👑 ' + trText('Live ofisyèl') + ' : ' + (live.title || 'Live') +
+    ? '🔴 ' + trText('NEVIATALK LIVE KOUNYE A !') + ' ' +
+      (live.title || 'Live') +
       ' · ' + liveCountLabel(liveViewerCount(live)) +
       trText(' — tout moun envite ! Peze pou w gade')
     : '🔴 ' + liveHostName(live) + trText(' ap fè live : ') +
@@ -8409,20 +9017,88 @@ function handleLiveStarted(msg) {
 
 $('live-banner').addEventListener('click', () => {
   $('live-banner').classList.add('hidden');
-  openLiveScreen();
+  const live = liveBannerLive;
+  liveBannerLive = null;
+  // 2.8.0 : peze banyè/anons la louvri live la dirèkteman.
+  if (live && live.id != null &&
+      (!live.platform || live.platform === 'neviatalk') &&
+      !isMyPhone(liveHostPhone(live))) {
+    openLiveById(live.id, live);
+  } else openLiveScreen();
 });
 function handleLiveEnded(msg) {
   const liveId = msg.liveId || (msg.live && msg.live.id) || msg.id;
   $('live-banner').classList.add('hidden');
-  if (liveSession && liveSession.role === 'viewer' &&
-      String(liveSession.id) === String(liveId)) {
-    toast('Live la fini.');
+  if (liveBannerLive && String(liveBannerLive.id) === String(liveId)) {
+    liveBannerLive = null;
+  }
+  if (liveSession && String(liveSession.id) === String(liveId)) {
+    // 2.8.0 : ekran « Emisyon an fini » ak estatistik yo
+    // (espektatè a, epi animatè a si sèvè a fini l).
+    const summary = { ...liveSession, ...((msg && msg.live) || {}) };
     cleanupLiveLocal();
+    showLiveEndedScreen(summary);
   }
   if (!$('screen-live').classList.contains('hidden') ||
       !$('screen-home').classList.contains('hidden')) {
     loadActiveLives().catch(() => {});
   }
+}
+/* 2.8.0 : louvri yon live pa id (push / lyen neviatalk://live/<id>
+   / banyè). Si l fini : ekran estatistik la. Si sèvè a pa reponn
+   GET la, nou eseye join la dirèkteman (ansyen sèvè). */
+function parseLiveDeepLink(url) {
+  if (!url || typeof url !== 'string') return null;
+  let parsed;
+  try { parsed = new URL(url); } catch { return null; }
+  if (parsed.protocol !== 'neviatalk:') return null;
+  const parts = parsed.pathname.split('/').filter(Boolean)
+    .map((part) => { try { return decodeURIComponent(part); }
+      catch { return part; } });
+  if (parsed.hostname === 'live') {
+    return parts[0] || parsed.searchParams.get('id') ||
+      parsed.searchParams.get('liveId') || null;
+  }
+  if (!parsed.hostname && parts[0] === 'live') return parts[1] || null;
+  return null;
+}
+async function openLiveById(liveId, knownLive) {
+  if (liveId == null || liveId === '') return;
+  if (!state.token) {
+    pendingDeepLink = 'neviatalk://live/' +
+      encodeURIComponent(liveId);
+    return;
+  }
+  if (liveSession && String(liveSession.id) === String(liveId)) {
+    return toast('Ou deja nan live sa a.');
+  }
+  if (groupCallBusy()) {
+    return toast('Ou deja nan yon apèl oswa yon live.');
+  }
+  toast('Ap louvri live la…');
+  let live = knownLive || null;
+  try {
+    const data = await api('/live/' + encodeURIComponent(liveId));
+    const fetched = (data && data.live) || data;
+    if (fetched && fetched.id != null) live = { ...(live || {}), ...fetched };
+  } catch (e) {
+    if (e.status === 410 || e.errorCode === 'live_ended') {
+      return showLiveEndedScreen({ ...(live || {}),
+        ...((e.data && e.data.live) || {}), id: liveId });
+    }
+    if (e.status === 404) return toast('Live la pa disponib ankò.');
+    if (e.status === 401) return;
+    // Lòt erè (ansyen sèvè/rezo) : eseye join la kanmenm anba a.
+  }
+  if (!live) live = { id: liveId, official: true, title: 'NEVIATALK LIVE' };
+  if (liveIsEnded(live)) return showLiveEndedScreen(live);
+  if (isMyPhone(liveHostPhone(live))) {
+    // Se live pa w : pa antre kòm espektatè.
+    if (isAdminUser && live.official) openNeviatalkLive();
+    else openLiveScreen();
+    return;
+  }
+  joinLive(live);
 }
 
 /* ---- Live YouTube / Facebook : lyen + anons (streaming la fèt la-bas) ---- */
@@ -9440,6 +10116,7 @@ function injectAdminUI() {
   });
   $('btn-admin-announce').addEventListener('click', sendAdminAnnouncement);
   injectAdminOfficialLiveEntry(); // 2.7.0 : live ofisyèl (admin)
+  injectNeviatalkLiveUI(); // 2.8.0 : 🔴 NEVIATALK LIVE (admin)
   updateAdminVisibility();
 }
 function openAdmin(returnTo) {
@@ -11442,6 +12119,7 @@ function backDecision(ctx) {
     'blocked': 'btn-back-blocked',
     'locked': 'btn-back-locked',
     'live': 'btn-back-live',
+    'neviatalk-live': 'btn-back-nvlive', // 2.8.0
     'reviews': 'btn-back-reviews',
     'admin': 'btn-back-admin',
     'discover': 'btn-back-discover',
@@ -11459,6 +12137,7 @@ function backDecision(ctx) {
 /* Fenèt/meni ki ka louvri, nan lòd pou fèmen yo (sa ki anlè an premye).
    Valè a = bouton fèmen ki deja egziste a, oswa null pou jis kache l. */
 const BACK_OVERLAYS = [
+  ['live-ended-overlay', 'btn-live-ended-home'], // 2.8.0
   ['live-viewers-overlay', 'btn-close-live-viewers'],
   ['edit-message-overlay', 'btn-close-edit-message'],
   ['pick-multi-overlay', 'btn-close-pick-multi'],
@@ -11487,7 +12166,7 @@ const BACK_OVERLAYS = [
 function currentScreenName() {
   for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
       'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
-      'live', 'reviews', 'admin', 'discover', 'friends',
+      'live', 'neviatalk-live', 'reviews', 'admin', 'discover', 'friends',
       'shops', 'shop', 'cart', 'orders', 'my-business',
       'status', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
@@ -11725,8 +12404,34 @@ async function unregisterPushToken() {
   store.del('push_token_saved');
 }
 
-function handlePushData(data, tapped) {
-  if (!data || !data.type) return;
+function handlePushData(data, tapped, notification) {
+  if (!data) return;
+  // 2.8.0 : push NEVIATALK LIVE (type live / deepLink
+  // neviatalk://live/<id>) — peze l louvri live la dirèkteman,
+  // an devan plan li montre banyè a sèlman.
+  const pushLiveId = data.liveId ||
+    parseLiveDeepLink(data.deepLink || data.url || '');
+  if (data.type === 'live' || pushLiveId) {
+    if (pushLiveId == null) { if (tapped) openLiveScreen(); return; }
+    if (tapped) {
+      openLiveById(pushLiveId, {
+        id: pushLiveId, official: data.official === '1' ||
+          data.official === true || data.official === 1,
+        title: data.title ||
+          (notification && notification.body) || 'NEVIATALK LIVE',
+      });
+    } else {
+      handleLiveStarted({ live: {
+        id: pushLiveId, official: true,
+        title: data.title ||
+          (notification && notification.body) || 'NEVIATALK LIVE',
+        platform: 'neviatalk',
+      } });
+      loadActiveLives().catch(() => {});
+    }
+    return;
+  }
+  if (!data.type) return;
   if (data.type === 'call') {
     // Apèl an devan plan : WebSocket la deja montre ekran an ;
     // dedupe ak callId a, sinon rekipere apèl an atant la.
@@ -11812,11 +12517,13 @@ async function initPushNotifications(manual) {
         updatePushSettingsUI();
       });
       await plugin.addListener('pushNotificationReceived', (notification) => {
-        handlePushData(notification && notification.data, false);
+        handlePushData(notification && notification.data, false,
+          notification);
       });
       await plugin.addListener('pushNotificationActionPerformed', (action) => {
-        const data = action && action.notification && action.notification.data;
-        handlePushData(data, true);
+        const notification = action && action.notification;
+        handlePushData(notification && notification.data, true,
+          notification);
       });
       // Chanèl notifikasyon yo (Android 8+) : apèl + mesaj.
       try {
@@ -11959,6 +12666,11 @@ function handleDeepLink(url) {
       groupId: decodeURIComponent(path),
       groupName: params.get('groupName') || undefined,
     });
+  } else if (host === 'live') {
+    // 2.8.0 : neviatalk://live/<id>
+    const liveId = parseLiveDeepLink(url);
+    if (liveId != null) openLiveById(liveId);
+    else openLiveScreen();
   } else if (host === 'announcement' || host === 'status') {
     switchTab('estati');
   }
