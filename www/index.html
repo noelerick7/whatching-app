@@ -312,7 +312,7 @@
     <p id="update-info" class="settings-line">Peze « Verifye aktyalizasyon » pou w wè si gen nouvo vèsyon.</p>
     <ul id="update-changelog" class="changelog"></ul>
     <button id="btn-settings-update" class="btn-update-big hidden">⬇️ Mete ajou kounye a</button>
-    <p id="settings-update-help" class="settings-note hidden">Peze bouton vèt la lè w pare, telechaje fichye a, epi enstale l. Kont ou ak mesaj ou yo ap rete.</p>
+    <p id="settings-update-help" class="settings-note hidden">Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.</p>
     <button id="btn-check-update" class="btn-secondary">Verifye aktyalizasyon</button>
 
     <h2>🌐 Lang</h2>
@@ -367,7 +367,7 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.
+      NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.
     </p>
   </div>
 </section>
@@ -1021,6 +1021,128 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="app.js"></script>
+<script>
+/* NEVIATALK OTA loader (2.0.0) — shell estab, pa chanje souvan.
+   Si yon bundle OTA (app.js + style.css) deja telechaje epi
+   verifye, nou aplike l isit la ; sinon vèsyon APK a demare.
+   Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
+   nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
+(function () {
+  var BUNDLED_VERSION = '2.0.0';
+  window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
+  function cmp(a, b) {
+    var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      var d = (parseInt(pa[i], 10) || 0) - (parseInt(pb[i], 10) || 0);
+      if (d !== 0) return d < 0 ? -1 : 1;
+    }
+    return 0;
+  }
+  function lsRaw(k) { try { return localStorage.getItem('whatching_' + k); } catch (e) { return null; } }
+  function lsJson(k, d) {
+    try { var v = lsRaw(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
+  }
+  function lsSet(k, v) { try { localStorage.setItem('whatching_' + k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem('whatching_' + k); } catch (e) {} }
+  function loadBundled() {
+    var sc = document.createElement('script');
+    sc.src = 'app.js';
+    document.body.appendChild(sc);
+  }
+  function badList() { var b = lsJson('ota_bad_versions', []); return Array.isArray(b) ? b : []; }
+  function markBad(v) {
+    var b = badList();
+    if (b.indexOf(v) === -1) { b.push(v); lsSet('ota_bad_versions', JSON.stringify(b)); }
+    if (lsJson('ota_pending_version', null) === v) lsDel('ota_pending_version');
+    if (lsJson('ota_active_version', null) === v) lsDel('ota_active_version');
+    lsDel('ota_boot_attempt');
+    idbDelete('bundle:' + v);
+  }
+  function idbOpen() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) return reject(new Error('no idb'));
+      var req = indexedDB.open('neviatalk_ota', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('bundles'); };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+      setTimeout(function () { reject(new Error('idb timeout')); }, 2000);
+    });
+  }
+  function idbGet(key) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var req = db.transaction('bundles', 'readonly').objectStore('bundles').get(key);
+        req.onsuccess = function () { db.close(); resolve(req.result || null); };
+        req.onerror = function () { db.close(); reject(req.error); };
+      });
+    });
+  }
+  function idbDelete(key) {
+    idbOpen().then(function (db) {
+      var tx = db.transaction('bundles', 'readwrite');
+      tx.objectStore('bundles').delete(key);
+      tx.oncomplete = function () { db.close(); };
+    }).catch(function () {});
+  }
+  // Rollback : demaraj OTA anvan an pa t janm siyalen boot_ok.
+  var attempt = lsRaw('ota_boot_attempt');
+  var bootOk = lsRaw('ota_boot_ok');
+  if (attempt && attempt !== bootOk && cmp(attempt, BUNDLED_VERSION) > 0) {
+    markBad(attempt);
+  }
+  var pending = lsJson('ota_pending_version', null);
+  var active = lsJson('ota_active_version', null);
+  var bad = badList();
+  var candidate = null;
+  if (pending && cmp(pending, BUNDLED_VERSION) > 0 && bad.indexOf(pending) === -1) candidate = pending;
+  else if (active && cmp(active, BUNDLED_VERSION) > 0 && bad.indexOf(active) === -1) candidate = active;
+  if (!candidate) { loadBundled(); return; }
+  idbGet('bundle:' + candidate).then(function (rec) {
+    if (!rec || rec.version !== candidate || !rec.appJs ||
+        rec.appJs.length > 3000000 || (rec.styleCss || '').length > 600000) {
+      markBad(candidate);
+      loadBundled();
+      return;
+    }
+    lsSet('ota_boot_attempt', candidate);
+    lsSet('ota_boot_ok', '');
+    var watchdog = setTimeout(function () {
+      if (lsRaw('ota_boot_ok') !== candidate) {
+        markBad(candidate);
+        try {
+          if (!sessionStorage.getItem('neviatalk_ota_reloaded')) {
+            sessionStorage.setItem('neviatalk_ota_reloaded', '1');
+            location.reload();
+          }
+        } catch (e) {}
+      }
+    }, 10000);
+    if (rec.styleCss) {
+      var st = document.createElement('style');
+      st.id = 'ota-style';
+      st.textContent = rec.styleCss;
+      document.head.appendChild(st);
+    }
+    try {
+      (0, eval)(rec.appJs + '\n//# sourceURL=neviatalk-ota-' + candidate + '.js');
+    } catch (e) {
+      clearTimeout(watchdog);
+      markBad(candidate);
+      loadBundled();
+      return;
+    }
+    if (lsRaw('ota_boot_ok') === candidate) {
+      clearTimeout(watchdog);
+      lsSet('ota_active_version', JSON.stringify(candidate));
+      if (pending === candidate) lsDel('ota_pending_version');
+      lsDel('ota_boot_attempt');
+    } else {
+      clearTimeout(watchdog);
+      markBad(candidate);
+      loadBundled();
+    }
+  }).catch(function () { loadBundled(); });
+})();
+</script>
 </body>
 </html>

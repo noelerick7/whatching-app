@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.9.2';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.9.2';
+const APP_VERSION = '2.0.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.0.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -119,6 +119,18 @@ Object.assign(I18N_DICT.zh, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak 
 Object.assign(I18N_DICT.ja, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK バージョン 1.9.2 — 同じアプリを持つ人とリアルタイムでチャット。1.9.2 の新機能：電話の戻るボタンがアプリ内で使えます — ウィンドウを閉じ、前の画面に戻り、チャット一覧からアプリを終了します。これまで：1つのメールアドレスにつきアカウントは1つだけ、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、ステータスのプライバシー、メッセージ編集、連絡先ごとの着信音、グループ通話、フォロワーとライブ。"});
 Object.assign(I18N_DICT.ko, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK 버전 1.9.2 — 같은 앱을 가진 사람들과 실시간으로 채팅하세요. 1.9.2 새 기능: 휴대폰의 뒤로 버튼이 앱에서 작동합니다 — 창을 닫고, 이전 화면으로 돌아가고, 채팅 목록에서 앱을 종료합니다. 이전: 이메일 하나당 계정 하나, 13개 언어(기본값 아이티 크레올어), 국제 가입, 연락처 차단, 상태 개인정보, 메시지 수정, 연락처별 벨소리, 그룹 통화, 팔로워 및 라이브."});
 Object.assign(I18N_DICT.ru, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK версия 1.9.2 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 1.9.2: кнопка «Назад» телефона работает в приложении — закрывает окна, возвращается на предыдущий экран и выходит из приложения из списка чатов. Ранее: только один аккаунт на один адрес электронной почты, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, конфиденциальность статуса, редактирование сообщений, мелодия для каждого контакта, групповые звонки, подписчики и прямые эфиры."});
+Object.assign(I18N_DICT.fr, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK version 2.0.0 — discutez en temps réel avec les personnes qui ont la même application. Nouveau dans 2.0.0 : mises à jour silencieuses — les nouvelles versions se téléchargent en arrière-plan et s'appliquent à la réouverture de l'app, sans rien télécharger. Avant : bouton retour du téléphone, un seul compte par email, 13 langues (créole haïtien par défaut), inscription internationale, blocage de contacts, confidentialité des statuts, modification des messages, abonnés et live.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " téléchargée en silence. Elle s'appliquera à la réouverture de l'app — vous n'avez rien à télécharger.", "Aplike kounye a": "Appliquer maintenant", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Les mises à jour sont silencieuses désormais : les nouvelles versions se téléchargent en arrière-plan et s'appliquent à la réouverture de l'app, sans rien télécharger."});
+Object.assign(I18N_DICT.en, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK version 2.0.0 — talk in real time with people who have the same app. New in 2.0.0: silent updates — new versions download in the background and apply when you reopen the app, with nothing for you to download. Before: phone back button, one account per email, 13 languages (Haitian Creole by default), international registration, contact blocking, status privacy, message editing, followers and live.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " downloaded silently. It will apply when you reopen the app — you don't need to download anything.", "Aplike kounye a": "Apply now", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Updates are silent now: new versions download in the background and apply when you reopen the app, with nothing for you to download."});
+Object.assign(I18N_DICT.es, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK versión 2.0.0 — habla en tiempo real con personas que tienen la misma app. Nuevo en 2.0.0: actualizaciones silenciosas — las nuevas versiones se descargan en segundo plano y se aplican al reabrir la app, sin descargar nada. Antes: botón de retroceso del teléfono, una sola cuenta por correo, 13 idiomas (criollo haitiano por defecto), registro internacional, bloqueo de contactos, privacidad de estados, edición de mensajes, seguidores y en vivo.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " descargada en silencio. Se aplicará al reabrir la app — no necesitas descargar nada.", "Aplike kounye a": "Aplicar ahora", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Las actualizaciones ahora son silenciosas: las nuevas versiones se descargan en segundo plano y se aplican al reabrir la app, sin descargar nada."});
+Object.assign(I18N_DICT.pt, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK versão 2.0.0 — fale em tempo real com pessoas que têm o mesmo aplicativo. Novo na 2.0.0: atualizações silenciosas — as novas versões são baixadas em segundo plano e aplicadas ao reabrir o aplicativo, sem baixar nada. Antes: botão voltar do telefone, uma única conta por e-mail, 13 idiomas (crioulo haitiano por padrão), cadastro internacional, bloqueio de contatos, privacidade de status, edição de mensagens, seguidores e ao vivo.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " baixada em silêncio. Será aplicada ao reabrir o aplicativo — você não precisa baixar nada.", "Aplike kounye a": "Aplicar agora", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "As atualizações agora são silenciosas: as novas versões são baixadas em segundo plano e aplicadas ao reabrir o aplicativo, sem baixar nada."});
+Object.assign(I18N_DICT.de, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK Version 2.0.0 — chatten Sie in Echtzeit mit Menschen, die dieselbe App haben. Neu in 2.0.0: stille Updates — neue Versionen werden im Hintergrund heruntergeladen und beim erneuten Öffnen der App angewendet, ohne dass Sie etwas herunterladen müssen. Vorher: Zurück-Taste des Telefons, nur ein Konto pro E-Mail, 13 Sprachen (Haitianisch-Kreolisch standardmäßig), internationale Registrierung, Kontakte blockieren, Status-Privatsphäre, Nachrichten bearbeiten, Follower und Live.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " still heruntergeladen. Sie wird beim erneuten Öffnen der App angewendet — Sie müssen nichts herunterladen.", "Aplike kounye a": "Jetzt anwenden", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Updates sind jetzt still: neue Versionen werden im Hintergrund heruntergeladen und beim erneuten Öffnen der App angewendet, ohne dass Sie etwas herunterladen müssen."});
+Object.assign(I18N_DICT.it, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK versione 2.0.0 — parla in tempo reale con le persone che hanno la stessa app. Novità nella 2.0.0: aggiornamenti silenziosi — le nuove versioni si scaricano in background e si applicano alla riapertura dell'app, senza scaricare nulla. Prima: pulsante indietro del telefono, un solo account per email, 13 lingue (creolo haitiano predefinito), registrazione internazionale, blocco contatti, privacy degli stati, modifica dei messaggi, follower e live.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " scaricata in silenzio. Si applicherà alla riapertura dell'app — non devi scaricare nulla.", "Aplike kounye a": "Applica ora", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Gli aggiornamenti ora sono silenziosi: le nuove versioni si scaricano in background e si applicano alla riapertura dell'app, senza scaricare nulla."});
+Object.assign(I18N_DICT.nl, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK versie 2.0.0 — praat in realtime met mensen die dezelfde app hebben. Nieuw in 2.0.0: stille updates — nieuwe versies worden op de achtergrond gedownload en toegepast wanneer je de app opnieuw opent, zonder iets te downloaden. Voorheen: terugknop van de telefoon, één account per e-mail, 13 talen (Haïtiaans-Creools als standaard), internationale registratie, contacten blokkeren, statusprivacy, berichten bewerken, volgers en live.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " stil gedownload. Wordt toegepast wanneer je de app opnieuw opent — je hoeft niets te downloaden.", "Aplike kounye a": "Nu toepassen", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Updates zijn nu stil: nieuwe versies worden op de achtergrond gedownload en toegepast wanneer je de app opnieuw opent, zonder iets te downloaden."});
+Object.assign(I18N_DICT.ar, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK الإصدار 2.0.0 — تحدث في الوقت الفعلي مع الأشخاص الذين لديهم نفس التطبيق. جديد في 2.0.0: تحديثات صامتة — تُنزَّل الإصدارات الجديدة في الخلفية وتُطبَّق عند إعادة فتح التطبيق، دون تنزيل أي شيء. قبل ذلك: زر الرجوع في الهاتف، حساب واحد لكل بريد إلكتروني، 13 لغة (الكريولية الهايتية افتراضيًا)، التسجيل الدولي، حظر جهات الاتصال، خصوصية الحالة، تعديل الرسائل، المتابعون والبث المباشر.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " تم تنزيله بصمت. سيُطبَّق عند إعادة فتح التطبيق — لا تحتاج إلى تنزيل أي شيء.", "Aplike kounye a": "تطبيق الآن", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "التحديثات صامتة الآن: تُنزَّل الإصدارات الجديدة في الخلفية وتُطبَّق عند إعادة فتح التطبيق، دون تنزيل أي شيء."});
+Object.assign(I18N_DICT.zh, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK 2.0.0 版 — 与使用同一应用的人实时聊天。2.0.0 新功能：静默更新 — 新版本在后台下载，重新打开应用时自动应用，无需您下载任何东西。此前：手机返回键、每个邮箱只能注册一个账户、13 种语言（默认海地克里奥尔语）、国际注册、屏蔽联系人、状态隐私、编辑消息、关注者和直播。", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " 已静默下载。重新打开应用时将自动应用 — 您无需下载任何东西。", "Aplike kounye a": "立即应用", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "更新现在是静默的：新版本在后台下载，重新打开应用时自动应用，无需您下载任何东西。"});
+Object.assign(I18N_DICT.ja, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK バージョン 2.0.0 — 同じアプリを持つ人とリアルタイムで話せます。2.0.0 の新機能：サイレントアップデート — 新しいバージョンはバックグラウンドでダウンロードされ、アプリを再度開いたときに適用されます。何もダウンロードする必要はありません。これまで：電話の戻るボタン、メールごとに1アカウント、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、ステータスのプライバシー、メッセージの編集、フォロワーとライブ。", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " がサイレントにダウンロードされました。アプリを再度開いたときに適用されます — 何もダウンロードする必要はありません。", "Aplike kounye a": "今すぐ適用", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "アップデートはサイレントになりました：新しいバージョンはバックグラウンドでダウンロードされ、アプリを再度開いたときに適用されます。何もダウンロードする必要はありません。"});
+Object.assign(I18N_DICT.ko, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK 버전 2.0.0 — 같은 앱을 가진 사람들과 실시간으로 대화하세요. 2.0.0의 새로운 기능: 자동 업데이트 — 새 버전이 백그라운드에서 다운로드되고 앱을 다시 열 때 적용되며, 직접 다운로드할 필요가 없습니다. 이전: 휴대폰 뒤로 가기 버튼, 이메일당 계정 1개, 13개 언어(기본값 아이티 크리올어), 국제 가입, 연락처 차단, 상태 개인정보, 메시지 수정, 팔로워 및 라이브.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " 버전이 조용히 다운로드되었습니다. 앱을 다시 열 때 적용됩니다 — 아무것도 다운로드할 필요가 없습니다.", "Aplike kounye a": "지금 적용", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "이제 업데이트가 자동으로 이루어집니다: 새 버전이 백그라운드에서 다운로드되고 앱을 다시 열 때 적용되며, 직접 다운로드할 필요가 없습니다."});
+Object.assign(I18N_DICT.ru, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK версия 2.0.0 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 2.0.0: тихие обновления — новые версии загружаются в фоне и применяются при повторном открытии приложения, ничего скачивать не нужно. Ранее: кнопка «Назад» телефона, только один аккаунт на один адрес электронной почты, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, конфиденциальность статуса, редактирование сообщений, подписчики и прямые эфиры.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " тихо загружена. Она применится при повторном открытии приложения — ничего скачивать не нужно.", "Aplike kounye a": "Применить сейчас", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Обновления теперь тихие: новые версии загружаются в фоне и применяются при повторном открытии приложения, ничего скачивать не нужно."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -2464,21 +2476,144 @@ function openUpdateDownload() {
    yon ti pwen wouj sou meni ⋮ la ak sou « Anviwònman », plis yon ti
    nòt + gwo bouton an nan Anviwònman → Aktalizasyon. Se itilizatè a
    ki deside kilè l mete ajou ; ansyen vèsyon an kontinye mache. */
+/* ============================================================
+   OTA 2.0.0 : aktyalizasyon an silans (san re-telechaje APK a)
+   - Verifikasyon an fèt an background (demaraj + retou devan,
+     limite 30 minit). Pa gen dyalòg, pa gen banyè, pa gen toast
+     pandan moun nan ap chat : sèl siy la se pwen wouj la +
+     nòt nan Anviwònman → Aktalizasyon.
+   - Nouvo app.js/style.css yo telechaje depi tag GitHub la,
+     hash SHA-256 yo verifye, yo sere nan IndexedDB kòm
+     "pending", epi loader a nan index.html aplike yo nan
+     pwochen demaraj la (oswa si itilizatè a peze
+     « Aplike kounye a » nan Anviwònman).
+   - Si yon bundle OTA pa demare byen, loader a make vèsyon an
+     "bad", efase l, epi li retounen sou vèsyon APK a.
+   - Chanjman natif Android (plugin, pèmisyon) pa ka OTA :
+     manifest la bay minNativeVersion, epi lè sa a sèlman nou
+     montre bouton telechaje APK a.
+   ============================================================ */
+const NATIVE_VERSION = window.__NEVIATALK_NATIVE_VERSION__ || APP_VERSION;
+const OTA_URL_PREFIX = 'https://raw.githubusercontent.com/noelerick7/whatching-app/';
+const OTA_MAX_APP_JS = 3000000;
+const OTA_MAX_STYLE = 600000;
+let otaPendingVersion = store.get('ota_pending_version', null);
+if (!otaPendingVersion || compareVersions(otaPendingVersion, APP_VERSION) <= 0) {
+  otaPendingVersion = null;
+}
+let otaApkNeeded = false;
+let lastOtaCheckAt = 0;
+function otaBadVersions() {
+  const bad = store.get('ota_bad_versions', []);
+  return Array.isArray(bad) ? bad : [];
+}
+function otaDb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB pa disponib'));
+    const req = indexedDB.open('neviatalk_ota', 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore('bundles'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function otaIdbPut(key, value) {
+  const db = await otaDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('bundles', 'readwrite');
+    tx.objectStore('bundles').put(value, key);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+async function otaSha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+/* Desizyon OTA pi (testab) : kisa pou n fè ak manifest la ? */
+function otaDecision(manifest, runningVersion, nativeVersion, badVersions, pendingVersion) {
+  if (!manifest || typeof manifest.version !== 'string' || !manifest.files) return 'invalid';
+  if (compareVersions(manifest.version, runningVersion) <= 0) return 'current';
+  if ((badVersions || []).includes(manifest.version)) return 'bad';
+  if (manifest.minNativeVersion &&
+      compareVersions(manifest.minNativeVersion, nativeVersion) > 0) return 'apk';
+  if (pendingVersion === manifest.version) return 'pending';
+  const a = manifest.files['app.js'];
+  const c = manifest.files['style.css'];
+  if (!a || !c || !a.url || !c.url || !a.sha256 || !c.sha256) return 'invalid';
+  if (!a.url.startsWith(OTA_URL_PREFIX) || !c.url.startsWith(OTA_URL_PREFIX)) return 'invalid';
+  if ((a.size && a.size > OTA_MAX_APP_JS) || (c.size && c.size > OTA_MAX_STYLE)) return 'invalid';
+  return 'download';
+}
+async function otaCheckAndDownload(manual) {
+  if (!manual && Date.now() - lastOtaCheckAt < 30 * 60 * 1000) return 'throttled';
+  lastOtaCheckAt = Date.now();
+  try {
+    const res = await fetch(serverUrl() + '/ota/manifest.json', { cache: 'no-store' });
+    if (!res.ok) return 'error';
+    const manifest = await res.json();
+    const decision = otaDecision(manifest, APP_VERSION, NATIVE_VERSION,
+      otaBadVersions(), otaPendingVersion);
+    if (decision === 'apk') {
+      otaApkNeeded = true;
+      latestVersion = manifest.version;
+      updateAvailable = true;
+      renderUpdateUI();
+      return 'apk';
+    }
+    if (decision !== 'download') return decision;
+    const texts = {};
+    for (const name of ['app.js', 'style.css']) {
+      const f = manifest.files[name];
+      const r = await fetch(f.url, { cache: 'no-store' });
+      if (!r.ok) return 'error';
+      const text = await r.text();
+      const max = name === 'app.js' ? OTA_MAX_APP_JS : OTA_MAX_STYLE;
+      if (!text || text.length > max) return 'invalid';
+      const hash = await otaSha256Hex(text);
+      if (hash !== String(f.sha256).toLowerCase()) return 'hash-mismatch';
+      texts[name] = text;
+    }
+    await otaIdbPut('bundle:' + manifest.version, {
+      version: manifest.version,
+      appJs: texts['app.js'],
+      styleCss: texts['style.css'],
+      downloadedAt: Date.now(),
+    });
+    otaPendingVersion = manifest.version;
+    store.set('ota_pending_version', manifest.version);
+    latestVersion = manifest.version;
+    updateAvailable = true;
+    renderUpdateUI();
+    return 'downloaded'; // an silans : pa gen toast, pa gen dyalòg
+  } catch (e) {
+    return 'error';
+  }
+}
 function renderUpdateUI() {
+  if (otaPendingVersion) { updateAvailable = true; latestVersion = otaPendingVersion; }
   const show = updateAvailable && !!latestVersion;
   $('btn-settings-update').classList.toggle('hidden', !show);
   $('settings-update-help').classList.toggle('hidden', !show);
   $('settings-update-note').classList.toggle('hidden', !show);
   $('overflow-update-dot').classList.toggle('hidden', !show);
   $('menu-settings-update-dot').classList.toggle('hidden', !show);
-  if (show) {
+  if (show && otaPendingVersion) {
+    $('settings-update-note').textContent =
+      '🆕 Nouvo vèsyon ' + otaPendingVersion +
+      ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.';
+    $('btn-settings-update').textContent =
+      '✅ Aplike kounye a (vèsyon ' + otaPendingVersion + ')';
+  } else if (show) {
     $('settings-update-note').textContent =
       '🆕 Nouvo vèsyon ' + latestVersion + ' disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.';
     $('btn-settings-update').textContent =
       '⬇️ Mete ajou kounye a (vèsyon ' + latestVersion + ')';
   }
 }
-$('btn-settings-update').addEventListener('click', openUpdateDownload);
+$('btn-settings-update').addEventListener('click', () => {
+  if (otaPendingVersion) { location.reload(); return; }
+  openUpdateDownload();
+});
 async function checkUpdate(manual) {
   // Limit rezo a : maksimòm 1 verifikasyon chak 5 minit (sof manyèl).
   // Verifikasyon an silans : li pa janm montre dyalòg ni banyè.
@@ -2493,22 +2628,27 @@ async function checkUpdate(manual) {
   try {
     const data = await api('/app-info');
     const newer = compareVersions(APP_VERSION, data.version) < 0;
-    updateAvailable = newer;
     if (newer) latestVersion = data.version;
+    await otaCheckAndDownload(manual);
+    updateAvailable = !!otaPendingVersion || otaApkNeeded;
     renderUpdateUI();
     info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION + '</strong>' +
       '<br>Dènye vèsyon an : <strong>' + escapeHtml(data.version) + '</strong>' +
       ' · Dènye modifikasyon : ' + escapeHtml(data.updatedAt) +
-      (newer
-        ? '<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la lè w pare.'
-        : '<br>Ou gen dènye vèsyon an ✅');
+      (otaPendingVersion
+        ? '<br>🆕 Nouvo vèsyon ' + escapeHtml(otaPendingVersion) +
+          ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.'
+        : newer
+          ? '<br>🆕 Gen yon nouvo vèsyon ! Li ap telechaje an silans epi aplike lè w rouvri app la.'
+          : '<br>Ou gen dènye vèsyon an ✅');
     list.innerHTML = '';
     for (const line of data.changelog || []) {
       const li = document.createElement('li');
       li.textContent = line;
       list.appendChild(li);
     }
-    if (manual && newer) toast('Nouvo vèsyon ' + data.version + ' disponib — peze bouton vèt la lè w pare.');
+    if (manual && otaPendingVersion) toast('Nouvo vèsyon ' + otaPendingVersion + ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.');
+    else if (manual && newer) toast('Nouvo vèsyon ' + data.version + ' disponib.');
     else if (manual && !newer) toast('Ou gen dènye vèsyon an (' + APP_VERSION + ') ✅');
     return data;
   } catch (e) {
@@ -2523,7 +2663,12 @@ $('btn-check-update').addEventListener('click', () => checkUpdate(true));
 /* Verifye ankò lè app la retounen devan (limite 5 minit nan checkUpdate) */
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state.token) checkUpdate(false);
+  if (!document.hidden) otaCheckAndDownload(false);
 });
+/* OTA : premye verifikasyon an silans kèk segonn apre demaraj la,
+   epi pwen wouj la si yon vèsyon deja telechaje an atant. */
+renderUpdateUI();
+setTimeout(() => { otaCheckAndDownload(false); }, 6000);
 
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {
@@ -6050,3 +6195,9 @@ function handleHardwareBack() {
     });
   }
 })();
+
+/* OTA : siyal demaraj reyisi pou loader a (rollback si absan). */
+try {
+  localStorage.setItem('whatching_ota_boot_ok', APP_VERSION);
+  window.__OTA_BOOT_OK__ = APP_VERSION;
+} catch (e) {}
