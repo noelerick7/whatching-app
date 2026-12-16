@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.7.3';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.3';
+const APP_VERSION = '2.7.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.7.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -337,6 +337,19 @@ Object.assign(I18N_DICT.zh, {"Mwen gen kont deja — Konekte": "我已有账号 
 Object.assign(I18N_DICT.ja, {"Mwen gen kont deja — Konekte": "すでにアカウントがあります — ログイン", "Mwen poko gen kont — Kreye kont": "まだアカウントがありません — アカウントを作成", "Voye kòd koneksyon an": "ログインコードを送信", "Konfime epi konekte": "確認してログイン", "Voye kòd la ankò": "コードを再送信", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "番号とアカウントのメールアドレスでログインしてください。そのメールに確認コードを送信します。", "Ekri nimewo telefòn ou ak email kont ou a.": "電話番号とアカウントのメールアドレスを入力してください。", "Byenveni ankò sou NEVIATALK, ": "NEVIATALKへおかえりなさい、", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "この番号のアカウントが見つかりません。番号と国を確認するか、アカウントがない場合は作成してください。", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "このメールはこの番号のアカウントと一致しません。登録時に使ったメールアドレスを入力してください。", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "ログインコードのリクエストが多すぎます。数分待ってからもう一度お試しください。", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "すでにアカウントがある場合は、「すでにアカウントがあります — ログイン」ボタンからもログインできます。", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "このメールにはすでにNEVIATALKアカウントがあります。別のメールを使うか、アカウントの番号でログインしてください。", "Kòd la voye ankò nan email ou a 📧": "コードをメールに再送信しました 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "ログインには電話番号とアカウントのメールアドレスが必要です。", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "このアカウントにはメールが登録されていません。同じ番号とメールで再登録してアカウントを復旧してください。"});
 Object.assign(I18N_DICT.ko, {"Mwen gen kont deja — Konekte": "이미 계정이 있습니다 — 로그인", "Mwen poko gen kont — Kreye kont": "아직 계정이 없습니다 — 계정 만들기", "Voye kòd koneksyon an": "로그인 코드 보내기", "Konfime epi konekte": "확인하고 로그인", "Voye kòd la ankò": "코드 다시 보내기", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "번호와 계정 이메일로 로그인하세요. 해당 이메일로 확인 코드를 보내드립니다.", "Ekri nimewo telefòn ou ak email kont ou a.": "전화번호와 계정 이메일을 입력하세요.", "Byenveni ankò sou NEVIATALK, ": "NEVIATALK에 다시 오신 것을 환영합니다, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "이 번호로 된 계정을 찾을 수 없습니다. 번호와 국가를 확인하거나, 계정이 없으면 계정을 만드세요.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "이 이메일은 이 번호의 계정과 일치하지 않습니다. 가입할 때 사용한 이메일을 입력하세요.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "로그인 코드 요청이 너무 많습니다. 몇 분 기다린 후 다시 시도하세요.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "이미 계정이 있으면 “이미 계정이 있습니다 — 로그인” 버튼으로 로그인할 수도 있습니다.", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "이 이메일에는 이미 NEVIATALK 계정이 있습니다. 다른 이메일을 사용하거나 계정 번호로 로그인하세요.", "Kòd la voye ankò nan email ou a 📧": "코드를 이메일로 다시 보냈습니다 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "로그인하려면 전화번호와 계정 이메일이 필요합니다.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "이 계정에는 등록된 이메일이 없습니다. 같은 번호와 이메일로 다시 가입하여 계정을 복구하세요."});
 Object.assign(I18N_DICT.ru, {"Mwen gen kont deja — Konekte": "У меня уже есть аккаунт — Войти", "Mwen poko gen kont — Kreye kont": "У меня ещё нет аккаунта — Создать аккаунт", "Voye kòd koneksyon an": "Отправить код для входа", "Konfime epi konekte": "Подтвердить и войти", "Voye kòd la ankò": "Отправить код ещё раз", "Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.": "Войдите с вашим номером и email аккаунта. Мы отправим код подтверждения на этот email.", "Ekri nimewo telefòn ou ak email kont ou a.": "Введите ваш номер телефона и email аккаунта.", "Byenveni ankò sou NEVIATALK, ": "С возвращением в NEVIATALK, ", "Nou pa jwenn kont ak nimewo sa a. Verifye nimewo a ak peyi a, oswa kreye kont si w poko genyen.": "Мы не нашли аккаунт с этим номером. Проверьте номер и страну или создайте аккаунт, если у вас его ещё нет.", "Email sa a pa koresponn ak kont nimewo sa a. Ekri email ou te itilize lè w te enskri a.": "Этот email не соответствует аккаунту этого номера. Введите email, который вы использовали при регистрации.", "Twòp demann kòd koneksyon. Tann kèk minit epi eseye ankò.": "Слишком много запросов кода для входа. Подождите несколько минут и попробуйте снова.", "Si w gen kont deja, ou ka konekte tou ak bouton « Mwen gen kont deja — Konekte » a.": "Если у вас уже есть аккаунт, вы также можете войти с помощью кнопки «У меня уже есть аккаунт — Войти».", "Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa konekte ak nimewo kont ou a.": "У этого email уже есть аккаунт NEVIATALK. Используйте другой email или войдите с номером вашего аккаунта.", "Kòd la voye ankò nan email ou a 📧": "Код отправлен ещё раз на ваш email 📧", "Nimewo telefòn ak email kont ou a obligatwa pou w konekte.": "Для входа нужны ваш номер телефона и email аккаунта.", "Kont sa a pa gen email anrejistre. Enskri ankò ak menm nimewo a ak email ou pou w reprann kont ou.": "У этого аккаунта нет зарегистрированного email. Зарегистрируйтесь снова с тем же номером и вашим email, чтобы восстановить аккаунт."});
+/* 2.7.4 : preview live animatè a + kontè espektatè an dirèk */
+Object.assign(I18N_DICT.fr, {"Sa w ap wè a se sa espektatè yo wè": "Ce que vous voyez est ce que les spectateurs voient", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Votre aperçu caméra est en miroir ; les spectateurs vous voient normalement"});
+Object.assign(I18N_DICT.en, {"Sa w ap wè a se sa espektatè yo wè": "What you see is what viewers see", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Your camera preview is mirrored; viewers see you normally"});
+Object.assign(I18N_DICT.es, {"Sa w ap wè a se sa espektatè yo wè": "Lo que ves es lo que ven los espectadores", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Tu vista previa de cámara está en espejo; los espectadores te ven normal"});
+Object.assign(I18N_DICT.pt, {"Sa w ap wè a se sa espektatè yo wè": "O que você vê é o que os espectadores veem", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Sua prévia da câmera está espelhada; os espectadores veem você normalmente"});
+Object.assign(I18N_DICT.de, {"Sa w ap wè a se sa espektatè yo wè": "Was du siehst, sehen auch die Zuschauer", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Deine Kameravorschau ist gespiegelt; Zuschauer sehen dich normal"});
+Object.assign(I18N_DICT.it, {"Sa w ap wè a se sa espektatè yo wè": "Ciò che vedi è ciò che vedono gli spettatori", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "La tua anteprima fotocamera è specchiata; gli spettatori ti vedono normalmente"});
+Object.assign(I18N_DICT.nl, {"Sa w ap wè a se sa espektatè yo wè": "Wat jij ziet, zien de kijkers ook", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Je cameravoorbeeld is gespiegeld; kijkers zien je normaal"});
+Object.assign(I18N_DICT.ar, {"Sa w ap wè a se sa espektatè yo wè": "ما تراه هو ما يراه المشاهدون", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "معاينة الكاميرا لديك معكوسة؛ المشاهدون يرونك بشكل طبيعي"});
+Object.assign(I18N_DICT.zh, {"Sa w ap wè a se sa espektatè yo wè": "你看到的正是观众看到的", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "你的相机预览是镜像的；观众看到的是正常画面"});
+Object.assign(I18N_DICT.ja, {"Sa w ap wè a se sa espektatè yo wè": "あなたが見ているものが視聴者の見るものです", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "カメラプレビューは鏡像です。視聴者には通常どおり見えます"});
+Object.assign(I18N_DICT.ko, {"Sa w ap wè a se sa espektatè yo wè": "내가 보는 화면이 시청자가 보는 화면이에요", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "카메라 미리보기는 거울 모드예요. 시청자에게는 정상으로 보여요"});
+Object.assign(I18N_DICT.ru, {"Sa w ap wè a se sa espektatè yo wè": "Вы видите то же, что и зрители", "Preview kamera a an miwa pou ou ; espektatè yo wè w nòmalman": "Предпросмотр камеры зеркальный; зрители видят вас обычно"});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
 const I18N_KEYS = {};
@@ -7135,12 +7148,90 @@ async function openLiveViewers(live, opts) {
     }
   } catch {}
 }
+/* 2.7.4 : HUD live la — badj LIVE, kwonomèt, sous la ak gwo
+   kontè espektatè a, toujou vizib anlè preview a (animatè +
+   espektatè). Peze kontè a = lis non/foto moun k ap gade yo. */
+let liveHudTimer = null;
+function formatLiveDuration(ms) {
+  const total = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const sec = total % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return h > 0 ? h + ':' + pad(m) + ':' + pad(sec)
+    : pad(m) + ':' + pad(sec);
+}
+function ensureLiveHud() {
+  let hud = $('live-hud');
+  if (hud) return hud;
+  hud = document.createElement('div');
+  hud.id = 'live-hud';
+  hud.innerHTML =
+    '<span id="live-badge" data-no-i18n>\u{1F534} LIVE</span>' +
+    '<span id="live-duration" data-no-i18n>00:00</span>' +
+    '<span id="live-source-label"></span>' +
+    '<span id="live-preview-note"></span>';
+  const screen = $('live-screen');
+  screen.insertBefore(hud, screen.querySelector('.call-actions'));
+  return hud;
+}
+function applyLivePreviewMode() {
+  const video = $('live-video');
+  if (!video) return;
+  const host = !!(liveSession && liveSession.role === 'host');
+  const source = liveSession ? (liveSession.source || 'camera') : 'camera';
+  // Plen ekran, san koupe imaj la : animatè a wè menm kadraj
+  // espektatè yo resevwa a (videyo/ekran an antye, pa zoome).
+  video.classList.add('live-preview-full');
+  video.classList.toggle('live-preview-mirrored',
+    host && source === 'camera');
+  video.dataset.liveSource = source;
+  video.dataset.liveRole = host ? 'host' : 'viewer';
+}
+function updateLiveHud() {
+  const hud = ensureLiveHud();
+  const source = liveSession ? (liveSession.source || 'camera') : 'camera';
+  const host = !!(liveSession && liveSession.role === 'host');
+  const label = $('live-source-label');
+  if (label) {
+    label.textContent = trText('Sous live la') + ' : ' +
+      trText(liveSourceLabel(source));
+  }
+  const note = $('live-preview-note');
+  if (note) {
+    note.textContent = !host ? ''
+      : source === 'camera'
+        ? trText('Preview kamera a an miwa pou ou ; ' +
+            'espektatè yo wè w nòmalman')
+        : trText('Sa w ap wè a se sa espektatè yo wè');
+    note.classList.toggle('hidden', !host);
+  }
+  const duration = $('live-duration');
+  if (duration) {
+    const started = liveSession && liveSession.startedAt
+      ? Number(liveSession.startedAt) : Date.now();
+    duration.textContent = formatLiveDuration(Date.now() - started);
+  }
+  hud.classList.toggle('hidden', !liveSession);
+  applyLivePreviewMode();
+}
+function startLiveHudTimer() {
+  if (liveHudTimer) clearInterval(liveHudTimer);
+  updateLiveHud();
+  liveHudTimer = setInterval(updateLiveHud, 1000);
+}
+function stopLiveHudTimer() {
+  if (liveHudTimer) clearInterval(liveHudTimer);
+  liveHudTimer = null;
+}
 function ensureLiveCountButton() {
   let btn = $('live-viewer-count');
   if (btn) return btn;
   btn = document.createElement('button');
   btn.id = 'live-viewer-count';
   btn.className = 'live-viewer-count-big';
+  btn.type = 'button';
+  btn.setAttribute('aria-live', 'polite');
   btn.textContent = liveCountLabel(0);
   btn.addEventListener('click', () => {
     if (!liveSession) return;
@@ -7155,8 +7246,7 @@ function ensureLiveCountButton() {
       viewers: liveSession.viewers || [],
     }, { join: false });
   });
-  const screen = $('live-screen');
-  screen.insertBefore(btn, screen.querySelector('.call-actions'));
+  ensureLiveHud().appendChild(btn);
   return btn;
 }
 function updateLiveSessionViewers(count, viewers) {
@@ -7166,8 +7256,17 @@ function updateLiveSessionViewers(count, viewers) {
     liveSession.viewers = viewers;
     if (count == null) liveSession.viewerCount = viewers.length;
   }
-  ensureLiveCountButton().textContent =
-    liveCountLabel(liveSession.viewerCount || 0);
+  const countBtn = ensureLiveCountButton();
+  const previousCount = countBtn.dataset.count;
+  countBtn.textContent = liveCountLabel(liveSession.viewerCount || 0);
+  countBtn.dataset.count = String(liveSession.viewerCount || 0);
+  if (previousCount != null &&
+      previousCount !== countBtn.dataset.count) {
+    countBtn.classList.remove('live-count-pulse');
+    void countBtn.offsetWidth;
+    countBtn.classList.add('live-count-pulse');
+  }
+  updateLiveHud();
   if (liveSession.role === 'host') updateLiveHostStatus();
   else if (liveSession.connected) {
     $('live-screen-status').textContent =
@@ -7225,8 +7324,12 @@ function showLiveOverlay(title, status, actionLabel) {
   $('live-screen-title').textContent =
     (liveSession && liveSession.official ? '👑 ' : '') + '🔴 ' + title;
   $('live-screen-status').textContent = status;
-  ensureLiveCountButton().textContent =
+  const countBtn = ensureLiveCountButton();
+  countBtn.textContent =
     liveCountLabel(liveSession ? (liveSession.viewerCount || 0) : 0);
+  countBtn.dataset.count =
+    String(liveSession ? (liveSession.viewerCount || 0) : 0);
+  startLiveHudTimer();
   $('live-screen-action-label').textContent = actionLabel;
   $('live-screen').classList.remove('hidden');
 }
@@ -7268,6 +7371,7 @@ async function startLive() {
       likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
       topGifters: live.topGifters || [],
       maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
+      startedAt: live.startedAt || Date.now(),
     };
     const video = $('live-video');
     video.muted = true;
@@ -7303,6 +7407,7 @@ async function joinLive(live) {
     likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
     topGifters: live.topGifters || [],
     maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
+    startedAt: live.startedAt || Date.now(),
   };
   try {
     const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
@@ -7455,6 +7560,7 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
+  stopLiveHudTimer();
   $('live-screen').classList.add('hidden');
   $('live-video').srcObject = null;
   // 2.7.0 : netwaye UI entèaksyon an + remete videyo fichye a an plas
@@ -7568,7 +7674,7 @@ function liveOfficialBadgeHtml(live) {
 function mergeLiveMeta(target, src) {
   if (!target || !src) return target;
   for (const k of ['official', 'source', 'likeCount', 'giftTotal',
-      'topGifters', 'maxViewers']) {
+      'topGifters', 'maxViewers', 'startedAt']) {
     if (src[k] != null) target[k] = src[k];
   }
   return target;
@@ -7692,7 +7798,11 @@ function moveLiveFileVideo(toOverlay) {
   const slot = toOverlay ? $('live-host-file-slot')
     : $('live-file-preview-slot');
   if (slot && el.parentNode !== slot) slot.appendChild(el);
-  el.classList.toggle('hidden', !liveFileObjectUrl);
+  // 2.7.4 : pandan live la, gwo preview plen ekran an (#live-video,
+  // captureStream) montre videyo a deja — ti preview doub la kache
+  // pou l pa kouvri ekran an ; kontwòl yo rete vizib.
+  el.classList.toggle('hidden', !liveFileObjectUrl || toOverlay);
+  if (slot) slot.classList.toggle('hidden', !!toOverlay);
   const controls = $('live-file-controls');
   if (controls) {
     controls.classList.toggle('hidden',
@@ -7738,6 +7848,7 @@ async function switchLiveSource(source) {
   video.srcObject = newStream;
   attachLiveScreenEnded(newStream, session);
   moveLiveFileVideo(source === 'video');
+  updateLiveHud();
   if (oldStream && oldStream !== newStream) stopLiveStream(oldStream);
   updateLiveSourceUI();
   toast(trText('Sous live la chanje : ') +
@@ -7791,6 +7902,7 @@ function updateLiveSourceUI() {
     hostBar.classList.toggle('hidden',
       !(liveSession && liveSession.role === 'host'));
   }
+  if (liveSession) updateLiveHud();
   const loopBtn = $('btn-live-video-loop');
   const fileEl = $('live-file-video');
   if (loopBtn && fileEl) loopBtn.classList.toggle('active', !!fileEl.loop);
@@ -8109,7 +8221,11 @@ function ensureLiveInteractUI() {
   hostBar.id = 'live-host-source';
   hostBar.className = 'live-host-source hidden';
   hostBar.innerHTML =
+    '<div class="live-host-source-head">' +
     '<div class="live-host-source-label">Chanje sous la pandan live la</div>' +
+    '<button type="button" id="btn-live-host-source-toggle" ' +
+    'aria-expanded="false" data-no-i18n>\u25BC</button></div>' +
+    '<div id="live-host-source-body" class="hidden">' +
     liveSourceButtonsHtml() +
     '<div id="live-host-file-slot"></div>' +
     '<div id="live-file-controls" class="live-file-controls hidden">' +
@@ -8120,7 +8236,7 @@ function ensureLiveInteractUI() {
     '<button type="button" id="btn-live-video-fwd" ' +
     'aria-label="⏩ Avanse 10 segonn">⏩</button>' +
     '<button type="button" id="btn-live-video-loop" ' +
-    'aria-label="Repete videyo a an bouk">🔁 Bouk</button></div>';
+    'aria-label="Repete videyo a an bouk">🔁 Bouk</button></div></div>';
   screen.appendChild(hostBar);
   const interact = document.createElement('div');
   interact.id = 'live-interact';
@@ -8159,6 +8275,13 @@ function ensureLiveInteractUI() {
     btn.addEventListener('click', () =>
       selectLiveSource(btn.dataset.liveSource));
   }
+  $('btn-live-host-source-toggle').addEventListener('click', (e) => {
+    const body = $('live-host-source-body');
+    const show = body.classList.contains('hidden');
+    body.classList.toggle('hidden', !show);
+    e.currentTarget.textContent = show ? '\u25B2' : '\u25BC';
+    e.currentTarget.setAttribute('aria-expanded', show ? 'true' : 'false');
+  });
   $('btn-live-like').addEventListener('click', sendLiveLike);
   $('btn-live-comment-send').addEventListener('click', sendLiveComment);
   $('live-comment-input').addEventListener('keydown', (e) => {
