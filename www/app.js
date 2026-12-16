@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.3';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.3';
+const APP_VERSION = '1.5.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -34,6 +34,9 @@ const state = {
   token: store.get('token', null),
   me: store.get('me', null),            // { name, phone, avatar }
   contacts: [],                          // [{ phone, name, avatar, online, lastSeen }]
+  conversations: [],                     // [{ phone, name, avatar, online, lastSeen, lastMessage, unread }]
+  chatsQuery: '',
+  activeTab: 'diskisyon',
   statuses: [],                          // [{ id, phone, name, avatar, type, content, createdAt }]
   currentPeer: null,                     // kontak konvèsasyon ki louvri a
   messages: [],                          // mesaj konvèsasyon ki louvri a
@@ -61,11 +64,59 @@ function toast(text) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
 }
+const TAB_SCREENS = {
+  diskisyon: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
+};
 function showScreen(name) {
-  for (const s of ['auth', 'contacts', 'chat', 'settings', 'status']) {
+  for (const s of ['auth', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status']) {
     $('screen-' + s).classList.toggle('hidden', s !== name);
   }
+  const tab = Object.keys(TAB_SCREENS).find((t) => TAB_SCREENS[t] === name);
+  $('bottom-nav').classList.toggle('hidden', !tab);
+  if (tab) {
+    state.activeTab = tab;
+    for (const btn of document.querySelectorAll('.nav-tab')) {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    }
+  }
+  $('overflow-menu').classList.add('hidden');
 }
+function switchTab(tab) {
+  showScreen(TAB_SCREENS[tab]);
+  if (tab === 'diskisyon') loadConversations().catch(() => {});
+  else if (tab === 'estati') {
+    $('status-loading').classList.remove('hidden');
+    loadStatuses().catch((e) => toast(e.message))
+      .finally(() => $('status-loading').classList.add('hidden'));
+  } else if (tab === 'kontak') {
+    loadContacts().catch(() => {});
+  } else if (tab === 'apel') {
+    renderApel();
+    loadContacts().catch(() => {});
+  }
+}
+for (const btn of document.querySelectorAll('.nav-tab')) {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+}
+/* Meni ⋮ anlè a + bouton kamera a (estati foto) */
+$('btn-overflow').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('overflow-menu').classList.toggle('hidden');
+});
+document.addEventListener('click', (e) => {
+  if (!$('overflow-menu').contains(e.target)) {
+    $('overflow-menu').classList.add('hidden');
+  }
+});
+$('menu-status').addEventListener('click', () => switchTab('estati'));
+$('menu-contacts').addEventListener('click', () => switchTab('kontak'));
+$('menu-profile').addEventListener('click', () => openSettings('contacts'));
+$('menu-settings').addEventListener('click', () => openSettings('contacts'));
+$('btn-top-camera').addEventListener('click', () => {
+  switchTab('estati');
+  $('status-photo-input').click();
+});
+$('btn-add-contact-main').addEventListener('click', openAddContact);
 function initials(name) {
   return (name || '?').trim().split(/\s+/).slice(0, 2)
     .map((w) => w[0].toUpperCase()).join('') || '?';
@@ -107,6 +158,17 @@ function fmtTimeAgo(ts) {
   return fmtLastSeen(ts).replace('Dènye fwa li te la : ', '');
 }
 
+/* Lè dènye mesaj la : jodi a HH:MM, yè « Yè », sinon DD/MM/YYYY */
+function fmtChatTime(ts) {
+  const d = new Date(ts), now = new Date();
+  if (d.toDateString() === now.toDateString()) return fmtTime(ts);
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  if (d.toDateString() === yesterday.toDateString()) return 'Yè';
+  return String(d.getDate()).padStart(2, '0') + '/' +
+    String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+}
+
 /* ---------------- API sèvè a ---------------- */
 async function api(path, options = {}) {
   let res;
@@ -124,8 +186,36 @@ async function api(path, options = {}) {
       'Verifye koneksyon entènèt ou ak adrès sèvè a nan Anviwònman.');
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || ('Erè sèvè (' + res.status + ')'));
+  if (!res.ok) {
+    const err = new Error(data.error || ('Erè sèvè (' + res.status + ')'));
+    err.status = res.status;
+    // Sesyon an ekspire (egzanp sèvè a redemare epi kont la efase) :
+    // retounen nan ekran enskripsyon an otomatikman, yon sèl fwa.
+    if (res.status === 401 && state.token &&
+        path !== '/register' && path !== '/verify') {
+      sessionExpired();
+    }
+    throw err;
+  }
   return data;
+}
+
+/* Sesyon ekspire : netwaye token an epi retounen enskri ankò */
+let sessionExpiryHandled = false;
+function sessionExpired() {
+  if (sessionExpiryHandled) return;
+  sessionExpiryHandled = true;
+  endCall(false);
+  if (state.ws) { state.ws.onclose = null; try { state.ws.close(); } catch {} state.ws = null; }
+  state.token = null; state.me = null; state.contacts = [];
+  state.conversations = []; state.statuses = []; state.currentPeer = null;
+  store.del('token'); store.del('me');
+  $('auth-step-code').classList.add('hidden');
+  $('auth-step-register').classList.remove('hidden');
+  showScreen('auth');
+  const text = 'Sesyon w ekspire. Enskri ankò pou kontinye.';
+  authError(text);
+  toast(text);
 }
 
 /* ---------------- Enskripsyon ---------------- */
@@ -187,6 +277,7 @@ $('btn-verify').addEventListener('click', async () => {
     const data = await api('/verify', {
       method: 'POST', body: { phone: pendingPhone, code },
     });
+    sessionExpiryHandled = false;
     state.token = data.token;
     state.me = { name: data.name, phone: data.phone, avatar: data.avatar || null };
     store.set('token', state.token);
@@ -206,6 +297,126 @@ async function loadContacts() {
   const data = await api('/contacts');
   state.contacts = data.contacts;
   renderContacts();
+  renderApel();
+}
+/* Lis diskisyon yo (ekran prensipal) */
+async function loadConversations() {
+  try {
+    const data = await api('/conversations');
+    state.conversations = data.conversations || [];
+  } catch (e) {
+    if (e.status === 401) throw e; // sessionExpired() deja okipe l
+    // Ansyen sèvè san /conversations : sèvi ak lis kontak yo
+    state.conversations = state.contacts.map((c) => ({
+      ...c, lastMessage: null, unread: 0,
+    }));
+  }
+  renderChats();
+}
+const PREVIEW_LABEL = { image: '📷 Foto', voice: '🎤 Vwa', document: '📄 Dokiman' };
+function chatRow(conv) {
+  const row = document.createElement('div');
+  row.className = 'contact-row';
+  row.setAttribute('role', 'button');
+  const last = conv.lastMessage;
+  let previewHtml, timeHtml = '';
+  if (last) {
+    const ticks = last.mine
+      ? '<span class="ticks' + (last.read ? ' read' : '') + '">✓✓</span>'
+      : '';
+    const preview = last.type === 'text'
+      ? escapeHtml(last.preview || '')
+      : escapeHtml(PREVIEW_LABEL[last.type] || last.type);
+    previewHtml = '<div class="contact-status chat-preview' +
+      (conv.unread ? ' unread' : '') + '">' + ticks + preview + '</div>';
+    timeHtml = '<span class="chat-row-time' + (conv.unread ? ' unread' : '') +
+      '">' + escapeHtml(fmtChatTime(last.createdAt)) + '</span>';
+  } else {
+    previewHtml = '<div class="contact-status' + (conv.online ? ' online' : '') + '">' +
+      (conv.online ? 'An liy' : escapeHtml(fmtLastSeen(conv.lastSeen))) + '</div>';
+  }
+  row.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">' + avatarInner(conv) +
+    '</span><span class="presence-dot' + (conv.online ? ' online' : '') + '"></span></span>' +
+    '<span class="contact-main"><span class="contact-name">' + escapeHtml(conv.name) +
+    '</span>' + previewHtml + '</span>' +
+    '<span class="chat-row-side">' + timeHtml +
+    (conv.unread ? '<span class="unread-badge">' + conv.unread + '</span>' : '') +
+    '</span>';
+  row.addEventListener('click', () => openChat(conv));
+  return row;
+}
+function renderChats() {
+  const list = $('chats-list');
+  if (!list) return;
+  list.innerHTML = '';
+  const q = state.chatsQuery;
+  const shown = state.conversations.filter((c) => matchesQuery(c, q));
+  const withMessages = shown.filter((c) => c.lastMessage);
+  const others = shown.filter((c) => !c.lastMessage);
+  for (const c of withMessages) list.appendChild(chatRow(c));
+  if (others.length) {
+    list.appendChild(sectionTitle('Kontak'));
+    for (const c of others) list.appendChild(chatRow(c));
+  }
+  const empty = $('chats-empty');
+  empty.classList.toggle('hidden', shown.length > 0);
+  if (!shown.length) {
+    empty.textContent = q
+      ? 'Pa gen diskisyon ki koresponn ak rechèch la.'
+      : 'Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ' +
+        'yon nouvo mesaj, oswa envite zanmi w yo enstale Whatching.';
+  }
+  const totalUnread = state.conversations.reduce((n, c) => n + (c.unread || 0), 0);
+  const badge = $('nav-unread-badge');
+  badge.textContent = totalUnread;
+  badge.classList.toggle('hidden', totalUnread === 0);
+}
+$('chats-search').addEventListener('input', (e) => {
+  state.chatsQuery = e.target.value;
+  renderChats();
+});
+/* Ekran Apèl : kontak yo ak bouton apèl vwa / videyo */
+function renderApel() {
+  const list = $('apel-list');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const c of state.contacts) {
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.setAttribute('role', 'button');
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + avatarInner(c) +
+      '</span><span class="presence-dot' + (c.online ? ' online' : '') + '"></span></span>' +
+      '<span class="contact-main"><span class="contact-name">' + escapeHtml(c.name) +
+      '</span><div class="contact-status' + (c.online ? ' online' : '') + '">' +
+      (c.online ? 'An liy' : escapeHtml(fmtLastSeen(c.lastSeen))) + '</div></span>';
+    row.addEventListener('click', () => openChat(c));
+    const voiceBtn = document.createElement('button');
+    voiceBtn.className = 'apel-btn';
+    voiceBtn.textContent = '📞';
+    voiceBtn.title = 'Apèl vwa ak ' + c.name;
+    voiceBtn.setAttribute('aria-label', 'Apèl vwa ak ' + c.name);
+    voiceBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.currentPeer = c;
+      startCall(false);
+    });
+    const videoBtn = document.createElement('button');
+    videoBtn.className = 'apel-btn';
+    videoBtn.textContent = '📹';
+    videoBtn.title = 'Apèl videyo ak ' + c.name;
+    videoBtn.setAttribute('aria-label', 'Apèl videyo ak ' + c.name);
+    videoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.currentPeer = c;
+      startCall(true);
+    });
+    row.appendChild(voiceBtn);
+    row.appendChild(videoBtn);
+    list.appendChild(row);
+  }
+  $('apel-empty').classList.toggle('hidden', state.contacts.length > 0);
 }
 /* Nimewo telefòn : konpare dènye 8 chif yo (pou +509 elatriye) */
 function digitsOnly(phone) { return String(phone || '').replace(/\D/g, ''); }
@@ -497,7 +708,7 @@ async function openChat(contact) {
     const data = await api('/messages/' + encodeURIComponent(contact.phone));
     state.messages = data.messages;
     renderMessages(true);
-    markRead();
+    markRead().then(() => loadConversations().catch(() => {}));
   } catch (e) { toast(e.message); }
 }
 function renderChatHeader() {
@@ -569,6 +780,7 @@ async function sendMessage(type, body) {
     const idx = state.messages.indexOf(temp);
     if (idx >= 0) state.messages[idx] = { ...data.message, delivered: true };
     renderMessages();
+    loadConversations().catch(() => {});
   } catch (e) {
     toast(e.message);
     state.messages = state.messages.filter((m) => m !== temp);
@@ -608,8 +820,7 @@ composer.addEventListener('keydown', (e) => {
 });
 $('btn-back-contacts').addEventListener('click', () => {
   state.currentPeer = null;
-  showScreen('contacts');
-  loadContacts().catch(() => {});
+  switchTab('diskisyon');
 });
 
 /* Foto / dokiman */
@@ -679,6 +890,7 @@ function connectWs() {
   ws.onopen = () => {
     state.wsRetryMs = 1000;
     loadContacts().catch(() => {});
+    loadConversations().catch(() => {});
   };
   ws.onmessage = (event) => {
     let msg;
@@ -688,6 +900,9 @@ function connectWs() {
       if (c) { c.online = msg.online; c.lastSeen = msg.lastSeen; }
       else { loadContacts().catch(() => {}); return; }
       renderContacts();
+      const conv = state.conversations.find((x) => x.phone === msg.phone);
+      if (conv) { conv.online = msg.online; conv.lastSeen = msg.lastSeen; renderChats(); }
+      renderApel();
     } else if (msg.kind === 'typing') {
       if (state.currentPeer && msg.from === state.currentPeer.phone) {
         $('typing-bubble').classList.toggle('hidden', !msg.typing);
@@ -713,6 +928,7 @@ function connectWs() {
         toast('Nouvo mesaj' + (c ? ' de ' + c.name : ''));
         loadContacts().catch(() => {});
       }
+      loadConversations().catch(() => {});
     } else if (msg.kind === 'read') {
       if (state.currentPeer && msg.by === state.currentPeer.phone) {
         for (const m of state.messages) {
@@ -720,14 +936,14 @@ function connectWs() {
         }
         renderMessages();
       }
+      loadConversations().catch(() => {});
     } else if (msg.kind === 'profile') {
-      // Yon kontak chanje foto profil li : rafrechi lis la
+      // Yon kontak chanje foto profil li : rafrechi lis yo
       loadContacts().catch(() => {});
+      loadConversations().catch(() => {});
     } else if (msg.kind === 'status') {
-      // Nouvo estati (oswa estati efase) : rafrechi si ekran an louvri
-      if (!$('screen-status').classList.contains('hidden')) {
-        loadStatuses().catch(() => {});
-      }
+      // Nouvo estati (oswa estati efase) : rafrechi + pwen vèt la
+      loadStatuses().catch(() => {});
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
     }
@@ -979,6 +1195,7 @@ async function saveAvatar(avatar) {
   }
   renderProfile();
   renderContacts();
+  renderChats();
 }
 $('btn-change-avatar').addEventListener('click', () => {
   if (!state.token) return toast('Konekte anvan pou w chanje foto profil ou.');
@@ -1030,11 +1247,14 @@ $('btn-remove-avatar').addEventListener('click', async () => {
   } catch (e) { toast(e.message); }
 });
 
-/* ---------------- Estati (tèks / audio / videyo, 24 èdtan) ---------------- */
+/* ---------------- Estati (tèks / foto / audio / videyo, 24 èdtan) ---------------- */
 async function loadStatuses() {
   const data = await api('/statuses');
   state.statuses = data.statuses || [];
   renderStatuses();
+  const othersHave = state.me &&
+    state.statuses.some((s) => s.phone !== state.me.phone);
+  $('nav-status-dot').classList.toggle('hidden', !othersHave);
 }
 function openStatusScreen() {
   showScreen('status');
@@ -1043,8 +1263,7 @@ function openStatusScreen() {
     .catch((e) => toast(e.message))
     .finally(() => $('status-loading').classList.add('hidden'));
 }
-$('btn-open-status').addEventListener('click', openStatusScreen);
-$('btn-back-status').addEventListener('click', () => showScreen('contacts'));
+$('btn-back-status').addEventListener('click', () => switchTab('diskisyon'));
 
 /* Gwoupe estati yo pa moun : pa m yo anvan, apre sa moun ki gen
    estati ki pi resan an anvan. */
@@ -1069,7 +1288,7 @@ function groupedStatuses() {
   });
   return list;
 }
-const STATUS_TYPE_LABEL = { text: '✏️ Tèks', audio: '🎤 Audio', video: '🎬 Videyo' };
+const STATUS_TYPE_LABEL = { text: '✏️ Tèks', photo: '📷 Foto', audio: '🎤 Audio', video: '🎬 Videyo' };
 function renderStatuses() {
   const list = $('status-list');
   list.innerHTML = '';
@@ -1226,6 +1445,54 @@ $('btn-publish-status-audio').addEventListener('click', async () => {
   if (ok) closeStatusAudio();
 });
 
+/* Estati foto (chwazi nan galri a, redwi a 1080px maksimòm) */
+let statusPhotoData = null;
+function closeStatusPhoto() {
+  statusPhotoData = null;
+  $('status-photo-preview').removeAttribute('src');
+  $('status-photo-overlay').classList.add('hidden');
+}
+$('btn-status-photo').addEventListener('click', () => {
+  $('status-photo-input').click();
+});
+$('status-photo-input').addEventListener('change', () => {
+  const file = $('status-photo-input').files[0];
+  $('status-photo-input').value = '';
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    return toast('Chwazi yon foto (imaj) nan galri a.');
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const scale = Math.min(1, 1080 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    statusPhotoData = canvas.toDataURL('image/jpeg', 0.85);
+    $('status-photo-preview').src = statusPhotoData;
+    $('status-photo-overlay').classList.remove('hidden');
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    toast('Foto sa a pa ka li. Chwazi yon lòt foto.');
+  };
+  img.src = url;
+});
+$('btn-close-status-photo').addEventListener('click', closeStatusPhoto);
+$('btn-cancel-status-photo').addEventListener('click', closeStatusPhoto);
+$('status-photo-overlay').addEventListener('click', (e) => {
+  if (e.target === $('status-photo-overlay')) closeStatusPhoto();
+});
+$('btn-publish-status-photo').addEventListener('click', async () => {
+  if (!statusPhotoData) return toast('Chwazi yon foto anvan.');
+  const ok = await publishStatus('photo', statusPhotoData,
+    $('btn-publish-status-photo'), 'Pibliye estati a');
+  if (ok) closeStatusPhoto();
+});
+
 /* Estati videyo (chwazi nan galri a) */
 let statusVideoFile = null;
 function closeStatusVideo() {
@@ -1302,6 +1569,11 @@ function renderStatusViewer() {
     card.className = 'status-text-card';
     card.textContent = s.content;
     box.appendChild(card);
+  } else if (s.type === 'photo') {
+    const img = document.createElement('img');
+    img.alt = 'Foto estati a';
+    img.src = s.content;
+    box.appendChild(img);
   } else if (s.type === 'audio') {
     const audio = document.createElement('audio');
     audio.controls = true;
@@ -1369,7 +1641,6 @@ function openSettings(returnTo) {
   }
   checkUpdate();
 }
-$('btn-open-settings').addEventListener('click', () => openSettings('contacts'));
 $('btn-back-settings').addEventListener('click', () => showScreen(settingsReturnTo));
 
 $('set-autodelete').addEventListener('change', async (e) => {
@@ -1439,7 +1710,8 @@ $('btn-logout').addEventListener('click', () => {
   endCall(false);
   if (state.ws) { state.ws.onclose = null; state.ws.close(); }
   state.token = null; state.me = null; state.contacts = []; state.currentPeer = null;
-  state.statuses = [];
+  state.statuses = []; state.conversations = [];
+  sessionExpiryHandled = false;
   store.del('token'); store.del('me');
   showScreen('auth');
   toast('Ou dekonekte.');
@@ -1521,11 +1793,14 @@ $('btn-check-update').addEventListener('click', () => checkUpdate(true));
 
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {
+  sessionExpiryHandled = false;
   $('me-label').textContent = state.me.name + ' · ' + state.me.phone;
   showScreen('contacts');
   connectWs();
   try { await loadContacts(); }
-  catch (e) { toast(e.message); }
+  catch (e) { if (e.status !== 401) toast(e.message); }
+  loadConversations().catch(() => {});
+  loadStatuses().catch(() => {}); // pou pwen vèt Estati a
   // Senkronize foto profil mwen an ak sa sèvè a genyen an
   api('/settings').then((d) => {
     if (state.me && 'avatar' in d) {
@@ -1543,9 +1818,13 @@ async function enterApp() {
       await api('/contacts');
       await enterApp();
       return;
-    } catch {
-      state.token = null; state.me = null;
-      store.del('token'); store.del('me');
+    } catch (e) {
+      // 401 : sessionExpired() deja montre mesaj la epi retounen enskri
+      if (e.status !== 401) {
+        state.token = null; state.me = null;
+        store.del('token'); store.del('me');
+      }
+      return;
     }
   }
   showScreen('auth');
