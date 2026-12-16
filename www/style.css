@@ -106,7 +106,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .nav-tab { flex: 1; display: flex; flex-direction: column; align-items: center;
   gap: 2px; padding: 7px 0 8px; color: var(--muted); }
 .nav-pill { position: relative; font-size: 21px; line-height: 1;
-  padding: 4px 20px; border-radius: 16px; }
+  padding: 4px 13px; border-radius: 16px; }
 .nav-label { font-size: 12.5px; font-weight: 600; }
 .nav-tab.active { color: var(--text); }
 .nav-tab.active .nav-pill { background: rgba(37,211,102,.22); }
@@ -644,3 +644,29 @@ button, input, textarea, select { font-family: var(--app-font); }
 html[dir="rtl"] body { direction: rtl; text-align: right; }
 html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select { text-align: right; }
 html[dir="rtl"] .bubble { text-align: right; }
+
+/* ---------- 2.1.0 : ekran Akèy ---------- */
+.home-body { flex: 1; overflow-y: auto; padding: 16px 18px 30px; }
+.home-profile-card { display: flex; align-items: center; gap: 15px; width: 100%;
+  text-align: left; padding: 16px; border-radius: 20px; background: var(--panel-2);
+  color: var(--text); margin-bottom: 14px; }
+.home-profile-card:active { background: var(--panel-3); }
+.home-profile-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.home-name { font-size: 20px; font-weight: 800; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.home-profile-sub { font-size: 13.5px; color: var(--muted); }
+.home-stats { margin-bottom: 16px; }
+.home-live-card { padding: 16px; border-radius: 20px; background: var(--panel-2);
+  margin-bottom: 18px; }
+.home-live-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.home-live-btn { margin: 14px 0 4px; }
+.home-section-title { color: var(--accent); font-size: 14px; text-transform: uppercase;
+  letter-spacing: .6px; margin: 16px 0 10px; }
+.home-live-card .home-section-title { margin-top: 18px; }
+.home-live-card .channels-list { margin: 0 -16px; }
+.home-live-card .contact-row { background: transparent; }
+.home-live-card .empty-note { padding: 14px 8px 4px; }
+.home-quick-row { display: flex; gap: 12px; }
+.home-quick-btn { flex: 1; padding: 16px 8px; border-radius: 16px;
+  background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 16px; }
+.home-quick-btn:active { background: var(--panel-3); }

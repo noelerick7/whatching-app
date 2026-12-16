@@ -73,8 +73,8 @@
   </div>
 </section>
 
-<!-- ============ EKRAN DISKISYON (prensipal) ============ -->
-<section id="screen-contacts" class="screen tab-screen hidden">
+<!-- ============ 2.1.0 : EKRAN AKÈY (premye ekran) ============ -->
+<section id="screen-home" class="screen tab-screen hidden">
   <header class="topbar topbar-main">
     <div class="topbar-brand">
       <img src="logo.png" alt="NEVIATALK" class="topbar-logo topbar-logo-main">
@@ -86,12 +86,58 @@
     <button id="btn-top-camera" class="icon-btn" title="Estati foto" aria-label="Estati foto">📷</button>
     <button id="btn-overflow" class="icon-btn" title="Meni" aria-label="Meni" aria-haspopup="true">⋮<span id="overflow-update-dot" class="update-dot hidden"></span></button>
   </header>
+  <div class="home-body">
+    <button id="home-profile-card" class="home-profile-card">
+      <span class="avatar-wrap"><span id="home-avatar" class="avatar avatar-large">?</span></span>
+      <span class="home-profile-main">
+        <span id="home-name" class="home-name" data-no-i18n></span>
+        <span class="home-profile-sub">Peze pou w wè profil ou</span>
+      </span>
+      <span class="status-entry-arrow">›</span>
+    </button>
+    <div class="follow-counts home-stats">
+      <button id="btn-home-followers" class="follow-count">
+        <strong id="home-followers-count">0</strong><span>Abòne m yo</span>
+      </button>
+      <button id="btn-home-following" class="follow-count">
+        <strong id="home-following-count">0</strong><span>Moun m ap swiv</span>
+      </button>
+    </div>
+    <div class="home-live-card">
+      <div class="home-live-title">🔴 Live</div>
+      <p id="home-live-progress-label" class="settings-line">Ap verifye abòne w yo…</p>
+      <div class="live-progress"><div id="home-live-progress-bar" class="live-progress-bar"></div></div>
+      <button id="btn-home-live" class="btn-live-entry home-live-btn">Louvri live la</button>
+      <h2 class="home-section-title">Live k ap fèt kounye a</h2>
+      <div id="home-live-list" class="channels-list"></div>
+      <p id="home-live-empty" class="empty-note hidden">Pa gen live k ap fèt kounye a nan moun w ap swiv yo.</p>
+    </div>
+    <h2 class="home-section-title">Estati ak chèn</h2>
+    <div class="home-quick-row">
+      <button id="btn-home-status" class="home-quick-btn">⭕ Estati</button>
+      <button id="btn-home-channels" class="home-quick-btn">📢 Chèn</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2.1.0 : EKRAN CHAT (konvèsasyon yo) ============ -->
+<section id="screen-contacts" class="screen tab-screen hidden">
+  <header class="topbar topbar-main">
+    <div class="topbar-brand">
+      <img src="logo.png" alt="NEVIATALK" class="topbar-logo">
+      <div class="topbar-brand-text">
+        <div class="topbar-title">Chat</div>
+      </div>
+    </div>
+    <button id="btn-top-camera-chat" class="icon-btn" title="Estati foto" aria-label="Estati foto">📷</button>
+    <button id="btn-overflow-chat" class="icon-btn" title="Meni" aria-label="Meni" aria-haspopup="true">⋮<span id="overflow-update-dot-chat" class="update-dot hidden"></span></button>
+  </header>
   <div class="search-bar">
     <input id="chats-search" type="search" placeholder="🔍 Chèche…">
   </div>
   <div id="chats-list" class="contacts-list"></div>
   <p id="chats-empty" class="empty-note hidden">
-    Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.
+    Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.
   </p>
   <button id="btn-new-message" class="fab" title="Nouvo mesaj" aria-label="Nouvo mesaj">💬</button>
 </section>
@@ -151,9 +197,13 @@
 
 <!-- ============ NAVIGASYON ANBA ============ -->
 <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navigasyon prensipal">
-  <button class="nav-tab" data-tab="diskisyon">
+  <button class="nav-tab" data-tab="akey">
+    <span class="nav-pill">🏠</span>
+    <span class="nav-label">Akèy</span>
+  </button>
+  <button class="nav-tab" data-tab="chat">
     <span class="nav-pill">💬<span id="nav-unread-badge" class="nav-badge hidden"></span></span>
-    <span class="nav-label">Diskisyon</span>
+    <span class="nav-label">Chat</span>
   </button>
   <button class="nav-tab" data-tab="estati">
     <span class="nav-pill">⭕<span id="nav-status-dot" class="nav-dot hidden"></span></span>
@@ -278,7 +328,7 @@
 
     <h2>🔒 Verouye konvèsasyon</h2>
     <p id="lock-settings-label" class="settings-line">Ou poko mete PIN.</p>
-    <p class="settings-note">PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Diskisyon an ; ou bezwen PIN lan pou w wè yo.</p>
+    <p class="settings-note">PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.</p>
     <button id="btn-lock-set-pin" class="btn-secondary btn-block">🔒 Mete PIN</button>
     <button id="btn-lock-remove-pin" class="btn-danger btn-block hidden">Retire PIN lan</button>
 
@@ -367,7 +417,7 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.
+      NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.
     </p>
   </div>
 </section>
@@ -1022,13 +1072,13 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-/* NEVIATALK OTA loader (2.0.0) — shell estab, pa chanje souvan.
+/* NEVIATALK OTA loader (2.1.0) — shell estab, pa chanje souvan.
    Si yon bundle OTA (app.js + style.css) deja telechaje epi
    verifye, nou aplike l isit la ; sinon vèsyon APK a demare.
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.0.0';
+  var BUNDLED_VERSION = '2.1.0';
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');

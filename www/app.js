@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.0.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.0.0';
+const APP_VERSION = '2.1.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -131,6 +131,19 @@ Object.assign(I18N_DICT.zh, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak 
 Object.assign(I18N_DICT.ja, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK バージョン 2.0.0 — 同じアプリを持つ人とリアルタイムで話せます。2.0.0 の新機能：サイレントアップデート — 新しいバージョンはバックグラウンドでダウンロードされ、アプリを再度開いたときに適用されます。何もダウンロードする必要はありません。これまで：電話の戻るボタン、メールごとに1アカウント、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、ステータスのプライバシー、メッセージの編集、フォロワーとライブ。", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " がサイレントにダウンロードされました。アプリを再度開いたときに適用されます — 何もダウンロードする必要はありません。", "Aplike kounye a": "今すぐ適用", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "アップデートはサイレントになりました：新しいバージョンはバックグラウンドでダウンロードされ、アプリを再度開いたときに適用されます。何もダウンロードする必要はありません。"});
 Object.assign(I18N_DICT.ko, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK 버전 2.0.0 — 같은 앱을 가진 사람들과 실시간으로 대화하세요. 2.0.0의 새로운 기능: 자동 업데이트 — 새 버전이 백그라운드에서 다운로드되고 앱을 다시 열 때 적용되며, 직접 다운로드할 필요가 없습니다. 이전: 휴대폰 뒤로 가기 버튼, 이메일당 계정 1개, 13개 언어(기본값 아이티 크리올어), 국제 가입, 연락처 차단, 상태 개인정보, 메시지 수정, 팔로워 및 라이브.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " 버전이 조용히 다운로드되었습니다. 앱을 다시 열 때 적용됩니다 — 아무것도 다운로드할 필요가 없습니다.", "Aplike kounye a": "지금 적용", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "이제 업데이트가 자동으로 이루어집니다: 새 버전이 백그라운드에서 다운로드되고 앱을 다시 열 때 적용되며, 직접 다운로드할 필요가 없습니다."});
 Object.assign(I18N_DICT.ru, {"NEVIATALK vèsyon 2.0.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.0.0 : aktyalizasyon an silans — nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen. Anvan : bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.": "NEVIATALK версия 2.0.0 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 2.0.0: тихие обновления — новые версии загружаются в фоне и применяются при повторном открытии приложения, ничего скачивать не нужно. Ранее: кнопка «Назад» телефона, только один аккаунт на один адрес электронной почты, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, конфиденциальность статуса, редактирование сообщений, подписчики и прямые эфиры.", " telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.": " тихо загружена. Она применится при повторном открытии приложения — ничего скачивать не нужно.", "Aplike kounye a": "Применить сейчас", "Aktalizasyon yo fèt an silans kounye a : nouvo vèsyon yo telechaje an background epi yo aplike lè w rouvri app la, san w pa bezwen telechaje anyen.": "Обновления теперь тихие: новые версии загружаются в фоне и применяются при повторном открытии приложения, ничего скачивать не нужно."});
+/* 2.1.0 : nouvo ekran Akèy + bouton Chat (12 lang, Kreyòl pa defo) */
+Object.assign(I18N_DICT.fr, {"Akèy":"Accueil","Chat":"Chat","Peze pou w wè profil ou":"Appuyez pour voir votre profil","Abòne m yo":"Mes abonnés","Moun m ap swiv":"Personnes que je suis","Louvri live la":"Ouvrir le live","Estati ak chèn":"Statuts et chaînes","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Pas encore de discussion. Appuyez sur le bouton vert en bas à droite pour commencer un nouveau message, ou invitez vos amis à installer NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"Aucune discussion ne correspond à la recherche.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"Le PIN et la liste des conversations verrouillées sont conservés sur ce téléphone uniquement. Les conversations verrouillées n'apparaissent pas dans la liste Chat ; vous avez besoin du PIN pour les voir."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » est verrouillée 🔒 Elle n'apparaîtra pas dans la liste Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK version 2.1.0 — discutez en temps réel avec les personnes qui ont la même application. Nouveau dans 2.1.0 : nouvel écran Accueil — votre profil, vos abonnés, les personnes que vous suivez et le live sur le premier écran ; les conversations dans le bouton Chat en bas. Avant : mises à jour silencieuses, bouton retour du téléphone, un seul compte par email, 13 langues (créole haïtien par défaut), inscription internationale, blocage de contacts, confidentialité des statuts, modification des messages, abonnés et live."});
+Object.assign(I18N_DICT.en, {"Akèy":"Home","Chat":"Chat","Peze pou w wè profil ou":"Tap to see your profile","Abòne m yo":"My followers","Moun m ap swiv":"People I follow","Louvri live la":"Open live","Estati ak chèn":"Status and channels","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"No chats yet. Tap the green button at the bottom right to start a new message, or invite your friends to install NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"No chat matches your search.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"The PIN and the list of locked conversations are stored on this phone only. Locked conversations do not appear in the Chat list; you need the PIN to see them."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » is locked 🔒 It will not appear in the Chat list.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK version 2.1.0 — talk in real time with people who have the same app. New in 2.1.0: new Home screen — your profile, your followers, the people you follow and live on the first screen; conversations in the Chat button at the bottom. Before: silent updates, phone back button, one account per email, 13 languages (Haitian Creole by default), international registration, contact blocking, status privacy, message editing, followers and live."});
+Object.assign(I18N_DICT.es, {"Akèy":"Inicio","Chat":"Chat","Peze pou w wè profil ou":"Toca para ver tu perfil","Abòne m yo":"Mis seguidores","Moun m ap swiv":"Personas que sigo","Louvri live la":"Abrir el live","Estati ak chèn":"Estados y canales","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Aún no hay chats. Toca el botón verde de abajo a la derecha para empezar un mensaje nuevo o invita a tus amigos a instalar NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"Ningún chat coincide con tu búsqueda.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"El PIN y la lista de conversaciones bloqueadas se guardan solo en este teléfono. Las conversaciones bloqueadas no aparecen en la lista de Chat; necesitas el PIN para verlas."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » está bloqueada 🔒 No aparecerá en la lista de Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK versión 2.1.0 — habla en tiempo real con personas que tienen la misma app. Nuevo en 2.1.0: nueva pantalla de Inicio — tu perfil, tus seguidores, las personas que sigues y el live en la primera pantalla; las conversaciones en el botón Chat de abajo. Antes: actualizaciones silenciosas, botón de retroceso del teléfono, una sola cuenta por correo, 13 idiomas (criollo haitiano por defecto), registro internacional, bloqueo de contactos, privacidad de estados, edición de mensajes, seguidores y en vivo."});
+Object.assign(I18N_DICT.pt, {"Akèy":"Início","Chat":"Chat","Peze pou w wè profil ou":"Toque para ver seu perfil","Abòne m yo":"Meus seguidores","Moun m ap swiv":"Pessoas que sigo","Louvri live la":"Abrir a live","Estati ak chèn":"Status e canais","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Ainda não há conversas. Toque no botão verde no canto inferior direito para começar uma nova mensagem ou convide seus amigos a instalar o NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"Nenhuma conversa corresponde à sua busca.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"O PIN e a lista de conversas bloqueadas ficam salvos apenas neste telefone. As conversas bloqueadas não aparecem na lista Chat; você precisa do PIN para vê-las."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » está bloqueada 🔒 Ela não aparecerá na lista Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK versão 2.1.0 — fale em tempo real com pessoas que têm o mesmo aplicativo. Novo na 2.1.0: nova tela Início — seu perfil, seus seguidores, as pessoas que você segue e a live na primeira tela; as conversas no botão Chat embaixo. Antes: atualizações silenciosas, botão voltar do telefone, uma única conta por e-mail, 13 idiomas (crioulo haitiano por padrão), cadastro internacional, bloqueio de contatos, privacidade de status, edição de mensagens, seguidores e ao vivo."});
+Object.assign(I18N_DICT.de, {"Akèy":"Start","Chat":"Chat","Peze pou w wè profil ou":"Tippen, um Ihr Profil zu sehen","Abòne m yo":"Meine Follower","Moun m ap swiv":"Personen, denen ich folge","Louvri live la":"Live öffnen","Estati ak chèn":"Status und Kanäle","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Noch keine Chats. Tippen Sie auf die grüne Schaltfläche unten rechts, um eine neue Nachricht zu beginnen, oder laden Sie Ihre Freunde ein, NEVIATALK zu installieren.","Pa gen chat ki koresponn ak rechèch la.":"Kein Chat entspricht Ihrer Suche.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"Die PIN und die Liste der gesperrten Chats werden nur auf diesem Telefon gespeichert. Gesperrte Chats erscheinen nicht in der Chat-Liste; Sie brauchen die PIN, um sie zu sehen."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » ist gesperrt 🔒 Er erscheint nicht in der Chat-Liste.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK Version 2.1.0 — chatten Sie in Echtzeit mit Menschen, die dieselbe App haben. Neu in 2.1.0: neuer Startbildschirm — Ihr Profil, Ihre Follower, die Personen, denen Sie folgen, und Live auf dem ersten Bildschirm; die Chats über die Chat-Schaltfläche unten. Vorher: stille Updates, Zurück-Taste des Telefons, nur ein Konto pro E-Mail, 13 Sprachen (Haitianisch-Kreolisch standardmäßig), internationale Registrierung, Kontakte blockieren, Status-Privatsphäre, Nachrichten bearbeiten, Follower und Live."});
+Object.assign(I18N_DICT.it, {"Akèy":"Home","Chat":"Chat","Peze pou w wè profil ou":"Tocca per vedere il tuo profilo","Abòne m yo":"I miei follower","Moun m ap swiv":"Persone che seguo","Louvri live la":"Apri la diretta","Estati ak chèn":"Stati e canali","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Ancora nessuna chat. Tocca il pulsante verde in basso a destra per iniziare un nuovo messaggio o invita i tuoi amici a installare NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"Nessuna chat corrisponde alla ricerca.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"Il PIN e l'elenco delle chat bloccate sono salvati solo su questo telefono. Le chat bloccate non appaiono nell'elenco Chat; serve il PIN per vederle."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » è bloccata 🔒 Non apparirà nell'elenco Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK versione 2.1.0 — parla in tempo reale con le persone che hanno la stessa app. Novità nella 2.1.0: nuova schermata Home — il tuo profilo, i tuoi follower, le persone che segui e la diretta sulla prima schermata; le conversazioni nel pulsante Chat in basso. Prima: aggiornamenti silenziosi, pulsante indietro del telefono, un solo account per email, 13 lingue (creolo haitiano predefinito), registrazione internazionale, blocco contatti, privacy degli stati, modifica dei messaggi, follower e live."});
+Object.assign(I18N_DICT.nl, {"Akèy":"Home","Chat":"Chat","Peze pou w wè profil ou":"Tik om je profiel te zien","Abòne m yo":"Mijn volgers","Moun m ap swiv":"Mensen die ik volg","Louvri live la":"Live openen","Estati ak chèn":"Status en kanalen","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Nog geen chats. Tik op de groene knop rechtsonder om een nieuw bericht te starten of nodig je vrienden uit NEVIATALK te installeren.","Pa gen chat ki koresponn ak rechèch la.":"Geen chat komt overeen met je zoekopdracht.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"De pincode en de lijst met vergrendelde chats worden alleen op deze telefoon bewaard. Vergrendelde chats verschijnen niet in de Chat-lijst; je hebt de pincode nodig om ze te zien."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » is vergrendeld 🔒 Deze verschijnt niet in de Chat-lijst.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK versie 2.1.0 — praat in realtime met mensen die dezelfde app hebben. Nieuw in 2.1.0: nieuw Home-scherm — je profiel, je volgers, de mensen die je volgt en live op het eerste scherm; de gesprekken in de Chat-knop onderaan. Voorheen: stille updates, terugknop van de telefoon, één account per e-mail, 13 talen (Haïtiaans-Creools als standaard), internationale registratie, contacten blokkeren, statusprivacy, berichten bewerken, volgers en live."});
+Object.assign(I18N_DICT.ar, {"Akèy":"الرئيسية","Chat":"Chat","Peze pou w wè profil ou":"اضغط لعرض ملفك الشخصي","Abòne m yo":"متابِعوني","Moun m ap swiv":"الأشخاص الذين أتابعهم","Louvri live la":"فتح البث المباشر","Estati ak chèn":"الحالات والقنوات","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"لا توجد محادثات بعد. اضغط الزر الأخضر في الأسفل على اليمين لبدء رسالة جديدة، أو ادعُ أصدقاءك لتثبيت NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"لا توجد محادثة تطابق بحثك.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"يُحفظ رمز PIN وقائمة المحادثات المقفلة على هذا الهاتف فقط. لا تظهر المحادثات المقفلة في قائمة Chat؛ تحتاج إلى رمز PIN لرؤيتها."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » مقفلة 🔒 لن تظهر في قائمة Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK الإصدار 2.1.0 — تحدث في الوقت الفعلي مع الأشخاص الذين لديهم نفس التطبيق. جديد في 2.1.0: شاشة رئيسية جديدة — ملفك الشخصي ومتابِعوك والأشخاص الذين تتابعهم والبث المباشر على الشاشة الأولى؛ والمحادثات في زر Chat في الأسفل. قبل ذلك: تحديثات صامتة، زر الرجوع في الهاتف، حساب واحد لكل بريد إلكتروني، 13 لغة (الكريولية الهايتية افتراضيًا)، التسجيل الدولي، حظر جهات الاتصال، خصوصية الحالة، تعديل الرسائل، المتابعون والبث المباشر."});
+Object.assign(I18N_DICT.zh, {"Akèy":"首页","Chat":"Chat","Peze pou w wè profil ou":"点击查看你的个人资料","Abòne m yo":"我的粉丝","Moun m ap swiv":"我关注的人","Louvri live la":"打开直播","Estati ak chèn":"动态和频道","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"还没有聊天。点击右下角的绿色按钮开始新消息，或邀请朋友安装 NEVIATALK。","Pa gen chat ki koresponn ak rechèch la.":"没有与搜索匹配的聊天。","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN 和已锁定对话列表仅保存在这台手机上。已锁定的对话不会出现在 Chat 列表中；需要 PIN 才能查看。"," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » 已锁定 🔒 它不会出现在 Chat 列表中。","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK 2.1.0 版 — 与使用同一应用的人实时聊天。2.1.0 新功能：全新首页 — 你的个人资料、粉丝、你关注的人和直播都在第一个屏幕上；对话在底部的 Chat 按钮中。此前：静默更新、手机返回键、每个邮箱只能注册一个账户、13 种语言（默认海地克里奥尔语）、国际注册、屏蔽联系人、状态隐私、编辑消息、关注者和直播。"});
+Object.assign(I18N_DICT.ja, {"Akèy":"ホーム","Chat":"Chat","Peze pou w wè profil ou":"タップしてプロフィールを表示","Abòne m yo":"私のフォロワー","Moun m ap swiv":"フォロー中の人","Louvri live la":"ライブを開く","Estati ak chèn":"ステータスとチャンネル","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"まだチャットがありません。右下の緑のボタンをタップして新しいメッセージを始めるか、友達を NEVIATALK に招待してください。","Pa gen chat ki koresponn ak rechèch la.":"検索に一致するチャットがありません。","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN とロックされたチャットのリストはこの電話にのみ保存されます。ロックされたチャットは Chat リストに表示されません。見るには PIN が必要です。"," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » はロックされました 🔒 Chat リストには表示されません。","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK バージョン 2.1.0 — 同じアプリを持つ人とリアルタイムで話せます。2.1.0 の新機能：新しいホーム画面 — プロフィール、フォロワー、フォロー中の人、ライブが最初の画面に。会話は下の Chat ボタンにあります。これまで：サイレントアップデート、電話の戻るボタン、メールごとに1アカウント、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、ステータスのプライバシー、メッセージの編集、フォロワーとライブ。"});
+Object.assign(I18N_DICT.ko, {"Akèy":"홈","Chat":"Chat","Peze pou w wè profil ou":"탭하여 프로필 보기","Abòne m yo":"내 팔로워","Moun m ap swiv":"내가 팔로우하는 사람","Louvri live la":"라이브 열기","Estati ak chèn":"상태 및 채널","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"아직 채팅이 없습니다. 오른쪽 아래 녹색 버튼을 눌러 새 메시지를 시작하거나 친구들을 NEVIATALK에 초대하세요.","Pa gen chat ki koresponn ak rechèch la.":"검색과 일치하는 채팅이 없습니다.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN과 잠긴 대화 목록은 이 휴대전화에만 저장됩니다. 잠긴 대화는 Chat 목록에 나타나지 않으며, 보려면 PIN이 필요합니다."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" »이(가) 잠겼습니다 🔒 Chat 목록에 나타나지 않습니다.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK 버전 2.1.0 — 같은 앱을 가진 사람들과 실시간으로 대화하세요. 2.1.0의 새로운 기능: 새 홈 화면 — 프로필, 팔로워, 내가 팔로우하는 사람, 라이브가 첫 화면에 있고, 대화는 아래 Chat 버튼에 있습니다. 이전: 자동 업데이트, 휴대폰 뒤로 가기 버튼, 이메일당 계정 1개, 13개 언어(기본값 아이티 크리올어), 국제 가입, 연락처 차단, 상태 개인정보, 메시지 수정, 팔로워 및 라이브."});
+Object.assign(I18N_DICT.ru, {"Akèy":"Главная","Chat":"Chat","Peze pou w wè profil ou":"Нажмите, чтобы открыть профиль","Abòne m yo":"Мои подписчики","Moun m ap swiv":"Люди, на которых я подписан","Louvri live la":"Открыть эфир","Estati ak chèn":"Статусы и каналы","Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Пока нет чатов. Нажмите зелёную кнопку внизу справа, чтобы начать новое сообщение, или пригласите друзей установить NEVIATALK.","Pa gen chat ki koresponn ak rechèch la.":"Нет чатов, соответствующих поиску.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Chat la ; ou bezwen PIN lan pou w wè yo.":"PIN-код и список заблокированных чатов хранятся только на этом телефоне. Заблокированные чаты не отображаются в списке Chat; для просмотра нужен PIN-код."," » la verouye 🔒 Li pa ap parèt nan lis Chat la.":" » заблокирован 🔒 Он не будет отображаться в списке Chat.","NEVIATALK vèsyon 2.1.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 2.1.0 : nouvo ekran Akèy — profil ou, abòne w yo, moun w ap swiv yo ak live la sou premye ekran an ; konvèsasyon yo nan bouton Chat la anba a. Anvan : aktyalizasyon an silans, bouton retour telefòn nan, yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, abòne ak live.":"NEVIATALK версия 2.1.0 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 2.1.0: новый главный экран — ваш профиль, подписчики, люди, на которых вы подписаны, и эфиры на первом экране; переписки — в кнопке Chat внизу. Ранее: тихие обновления, кнопка «Назад» телефона, только один аккаунт на один адрес электронной почты, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, конфиденциальность статуса, редактирование сообщений, подписчики и прямые эфиры."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -153,7 +166,7 @@ function trText(text) {
   return out;
 }
 const I18N_SKIP = '.bubble, .contact-name, .bubble-sender, .avatar, #chat-name, ' +
-  '#profile-name, #settings-me, #me-label, #viewer-name, #viewer-content, ' +
+  '#profile-name, #settings-me, #me-label, #home-name, #viewer-name, #viewer-content, ' +
   '#channel-desc, .channel-name, .live-title-text, [data-no-i18n], script, style';
 const i18nOrigText = new WeakMap();
 const i18nOrigAttr = new WeakMap();
@@ -368,7 +381,7 @@ const state = {
   contacts: [],                          // [{ phone, name, avatar, online, lastSeen }]
   conversations: [],                     // [{ phone, name, avatar, online, lastSeen, lastMessage, unread }]
   chatsQuery: '',
-  activeTab: 'diskisyon',
+  activeTab: 'akey',
   statuses: [],                          // [{ id, phone, name, avatar, type, content, createdAt }]
   currentPeer: null,                     // kontak konvèsasyon ki louvri a
   messages: [],                          // mesaj konvèsasyon ki louvri a
@@ -404,11 +417,12 @@ function toast(text, onClick) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
 }
+/* 2.1.0 : Akèy (premye ekran) + Chat (konvèsasyon yo) + Estati/Kontak/Apèl */
 const TAB_SCREENS = {
-  diskisyon: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
+  akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked']) {
+  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked']) {
     $('screen-' + s).classList.toggle('hidden', s !== name);
   }
   const tab = Object.keys(TAB_SCREENS).find((t) => TAB_SCREENS[t] === name);
@@ -422,8 +436,10 @@ function showScreen(name) {
   $('overflow-menu').classList.add('hidden');
 }
 function switchTab(tab) {
+  if (!TAB_SCREENS[tab]) tab = 'akey';
   showScreen(TAB_SCREENS[tab]);
-  if (tab === 'diskisyon') { loadConversations().catch(() => {}); }
+  if (tab === 'akey') { loadHome().catch(() => {}); }
+  else if (tab === 'chat') { loadConversations().catch(() => {}); }
   else if (tab === 'estati') {
     loadStatusPrivacy().catch(() => {});
     loadBlocks().catch(() => {});
@@ -441,11 +457,13 @@ function switchTab(tab) {
 for (const btn of document.querySelectorAll('.nav-tab')) {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 }
-/* Meni ⋮ anlè a + bouton kamera a (estati foto) */
-$('btn-overflow').addEventListener('click', (e) => {
-  e.stopPropagation();
-  $('overflow-menu').classList.toggle('hidden');
-});
+/* Meni ⋮ anlè a + bouton kamera a (estati foto) — sou Akèy ak sou Chat */
+for (const id of ['btn-overflow', 'btn-overflow-chat']) {
+  $(id).addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('overflow-menu').classList.toggle('hidden');
+  });
+}
 document.addEventListener('click', (e) => {
   if (!$('overflow-menu').contains(e.target)) {
     $('overflow-menu').classList.add('hidden');
@@ -453,12 +471,14 @@ document.addEventListener('click', (e) => {
 });
 $('menu-status').addEventListener('click', () => switchTab('estati'));
 $('menu-contacts').addEventListener('click', () => switchTab('kontak'));
-$('menu-profile').addEventListener('click', () => openSettings('contacts'));
-$('menu-settings').addEventListener('click', () => openSettings('contacts'));
-$('btn-top-camera').addEventListener('click', () => {
-  switchTab('estati');
-  $('status-photo-input').click();
-});
+$('menu-profile').addEventListener('click', () => openSettings(visibleScreenName()));
+$('menu-settings').addEventListener('click', () => openSettings(visibleScreenName()));
+for (const id of ['btn-top-camera', 'btn-top-camera-chat']) {
+  $(id).addEventListener('click', () => {
+    switchTab('estati');
+    $('status-photo-input').click();
+  });
+}
 $('btn-add-contact-main').addEventListener('click', openAddContact);
 function initials(name) {
   return (name || '?').trim().split(/\s+/).slice(0, 2)
@@ -663,7 +683,7 @@ async function loadContacts() {
   renderContacts();
   renderApel();
 }
-/* Lis diskisyon yo (ekran prensipal) */
+/* Lis konvèsasyon yo (ekran Chat la) */
 async function loadConversations() {
   try {
     const data = await api('/conversations');
@@ -794,8 +814,8 @@ function renderChats() {
   empty.classList.toggle('hidden', !nothing);
   if (nothing) {
     empty.textContent = q
-      ? 'Pa gen diskisyon ki koresponn ak rechèch la.'
-      : 'Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ' +
+      ? 'Pa gen chat ki koresponn ak rechèch la.'
+      : 'Poko gen chat. Peze bouton vèt la anba a dwat pou w kòmanse ' +
         'yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.';
   }
   // Badj la pa konte mesaj konvèsasyon verouye yo (apèsi kache)
@@ -1335,7 +1355,7 @@ $('btn-back-contacts').addEventListener('click', () => {
   state.currentPeer = null;
   state.currentGroup = null;
   closeEmojiPanel();
-  switchTab('diskisyon');
+  switchTab('chat'); // retounen nan lis Chat la
 });
 
 /* Foto / dokiman */
@@ -1896,6 +1916,7 @@ async function saveAvatar(avatar) {
     store.set('me', state.me);
   }
   renderProfile();
+  renderHomeProfile();
   renderContacts();
   renderChats();
 }
@@ -1965,7 +1986,7 @@ function openStatusScreen() {
     .catch((e) => toast(e.message))
     .finally(() => $('status-loading').classList.add('hidden'));
 }
-$('btn-back-status').addEventListener('click', () => switchTab('diskisyon'));
+$('btn-back-status').addEventListener('click', () => switchTab('akey'));
 
 /* Gwoupe estati yo pa moun : pa m yo anvan, apre sa moun ki gen
    estati ki pi resan an anvan. */
@@ -2330,9 +2351,9 @@ $('btn-viewer-delete').addEventListener('click', async () => {
 });
 
 /* ---------------- Anviwònman ---------------- */
-let settingsReturnTo = 'contacts';
+let settingsReturnTo = 'home';
 function openSettings(returnTo) {
-  settingsReturnTo = returnTo || (state.token ? 'contacts' : 'auth');
+  settingsReturnTo = returnTo || (state.token ? 'home' : 'auth');
   $('settings-me').textContent = state.me
     ? state.me.name + ' · ' + state.me.phone
     : 'Ou poko konekte.';
@@ -2596,6 +2617,7 @@ function renderUpdateUI() {
   $('settings-update-help').classList.toggle('hidden', !show);
   $('settings-update-note').classList.toggle('hidden', !show);
   $('overflow-update-dot').classList.toggle('hidden', !show);
+  $('overflow-update-dot-chat').classList.toggle('hidden', !show);
   $('menu-settings-update-dot').classList.toggle('hidden', !show);
   if (show && otaPendingVersion) {
     $('settings-update-note').textContent =
@@ -2675,7 +2697,7 @@ async function enterApp() {
   sessionExpiryHandled = false;
   touchActivity();
   $('me-label').textContent = personName(state.me);
-  showScreen('contacts');
+  switchTab('akey'); // 2.1.0 : premye ekran an se Akèy, pa konvèsasyon yo
   connectWs();
   try { await loadContacts(); }
   catch (e) { if (e.status !== 401) toast(e.message); }
@@ -3329,7 +3351,7 @@ async function refreshOpenGroup() {
     if (e.status === 403 || e.status === 404) {
       toast('Ou pa nan gwoup sa a ankò.');
       state.currentGroup = null;
-      switchTab('diskisyon');
+      switchTab('chat');
     }
   }
 }
@@ -3497,7 +3519,7 @@ function renderGroupInfo() {
 }
 $('btn-back-group-info').addEventListener('click', () => {
   if (state.currentGroup) showScreen('chat');
-  else switchTab('diskisyon');
+  else switchTab('chat');
 });
 $('btn-group-leave').addEventListener('click', async () => {
   const g = state.currentGroup;
@@ -3510,7 +3532,7 @@ $('btn-group-leave').addEventListener('click', async () => {
     state.groupMembers = [];
     toast('Ou kite gwoup la.');
     await loadGroups().catch(() => {});
-    switchTab('diskisyon');
+    switchTab('chat');
   } catch (e) { toast(e.message); }
 });
 $('btn-group-change-photo').addEventListener('click', () =>
@@ -3769,7 +3791,7 @@ $('btn-back-channel').addEventListener('click', () => {
   else showScreen('channels');
   loadChannels().catch(() => {});
 });
-$('btn-back-channels').addEventListener('click', () => switchTab('diskisyon'));
+$('btn-back-channels').addEventListener('click', () => switchTab('akey'));
 $('btn-channel-follow').addEventListener('click', () => {
   if (state.currentChannel && !channelIsMine(state.currentChannel)) {
     toggleFollowChannel(state.currentChannel);
@@ -4188,8 +4210,8 @@ function toggleLockCurrentChat() {
     setLockedKey(key, true);
     updateChatMenu170();
     renderChats();
-    toast('Konvèsasyon « ' + name + ' » la verouye 🔒 Li pa ap parèt nan lis Diskisyon an.');
-    switchTab('diskisyon');
+    toast('Konvèsasyon « ' + name + ' » la verouye 🔒 Li pa ap parèt nan lis Chat la.');
+    switchTab('chat');
   };
   if (!hasLockPin()) {
     toast('Mete yon PIN 4 chif anvan pou w ka verouye konvèsasyon.');
@@ -4277,17 +4299,17 @@ function renderLockedChats() {
   }
   $('locked-empty').classList.toggle('hidden', shown > 0);
 }
-$('btn-back-locked').addEventListener('click', () => switchTab('diskisyon'));
+$('btn-back-locked').addEventListener('click', () => switchTab('chat'));
 function relockChats() {
   const wasUnlocked = lockedSessionUnlocked;
   lockedSessionUnlocked = false;
-  if (!$('screen-locked').classList.contains('hidden')) switchTab('diskisyon');
+  if (!$('screen-locked').classList.contains('hidden')) switchTab('chat');
   const key = currentChatLockKey();
   if (key && isLockedKey(key) &&
       !$('screen-chat').classList.contains('hidden')) {
     state.currentPeer = null;
     state.currentGroup = null;
-    switchTab('diskisyon');
+    switchTab('chat');
   }
   if (wasUnlocked) renderChats();
 }
@@ -4480,10 +4502,10 @@ let profileReturnTo = 'kontak';
 let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
 function visibleScreenName() {
   for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status', 'blocked',
-      'channels', 'channel', 'locked', 'live', 'kontak', 'apel', 'contacts']) {
+      'channels', 'channel', 'locked', 'live', 'kontak', 'apel', 'contacts', 'home']) {
     if (!$('screen-' + s).classList.contains('hidden')) return s;
   }
-  return 'contacts';
+  return 'home';
 }
 async function openUserProfile(phone, returnTo) {
   if (!phone) return;
@@ -4547,6 +4569,7 @@ async function toggleFollowUser(phone, following) {
     await api('/follow/' + encodeURIComponent(phone), { method: 'POST' });
     toast('Ou ap suiv ' + contactName(phone) + ' ✅');
   }
+  if (!$('screen-home').classList.contains('hidden')) loadHome().catch(() => {});
 }
 $('btn-profile-follow').addEventListener('click', async () => {
   const p = currentProfile;
@@ -4590,7 +4613,7 @@ $('btn-back-user-profile').addEventListener('click', () => {
   }
 });
 async function openFollowList(phone, kind, returnTo, name) {
-  followListState = { phone, kind, returnTo: returnTo || 'contacts', name };
+  followListState = { phone, kind, returnTo: returnTo || 'home', name };
   $('follow-list-title').textContent =
     kind === 'followers' ? '👥 Abòne' : '➡️ Moun l ap swiv';
   if (isMyPhone(phone)) {
@@ -4668,7 +4691,7 @@ function renderFollowList(people, kind) {
   }
 }
 $('btn-back-follow-list').addEventListener('click', () => {
-  const back = followListState ? followListState.returnTo : 'contacts';
+  const back = followListState ? followListState.returnTo : 'home';
   if (back === 'user-profile' && currentProfile) {
     openUserProfile(currentProfile.phone, profileReturnTo);
   } else {
@@ -4679,8 +4702,8 @@ function openMyFollowList(kind, returnTo) {
   if (!state.me) return toast('Konekte anvan.');
   openFollowList(state.me.phone, kind, returnTo, state.me.name);
 }
-$('menu-followers').addEventListener('click', () => openMyFollowList('followers', 'contacts'));
-$('menu-following').addEventListener('click', () => openMyFollowList('following', 'contacts'));
+$('menu-followers').addEventListener('click', () => openMyFollowList('followers', visibleScreenName()));
+$('menu-following').addEventListener('click', () => openMyFollowList('following', visibleScreenName()));
 $('btn-my-followers').addEventListener('click', () => openMyFollowList('followers', 'settings'));
 $('btn-my-following').addEventListener('click', () => openMyFollowList('following', 'settings'));
 function handleNewFollower(msg) {
@@ -4690,6 +4713,7 @@ function handleNewFollower(msg) {
     (msg.follower && msg.follower.name) ||
     (phone ? contactName(phone) : 'Yon moun');
   toast('👥 ' + name + ' kòmanse suiv ou !');
+  if (!$('screen-home').classList.contains('hidden')) loadHome().catch(() => {});
   if (currentProfile && isMyPhone(currentProfile.phone) &&
       !$('screen-user-profile').classList.contains('hidden')) {
     openUserProfile(currentProfile.phone, profileReturnTo).catch(() => {});
@@ -5059,6 +5083,92 @@ $('btn-group-call-video').addEventListener('click', () => {
   startGroupCall(true);
 });
 
+
+/* ============================================================
+   2.1.0 : EKRAN AKÈY — profil, abòne, moun m ap swiv, live.
+   Konvèsasyon yo pa sou premye ekran an ankò : yo nan Chat.
+   Kantite yo sere sou telefòn nan (homeStats) pou Akèy la
+   parèt menm san koneksyon ; yo rafrechi chak fwa Akèy louvri.
+   ============================================================ */
+let homeStats = store.get('homeStats', null); // { followers, following, required }
+let homeLiveChecked = false;
+function saveHomeStats(patch) {
+  homeStats = { ...(homeStats || {}), ...patch };
+  store.set('homeStats', homeStats);
+}
+function renderHomeProfile() {
+  setAvatarEl($('home-avatar'), state.me);
+  $('home-name').textContent = state.me ? personName(state.me) : '';
+  $('me-label').textContent = state.me ? personName(state.me) : '';
+}
+function renderHomeLive() {
+  const label = $('home-live-progress-label');
+  const bar = $('home-live-progress-bar');
+  if (!label || !bar) return;
+  const data = liveEligibility ||
+    (homeStats && homeStats.followers != null
+      ? { followers: homeStats.followers, required: homeStats.required || 1000 }
+      : null);
+  if (!data) {
+    label.textContent = homeLiveChecked
+      ? 'Pa ka verifye abòne w yo kounye a.'
+      : 'Ap verifye abòne w yo…';
+    bar.style.width = '0%';
+    return;
+  }
+  label.textContent = data.followers + ' / ' + data.required +
+    ' abòne pou live NEVIATALK';
+  bar.style.width = Math.min(100, Math.round(data.followers * 100 / data.required)) + '%';
+}
+function renderHomeStats() {
+  const followers = liveEligibility ? liveEligibility.followers
+    : (homeStats ? homeStats.followers : null);
+  $('home-followers-count').textContent = followers != null ? followers : 0;
+  $('home-following-count').textContent =
+    homeStats && homeStats.following != null ? homeStats.following : 0;
+  renderHomeLive();
+}
+async function loadHome() {
+  renderHomeProfile();
+  renderHomeStats();       // valè ki sere yo anvan, menm san koneksyon
+  renderActiveLives();
+  if (!state.token || !state.me) return;
+  const jobs = [
+    api('/profile/' + encodeURIComponent(state.me.phone)).then((d) => {
+      const p = d.profile || d;
+      saveHomeStats({
+        followers: p.followersCount || 0,
+        following: p.followingCount || 0,
+      });
+      if (state.me && 'avatar' in p) {
+        state.me.avatar = p.avatar || null;
+        store.set('me', state.me);
+        renderHomeProfile();
+      }
+      renderHomeStats();
+    }).catch(() => {}), // san koneksyon : kenbe valè ki sere yo
+    loadLiveEligibility().then(() => {
+      homeLiveChecked = true;
+      if (liveEligibility) {
+        saveHomeStats({ followers: liveEligibility.followers,
+          required: liveEligibility.required });
+      }
+      renderHomeStats();
+    }).catch(() => { homeLiveChecked = true; renderHomeStats(); }),
+    loadActiveLives().catch(() => {}),
+  ];
+  await Promise.all(jobs);
+}
+$('home-profile-card').addEventListener('click', () => openSettings('home'));
+$('btn-home-followers').addEventListener('click', () => openMyFollowList('followers', 'home'));
+$('btn-home-following').addEventListener('click', () => openMyFollowList('following', 'home'));
+$('btn-home-live').addEventListener('click', openLiveScreen);
+$('btn-home-status').addEventListener('click', () => switchTab('estati'));
+$('btn-home-channels').addEventListener('click', () => {
+  showScreen('channels');
+  loadChannels().catch((e) => toast(e.message));
+});
+
 /* ---------------- Live NEVIATALK (1000 abòne) + YouTube/Facebook ----------------
    Siyal WS :
      { kind:'live-signal', liveId, to, signal:{type:'join'|'leave'|'full'|'ended'}
@@ -5105,6 +5215,7 @@ function renderLiveEligibility() {
     bar.style.width = '0%';
     note.textContent = 'Verifye koneksyon w epi peze ↻ anlè a.';
     btn.disabled = true;
+    renderHomeStats();
     return;
   }
   const { followers, required, eligible } = liveEligibility;
@@ -5121,6 +5232,7 @@ function renderLiveEligibility() {
     btn.disabled = true;
     btn.textContent = '🔴 Kòmanse live (' + required + ' abòne obligatwa)';
   }
+  renderHomeStats();
 }
 function liveHostPhone(live) {
   return live.hostPhone || live.phone || live.createdBy ||
@@ -5141,45 +5253,50 @@ async function loadActiveLives() {
   }
   renderActiveLives();
 }
+function liveRow(live) {
+  const row = document.createElement('div');
+  row.className = 'contact-row';
+  row.setAttribute('role', 'button');
+  const platform = live.platform || 'neviatalk';
+  const platformLabel = platform === 'youtube' ? 'YouTube'
+    : platform === 'facebook' ? 'Facebook' : 'NEVIATALK';
+  row.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">' +
+    avatarInner({ name: liveHostName(live), avatar: live.avatar ||
+      (live.host && live.host.avatar) }) + '</span></span>' +
+    '<span class="contact-main"><span class="contact-name">' +
+    escapeHtml(live.title || 'Live') + '</span>' +
+    '<div class="contact-status">🔴 ' + escapeHtml(liveHostName(live)) +
+    ' · ' + platformLabel +
+    (live.viewerCount != null ? ' · ' + live.viewerCount + ' espektatè' : '') +
+    '</div></span><span class="live-row-badge">LIVE</span>';
+  const btn = document.createElement('button');
+  btn.className = 'follow-btn-small';
+  const mine = isMyPhone(liveHostPhone(live));
+  btn.textContent = mine ? 'Pa w' : (platform === 'neviatalk' ? 'Gade' : 'Ouvri');
+  btn.disabled = mine;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (platform === 'neviatalk') joinLive(live);
+    else if (live.link) window.open(live.link, '_system');
+  });
+  row.appendChild(btn);
+  row.addEventListener('click', () => {
+    if (!mine && platform === 'neviatalk') joinLive(live);
+    else if (!mine && live.link) window.open(live.link, '_system');
+  });
+  return row;
+}
 function renderActiveLives() {
-  const list = $('live-active-list');
-  if (!list) return;
-  list.innerHTML = '';
-  for (const live of activeLives) {
-    const row = document.createElement('div');
-    row.className = 'contact-row';
-    row.setAttribute('role', 'button');
-    const platform = live.platform || 'neviatalk';
-    const platformLabel = platform === 'youtube' ? 'YouTube'
-      : platform === 'facebook' ? 'Facebook' : 'NEVIATALK';
-    row.innerHTML =
-      '<span class="avatar-wrap"><span class="avatar">' +
-      avatarInner({ name: liveHostName(live), avatar: live.avatar ||
-        (live.host && live.host.avatar) }) + '</span></span>' +
-      '<span class="contact-main"><span class="contact-name">' +
-      escapeHtml(live.title || 'Live') + '</span>' +
-      '<div class="contact-status">🔴 ' + escapeHtml(liveHostName(live)) +
-      ' · ' + platformLabel +
-      (live.viewerCount != null ? ' · ' + live.viewerCount + ' espektatè' : '') +
-      '</div></span><span class="live-row-badge">LIVE</span>';
-    const btn = document.createElement('button');
-    btn.className = 'follow-btn-small';
-    const mine = isMyPhone(liveHostPhone(live));
-    btn.textContent = mine ? 'Pa w' : (platform === 'neviatalk' ? 'Gade' : 'Ouvri');
-    btn.disabled = mine;
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (platform === 'neviatalk') joinLive(live);
-      else if (live.link) window.open(live.link, '_system');
-    });
-    row.appendChild(btn);
-    row.addEventListener('click', () => {
-      if (!mine && platform === 'neviatalk') joinLive(live);
-      else if (!mine && live.link) window.open(live.link, '_system');
-    });
-    list.appendChild(row);
+  // Menm lis la sou ekran Live la ak sou Akèy (2.1.0)
+  for (const [listId, emptyId] of [['live-active-list', 'live-active-empty'],
+      ['home-live-list', 'home-live-empty']]) {
+    const list = $(listId);
+    if (!list) continue;
+    list.innerHTML = '';
+    for (const live of activeLives) list.appendChild(liveRow(live));
+    $(emptyId).classList.toggle('hidden', activeLives.length > 0);
   }
-  $('live-active-empty').classList.toggle('hidden', activeLives.length > 0);
 }
 function showLiveOverlay(title, status, actionLabel) {
   $('live-screen-title').textContent = '🔴 ' + title;
@@ -5419,7 +5536,7 @@ $('btn-live-end').addEventListener('click', () => {
   toast(wasHost ? 'Live la fini.' : 'Ou kite live la.');
 });
 $('btn-start-live').addEventListener('click', startLive);
-$('btn-back-live').addEventListener('click', () => switchTab('diskisyon'));
+$('btn-back-live').addEventListener('click', () => switchTab('akey'));
 $('btn-refresh-live').addEventListener('click', refreshLiveScreen);
 $('menu-live').addEventListener('click', openLiveScreen);
 $('btn-open-live-estati').addEventListener('click', openLiveScreen);
@@ -5427,7 +5544,8 @@ $('btn-open-live-settings').addEventListener('click', openLiveScreen);
 function handleLiveStarted(msg) {
   const live = msg.live || msg;
   if (isMyPhone(liveHostPhone(live)) || isBlockedPhone(liveHostPhone(live))) return;
-  if (!$('screen-live').classList.contains('hidden')) {
+  if (!$('screen-live').classList.contains('hidden') ||
+      !$('screen-home').classList.contains('hidden')) {
     loadActiveLives().catch(() => {});
   }
   // Pa deranje moun nan pandan yon apèl / live
@@ -5451,7 +5569,8 @@ function handleLiveEnded(msg) {
     toast('Live la fini.');
     cleanupLiveLocal();
   }
-  if (!$('screen-live').classList.contains('hidden')) {
+  if (!$('screen-live').classList.contains('hidden') ||
+      !$('screen-home').classList.contains('hidden')) {
     loadActiveLives().catch(() => {});
   }
 }
@@ -5645,7 +5764,7 @@ async function blockContact(phone, name) {
     if (wasCurrentPeer) { state.currentPeer = null; state.messages = []; }
     refreshAfterBlockChange();
     loadBlocks().catch(() => {});
-    if (wasCurrentPeer || wasProfile) switchTab('diskisyon');
+    if (wasCurrentPeer || wasProfile) switchTab('chat');
     toast('Ou bloke ' + who + '.');
   } catch (e) { toast(e.message); }
 }
@@ -5685,7 +5804,7 @@ $('btn-open-blocked').addEventListener('click', async () => {
   try { await loadBlocks(); } catch (e) { toast(e.message); }
   $('blocked-loading').classList.add('hidden');
 });
-$('btn-back-blocked').addEventListener('click', () => openSettings('contacts'));
+$('btn-back-blocked').addEventListener('click', () => openSettings('home'));
 
 /* ---------------- Chwazi plizyè (vi prive / mansyon) ---------------- */
 let multiPicker = null; // { items, selected:Set, onDone }
@@ -6087,7 +6206,9 @@ initI18n();
    Priorite : 1) fèmen fenèt/meni ki louvri ; 2) pandan apèl
    oswa live, retour pa koupe anyen ; 3) retounen nan ekran
    anvan an (menm aksyon ak flèch retour nan app la) ;
-   4) sou Diskisyon (oswa enskripsyon), soti nan app la.
+   4) sou Akèy (oswa enskripsyon), soti nan app la. Chat, Estati,
+   Kontak ak Apèl retounen sou Akèy ; yon fil konvèsasyon retounen
+   nan lis Chat la.
    ============================================================ */
 function backDecision(ctx) {
   if (ctx.overlay) return 'close-overlay';
@@ -6104,11 +6225,10 @@ function backDecision(ctx) {
     'blocked': 'btn-back-blocked',
     'locked': 'btn-back-locked',
     'live': 'btn-back-live',
-    'status': 'btn-back-status',
   };
   if (backButtons[ctx.screen]) return 'click:' + backButtons[ctx.screen];
-  if (ctx.screen === 'kontak' || ctx.screen === 'apel') return 'tab:diskisyon';
-  return 'exit'; // contacts (Diskisyon) = ekran rasin
+  if (['contacts', 'status', 'kontak', 'apel'].includes(ctx.screen)) return 'tab:akey';
+  return 'exit'; // home (Akèy) = ekran rasin
 }
 /* Fenèt/meni ki ka louvri, nan lòd pou fèmen yo (sa ki anlè an premye).
    Valè a = bouton fèmen ki deja egziste a, oswa null pou jis kache l. */
@@ -6140,11 +6260,11 @@ const BACK_OVERLAYS = [
 function currentScreenName() {
   for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
       'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
-      'live', 'status', 'kontak', 'apel', 'contacts']) {
+      'live', 'status', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
-  return 'contacts';
+  return 'home';
 }
 function isVisible(id) {
   const el = $(id);
@@ -6169,8 +6289,8 @@ function handleHardwareBack() {
   } else if (action.startsWith('click:')) {
     const btn = $(action.slice(6));
     if (btn) btn.click();
-  } else if (action === 'tab:diskisyon') {
-    switchTab('diskisyon');
+  } else if (action === 'tab:akey') {
+    switchTab('akey');
   }
   return action; // 'ignore' / 'exit' jere pa moun k ap rele a
 }
