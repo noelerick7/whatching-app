@@ -27,7 +27,7 @@ jobs:
           import pathlib
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           s = p.read_text()
-          perms = ['android.permission.INTERNET','android.permission.RECORD_AUDIO','android.permission.CAMERA','android.permission.VIBRATE','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.READ_CONTACTS']
+          perms = ['android.permission.INTERNET','android.permission.RECORD_AUDIO','android.permission.CAMERA','android.permission.VIBRATE','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.READ_CONTACTS','android.permission.POST_NOTIFICATIONS','android.permission.USE_FULL_SCREEN_INTENT','android.permission.WAKE_LOCK']
           add = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in perms if x not in s)
           s = s.replace('</manifest>', add + '</manifest>')
           p.write_text(s)
@@ -35,6 +35,14 @@ jobs:
           PY
       - name: Sync web app into Android project
         run: npx cap sync android
+      # 2.3.0 : push FCM + apèl full-screen an background.
+      # Kopye google-services.json (si li nan rasin repo a),
+      # enjekte sèvis FCM natif la ak deep link neviatalk:// la.
+      # San google-services.json, build la pase kanmenm (san push).
+      - name: Inject push / incoming-call native code
+        run: python3 android-native/patch_android.py
+      # Siyati toujou ak menm kle a pou aktyalizasyon yo enstale sou
+      # ansyen vèsyon an san efase kont itilizatè a ak done li.
       - name: Check signing secrets
         env:
           WHATCHING_KEYSTORE_B64: ${{ secrets.WHATCHING_KEYSTORE_B64 }}
@@ -59,8 +67,10 @@ jobs:
           import pathlib, re
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 20200', s)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.2.0"', s)
+          # Vèsyon : versionCode dwe ogmante chak nouvo vèsyon pou
+          # Android aksepte enstale l sou ansyen an.
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 20300', s)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.3.0"', s)
           signing = '''
               signingConfigs {
                   release {
@@ -73,6 +83,7 @@ jobs:
           '''
           assert 'buildTypes {' in s, 'buildTypes block not found'
           s = s.replace('buildTypes {', signing + '    buildTypes {', 1)
+          # Mete signingConfig nan buildType release la
           s2 = re.sub(r'(buildTypes\s*\{\s*release\s*\{)', r'\1\n            signingConfig signingConfigs.release', s, count=1)
           assert s2 != s, 'release buildType not found'
           p.write_text(s2)
@@ -100,5 +111,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v2.2.0 --yes --cleanup-tag || true
-          gh release create v2.2.0 Whatching.apk --title "NEVIATALK 2.2.0" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
+          gh release delete v2.3.0 --yes --cleanup-tag || true
+          gh release create v2.3.0 Whatching.apk --title "NEVIATALK 2.3.0" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
