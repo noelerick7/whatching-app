@@ -1,4 +1,4 @@
-name: Build Whatching APK
+name: Build NEVIATALK APK
 on:
   workflow_dispatch:
 permissions:
@@ -59,8 +59,8 @@ jobs:
           import pathlib, re
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text()
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 10506', s)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5.6"', s)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 10507', s)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.5.7"', s)
           signing = '''
               signingConfigs {
                   release {
@@ -94,11 +94,11 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Whatching-APK
+          name: NEVIATALK-APK
           path: Whatching.apk
       - name: Publish release with APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.5.6 --yes --cleanup-tag || true
-          gh release create v1.5.6 Whatching.apk --title "Whatching 1.5.6" --notes "Whatching APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
+          gh release delete v1.5.7 --yes --cleanup-tag || true
+          gh release create v1.5.7 Whatching.apk --title "NEVIATALK 1.5.7" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
