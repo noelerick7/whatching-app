@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.1.4';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.1.4';
+const APP_VERSION = '2.2.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.2.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -195,6 +195,19 @@ Object.assign(I18N_DICT.zh, {"⭐ Avi itilizatè yo": "⭐ 用户评价", "Bay a
 Object.assign(I18N_DICT.ja, {"⭐ Avi itilizatè yo": "⭐ ユーザーレビュー", "Bay avi w sou app la": "アプリを評価する", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "NEVIATALK についての感想を教えてください。1〜5つ星を選んで短いメッセージを書いてください。", "Avi mwen": "私のレビュー", "Chwazi kantite etwal la": "星の数を選ぶ", "Ekri avi w la isit la (opsyonèl)…": "ここにレビューを書いてください（任意）…", "Voye avi mwen": "レビューを送信", "Modifye avi mwen": "レビューを変更", "Efase avi mwen": "レビューを削除", "Mèsi pou avi w la ! ⭐": "レビューありがとうございます！⭐", "Avi w la efase.": "レビューを削除しました。", "Poko gen avi. Se ou ki ka bay premye a !": "まだレビューがありません。最初のレビューを書きましょう！", "Chwazi omwen yon etwal anvan w voye avi w la.": "レビューを送信する前に星を少なくとも1つ選んでください。", "Ap voye avi a…": "レビューを送信中…", "Ap chaje avi yo…": "レビューを読み込み中…", "Etwal yo dwe ant 1 ak 5.": "星は1から5の間で選んでください。", "Avi a twò long (500 karaktè maksimòm).": "レビューが長すぎます（最大500文字）。", "Peze pou w wè avi yo epi bay pa w la": "タップしてレビューを見たり書いたりできます", "Mwayèn avi yo": "平均評価", " avi": " 件のレビュー"});
 Object.assign(I18N_DICT.ko, {"⭐ Avi itilizatè yo": "⭐ 사용자 리뷰", "Bay avi w sou app la": "앱 평가하기", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "NEVIATALK에 대한 생각을 알려주세요. 별 1~5개를 선택하고 짧은 메시지를 남겨주세요.", "Avi mwen": "내 리뷰", "Chwazi kantite etwal la": "별 개수 선택", "Ekri avi w la isit la (opsyonèl)…": "여기에 리뷰를 작성하세요(선택 사항)…", "Voye avi mwen": "내 리뷰 보내기", "Modifye avi mwen": "내 리뷰 수정", "Efase avi mwen": "내 리뷰 삭제", "Mèsi pou avi w la ! ⭐": "리뷰 감사합니다! ⭐", "Avi w la efase.": "리뷰가 삭제되었습니다.", "Poko gen avi. Se ou ki ka bay premye a !": "아직 리뷰가 없습니다. 첫 리뷰를 남겨보세요!", "Chwazi omwen yon etwal anvan w voye avi w la.": "리뷰를 보내기 전에 별을 최소 1개 선택하세요.", "Ap voye avi a…": "리뷰 보내는 중…", "Ap chaje avi yo…": "리뷰 불러오는 중…", "Etwal yo dwe ant 1 ak 5.": "별은 1개에서 5개 사이여야 합니다.", "Avi a twò long (500 karaktè maksimòm).": "리뷰가 너무 깁니다(최대 500자).", "Peze pou w wè avi yo epi bay pa w la": "눌러서 리뷰를 보고 내 리뷰를 남기세요", "Mwayèn avi yo": "평균 평점", " avi": "개의 리뷰"});
 Object.assign(I18N_DICT.ru, {"⭐ Avi itilizatè yo": "⭐ Отзывы пользователей", "Bay avi w sou app la": "Оцените приложение", "Di nou sa w panse de NEVIATALK : chwazi 1 a 5 etwal epi ekri yon ti mesaj.": "Расскажите, что вы думаете о NEVIATALK: выберите от 1 до 5 звёзд и напишите короткое сообщение.", "Avi mwen": "Мой отзыв", "Chwazi kantite etwal la": "Выберите количество звёзд", "Ekri avi w la isit la (opsyonèl)…": "Напишите свой отзыв здесь (необязательно)…", "Voye avi mwen": "Отправить мой отзыв", "Modifye avi mwen": "Изменить мой отзыв", "Efase avi mwen": "Удалить мой отзыв", "Mèsi pou avi w la ! ⭐": "Спасибо за ваш отзыв! ⭐", "Avi w la efase.": "Ваш отзыв удалён.", "Poko gen avi. Se ou ki ka bay premye a !": "Отзывов пока нет. Оставьте первый!", "Chwazi omwen yon etwal anvan w voye avi w la.": "Выберите хотя бы одну звезду перед отправкой отзыва.", "Ap voye avi a…": "Отправка отзыва…", "Ap chaje avi yo…": "Загрузка отзывов…", "Etwal yo dwe ant 1 ak 5.": "Количество звёзд должно быть от 1 до 5.", "Avi a twò long (500 karaktè maksimòm).": "Отзыв слишком длинный (максимум 500 символов).", "Peze pou w wè avi yo epi bay pa w la": "Нажмите, чтобы посмотреть отзывы и оставить свой", "Mwayèn avi yo": "Средняя оценка", " avi": " отзывов"});
+/* 2.2.0 : panèl admin (13 lang, Kreyòl pa defo) */
+Object.assign(I18N_DICT.fr, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Gérez NEVIATALK : statistiques, utilisateurs, contenu et annonces.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Appuyez pour gérer NEVIATALK (admin uniquement)", "Louvri panèl admin lan": "Ouvrir le panneau admin", "📊 Estatistik": "📊 Statistiques", "Itilizatè total": "Utilisateurs au total", "An liy kounye a": "En ligne maintenant", "Nouvo jodi a": "Nouveaux aujourd’hui", "Mesaj total": "Messages au total", "Gwoup yo": "Groupes", "Chèn yo": "Chaînes", "Estati aktif": "Statuts actifs", "Live aktif": "Lives actifs", "Anons aktif": "Annonce active", "👥 Itilizatè yo": "👥 Utilisateurs", "🔍 Chèche non, nimewo oswa email…": "🔍 Rechercher un nom, un numéro ou un email…", "🔍 Chèche": "🔍 Rechercher", "Poko gen itilizatè ki koresponn ak rechèch la.": "Aucun utilisateur ne correspond à la recherche.", "🚫 Kont sispann": "🚫 Compte suspendu", "Sispann kont la": "Suspendre le compte", "Reaktive kont la": "Réactiver le compte", "Ou sèten ou vle sispann kont ": "Êtes-vous sûr de vouloir suspendre le compte de ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": " ? Cette personne ne pourra plus utiliser NEVIATALK jusqu’à sa réactivation.", "Ou sèten ou vle reaktive kont ": "Êtes-vous sûr de vouloir réactiver le compte de ", " ? Moun nan ap ka itilize NEVIATALK ankò.": " ? Cette personne pourra à nouveau utiliser NEVIATALK.", "Rezon sispansyon an (opsyonèl) :": "Motif de la suspension (optionnel) :", "Kont la sispann ✅": "Compte suspendu ✅", "Kont la reaktive ✅": "Compte réactivé ✅", "Enskri : ": "Inscrit : ", "Dènye aktivite : ": "Dernière activité : ", "🛡️ Moderasyon kontni": "🛡️ Modération du contenu", "Avi yo": "Avis", "Poko gen kontni la a.": "Aucun contenu ici pour le moment.", "Ou sèten ou vle efase kontni sa a ?": "Êtes-vous sûr de vouloir supprimer ce contenu ?", "Kontni a efase ✅": "Contenu supprimé ✅", "Piblikasyon chèn": "Publication de chaîne", "📣 Anons ofisyèl": "📣 Annonce officielle", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Écrivez l’annonce pour tous les utilisateurs NEVIATALK. Elle apparaîtra dans les Statuts et tout le monde recevra une notification.", "Ekri anons la isit la…": "Écrivez l’annonce ici…", "📣 Voye anons": "📣 Envoyer l’annonce", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Êtes-vous sûr de vouloir envoyer cette annonce à tous les utilisateurs ?", "Ekri anons la anvan w voye l.": "Écrivez l’annonce avant de l’envoyer.", "Ap voye anons la…": "Envoi de l’annonce…", "Anons la voye bay tout moun ✅": "Annonce envoyée à tout le monde ✅", "Anons ofisyèl NEVIATALK": "Annonce officielle NEVIATALK", "📣 Anons NEVIATALK : ": "📣 Annonce NEVIATALK : ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Votre compte est suspendu. Contactez l’administration de NEVIATALK.", "🔄 Rafrechi": "🔄 Actualiser", "Ap chaje itilizatè yo…": "Chargement des utilisateurs…", "Ap chaje kontni an…": "Chargement du contenu…"});
+Object.assign(I18N_DICT.en, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Manage NEVIATALK: statistics, users, content and announcements.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Tap to manage NEVIATALK (admin only)", "Louvri panèl admin lan": "Open the admin panel", "📊 Estatistik": "📊 Statistics", "Itilizatè total": "Total users", "An liy kounye a": "Online now", "Nouvo jodi a": "New today", "Mesaj total": "Total messages", "Gwoup yo": "Groups", "Chèn yo": "Channels", "Estati aktif": "Active statuses", "Live aktif": "Active lives", "Anons aktif": "Active announcement", "👥 Itilizatè yo": "👥 Users", "🔍 Chèche non, nimewo oswa email…": "🔍 Search name, number or email…", "🔍 Chèche": "🔍 Search", "Poko gen itilizatè ki koresponn ak rechèch la.": "No user matches the search.", "🚫 Kont sispann": "🚫 Suspended account", "Sispann kont la": "Suspend account", "Reaktive kont la": "Reactivate account", "Ou sèten ou vle sispann kont ": "Are you sure you want to suspend the account of ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? This person will not be able to use NEVIATALK until you reactivate them.", "Ou sèten ou vle reaktive kont ": "Are you sure you want to reactivate the account of ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? This person will be able to use NEVIATALK again.", "Rezon sispansyon an (opsyonèl) :": "Reason for suspension (optional):", "Kont la sispann ✅": "Account suspended ✅", "Kont la reaktive ✅": "Account reactivated ✅", "Enskri : ": "Registered: ", "Dènye aktivite : ": "Last activity: ", "🛡️ Moderasyon kontni": "🛡️ Content moderation", "Avi yo": "Reviews", "Poko gen kontni la a.": "No content here yet.", "Ou sèten ou vle efase kontni sa a ?": "Are you sure you want to delete this content?", "Kontni a efase ✅": "Content deleted ✅", "Piblikasyon chèn": "Channel post", "📣 Anons ofisyèl": "📣 Official announcement", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Write the announcement for all NEVIATALK users. It will appear in Status and everyone will get a notification.", "Ekri anons la isit la…": "Write the announcement here…", "📣 Voye anons": "📣 Send announcement", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Are you sure you want to send this announcement to all users?", "Ekri anons la anvan w voye l.": "Write the announcement before sending it.", "Ap voye anons la…": "Sending the announcement…", "Anons la voye bay tout moun ✅": "Announcement sent to everyone ✅", "Anons ofisyèl NEVIATALK": "Official NEVIATALK announcement", "📣 Anons NEVIATALK : ": "📣 NEVIATALK announcement: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Your account is suspended. Contact the NEVIATALK administration.", "🔄 Rafrechi": "🔄 Refresh", "Ap chaje itilizatè yo…": "Loading users…", "Ap chaje kontni an…": "Loading content…"});
+Object.assign(I18N_DICT.es, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Gestiona NEVIATALK: estadísticas, usuarios, contenido y anuncios.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Toca para gestionar NEVIATALK (solo admin)", "Louvri panèl admin lan": "Abrir el panel de admin", "📊 Estatistik": "📊 Estadísticas", "Itilizatè total": "Usuarios en total", "An liy kounye a": "En línea ahora", "Nouvo jodi a": "Nuevos hoy", "Mesaj total": "Mensajes en total", "Gwoup yo": "Grupos", "Chèn yo": "Canales", "Estati aktif": "Estados activos", "Live aktif": "En vivos activos", "Anons aktif": "Anuncio activo", "👥 Itilizatè yo": "👥 Usuarios", "🔍 Chèche non, nimewo oswa email…": "🔍 Buscar nombre, número o correo…", "🔍 Chèche": "🔍 Buscar", "Poko gen itilizatè ki koresponn ak rechèch la.": "Ningún usuario coincide con la búsqueda.", "🚫 Kont sispann": "🚫 Cuenta suspendida", "Sispann kont la": "Suspender la cuenta", "Reaktive kont la": "Reactivar la cuenta", "Ou sèten ou vle sispann kont ": "¿Seguro que quieres suspender la cuenta de ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Esta persona no podrá usar NEVIATALK hasta que la reactives.", "Ou sèten ou vle reaktive kont ": "¿Seguro que quieres reactivar la cuenta de ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Esta persona podrá usar NEVIATALK otra vez.", "Rezon sispansyon an (opsyonèl) :": "Motivo de la suspensión (opcional):", "Kont la sispann ✅": "Cuenta suspendida ✅", "Kont la reaktive ✅": "Cuenta reactivada ✅", "Enskri : ": "Registrado: ", "Dènye aktivite : ": "Última actividad: ", "🛡️ Moderasyon kontni": "🛡️ Moderación de contenido", "Avi yo": "Opiniones", "Poko gen kontni la a.": "Aún no hay contenido aquí.", "Ou sèten ou vle efase kontni sa a ?": "¿Seguro que quieres eliminar este contenido?", "Kontni a efase ✅": "Contenido eliminado ✅", "Piblikasyon chèn": "Publicación de canal", "📣 Anons ofisyèl": "📣 Anuncio oficial", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Escribe el anuncio para todos los usuarios de NEVIATALK. Aparecerá en Estados y todos recibirán una notificación.", "Ekri anons la isit la…": "Escribe el anuncio aquí…", "📣 Voye anons": "📣 Enviar anuncio", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "¿Seguro que quieres enviar este anuncio a todos los usuarios?", "Ekri anons la anvan w voye l.": "Escribe el anuncio antes de enviarlo.", "Ap voye anons la…": "Enviando el anuncio…", "Anons la voye bay tout moun ✅": "Anuncio enviado a todos ✅", "Anons ofisyèl NEVIATALK": "Anuncio oficial de NEVIATALK", "📣 Anons NEVIATALK : ": "📣 Anuncio de NEVIATALK: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Tu cuenta está suspendida. Contacta con la administración de NEVIATALK.", "🔄 Rafrechi": "🔄 Actualizar", "Ap chaje itilizatè yo…": "Cargando usuarios…", "Ap chaje kontni an…": "Cargando contenido…"});
+Object.assign(I18N_DICT.pt, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Gerencie o NEVIATALK: estatísticas, usuários, conteúdo e anúncios.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Toque para gerenciar o NEVIATALK (somente admin)", "Louvri panèl admin lan": "Abrir o painel admin", "📊 Estatistik": "📊 Estatísticas", "Itilizatè total": "Usuários no total", "An liy kounye a": "Online agora", "Nouvo jodi a": "Novos hoje", "Mesaj total": "Mensagens no total", "Gwoup yo": "Grupos", "Chèn yo": "Canais", "Estati aktif": "Status ativos", "Live aktif": "Lives ativas", "Anons aktif": "Anúncio ativo", "👥 Itilizatè yo": "👥 Usuários", "🔍 Chèche non, nimewo oswa email…": "🔍 Pesquisar nome, número ou e-mail…", "🔍 Chèche": "🔍 Pesquisar", "Poko gen itilizatè ki koresponn ak rechèch la.": "Nenhum usuário corresponde à pesquisa.", "🚫 Kont sispann": "🚫 Conta suspensa", "Sispann kont la": "Suspender a conta", "Reaktive kont la": "Reativar a conta", "Ou sèten ou vle sispann kont ": "Tem certeza de que quer suspender a conta de ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Essa pessoa não poderá usar o NEVIATALK até você reativá-la.", "Ou sèten ou vle reaktive kont ": "Tem certeza de que quer reativar a conta de ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Essa pessoa poderá usar o NEVIATALK novamente.", "Rezon sispansyon an (opsyonèl) :": "Motivo da suspensão (opcional):", "Kont la sispann ✅": "Conta suspensa ✅", "Kont la reaktive ✅": "Conta reativada ✅", "Enskri : ": "Registrado: ", "Dènye aktivite : ": "Última atividade: ", "🛡️ Moderasyon kontni": "🛡️ Moderação de conteúdo", "Avi yo": "Avaliações", "Poko gen kontni la a.": "Ainda não há conteúdo aqui.", "Ou sèten ou vle efase kontni sa a ?": "Tem certeza de que quer excluir este conteúdo?", "Kontni a efase ✅": "Conteúdo excluído ✅", "Piblikasyon chèn": "Publicação de canal", "📣 Anons ofisyèl": "📣 Anúncio oficial", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Escreva o anúncio para todos os usuários do NEVIATALK. Ele aparecerá no Status e todos receberão uma notificação.", "Ekri anons la isit la…": "Escreva o anúncio aqui…", "📣 Voye anons": "📣 Enviar anúncio", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Tem certeza de que quer enviar este anúncio a todos os usuários?", "Ekri anons la anvan w voye l.": "Escreva o anúncio antes de enviá-lo.", "Ap voye anons la…": "Enviando o anúncio…", "Anons la voye bay tout moun ✅": "Anúncio enviado a todos ✅", "Anons ofisyèl NEVIATALK": "Anúncio oficial do NEVIATALK", "📣 Anons NEVIATALK : ": "📣 Anúncio do NEVIATALK: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Sua conta está suspensa. Entre em contato com a administração do NEVIATALK.", "🔄 Rafrechi": "🔄 Atualizar", "Ap chaje itilizatè yo…": "Carregando usuários…", "Ap chaje kontni an…": "Carregando conteúdo…"});
+Object.assign(I18N_DICT.de, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "NEVIATALK verwalten: Statistiken, Nutzer, Inhalte und Ankündigungen.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Tippen, um NEVIATALK zu verwalten (nur Admin)", "Louvri panèl admin lan": "Admin-Panel öffnen", "📊 Estatistik": "📊 Statistiken", "Itilizatè total": "Nutzer insgesamt", "An liy kounye a": "Jetzt online", "Nouvo jodi a": "Neu heute", "Mesaj total": "Nachrichten insgesamt", "Gwoup yo": "Gruppen", "Chèn yo": "Kanäle", "Estati aktif": "Aktive Status", "Live aktif": "Aktive Lives", "Anons aktif": "Aktive Ankündigung", "👥 Itilizatè yo": "👥 Nutzer", "🔍 Chèche non, nimewo oswa email…": "🔍 Name, Nummer oder E-Mail suchen…", "🔍 Chèche": "🔍 Suchen", "Poko gen itilizatè ki koresponn ak rechèch la.": "Kein Nutzer entspricht der Suche.", "🚫 Kont sispann": "🚫 Konto gesperrt", "Sispann kont la": "Konto sperren", "Reaktive kont la": "Konto reaktivieren", "Ou sèten ou vle sispann kont ": "Möchtest du das Konto wirklich sperren: ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Diese Person kann NEVIATALK nicht nutzen, bis du sie reaktivierst.", "Ou sèten ou vle reaktive kont ": "Möchtest du das Konto wirklich reaktivieren: ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Diese Person kann NEVIATALK wieder nutzen.", "Rezon sispansyon an (opsyonèl) :": "Grund für die Sperrung (optional):", "Kont la sispann ✅": "Konto gesperrt ✅", "Kont la reaktive ✅": "Konto reaktiviert ✅", "Enskri : ": "Registriert: ", "Dènye aktivite : ": "Letzte Aktivität: ", "🛡️ Moderasyon kontni": "🛡️ Inhaltsmoderation", "Avi yo": "Bewertungen", "Poko gen kontni la a.": "Hier gibt es noch keine Inhalte.", "Ou sèten ou vle efase kontni sa a ?": "Möchtest du diesen Inhalt wirklich löschen?", "Kontni a efase ✅": "Inhalt gelöscht ✅", "Piblikasyon chèn": "Kanalbeitrag", "📣 Anons ofisyèl": "📣 Offizielle Ankündigung", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Schreibe die Ankündigung für alle NEVIATALK-Nutzer. Sie erscheint im Status und alle erhalten eine Benachrichtigung.", "Ekri anons la isit la…": "Ankündigung hier schreiben…", "📣 Voye anons": "📣 Ankündigung senden", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Möchtest du diese Ankündigung wirklich an alle Nutzer senden?", "Ekri anons la anvan w voye l.": "Schreibe die Ankündigung, bevor du sie sendest.", "Ap voye anons la…": "Ankündigung wird gesendet…", "Anons la voye bay tout moun ✅": "Ankündigung an alle gesendet ✅", "Anons ofisyèl NEVIATALK": "Offizielle NEVIATALK-Ankündigung", "📣 Anons NEVIATALK : ": "📣 NEVIATALK-Ankündigung: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Dein Konto ist gesperrt. Kontaktiere die NEVIATALK-Administration.", "🔄 Rafrechi": "🔄 Aktualisieren", "Ap chaje itilizatè yo…": "Nutzer werden geladen…", "Ap chaje kontni an…": "Inhalte werden geladen…"});
+Object.assign(I18N_DICT.it, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Gestisci NEVIATALK: statistiche, utenti, contenuti e annunci.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Tocca per gestire NEVIATALK (solo admin)", "Louvri panèl admin lan": "Apri il pannello admin", "📊 Estatistik": "📊 Statistiche", "Itilizatè total": "Utenti totali", "An liy kounye a": "Online ora", "Nouvo jodi a": "Nuovi oggi", "Mesaj total": "Messaggi totali", "Gwoup yo": "Gruppi", "Chèn yo": "Canali", "Estati aktif": "Stati attivi", "Live aktif": "Live attive", "Anons aktif": "Annuncio attivo", "👥 Itilizatè yo": "👥 Utenti", "🔍 Chèche non, nimewo oswa email…": "🔍 Cerca nome, numero o email…", "🔍 Chèche": "🔍 Cerca", "Poko gen itilizatè ki koresponn ak rechèch la.": "Nessun utente corrisponde alla ricerca.", "🚫 Kont sispann": "🚫 Account sospeso", "Sispann kont la": "Sospendi l’account", "Reaktive kont la": "Riattiva l’account", "Ou sèten ou vle sispann kont ": "Sei sicuro di voler sospendere l’account di ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Questa persona non potrà usare NEVIATALK finché non la riattivi.", "Ou sèten ou vle reaktive kont ": "Sei sicuro di voler riattivare l’account di ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Questa persona potrà usare di nuovo NEVIATALK.", "Rezon sispansyon an (opsyonèl) :": "Motivo della sospensione (facoltativo):", "Kont la sispann ✅": "Account sospeso ✅", "Kont la reaktive ✅": "Account riattivato ✅", "Enskri : ": "Registrato: ", "Dènye aktivite : ": "Ultima attività: ", "🛡️ Moderasyon kontni": "🛡️ Moderazione dei contenuti", "Avi yo": "Recensioni", "Poko gen kontni la a.": "Ancora nessun contenuto qui.", "Ou sèten ou vle efase kontni sa a ?": "Sei sicuro di voler eliminare questo contenuto?", "Kontni a efase ✅": "Contenuto eliminato ✅", "Piblikasyon chèn": "Post del canale", "📣 Anons ofisyèl": "📣 Annuncio ufficiale", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Scrivi l’annuncio per tutti gli utenti NEVIATALK. Apparirà negli Stati e tutti riceveranno una notifica.", "Ekri anons la isit la…": "Scrivi l’annuncio qui…", "📣 Voye anons": "📣 Invia annuncio", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Sei sicuro di voler inviare questo annuncio a tutti gli utenti?", "Ekri anons la anvan w voye l.": "Scrivi l’annuncio prima di inviarlo.", "Ap voye anons la…": "Invio dell’annuncio…", "Anons la voye bay tout moun ✅": "Annuncio inviato a tutti ✅", "Anons ofisyèl NEVIATALK": "Annuncio ufficiale NEVIATALK", "📣 Anons NEVIATALK : ": "📣 Annuncio NEVIATALK: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Il tuo account è sospeso. Contatta l’amministrazione di NEVIATALK.", "🔄 Rafrechi": "🔄 Aggiorna", "Ap chaje itilizatè yo…": "Caricamento utenti…", "Ap chaje kontni an…": "Caricamento contenuti…"});
+Object.assign(I18N_DICT.nl, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Beheer NEVIATALK: statistieken, gebruikers, inhoud en aankondigingen.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Tik om NEVIATALK te beheren (alleen admin)", "Louvri panèl admin lan": "Adminpaneel openen", "📊 Estatistik": "📊 Statistieken", "Itilizatè total": "Gebruikers totaal", "An liy kounye a": "Nu online", "Nouvo jodi a": "Nieuw vandaag", "Mesaj total": "Berichten totaal", "Gwoup yo": "Groepen", "Chèn yo": "Kanalen", "Estati aktif": "Actieve statussen", "Live aktif": "Actieve lives", "Anons aktif": "Actieve aankondiging", "👥 Itilizatè yo": "👥 Gebruikers", "🔍 Chèche non, nimewo oswa email…": "🔍 Zoek naam, nummer of e-mail…", "🔍 Chèche": "🔍 Zoeken", "Poko gen itilizatè ki koresponn ak rechèch la.": "Geen gebruiker komt overeen met de zoekopdracht.", "🚫 Kont sispann": "🚫 Account geschorst", "Sispann kont la": "Account schorsen", "Reaktive kont la": "Account heractiveren", "Ou sèten ou vle sispann kont ": "Weet je zeker dat je het account wilt schorsen van ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Deze persoon kan NEVIATALK niet gebruiken tot je hem heractiveert.", "Ou sèten ou vle reaktive kont ": "Weet je zeker dat je het account wilt heractiveren van ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Deze persoon kan NEVIATALK weer gebruiken.", "Rezon sispansyon an (opsyonèl) :": "Reden voor schorsing (optioneel):", "Kont la sispann ✅": "Account geschorst ✅", "Kont la reaktive ✅": "Account geheractiveerd ✅", "Enskri : ": "Geregistreerd: ", "Dènye aktivite : ": "Laatste activiteit: ", "🛡️ Moderasyon kontni": "🛡️ Inhoudsmoderatie", "Avi yo": "Beoordelingen", "Poko gen kontni la a.": "Nog geen inhoud hier.", "Ou sèten ou vle efase kontni sa a ?": "Weet je zeker dat je deze inhoud wilt verwijderen?", "Kontni a efase ✅": "Inhoud verwijderd ✅", "Piblikasyon chèn": "Kanaalbericht", "📣 Anons ofisyèl": "📣 Officiële aankondiging", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Schrijf de aankondiging voor alle NEVIATALK-gebruikers. Ze verschijnt in Status en iedereen krijgt een melding.", "Ekri anons la isit la…": "Schrijf de aankondiging hier…", "📣 Voye anons": "📣 Aankondiging verzenden", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Weet je zeker dat je deze aankondiging naar alle gebruikers wilt sturen?", "Ekri anons la anvan w voye l.": "Schrijf de aankondiging voordat je ze verstuurt.", "Ap voye anons la…": "Aankondiging verzenden…", "Anons la voye bay tout moun ✅": "Aankondiging naar iedereen verzonden ✅", "Anons ofisyèl NEVIATALK": "Officiële NEVIATALK-aankondiging", "📣 Anons NEVIATALK : ": "📣 NEVIATALK-aankondiging: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Je account is geschorst. Neem contact op met de NEVIATALK-beheerder.", "🔄 Rafrechi": "🔄 Vernieuwen", "Ap chaje itilizatè yo…": "Gebruikers laden…", "Ap chaje kontni an…": "Inhoud laden…"});
+Object.assign(I18N_DICT.ar, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "إدارة NEVIATALK: الإحصائيات والمستخدمون والمحتوى والإعلانات.", "Peze pou w jere NEVIATALK la (admin sèlman)": "اضغط لإدارة NEVIATALK (للمسؤول فقط)", "Louvri panèl admin lan": "فتح لوحة المسؤول", "📊 Estatistik": "📊 الإحصائيات", "Itilizatè total": "إجمالي المستخدمين", "An liy kounye a": "متصل الآن", "Nouvo jodi a": "جدد اليوم", "Mesaj total": "إجمالي الرسائل", "Gwoup yo": "المجموعات", "Chèn yo": "القنوات", "Estati aktif": "الحالات النشطة", "Live aktif": "البث المباشر النشط", "Anons aktif": "إعلان نشط", "👥 Itilizatè yo": "👥 المستخدمون", "🔍 Chèche non, nimewo oswa email…": "🔍 ابحث عن اسم أو رقم أو بريد…", "🔍 Chèche": "🔍 بحث", "Poko gen itilizatè ki koresponn ak rechèch la.": "لا يوجد مستخدم يطابق البحث.", "🚫 Kont sispann": "🚫 حساب موقوف", "Sispann kont la": "إيقاف الحساب", "Reaktive kont la": "إعادة تفعيل الحساب", "Ou sèten ou vle sispann kont ": "هل أنت متأكد أنك تريد إيقاف حساب ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "؟ لن يتمكن هذا الشخص من استخدام NEVIATALK حتى تعيد تفعيله.", "Ou sèten ou vle reaktive kont ": "هل أنت متأكد أنك تريد إعادة تفعيل حساب ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "؟ سيتمكن هذا الشخص من استخدام NEVIATALK مجددًا.", "Rezon sispansyon an (opsyonèl) :": "سبب الإيقاف (اختياري):", "Kont la sispann ✅": "تم إيقاف الحساب ✅", "Kont la reaktive ✅": "تمت إعادة تفعيل الحساب ✅", "Enskri : ": "مسجل: ", "Dènye aktivite : ": "آخر نشاط: ", "🛡️ Moderasyon kontni": "🛡️ الإشراف على المحتوى", "Avi yo": "الآراء", "Poko gen kontni la a.": "لا يوجد محتوى هنا بعد.", "Ou sèten ou vle efase kontni sa a ?": "هل أنت متأكد أنك تريد حذف هذا المحتوى؟", "Kontni a efase ✅": "تم حذف المحتوى ✅", "Piblikasyon chèn": "منشور قناة", "📣 Anons ofisyèl": "📣 إعلان رسمي", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "اكتب الإعلان لجميع مستخدمي NEVIATALK. سيظهر في الحالة وسيتلقى الجميع إشعارًا.", "Ekri anons la isit la…": "اكتب الإعلان هنا…", "📣 Voye anons": "📣 إرسال الإعلان", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "هل أنت متأكد أنك تريد إرسال هذا الإعلان إلى جميع المستخدمين؟", "Ekri anons la anvan w voye l.": "اكتب الإعلان قبل إرساله.", "Ap voye anons la…": "جارٍ إرسال الإعلان…", "Anons la voye bay tout moun ✅": "تم إرسال الإعلان إلى الجميع ✅", "Anons ofisyèl NEVIATALK": "إعلان NEVIATALK الرسمي", "📣 Anons NEVIATALK : ": "📣 إعلان NEVIATALK: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "حسابك موقوف. تواصل مع إدارة NEVIATALK.", "🔄 Rafrechi": "🔄 تحديث", "Ap chaje itilizatè yo…": "جارٍ تحميل المستخدمين…", "Ap chaje kontni an…": "جارٍ تحميل المحتوى…"});
+Object.assign(I18N_DICT.zh, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "管理 NEVIATALK：统计、用户、内容和公告。", "Peze pou w jere NEVIATALK la (admin sèlman)": "点按以管理 NEVIATALK（仅管理员）", "Louvri panèl admin lan": "打开管理员面板", "📊 Estatistik": "📊 统计", "Itilizatè total": "用户总数", "An liy kounye a": "当前在线", "Nouvo jodi a": "今日新增", "Mesaj total": "消息总数", "Gwoup yo": "群组", "Chèn yo": "频道", "Estati aktif": "活跃动态", "Live aktif": "正在直播", "Anons aktif": "有效公告", "👥 Itilizatè yo": "👥 用户", "🔍 Chèche non, nimewo oswa email…": "🔍 搜索姓名、号码或邮箱…", "🔍 Chèche": "🔍 搜索", "Poko gen itilizatè ki koresponn ak rechèch la.": "没有用户符合搜索条件。", "🚫 Kont sispann": "🚫 账号已暂停", "Sispann kont la": "暂停账号", "Reaktive kont la": "恢复账号", "Ou sèten ou vle sispann kont ": "确定要暂停以下账号吗：", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "？此人在你恢复账号前将无法使用 NEVIATALK。", "Ou sèten ou vle reaktive kont ": "确定要恢复以下账号吗：", " ? Moun nan ap ka itilize NEVIATALK ankò.": "？此人将能再次使用 NEVIATALK。", "Rezon sispansyon an (opsyonèl) :": "暂停原因（可选）：", "Kont la sispann ✅": "账号已暂停 ✅", "Kont la reaktive ✅": "账号已恢复 ✅", "Enskri : ": "注册：", "Dènye aktivite : ": "最后活动：", "🛡️ Moderasyon kontni": "🛡️ 内容审核", "Avi yo": "评价", "Poko gen kontni la a.": "这里还没有内容。", "Ou sèten ou vle efase kontni sa a ?": "确定要删除此内容吗？", "Kontni a efase ✅": "内容已删除 ✅", "Piblikasyon chèn": "频道帖子", "📣 Anons ofisyèl": "📣 官方公告", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "为所有 NEVIATALK 用户写公告。它会出现在动态中，所有人都会收到通知。", "Ekri anons la isit la…": "在此写公告…", "📣 Voye anons": "📣 发送公告", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "确定要把此公告发送给所有用户吗？", "Ekri anons la anvan w voye l.": "发送前请先写公告。", "Ap voye anons la…": "正在发送公告…", "Anons la voye bay tout moun ✅": "公告已发送给所有人 ✅", "Anons ofisyèl NEVIATALK": "NEVIATALK 官方公告", "📣 Anons NEVIATALK : ": "📣 NEVIATALK 公告：", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "你的账号已被暂停。请联系 NEVIATALK 管理方。", "🔄 Rafrechi": "🔄 刷新", "Ap chaje itilizatè yo…": "正在加载用户…", "Ap chaje kontni an…": "正在加载内容…"});
+Object.assign(I18N_DICT.ja, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "NEVIATALKを管理：統計、ユーザー、コンテンツ、お知らせ。", "Peze pou w jere NEVIATALK la (admin sèlman)": "タップしてNEVIATALKを管理（管理者のみ）", "Louvri panèl admin lan": "管理パネルを開く", "📊 Estatistik": "📊 統計", "Itilizatè total": "ユーザー総数", "An liy kounye a": "現在オンライン", "Nouvo jodi a": "今日の新規", "Mesaj total": "メッセージ総数", "Gwoup yo": "グループ", "Chèn yo": "チャンネル", "Estati aktif": "アクティブなステータス", "Live aktif": "進行中のライブ", "Anons aktif": "有効なお知らせ", "👥 Itilizatè yo": "👥 ユーザー", "🔍 Chèche non, nimewo oswa email…": "🔍 名前、番号、メールを検索…", "🔍 Chèche": "🔍 検索", "Poko gen itilizatè ki koresponn ak rechèch la.": "検索に一致するユーザーはいません。", "🚫 Kont sispann": "🚫 アカウント停止中", "Sispann kont la": "アカウントを停止", "Reaktive kont la": "アカウントを再有効化", "Ou sèten ou vle sispann kont ": "次のアカウントを停止してもよろしいですか：", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "？再有効化するまでこの人はNEVIATALKを使えません。", "Ou sèten ou vle reaktive kont ": "次のアカウントを再有効化してもよろしいですか：", " ? Moun nan ap ka itilize NEVIATALK ankò.": "？この人は再びNEVIATALKを使えるようになります。", "Rezon sispansyon an (opsyonèl) :": "停止の理由（任意）：", "Kont la sispann ✅": "アカウントを停止しました ✅", "Kont la reaktive ✅": "アカウントを再有効化しました ✅", "Enskri : ": "登録：", "Dènye aktivite : ": "最終アクティビティ：", "🛡️ Moderasyon kontni": "🛡️ コンテンツ管理", "Avi yo": "レビュー", "Poko gen kontni la a.": "ここにはまだコンテンツがありません。", "Ou sèten ou vle efase kontni sa a ?": "このコンテンツを削除してもよろしいですか？", "Kontni a efase ✅": "コンテンツを削除しました ✅", "Piblikasyon chèn": "チャンネル投稿", "📣 Anons ofisyèl": "📣 公式お知らせ", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "すべてのNEVIATALKユーザーへのお知らせを書いてください。ステータスに表示され、全員に通知が届きます。", "Ekri anons la isit la…": "お知らせをここに書いてください…", "📣 Voye anons": "📣 お知らせを送信", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "このお知らせを全ユーザーに送信してもよろしいですか？", "Ekri anons la anvan w voye l.": "送信する前にお知らせを書いてください。", "Ap voye anons la…": "お知らせを送信中…", "Anons la voye bay tout moun ✅": "お知らせを全員に送信しました ✅", "Anons ofisyèl NEVIATALK": "NEVIATALK公式お知らせ", "📣 Anons NEVIATALK : ": "📣 NEVIATALKお知らせ：", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "あなたのアカウントは停止されています。NEVIATALK管理者に連絡してください。", "🔄 Rafrechi": "🔄 更新", "Ap chaje itilizatè yo…": "ユーザーを読み込み中…", "Ap chaje kontni an…": "コンテンツを読み込み中…"});
+Object.assign(I18N_DICT.ko, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "NEVIATALK 관리: 통계, 사용자, 콘텐츠 및 공지.", "Peze pou w jere NEVIATALK la (admin sèlman)": "눌러서 NEVIATALK 관리 (관리자 전용)", "Louvri panèl admin lan": "관리자 패널 열기", "📊 Estatistik": "📊 통계", "Itilizatè total": "전체 사용자", "An liy kounye a": "현재 온라인", "Nouvo jodi a": "오늘 신규", "Mesaj total": "전체 메시지", "Gwoup yo": "그룹", "Chèn yo": "채널", "Estati aktif": "활성 상태", "Live aktif": "진행 중인 라이브", "Anons aktif": "활성 공지", "👥 Itilizatè yo": "👥 사용자", "🔍 Chèche non, nimewo oswa email…": "🔍 이름, 번호 또는 이메일 검색…", "🔍 Chèche": "🔍 검색", "Poko gen itilizatè ki koresponn ak rechèch la.": "검색과 일치하는 사용자가 없습니다.", "🚫 Kont sispann": "🚫 정지된 계정", "Sispann kont la": "계정 정지", "Reaktive kont la": "계정 다시 활성화", "Ou sèten ou vle sispann kont ": "다음 계정을 정지하시겠습니까: ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? 다시 활성화할 때까지 이 사람은 NEVIATALK를 사용할 수 없습니다.", "Ou sèten ou vle reaktive kont ": "다음 계정을 다시 활성화하시겠습니까: ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? 이 사람은 다시 NEVIATALK를 사용할 수 있습니다.", "Rezon sispansyon an (opsyonèl) :": "정지 사유 (선택):", "Kont la sispann ✅": "계정이 정지되었습니다 ✅", "Kont la reaktive ✅": "계정이 다시 활성화되었습니다 ✅", "Enskri : ": "가입: ", "Dènye aktivite : ": "마지막 활동: ", "🛡️ Moderasyon kontni": "🛡️ 콘텐츠 관리", "Avi yo": "리뷰", "Poko gen kontni la a.": "여기에는 아직 콘텐츠가 없습니다.", "Ou sèten ou vle efase kontni sa a ?": "이 콘텐츠를 삭제하시겠습니까?", "Kontni a efase ✅": "콘텐츠가 삭제되었습니다 ✅", "Piblikasyon chèn": "채널 게시물", "📣 Anons ofisyèl": "📣 공식 공지", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "모든 NEVIATALK 사용자를 위한 공지를 작성하세요. 상태에 표시되고 모두에게 알림이 갑니다.", "Ekri anons la isit la…": "여기에 공지를 작성하세요…", "📣 Voye anons": "📣 공지 보내기", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "이 공지를 모든 사용자에게 보내시겠습니까?", "Ekri anons la anvan w voye l.": "보내기 전에 공지를 작성하세요.", "Ap voye anons la…": "공지 보내는 중…", "Anons la voye bay tout moun ✅": "공지가 모두에게 전송되었습니다 ✅", "Anons ofisyèl NEVIATALK": "NEVIATALK 공식 공지", "📣 Anons NEVIATALK : ": "📣 NEVIATALK 공지: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "계정이 정지되었습니다. NEVIATALK 관리자에게 문의하세요.", "🔄 Rafrechi": "🔄 새로고침", "Ap chaje itilizatè yo…": "사용자 불러오는 중…", "Ap chaje kontni an…": "콘텐츠 불러오는 중…"});
+Object.assign(I18N_DICT.ru, {"👑 Admin": "👑 Admin", "Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.": "Управление NEVIATALK: статистика, пользователи, контент и объявления.", "Peze pou w jere NEVIATALK la (admin sèlman)": "Нажмите, чтобы управлять NEVIATALK (только админ)", "Louvri panèl admin lan": "Открыть панель админа", "📊 Estatistik": "📊 Статистика", "Itilizatè total": "Всего пользователей", "An liy kounye a": "Сейчас онлайн", "Nouvo jodi a": "Новые сегодня", "Mesaj total": "Всего сообщений", "Gwoup yo": "Группы", "Chèn yo": "Каналы", "Estati aktif": "Активные статусы", "Live aktif": "Активные эфиры", "Anons aktif": "Активное объявление", "👥 Itilizatè yo": "👥 Пользователи", "🔍 Chèche non, nimewo oswa email…": "🔍 Поиск по имени, номеру или email…", "🔍 Chèche": "🔍 Найти", "Poko gen itilizatè ki koresponn ak rechèch la.": "Нет пользователей, соответствующих поиску.", "🚫 Kont sispann": "🚫 Аккаунт приостановлен", "Sispann kont la": "Приостановить аккаунт", "Reaktive kont la": "Восстановить аккаунт", "Ou sèten ou vle sispann kont ": "Вы уверены, что хотите приостановить аккаунт ", " ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.": "? Этот человек не сможет пользоваться NEVIATALK, пока вы не восстановите аккаунт.", "Ou sèten ou vle reaktive kont ": "Вы уверены, что хотите восстановить аккаунт ", " ? Moun nan ap ka itilize NEVIATALK ankò.": "? Этот человек снова сможет пользоваться NEVIATALK.", "Rezon sispansyon an (opsyonèl) :": "Причина приостановки (необязательно):", "Kont la sispann ✅": "Аккаунт приостановлен ✅", "Kont la reaktive ✅": "Аккаунт восстановлен ✅", "Enskri : ": "Зарегистрирован: ", "Dènye aktivite : ": "Последняя активность: ", "🛡️ Moderasyon kontni": "🛡️ Модерация контента", "Avi yo": "Отзывы", "Poko gen kontni la a.": "Здесь пока нет контента.", "Ou sèten ou vle efase kontni sa a ?": "Вы уверены, что хотите удалить этот контент?", "Kontni a efase ✅": "Контент удалён ✅", "Piblikasyon chèn": "Пост канала", "📣 Anons ofisyèl": "📣 Официальное объявление", "Ekri anons la pou tout itilizatè NEVIATALK yo. Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.": "Напишите объявление для всех пользователей NEVIATALK. Оно появится в статусах, и все получат уведомление.", "Ekri anons la isit la…": "Напишите объявление здесь…", "📣 Voye anons": "📣 Отправить объявление", "Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?": "Вы уверены, что хотите отправить это объявление всем пользователям?", "Ekri anons la anvan w voye l.": "Напишите объявление перед отправкой.", "Ap voye anons la…": "Отправка объявления…", "Anons la voye bay tout moun ✅": "Объявление отправлено всем ✅", "Anons ofisyèl NEVIATALK": "Официальное объявление NEVIATALK", "📣 Anons NEVIATALK : ": "📣 Объявление NEVIATALK: ", "Kont ou a sispann. Kontakte administrasyon NEVIATALK la.": "Ваш аккаунт приостановлен. Свяжитесь с администрацией NEVIATALK.", "🔄 Rafrechi": "🔄 Обновить", "Ap chaje itilizatè yo…": "Загрузка пользователей…", "Ap chaje kontni an…": "Загрузка контента…"});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -218,7 +231,8 @@ function trText(text) {
 }
 const I18N_SKIP = '.bubble, .contact-name, .bubble-sender, .avatar, #chat-name, ' +
   '#profile-name, #settings-me, #me-label, #home-name, #viewer-name, #viewer-content, ' +
-  '#channel-desc, .channel-name, .live-title-text, .review-name, .review-text, [data-no-i18n], script, style';
+  '#channel-desc, .channel-name, .live-title-text, .review-name, .review-text, ' +
+  '#toast, .admin-user-data, .admin-content-data, [data-no-i18n], script, style';
 const i18nOrigText = new WeakMap();
 const i18nOrigAttr = new WeakMap();
 let i18nApplying = false;
@@ -282,6 +296,9 @@ function setLang(lang) {
     if (state.statuses && state.statuses.length) renderStatuses();
     if (reviewsData) renderReviews(reviewsData);
     renderHomeReviewsSummary();
+    if (adminStats) renderAdminStats();
+    if (adminUsers.length) renderAdminUsers();
+    if (adminContentItems.length) renderAdminContent();
   } catch {}
 }
 function initI18n() {
@@ -467,11 +484,24 @@ const state = {
   },
 };
 
+/* 2.2.0 : panèl admin (sèlman si /admin/me di isAdmin) */
+let isAdminUser = false;
+let adminReturnTo = 'home';
+let adminStats = null;
+let adminUsers = [];
+let adminUsersQuery = '';
+let adminUsersSeq = 0;
+let adminSearchTimer = null;
+let adminContentTab = 'status'; // status | channel | review
+let adminContentItems = [];
+let adminContentSeq = 0;
+
 /* ---------------- Ti zouti ---------------- */
 let toastTimer = null;
-function toast(text, onClick) {
+function toast(text, onClick, raw) {
   const el = $('toast');
-  el.textContent = trText(text);
+  // raw = kontni itilizatè (egzanp anons la) : pa janm tradui l
+  el.textContent = raw ? text : trText(text);
   el.onclick = onClick || null;
   el.classList.toggle('clickable', !!onClick);
   el.classList.remove('hidden');
@@ -483,7 +513,7 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews']) {
+  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'locked', 'blocked', 'reviews', 'admin']) {
     const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
     if (el) el.classList.toggle('hidden', s !== name);
   }
@@ -631,6 +661,15 @@ async function api(path, options = {}) {
   if (!res.ok) {
     const err = new Error(data.error || ('Erè sèvè (' + res.status + ')'));
     err.status = res.status;
+    err.suspended = !!(res.status === 403 && data.suspended);
+    // Kont sispann (2.2.0) : montre erè kreyòl sèvè a epi dekonekte
+    // pwòp nan ekran enskripsyon an, yon sèl fwa (sessionExpired gen
+    // gad li ; san token, li pa ka re-deklanche an bouk).
+    if (err.suspended && state.token &&
+        path !== '/register' && path !== '/verify') {
+      sessionExpired(data.error ||
+        'Kont ou a sispann. Kontakte administrasyon NEVIATALK la.');
+    }
     // Sesyon an ekspire (egzanp sèvè a redemare epi kont la efase) :
     // retounen nan ekran enskripsyon an otomatikman, yon sèl fwa.
     if (res.status === 401 && state.token &&
@@ -654,6 +693,8 @@ function sessionExpired(message) {
   relockChats();
   if (state.ws) { state.ws.onclose = null; try { state.ws.close(); } catch {} state.ws = null; }
   state.token = null; state.me = null; state.contacts = [];
+  isAdminUser = false; adminStats = null; adminUsers = []; adminContentItems = [];
+  updateAdminVisibility();
   blockedList = []; statusPrivacy = { mode: 'all', phones: [] }; clearStatusMentions();
   state.conversations = []; state.statuses = []; state.currentPeer = null;
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
@@ -1635,6 +1676,14 @@ function connectWs() {
     } else if (msg.kind === 'group-message-edited') {
       handleMessageEdited(msg.message);
       loadGroups().catch(() => {});
+    } else if (msg.kind === 'announcement') {
+      // 2.2.0 : anons ofisyèl admin lan pou tout moun. Tèks la se
+      // kontni itilizatè : li pa tradui (toast raw + #toast nan skip).
+      const text = typeof msg.text === 'string' ? msg.text.trim() : '';
+      if (text) {
+        toast(trText('📣 Anons NEVIATALK : ') + text, null, true);
+      }
+      loadStatuses().catch(() => {}); // estati anons la + pwen vèt la
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
     }
@@ -2050,8 +2099,32 @@ const WELCOME_STATUS_ID = 'neviatalk-welcome';
 const WELCOME_TEXT = 'Byenvini sou NEVIATALK ! 🌍💬 Pale ak fanmi w ak zanmi w toupatou nan mond lan.';
 const WELCOME_TIPS = 'Konsèy : ale nan Chat pou w pale, nan Estati pou w pataje moman w yo, epi swiv moun ou renmen yo.';
 const WELCOME_LABEL = 'Estati ofisyèl NEVIATALK';
+/* 2.2.0 : anons ofisyèl admin lan, kòm estati sistèm tou
+   (logo NEVIATALK, san efase/repataje/moun ki wè l). */
+const ANNOUNCEMENT_STATUS_ID = 'neviatalk-announcement';
+const ANNOUNCEMENT_LABEL = 'Anons ofisyèl NEVIATALK';
+function isWelcomeStatus(s) {
+  return !!s && String(s.id) === WELCOME_STATUS_ID;
+}
+function isAnnouncementStatus(s) {
+  return !!s && String(s.id) === ANNOUNCEMENT_STATUS_ID;
+}
 function isSystemStatus(s) {
-  return !!s && (s.system === true || String(s.id) === WELCOME_STATUS_ID);
+  return !!s && (s.system === true || isWelcomeStatus(s) ||
+    isAnnouncementStatus(s));
+}
+/* Tèks anons la : kontni admin lan ekri a, jan l ye a (pa tradui).
+   Sèvè a ka mete l nan text, caption, oswa content (estati tèks). */
+function announcementText(s) {
+  if (!s) return '';
+  const contentText = typeof s.content === 'string' &&
+    !/^(data:|https?:\/\/|logo\.png$)/.test(s.content) ? s.content : '';
+  const raw = s.text || s.caption || contentText || '';
+  return typeof raw === 'string' ? raw : String(raw);
+}
+function announcementSeenKey(s) {
+  return String(s.id) + '|' + (s.createdAt || '') + '|' +
+    announcementText(s);
 }
 function welcomeStatusLocal() {
   return {
@@ -2066,12 +2139,16 @@ function refreshStatusDot() {
   const othersHave = state.me && state.statuses.some((s) =>
     !isSystemStatus(s) && s.phone !== state.me.phone && !isBlockedPhone(s.phone));
   const welcomeUnseen = !store.get('welcome_status_seen', false);
-  $('nav-status-dot').classList.toggle('hidden', !(othersHave || welcomeUnseen));
+  const ann = state.statuses.find(isAnnouncementStatus);
+  const annUnseen = !!ann &&
+    store.get('announcement_seen', '') !== announcementSeenKey(ann);
+  $('nav-status-dot').classList.toggle('hidden',
+    !(othersHave || welcomeUnseen || annUnseen));
 }
 async function loadStatuses() {
   const data = await api('/statuses');
   state.statuses = data.statuses || [];
-  if (!state.statuses.some(isSystemStatus)) {
+  if (!state.statuses.some(isWelcomeStatus)) {
     state.statuses.unshift(welcomeStatusLocal());
   }
   renderStatuses();
@@ -2091,15 +2168,21 @@ $('btn-back-status').addEventListener('click', () => switchTab('akey'));
 function groupedStatuses() {
   const groups = new Map();
   for (const s of state.statuses) { // sèvè a voye yo nouvo anvan
-    if (state.me && s.phone !== state.me.phone && isBlockedPhone(s.phone)) continue;
-    if (!groups.has(s.phone)) {
-      groups.set(s.phone, {
-        phone: s.phone, name: s.name, avatar: s.avatar,
-        system: isSystemStatus(s),
-        latest: s.createdAt, items: [],
-      });
+    const system = isSystemStatus(s);
+    if (!system && state.me && s.phone !== state.me.phone &&
+        isBlockedPhone(s.phone)) continue;
+    // Byenvini + anons : yon sèl gwoup ofisyèl NEVIATALK, logo a
+    const key = system ? '__system__' : s.phone;
+    if (!groups.has(key)) {
+      groups.set(key, system
+        ? { phone: null, name: 'NEVIATALK', avatar: 'logo.png',
+            system: true, latest: s.createdAt, items: [] }
+        : { phone: s.phone, name: s.name, avatar: s.avatar,
+            system: false, latest: s.createdAt, items: [] });
     }
-    groups.get(s.phone).items.push(s);
+    const group = groups.get(key);
+    group.items.push(s);
+    if (s.createdAt > group.latest) group.latest = s.createdAt;
   }
   const list = [...groups.values()];
   for (const g of list) g.items.sort((a, b) => a.createdAt - b.createdAt);
@@ -2125,7 +2208,8 @@ function renderStatuses() {
     const ringClass = 'status-ring' +
       (g.system && store.get('welcome_status_seen', false) ? ' status-ring-seen' : '');
     const subtitle = g.system
-      ? escapeHtml(WELCOME_LABEL)
+      ? escapeHtml(g.items.some(isAnnouncementStatus)
+          ? ANNOUNCEMENT_LABEL : WELCOME_LABEL)
       : g.items.length + ' estati · ' + escapeHtml(types) + ' · ' +
         escapeHtml(fmtTimeAgo(g.latest));
     row.innerHTML =
@@ -2626,12 +2710,14 @@ function renderStatusViewer() {
   if (!viewerGroup) return;
   const s = viewerGroup.items[viewerIndex];
   const system = isSystemStatus(s);
+  const announcement = isAnnouncementStatus(s);
   const mine = !system && state.me && s.phone === state.me.phone;
-  setAvatarEl($('viewer-avatar'), viewerGroup);
+  setAvatarEl($('viewer-avatar'), system
+    ? { name: 'NEVIATALK', avatar: 'logo.png' } : viewerGroup);
   $('viewer-name').textContent = system ? 'NEVIATALK'
     : (mine ? 'Estati mwen' : personName(s));
   $('viewer-time').textContent = system
-    ? WELCOME_LABEL
+    ? (announcement ? ANNOUNCEMENT_LABEL : WELCOME_LABEL)
     : STATUS_TYPE_LABEL[s.type] + ' · ' + fmtTimeAgo(s.createdAt);
   $('viewer-count').textContent =
     (viewerIndex + 1) + ' / ' + viewerGroup.items.length;
@@ -2651,19 +2737,23 @@ function renderStatusViewer() {
   $('status-viewer').classList.toggle(
     'viewer-media', s.type === 'audio' || s.type === 'video');
   if (system) {
-    // Estati byenvini an : logo a an gwo + tèks la nan lang itilizatè a.
+    // Estati byenvini / anons la : logo a an gwo. Tèks byenvini an
+    // nan lang itilizatè a ; tèks anons la jan admin lan ekri l la.
     const card = document.createElement('div');
     card.className = 'welcome-status-card';
     const img = document.createElement('img');
     img.className = 'welcome-status-logo';
     img.alt = 'NEVIATALK';
-    img.src = s.content || 'logo.png';
+    img.src = 'logo.png';
     const title = document.createElement('div');
     title.className = 'welcome-status-title';
-    title.textContent = trText(WELCOME_TEXT);
+    title.setAttribute('data-no-i18n', '');
+    title.textContent = announcement
+      ? (announcementText(s) || trText(ANNOUNCEMENT_LABEL))
+      : trText(WELCOME_TEXT);
     const tips = document.createElement('div');
     tips.className = 'welcome-status-tips';
-    tips.textContent = trText(WELCOME_TIPS);
+    tips.textContent = trText(announcement ? ANNOUNCEMENT_LABEL : WELCOME_TIPS);
     card.appendChild(img);
     card.appendChild(title);
     card.appendChild(tips);
@@ -2826,6 +2916,8 @@ $('btn-logout').addEventListener('click', () => {
   relockChats();
   if (state.ws) { state.ws.onclose = null; state.ws.close(); }
   state.token = null; state.me = null; state.contacts = []; state.currentPeer = null;
+  isAdminUser = false; adminStats = null; adminUsers = []; adminContentItems = [];
+  updateAdminVisibility();
   blockedList = []; statusPrivacy = { mode: 'all', phones: [] }; clearStatusMentions();
   state.statuses = []; state.conversations = [];
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
@@ -3159,6 +3251,7 @@ async function enterApp() {
       store.set('me', state.me);
     }
   }).catch(() => {});
+  loadAdminMe().catch(() => {}); // 2.2.0 : kat 👑 Admin si se admin
   if (state.settings.syncContacts) syncPhoneContacts({ silent: true });
   checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
 }
@@ -4363,7 +4456,13 @@ function updateStatusViewerExtras(s, mine) {
   if (isSystemStatus(s)) {
     dlBtn.classList.add('hidden');
     $('btn-viewer-views').classList.add('hidden');
-    if (!store.get('welcome_status_seen', false)) {
+    if (isAnnouncementStatus(s)) {
+      if (store.get('announcement_seen', '') !== announcementSeenKey(s)) {
+        store.set('announcement_seen', announcementSeenKey(s));
+        refreshStatusDot();
+        renderStatuses();
+      }
+    } else if (!store.get('welcome_status_seen', false)) {
       store.set('welcome_status_seen', true);
       refreshStatusDot();
       renderStatuses(); // bag la vin gri
@@ -4966,7 +5065,7 @@ let profileReturnTo = 'kontak';
 let followListState = null; // { phone, kind:'followers'|'following', returnTo, name }
 function visibleScreenName() {
   for (const s of ['chat', 'follow-list', 'group-info', 'settings', 'status', 'blocked',
-      'channels', 'channel', 'locked', 'live', 'reviews', 'kontak', 'apel', 'contacts', 'home']) {
+      'channels', 'channel', 'locked', 'live', 'reviews', 'admin', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
@@ -6871,6 +6970,445 @@ async function deleteMyReview() {
 }
 injectReviewsUI();
 
+/* ============================================================
+   2.2.0 : PANÈL ADMIN (👑)
+   Ekran an + kat Akèy la + antre Anviwònman an enjekte depi
+   app.js sèlman (OTA, san chanjman shell index.html), menm jan
+   ak avi yo (2.1.4). Yo parèt SÈLMAN si GET /admin/me di
+   isAdmin ; moun ki pa admin pa wè anyen. Sèvè a deside ki
+   moun ki admin — kliyan an pa gen okenn nimewo an di.
+   Tout done sèvè a pase nan escapeHtml, epi non/nimewo/email/
+   apèsi/anons yo make data-no-i18n : yo pa janm tradui.
+   ============================================================ */
+function updateAdminVisibility() {
+  const show = !!isAdminUser && !!state.token;
+  const card = $('home-admin-card');
+  if (card) card.classList.toggle('hidden', !show);
+  const entry = $('admin-settings-entry');
+  if (entry) entry.classList.toggle('hidden', !show);
+}
+async function loadAdminMe() {
+  if (!state.token) {
+    isAdminUser = false;
+    updateAdminVisibility();
+    return;
+  }
+  const token = state.token;
+  try {
+    const data = await api('/admin/me');
+    if (state.token !== token) return; // kont la chanje antretan
+    isAdminUser = !!(data && data.isAdmin);
+  } catch (e) {
+    // Ansyen sèvè san /admin/me (404) oswa erè rezo : pa admin.
+    // 401 / kont sispann deja jere pa api() + sessionExpired().
+    if (state.token === token) isAdminUser = false;
+  }
+  updateAdminVisibility();
+}
+function injectAdminUI() {
+  if ($('screen-admin')) return;
+  const section = document.createElement('section');
+  section.id = 'screen-admin';
+  section.className = 'screen hidden';
+  section.innerHTML =
+    '<header class="topbar">' +
+      '<button id="btn-back-admin" class="icon-btn" aria-label="Retounen">←</button>' +
+      '<div class="topbar-title">👑 Admin</div>' +
+      '<button id="btn-admin-refresh" class="icon-btn admin-refresh-top" ' +
+        'aria-label="Rafrechi">🔄</button>' +
+    '</header>' +
+    '<div class="admin-body">' +
+      '<p class="settings-note">Jere NEVIATALK : estatistik, itilizatè, kontni ak anons.</p>' +
+
+      '<div class="admin-section-head">' +
+        '<h2 class="reviews-section-title">📊 Estatistik</h2>' +
+        '<button type="button" class="btn-secondary admin-refresh-btn" ' +
+          'data-admin-refresh="stats">🔄 Rafrechi</button>' +
+      '</div>' +
+      '<p id="admin-stats-loading" class="settings-note hidden">Ap chaje…</p>' +
+      '<div id="admin-stats-grid" class="admin-stats-grid"></div>' +
+
+      '<div class="admin-section-head">' +
+        '<h2 class="reviews-section-title">👥 Itilizatè yo</h2>' +
+        '<button type="button" class="btn-secondary admin-refresh-btn" ' +
+          'data-admin-refresh="users">🔄 Rafrechi</button>' +
+      '</div>' +
+      '<div class="admin-search-row">' +
+        '<input id="admin-users-search" class="admin-search-input" type="search" ' +
+          'placeholder="🔍 Chèche non, nimewo oswa email…" autocomplete="off">' +
+        '<button id="btn-admin-users-search" type="button" ' +
+          'class="btn-secondary">🔍 Chèche</button>' +
+      '</div>' +
+      '<p id="admin-users-loading" class="settings-note hidden">Ap chaje itilizatè yo…</p>' +
+      '<div id="admin-users-list"></div>' +
+      '<p id="admin-users-empty" class="empty-note hidden">' +
+        'Poko gen itilizatè ki koresponn ak rechèch la.</p>' +
+
+      '<div class="admin-section-head">' +
+        '<h2 class="reviews-section-title">🛡️ Moderasyon kontni</h2>' +
+        '<button type="button" class="btn-secondary admin-refresh-btn" ' +
+          'data-admin-refresh="content">🔄 Rafrechi</button>' +
+      '</div>' +
+      '<div class="admin-tabs" role="tablist">' +
+        '<button type="button" class="admin-tab active" data-admin-tab="status">Estati</button>' +
+        '<button type="button" class="admin-tab" data-admin-tab="channel">📢 Chèn</button>' +
+        '<button type="button" class="admin-tab" data-admin-tab="review">Avi yo</button>' +
+      '</div>' +
+      '<p id="admin-content-loading" class="settings-note hidden">Ap chaje kontni an…</p>' +
+      '<div id="admin-content-list"></div>' +
+      '<p id="admin-content-empty" class="empty-note hidden">Poko gen kontni la a.</p>' +
+
+      '<h2 class="reviews-section-title">📣 Anons ofisyèl</h2>' +
+      '<p class="settings-note">Ekri anons la pou tout itilizatè NEVIATALK yo. ' +
+        'Li ap parèt nan Estati epi tout moun ap resevwa yon notifikasyon.</p>' +
+      '<textarea id="admin-announce-text" class="review-text-input admin-announce-input" ' +
+        'maxlength="500" rows="3" placeholder="Ekri anons la isit la…"></textarea>' +
+      '<div id="admin-announce-count" class="admin-announce-count">0 / 500</div>' +
+      '<button id="btn-admin-announce" class="btn-primary">📣 Voye anons</button>' +
+    '</div>';
+  document.body.appendChild(section);
+
+  // Kat 👑 Admin sou Akèy la (kache jiskaske /admin/me konfime)
+  const homeBody = document.querySelector('.home-body');
+  if (homeBody && !$('home-admin-card')) {
+    const card = document.createElement('button');
+    card.id = 'home-admin-card';
+    card.className = 'home-reviews-card home-admin-card hidden';
+    card.innerHTML =
+      '<span class="home-reviews-main">' +
+        '<span class="home-reviews-title">👑 Admin</span>' +
+        '<span class="home-profile-sub">Peze pou w jere NEVIATALK la (admin sèlman)</span>' +
+      '</span><span class="status-entry-arrow">›</span>';
+    homeBody.appendChild(card);
+    card.addEventListener('click', () => openAdmin('home'));
+  }
+  // Antre 👑 Admin nan Anviwònman (kache tou, anvan Konsènan)
+  const settingsBody = document.querySelector('.settings-body');
+  if (settingsBody && !$('admin-settings-entry')) {
+    const wrap = document.createElement('div');
+    wrap.id = 'admin-settings-entry';
+    wrap.className = 'hidden';
+    wrap.innerHTML =
+      '<h2>👑 Admin</h2>' +
+      '<p class="settings-note">Peze pou w jere NEVIATALK la (admin sèlman)</p>' +
+      '<button id="btn-open-admin-settings" class="btn-secondary btn-block">' +
+        'Louvri panèl admin lan</button>';
+    const headings = settingsBody.querySelectorAll('h2');
+    let before = null;
+    for (const h of headings) if (h.textContent.trim() === 'Konsènan') before = h;
+    if (before) settingsBody.insertBefore(wrap, before);
+    else settingsBody.appendChild(wrap);
+    $('btn-open-admin-settings').addEventListener('click', () => openAdmin('settings'));
+  }
+
+  $('btn-back-admin').addEventListener('click', () => {
+    if (adminReturnTo === 'home') switchTab('akey');
+    else showScreen(adminReturnTo);
+  });
+  $('btn-admin-refresh').addEventListener('click', refreshAdminAll);
+  for (const btn of section.querySelectorAll('[data-admin-refresh]')) {
+    btn.addEventListener('click', () => {
+      const what = btn.dataset.adminRefresh;
+      if (what === 'stats') loadAdminStats();
+      else if (what === 'users') loadAdminUsers();
+      else loadAdminContent();
+    });
+  }
+  const searchInput = $('admin-users-search');
+  searchInput.addEventListener('input', () => {
+    clearTimeout(adminSearchTimer);
+    adminSearchTimer = setTimeout(() => {
+      adminUsersQuery = searchInput.value.trim();
+      loadAdminUsers();
+    }, 350);
+  });
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    clearTimeout(adminSearchTimer);
+    adminUsersQuery = searchInput.value.trim();
+    loadAdminUsers();
+  });
+  $('btn-admin-users-search').addEventListener('click', () => {
+    clearTimeout(adminSearchTimer);
+    adminUsersQuery = searchInput.value.trim();
+    loadAdminUsers();
+  });
+  for (const btn of section.querySelectorAll('[data-admin-tab]')) {
+    btn.addEventListener('click', () => {
+      adminContentTab = btn.dataset.adminTab;
+      renderAdminTabs();
+      loadAdminContent();
+    });
+  }
+  $('admin-announce-text').addEventListener('input', (e) => {
+    $('admin-announce-count').textContent = e.target.value.length + ' / 500';
+  });
+  $('btn-admin-announce').addEventListener('click', sendAdminAnnouncement);
+  updateAdminVisibility();
+}
+function openAdmin(returnTo) {
+  if (!isAdminUser) return;
+  adminReturnTo = returnTo || visibleScreenName();
+  if (adminReturnTo === 'admin') adminReturnTo = 'home';
+  showScreen('admin');
+  refreshAdminAll();
+}
+function refreshAdminAll() {
+  loadAdminStats();
+  loadAdminUsers();
+  loadAdminContent();
+}
+function adminErrorToast(e) {
+  // 401 / kont sispann : sessionExpired() deja montre mesaj la
+  if (e && e.status !== 401 && !e.suspended) toast(e.message);
+}
+function adminNumber(value) {
+  const n = Number(value);
+  return isFinite(n) ? n.toLocaleString() : '—';
+}
+async function loadAdminStats() {
+  const loading = $('admin-stats-loading');
+  if (loading) loading.classList.remove('hidden');
+  try {
+    adminStats = await api('/admin/stats');
+    renderAdminStats();
+  } catch (e) { adminErrorToast(e); }
+  if (loading) loading.classList.add('hidden');
+}
+function renderAdminStats() {
+  const grid = $('admin-stats-grid');
+  if (!grid || !adminStats) return;
+  const d = adminStats;
+  const cards = [
+    ['Itilizatè total', adminNumber(d.usersTotal), ''],
+    ['An liy kounye a', adminNumber(d.online), ''],
+    ['Nouvo jodi a', adminNumber(d.newToday), ''],
+    ['Mesaj total', adminNumber(d.messages), ''],
+    ['Gwoup yo', adminNumber(d.groups), ''],
+    ['Chèn yo', adminNumber(d.channels), ''],
+    ['Estati aktif', adminNumber(d.statusesActive), ''],
+    ['Live aktif', adminNumber(d.livesActive), ''],
+    ['Mwayèn avi yo',
+      isFinite(Number(d.reviewsAverage))
+        ? Number(d.reviewsAverage).toFixed(1) + ' ★' : '—',
+      adminNumber(d.reviewsCount) + trText(' avi')],
+    ['Anons aktif', d.announcementActive ? '✅' : '—', ''],
+  ];
+  grid.innerHTML = cards.map(([label, value, sub]) =>
+    '<div class="admin-stat-card">' +
+      '<div class="admin-stat-value">' + escapeHtml(value) + '</div>' +
+      '<div class="admin-stat-label">' + escapeHtml(trText(label)) + '</div>' +
+      (sub ? '<div class="admin-stat-sub">' + escapeHtml(sub) + '</div>' : '') +
+    '</div>').join('');
+}
+/* Foto profil itilizatè a (admin) : URL la pase nan escapeHtml
+   anvan l antre nan atribi src la ; sinon inisyal non an. */
+function adminAvatarInner(user) {
+  const avatar = user && typeof user.avatar === 'string' ? user.avatar : '';
+  if (/^(data:image\/|https:\/\/|logo\.png$)/.test(avatar)) {
+    return '<img alt="" src="' + escapeHtml(avatar) + '">';
+  }
+  return escapeHtml(initials(personName(user)));
+}
+async function loadAdminUsers() {
+  const seq = ++adminUsersSeq;
+  const loading = $('admin-users-loading');
+  if (loading) loading.classList.remove('hidden');
+  try {
+    const data = await api('/admin/users?q=' +
+      encodeURIComponent(adminUsersQuery) + '&limit=50');
+    if (seq !== adminUsersSeq) return; // rechèch pi nouvo deja pati
+    adminUsers = (data && data.users) || [];
+    renderAdminUsers();
+  } catch (e) {
+    if (seq === adminUsersSeq) adminErrorToast(e);
+  }
+  if (seq === adminUsersSeq && loading) loading.classList.add('hidden');
+}
+function renderAdminUsers() {
+  const list = $('admin-users-list');
+  if (!list) return;
+  list.innerHTML = '';
+  $('admin-users-empty').classList.toggle('hidden', adminUsers.length > 0);
+  for (const user of adminUsers) {
+    const mine = !!(state.me && user.phone &&
+      String(user.phone) === String(state.me.phone));
+    const row = document.createElement('div');
+    row.className = 'admin-row';
+    const meta = [];
+    if (user.createdAt) {
+      meta.push(trText('Enskri : ') + fmtDateTime(user.createdAt));
+    }
+    if (user.lastSeen) {
+      meta.push(trText('Dènye aktivite : ') + fmtDateTime(user.lastSeen));
+    }
+    meta.push(adminNumber(user.followers || 0) + trText(' abòne'));
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' +
+        adminAvatarInner(user) + '</span></span>' +
+      '<span class="admin-row-main">' +
+        '<span class="admin-row-head">' +
+          '<span class="admin-row-name admin-user-data" data-no-i18n>' +
+            escapeHtml(personName(user)) + '</span>' +
+          (user.suspended
+            ? '<span class="admin-suspended-badge">' +
+              escapeHtml(trText('🚫 Kont sispann')) + '</span>' : '') +
+        '</span>' +
+        // Nimewo + email : admin sèlman ki wè yo, jan yo ye a
+        '<span class="admin-row-sub admin-user-data" data-no-i18n>' +
+          escapeHtml([user.phone, user.email].filter(Boolean).join(' · ')) +
+        '</span>' +
+        '<span class="admin-row-meta">' +
+          escapeHtml(meta.join(' · ')) + '</span>' +
+      '</span>';
+    if (!mine) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = (user.suspended ? 'btn-secondary' : 'btn-danger') +
+        ' admin-row-btn';
+      btn.textContent = trText(user.suspended
+        ? 'Reaktive kont la' : 'Sispann kont la');
+      btn.addEventListener('click', () => toggleAdminSuspend(user, btn));
+      row.appendChild(btn);
+    }
+    list.appendChild(row);
+  }
+}
+async function toggleAdminSuspend(user, btn) {
+  const suspend = !user.suspended;
+  const name = personName(user);
+  const question = suspend
+    ? trText('Ou sèten ou vle sispann kont ') + name +
+      trText(' ? Moun nan p ap ka itilize NEVIATALK jiskaske w reaktive l.')
+    : trText('Ou sèten ou vle reaktive kont ') + name +
+      trText(' ? Moun nan ap ka itilize NEVIATALK ankò.');
+  if (!confirm(question)) return;
+  let reason = '';
+  if (suspend) {
+    const answer = prompt(trText('Rezon sispansyon an (opsyonèl) :'), '');
+    if (answer === null) return; // admin lan anile
+    reason = answer.trim();
+  }
+  btn.disabled = true;
+  try {
+    const body = { suspended: suspend };
+    if (reason) body.reason = reason;
+    await api('/admin/users/' + encodeURIComponent(user.phone) + '/suspend',
+      { method: 'POST', body });
+    user.suspended = suspend;
+    renderAdminUsers();
+    toast(suspend ? 'Kont la sispann ✅' : 'Kont la reaktive ✅');
+  } catch (e) {
+    adminErrorToast(e);
+    btn.disabled = false;
+  }
+}
+function renderAdminTabs() {
+  for (const btn of document.querySelectorAll('[data-admin-tab]')) {
+    btn.classList.toggle('active', btn.dataset.adminTab === adminContentTab);
+  }
+}
+async function loadAdminContent() {
+  const seq = ++adminContentSeq;
+  const type = adminContentTab;
+  const loading = $('admin-content-loading');
+  if (loading) loading.classList.remove('hidden');
+  try {
+    const data = await api('/admin/content?type=' + encodeURIComponent(type));
+    if (seq !== adminContentSeq) return; // onglet la chanje antretan
+    adminContentItems = (data && data.items) || [];
+    renderAdminContent();
+  } catch (e) {
+    if (seq === adminContentSeq) adminErrorToast(e);
+  }
+  if (seq === adminContentSeq && loading) loading.classList.add('hidden');
+}
+function adminContentTypeLabel(type) {
+  if (type === 'channel') return trText('Piblikasyon chèn');
+  if (type === 'review') return trText('Avi yo');
+  return trText('Estati');
+}
+function renderAdminContent() {
+  const list = $('admin-content-list');
+  if (!list) return;
+  list.innerHTML = '';
+  $('admin-content-empty').classList.toggle(
+    'hidden', adminContentItems.length > 0);
+  for (const item of adminContentItems) {
+    const type = item.type || adminContentTab;
+    const preview = typeof item.preview === 'string' ? item.preview.trim() : '';
+    const row = document.createElement('div');
+    row.className = 'admin-row';
+    row.innerHTML =
+      '<span class="admin-row-main">' +
+        '<span class="admin-row-head">' +
+          '<span class="admin-row-name admin-content-data" data-no-i18n>' +
+            escapeHtml(personName(item.authorName)) + '</span>' +
+          '<span class="admin-content-type">' +
+            escapeHtml(adminContentTypeLabel(type)) + '</span>' +
+        '</span>' +
+        (item.stars != null
+          ? '<span class="review-stars">' + starsText(item.stars) + '</span>'
+          : '') +
+        (preview
+          ? '<span class="admin-content-preview admin-content-data" data-no-i18n>' +
+            escapeHtml(preview) + '</span>'
+          : '<span class="admin-content-preview">' +
+            escapeHtml(adminContentTypeLabel(type)) + '</span>') +
+        '<span class="admin-row-meta">' +
+          escapeHtml(fmtDateTime(item.createdAt)) + '</span>' +
+      '</span>';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-danger admin-row-btn';
+    btn.textContent = trText('Efase');
+    btn.addEventListener('click', () => deleteAdminContent(item, type, btn));
+    row.appendChild(btn);
+    list.appendChild(row);
+  }
+}
+async function deleteAdminContent(item, type, btn) {
+  if (!confirm(trText('Ou sèten ou vle efase kontni sa a ?'))) return;
+  const path = type === 'channel'
+    ? '/admin/channel-post/' + encodeURIComponent(item.id)
+    : type === 'review'
+      ? '/admin/review/' + encodeURIComponent(item.phone || item.id)
+      : '/admin/status/' + encodeURIComponent(item.id);
+  btn.disabled = true;
+  try {
+    await api(path, { method: 'DELETE' });
+    adminContentItems = adminContentItems.filter((x) => x !== item);
+    renderAdminContent();
+    toast('Kontni a efase ✅');
+    loadAdminStats();
+    if (type === 'status') loadStatuses().catch(() => {});
+  } catch (e) {
+    adminErrorToast(e);
+    btn.disabled = false;
+  }
+}
+async function sendAdminAnnouncement() {
+  const input = $('admin-announce-text');
+  const text = input.value.trim();
+  if (!text) return toast('Ekri anons la anvan w voye l.');
+  if (!confirm(trText(
+      'Ou sèten ou vle voye anons sa a bay tout itilizatè yo ?'))) return;
+  const btn = $('btn-admin-announce');
+  btn.disabled = true;
+  btn.textContent = trText('Ap voye anons la…');
+  try {
+    await api('/admin/announce', { method: 'POST', body: { text } });
+    input.value = '';
+    $('admin-announce-count').textContent = '0 / 500';
+    toast('Anons la voye bay tout moun ✅');
+    loadAdminStats();
+    loadStatuses().catch(() => {}); // estati anons la parèt tou
+  } catch (e) { adminErrorToast(e); }
+  btn.disabled = false;
+  btn.textContent = trText('📣 Voye anons');
+}
+injectAdminUI();
+
 /* Lang : aplike lang ki sere a epi tradui ekran yo an dirèk */
 initCountrySelectors();
 initI18n();
@@ -6900,6 +7438,7 @@ function backDecision(ctx) {
     'locked': 'btn-back-locked',
     'live': 'btn-back-live',
     'reviews': 'btn-back-reviews',
+    'admin': 'btn-back-admin',
   };
   if (backButtons[ctx.screen]) return 'click:' + backButtons[ctx.screen];
   if (['contacts', 'status', 'kontak', 'apel'].includes(ctx.screen)) return 'tab:akey';
@@ -6935,7 +7474,7 @@ const BACK_OVERLAYS = [
 function currentScreenName() {
   for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
       'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
-      'live', 'reviews', 'status', 'kontak', 'apel', 'contacts', 'home']) {
+      'live', 'reviews', 'admin', 'status', 'kontak', 'apel', 'contacts', 'home']) {
     const el = $('screen-' + s);
     if (el && !el.classList.contains('hidden')) return s;
   }
