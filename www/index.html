@@ -88,6 +88,7 @@
   <div class="search-bar">
     <input id="contacts-search" type="search" placeholder="🔍 Chèche kontak (non oswa nimewo)…">
   </div>
+  <button id="btn-new-group-kontak" class="add-contact-row kontak-new-group">👥 Nouvo gwoup</button>
   <div id="contacts-list" class="contacts-list"></div>
   <p id="contacts-empty" class="empty-note hidden">
     Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.
@@ -112,6 +113,9 @@
 
 <!-- ============ MENI (⋮) ============ -->
 <div id="overflow-menu" class="overflow-menu hidden" role="menu">
+  <button id="menu-new-group" role="menuitem">👥 Nouvo gwoup</button>
+  <button id="menu-channels" role="menuitem">📢 Chèn</button>
+  <button id="menu-new-channel" role="menuitem">➕ Nouvo chèn</button>
   <button id="menu-status" role="menuitem">⭕ Estati</button>
   <button id="menu-contacts" role="menuitem">👥 Kontak</button>
   <button id="menu-profile" role="menuitem">📷 Profil mwen</button>
@@ -142,7 +146,7 @@
 <section id="screen-chat" class="screen hidden">
   <header class="topbar">
     <button id="btn-back-contacts" class="icon-btn" aria-label="Retounen">←</button>
-    <div class="chat-peer">
+    <div class="chat-peer" id="chat-peer">
       <div class="avatar-wrap">
         <div id="chat-avatar" class="avatar">?</div>
         <span id="chat-presence-dot" class="presence-dot offline"></span>
@@ -154,12 +158,18 @@
     </div>
     <button id="btn-call-voice" class="icon-btn" title="Apèl vwa" aria-label="Apèl vwa">📞</button>
     <button id="btn-call-video" class="icon-btn" title="Apèl videyo" aria-label="Apèl videyo">📹</button>
+    <button id="btn-chat-menu" class="icon-btn" title="Meni konvèsasyon" aria-label="Meni konvèsasyon">⋮</button>
   </header>
+  <div id="chat-menu" class="overflow-menu chat-menu hidden" role="menu">
+    <button id="chat-menu-group-info" role="menuitem" class="hidden">👥 Enfòmasyon gwoup</button>
+    <button id="chat-menu-wallpaper" role="menuitem">🖼️ Chanje fond ekran</button>
+  </div>
 
   <div id="chat-messages" class="chat-messages"></div>
   <div id="typing-bubble" class="typing-bubble hidden"><span></span><span></span><span></span></div>
 
   <div class="composer">
+    <button id="btn-emoji" class="icon-btn" title="Emoji" aria-label="Emoji">😊</button>
     <button id="btn-attach" class="icon-btn" title="Voye foto oswa dokiman" aria-label="Voye foto oswa dokiman">📎</button>
     <input id="file-input" type="file" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip">
     <textarea id="composer-text" rows="1" placeholder="Ekri yon mesaj…"></textarea>
@@ -227,6 +237,12 @@
     </label>
     <button id="btn-test-ringtone" class="btn-secondary">Teste son an</button>
 
+    <h2>Fond ekran</h2>
+    <p id="wallpaper-current" class="settings-line">Fond ekran : pa defo</p>
+    <p class="settings-note">Fond sa a pou tout konvèsasyon yo. Ou ka mete yon fond espesyal pou yon sèl konvèsasyon nan meni ⋮ anndan konvèsasyon an.</p>
+    <button id="btn-wallpaper-settings" class="btn-secondary">🖼️ Chanje fond ekran</button>
+    <button id="btn-wallpaper-remove-settings" class="btn-danger">Retire fond la</button>
+
     <h2>Sèvè a</h2>
     <label>Adrès sèvè NEVIATALK la
       <input id="set-server-url" type="url" placeholder="https://YOUR-SERVER.example.com">
@@ -243,7 +259,7 @@
 
     <h2>Konsènan</h2>
     <p class="settings-note">
-      NEVIATALK vèsyon 1.5.7 — pale an tan reyèl ak moun ki gen menm app la.
+      NEVIATALK vèsyon 1.6.0 — pale an tan reyèl ak moun ki gen menm app la.
       Apèl vwa ak videyo yo pase dirèkteman ant telefòn yo (WebRTC) ;
       sèvè a jis ede yo jwenn youn lòt.
     </p>
@@ -320,6 +336,12 @@
     <p class="settings-note">Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Tout moun ki gen NEVIATALK ap wè l, epi l ap disparèt otomatikman apre 24 èdtan.</p>
     <input id="status-photo-input" type="file" class="hidden" accept="image/*">
     <input id="status-video-input" type="file" class="hidden" accept="video/*">
+    <h2 class="status-add-title channels-title">📢 Chèn</h2>
+    <p class="settings-note">Swiv chèn yo pou w resevwa piblikasyon yo, oswa kreye pwòp chèn pa w.</p>
+    <button id="btn-new-channel-estati" class="btn-secondary btn-block">➕ Nouvo chèn</button>
+    <div id="channels-list-estati" class="channels-list"></div>
+    <p id="channels-empty-estati" class="empty-note hidden">Poko gen chèn. Kreye premye chèn nan !</p>
+    <h2 class="status-add-title channels-title">⭕ Estati</h2>
     <div id="status-list" class="status-list"></div>
     <p id="status-empty" class="empty-note hidden">Poko gen estati. Pibliye premye estati pa w la !</p>
     <p id="status-loading" class="empty-note hidden">Ap chaje estati yo…</p>
@@ -338,6 +360,7 @@
         placeholder="Ekri estati ou a isit la…"></textarea>
     </label>
     <p id="status-text-count" class="settings-note">0 / 500</p>
+    <button id="btn-status-emoji" class="btn-secondary">😊 Emoji</button>
     <button id="btn-publish-status-text" class="btn-primary">Pibliye estati a</button>
   </div>
 </div>
@@ -396,10 +419,12 @@
       <div id="viewer-name" class="status-viewer-name"></div>
       <div id="viewer-time" class="status-viewer-time"></div>
     </div>
+    <button id="btn-viewer-download" class="icon-btn hidden" title="Telechaje" aria-label="Telechaje estati a">⬇️</button>
     <button id="btn-viewer-delete" class="icon-btn hidden" title="Efase estati a" aria-label="Efase estati a">🗑️</button>
     <button id="btn-viewer-close" class="icon-btn" aria-label="Fèmen">✕</button>
   </div>
   <div id="viewer-content" class="status-viewer-content"></div>
+  <button id="btn-viewer-views" class="viewer-views hidden">👁 0 moun wè l</button>
   <div class="status-viewer-nav">
     <button id="btn-viewer-prev" class="btn-secondary">‹ Anvan</button>
     <span id="viewer-count" class="status-viewer-time"></span>
@@ -429,6 +454,214 @@
     <button id="btn-camera" class="call-btn neutral" aria-label="Koupe kamera a">📹</button>
     <button id="btn-hangup" class="call-btn decline" aria-label="Rakwoché">📞</button>
   </div>
+</div>
+
+<!-- ============ EKRAN ENFÒMASYON GWOUP ============ -->
+<section id="screen-group-info" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-group-info" class="icon-btn" aria-label="Retounen">←</button>
+    <div class="topbar-title">Enfòmasyon gwoup</div>
+  </header>
+  <div class="settings-body">
+    <div class="profile-row">
+      <span class="avatar-wrap"><span id="group-info-avatar" class="avatar avatar-large">👥</span></span>
+      <div class="profile-main">
+        <p id="group-info-name" class="settings-line"></p>
+        <p id="group-info-count" class="settings-note"></p>
+      </div>
+    </div>
+    <button id="btn-group-change-photo" class="btn-secondary hidden">📷 Chanje foto gwoup la</button>
+    <button id="btn-group-remove-photo" class="btn-danger hidden">Retire foto a</button>
+    <input id="group-avatar-input" type="file" class="hidden" accept="image/*">
+    <h2>Manm yo</h2>
+    <button id="btn-group-add-member" class="btn-secondary btn-block">➕ Ajoute manm</button>
+    <div id="group-members-list" class="members-list"></div>
+    <h2>Kite gwoup la</h2>
+    <button id="btn-group-leave" class="btn-danger btn-block">🚪 Kite gwoup la</button>
+  </div>
+</section>
+
+<!-- ============ EKRAN CHÈN (lis) ============ -->
+<section id="screen-channels" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-channels" class="icon-btn" aria-label="Retounen">←</button>
+    <div class="topbar-brand">
+      <div>
+        <div class="topbar-title">📢 Chèn</div>
+        <div class="topbar-sub">Dekouvri epi swiv chèn yo</div>
+      </div>
+    </div>
+    <button id="btn-new-channel-main" class="icon-btn" title="Nouvo chèn" aria-label="Nouvo chèn">➕</button>
+  </header>
+  <div id="channels-list" class="contacts-list"></div>
+  <p id="channels-empty" class="empty-note hidden">Poko gen chèn. Peze ➕ anlè a pou w kreye premye chèn nan !</p>
+</section>
+
+<!-- ============ EKRAN YON CHÈN ============ -->
+<section id="screen-channel" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back-channel" class="icon-btn" aria-label="Retounen">←</button>
+    <div class="chat-peer">
+      <div class="avatar-wrap"><div id="channel-avatar" class="avatar">📢</div></div>
+      <div>
+        <div id="channel-name" class="topbar-title"></div>
+        <div id="channel-sub" class="topbar-sub"></div>
+      </div>
+    </div>
+    <button id="btn-channel-follow" class="btn-follow">Suiv</button>
+  </header>
+  <div id="channel-desc" class="channel-desc hidden"></div>
+  <div class="channel-owner-row">
+    <button id="btn-channel-change-photo" class="btn-secondary btn-small hidden">📷 Chanje foto chèn nan</button>
+    <button id="btn-channel-remove-photo" class="btn-danger btn-small hidden">Retire foto a</button>
+    <input id="channel-avatar-input" type="file" class="hidden" accept="image/*">
+  </div>
+  <div id="channel-posts" class="chat-messages channel-posts"></div>
+  <p id="channel-posts-empty" class="empty-note hidden">Poko gen piblikasyon nan chèn sa a.</p>
+  <p id="channel-readonly-note" class="channel-readonly hidden">Se mèt chèn nan sèlman ki ka pibliye isit la. Ou menm, ou ka li piblikasyon yo.</p>
+  <div id="channel-composer" class="composer hidden">
+    <button id="btn-channel-emoji" class="icon-btn" title="Emoji" aria-label="Emoji">😊</button>
+    <button id="btn-channel-attach" class="icon-btn" title="Pibliye foto, videyo oswa audio" aria-label="Pibliye foto, videyo oswa audio">📎</button>
+    <input id="channel-file-input" type="file" class="hidden" accept="image/*,video/*,audio/*">
+    <textarea id="channel-composer-text" rows="1" placeholder="Ekri yon piblikasyon…"></textarea>
+    <button id="btn-channel-send" class="btn-send hidden" title="Pibliye" aria-label="Pibliye">➤</button>
+  </div>
+</section>
+
+<!-- ============ NOUVO GWOUP ============ -->
+<div id="create-group-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div class="modal-title">👥 Nouvo gwoup</div>
+      <button id="btn-close-create-group" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <label>Non gwoup la
+      <input id="create-group-name" type="text" placeholder="Egzanp : Fanmi an">
+    </label>
+    <div class="search-bar in-modal">
+      <input id="create-group-search" type="search" placeholder="🔍 Chèche kontak…">
+    </div>
+    <p id="create-group-count" class="settings-note">0 manm chwazi</p>
+    <div id="create-group-list" class="picker-list"></div>
+    <p id="create-group-empty" class="empty-note hidden">Pa gen kontak ki koresponn ak rechèch la.</p>
+    <button id="btn-create-group" class="btn-primary">Kreye gwoup la</button>
+  </div>
+</div>
+
+<!-- ============ AJOUTE MANM NAN GWOUP ============ -->
+<div id="add-member-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div class="modal-title">➕ Ajoute manm</div>
+      <button id="btn-close-add-member" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <div class="search-bar in-modal">
+      <input id="add-member-search" type="search" placeholder="🔍 Chèche kontak…">
+    </div>
+    <div id="add-member-list" class="picker-list"></div>
+    <p id="add-member-empty" class="empty-note hidden">Tout kontak ou yo deja nan gwoup la.</p>
+  </div>
+</div>
+
+<!-- ============ NOUVO CHÈN ============ -->
+<div id="create-channel-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">📢 Nouvo chèn</div>
+      <button id="btn-close-create-channel" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <label>Non chèn nan
+      <input id="create-channel-name" type="text" placeholder="Egzanp : Nouvèl NEVIATALK">
+    </label>
+    <label>Deskripsyon
+      <textarea id="create-channel-desc" rows="3" maxlength="300" placeholder="Di sa chèn nan ye…"></textarea>
+    </label>
+    <button id="btn-create-channel" class="btn-primary">Kreye chèn nan</button>
+  </div>
+</div>
+
+<!-- ============ TRANSFERE MESAJ ============ -->
+<div id="forward-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div class="modal-title">↪️ Transfere bay…</div>
+      <button id="btn-close-forward" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p class="settings-note">Chwazi jiska 10 moun oswa gwoup.</p>
+    <div class="search-bar in-modal">
+      <input id="forward-search" type="search" placeholder="🔍 Chèche…">
+    </div>
+    <p id="forward-count" class="settings-note">0 chwazi / 10</p>
+    <div id="forward-list" class="picker-list"></div>
+    <p id="forward-empty" class="empty-note hidden">Pa gen anyen ki koresponn ak rechèch la.</p>
+    <button id="btn-forward-send" class="btn-primary">Transfere</button>
+  </div>
+</div>
+
+<!-- ============ MENI MESAJ (long-press) ============ -->
+<div id="msg-menu-overlay" class="modal-overlay hidden">
+  <div class="modal-card msg-menu-card">
+    <div class="modal-head">
+      <div class="modal-title">Mesaj</div>
+      <button id="btn-close-msg-menu" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <button id="msg-menu-copy" class="msg-menu-item">📋 Kopye</button>
+    <button id="msg-menu-select" class="msg-menu-item">🔤 Seleksyone tèks</button>
+    <button id="msg-menu-forward" class="msg-menu-item">↪️ Transfere</button>
+    <button id="msg-menu-download" class="msg-menu-item">⬇️ Telechaje</button>
+    <button id="msg-menu-delete" class="msg-menu-item danger">🗑️ Efase</button>
+  </div>
+</div>
+
+<!-- ============ SELEKSYONE TÈKS ============ -->
+<div id="select-text-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🔤 Seleksyone tèks</div>
+      <button id="btn-close-select-text" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p class="settings-note">Peze long sou tèks la pou w seleksyone pati ou vle a, epi kopye l.</p>
+    <div id="select-text-content" class="selectable-text"></div>
+    <button id="btn-select-text-copy" class="btn-primary">📋 Kopye tout tèks la</button>
+  </div>
+</div>
+
+<!-- ============ MOUN KI WÈ ESTATI A ============ -->
+<div id="status-views-overlay" class="modal-overlay hidden">
+  <div class="modal-card modal-tall">
+    <div class="modal-head">
+      <div class="modal-title">👁 Moun ki wè estati a</div>
+      <button id="btn-close-status-views" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p id="status-views-count" class="settings-note"></p>
+    <div id="status-views-list" class="picker-list"></div>
+    <p id="status-views-empty" class="empty-note hidden">Poko gen moun ki wè estati sa a.</p>
+  </div>
+</div>
+
+<!-- ============ FOND EKRAN ============ -->
+<div id="wallpaper-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🖼️ Fond ekran</div>
+      <button id="btn-close-wallpaper" class="icon-btn" aria-label="Fèmen">✕</button>
+    </div>
+    <p id="wallpaper-scope" class="settings-note"></p>
+    <div id="wallpaper-grid" class="wallpaper-grid"></div>
+    <button id="btn-wallpaper-photo" class="btn-secondary btn-block">📷 Mete foto pa m</button>
+    <input id="wallpaper-photo-input" type="file" class="hidden" accept="image/*">
+    <button id="btn-wallpaper-remove" class="btn-danger btn-block">Retire fond la</button>
+  </div>
+</div>
+
+<!-- ============ PANÈL EMOJI ============ -->
+<div id="emoji-panel" class="emoji-panel hidden">
+  <div class="emoji-panel-head">
+    <span>Emoji</span>
+    <button id="btn-close-emoji" class="icon-btn" aria-label="Fèmen emoji yo">✕</button>
+  </div>
+  <div id="emoji-cats" class="emoji-cats"></div>
+  <div id="emoji-grid" class="emoji-grid"></div>
 </div>
 
 <div id="toast" class="toast hidden"></div>

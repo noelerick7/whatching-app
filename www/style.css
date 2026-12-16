@@ -371,3 +371,98 @@ img.status-preview { max-height: 52dvh; object-fit: contain; background: #000; }
 .icon-btn { position: relative; }
 .update-dot { position: absolute; top: 4px; right: 4px; width: 11px; height: 11px;
   border-radius: 50%; background: #ff3b30; border: 2px solid var(--bg, #0b141a); }
+
+/* ---------- 1.6.0 : gwoup, chèn, emoji, fond ekran ---------- */
+.btn-block { display: block; width: 100%; margin-top: 10px; }
+.kontak-new-group { padding: 14px 16px; }
+.chat-menu { top: calc(56px + env(safe-area-inset-top)); }
+#chat-peer { cursor: pointer; }
+.bubble { position: relative; -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none; }
+.bubble-sender { font-size: 12.5px; font-weight: 700; color: var(--green);
+  margin-bottom: 2px; }
+.msg-download { display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 5px; padding: 4px 10px; border-radius: 14px; font-size: 14px;
+  background: rgba(255,255,255,.12); color: var(--text); }
+.msg-download:active { background: rgba(255,255,255,.25); }
+.bubble video.msg-video { max-width: 100%; border-radius: 10px; display: block; }
+
+/* Chwazi ak kaz (gwoup / transfere) */
+.pick-row { display: flex; align-items: center; gap: 13px; width: 100%;
+  padding: 11px 16px; background: var(--panel-2); text-align: left;
+  border-bottom: 1px solid var(--border); }
+.pick-row:active { background: var(--panel-3); }
+.pick-check { flex: none; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid var(--muted); display: flex; align-items: center;
+  justify-content: center; font-size: 15px; font-weight: 800; color: #0b141a; }
+.pick-row.selected .pick-check { background: var(--green); border-color: var(--green); }
+.members-list { margin: 10px -18px 0; }
+.members-list .contact-row { background: var(--bg); }
+.admin-badge { flex: none; font-size: 11.5px; font-weight: 700; color: var(--green);
+  border: 1px solid var(--green); border-radius: 10px; padding: 2px 8px; }
+
+/* Chèn */
+.channels-title { margin-top: 26px; }
+.channels-list { margin: 8px -18px 0; }
+.channels-list .contact-row { background: var(--bg); }
+.btn-follow { flex: none; padding: 8px 16px; border-radius: 18px;
+  background: var(--green); color: #0b141a; font-weight: 700; font-size: 14px; }
+.btn-follow.following { background: var(--panel-3); color: var(--text); }
+.follow-btn-small { flex: none; padding: 7px 14px; border-radius: 16px;
+  background: var(--green); color: #0b141a; font-weight: 700; font-size: 13.5px; }
+.follow-btn-small.following { background: var(--panel-3); color: var(--text); }
+#screen-channel { height: 100dvh; background: var(--bg); }
+.channel-desc { padding: 4px 18px 8px; color: var(--muted); font-size: 14px;
+  line-height: 1.5; }
+.channel-owner-row { display: flex; gap: 8px; padding: 0 14px 8px; flex-wrap: wrap; }
+.channel-posts .bubble { max-width: 92%; }
+.channel-post { align-self: flex-start; width: 92%; }
+.post-actions { display: flex; gap: 8px; margin-top: 5px; align-items: center; }
+.post-delete { padding: 4px 10px; border-radius: 14px; font-size: 14px;
+  background: rgba(241,92,109,.16); color: var(--danger); }
+.channel-readonly { padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  color: var(--muted); font-size: 13.5px; text-align: center; line-height: 1.5;
+  background: var(--panel); }
+
+/* Meni mesaj (long-press) + tèks seleksyonab */
+.msg-menu-card { max-width: 360px; }
+.msg-menu-item { display: block; width: 100%; text-align: left; padding: 14px 10px;
+  font-size: 16.5px; color: var(--text); border-bottom: 1px solid var(--border); }
+.msg-menu-item:last-child { border-bottom: none; }
+.msg-menu-item:active { background: var(--panel-3); }
+.msg-menu-item.danger { color: var(--danger); }
+.selectable-text { background: var(--panel); border-radius: 14px; padding: 16px;
+  font-size: 16px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word;
+  -webkit-user-select: text; user-select: text; max-height: 46dvh; overflow-y: auto;
+  margin-bottom: 14px; }
+
+/* Estati : moun ki wè l */
+.viewer-views { align-self: center; margin: 4px 0 10px; padding: 9px 20px;
+  border-radius: 22px; background: rgba(255,255,255,.14); color: #fff;
+  font-size: 15px; font-weight: 600; }
+
+/* Panèl emoji */
+.emoji-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+  background: var(--panel); border-top: 1px solid var(--border);
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  max-height: 46dvh; display: flex; flex-direction: column;
+  box-shadow: 0 -8px 30px rgba(0,0,0,.5); }
+.emoji-panel-head { display: flex; align-items: center; justify-content: space-between;
+  font-weight: 700; padding: 2px 6px 6px; }
+.emoji-cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+.emoji-cat-btn { flex: none; padding: 7px 12px; border-radius: 16px;
+  background: var(--panel-2); color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.emoji-cat-btn.active { background: var(--accent); color: #fff; }
+.emoji-grid { overflow-y: auto; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 2px; }
+.emoji-btn { font-size: 26px; padding: 7px 0; border-radius: 10px; line-height: 1.2; }
+.emoji-btn:active { background: var(--panel-3); }
+
+/* Fond ekran */
+.wallpaper-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin: 12px 0 6px; }
+.wallpaper-swatch { height: 76px; border-radius: 14px; border: 2px solid transparent;
+  color: #fff; font-size: 11.5px; font-weight: 700; display: flex;
+  align-items: flex-end; justify-content: center; padding-bottom: 7px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.wallpaper-swatch.selected { border-color: var(--green); }

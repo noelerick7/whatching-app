@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.5.7';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.5.7';
+const APP_VERSION = '1.6.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.6.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -52,6 +52,12 @@ const state = {
   statuses: [],                          // [{ id, phone, name, avatar, type, content, createdAt }]
   currentPeer: null,                     // kontak konvèsasyon ki louvri a
   messages: [],                          // mesaj konvèsasyon ki louvri a
+  groups: [],                            // [{ id, name, avatar, memberCount, lastMessage, unread }]
+  currentGroup: null,                    // gwoup ki louvri a (oswa null)
+  groupMembers: [],                      // manm gwoup ki louvri a
+  channels: [],                          // [{ id, name, description, avatar, followerCount, following, mine }]
+  currentChannel: null,                  // chèn ki louvri a (oswa null)
+  channelPosts: [],                      // piblikasyon chèn ki louvri a
   ws: null,
   wsRetryMs: 1000,
   typingTimer: null,
@@ -80,7 +86,7 @@ const TAB_SCREENS = {
   diskisyon: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  for (const s of ['auth', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status']) {
+  for (const s of ['auth', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel']) {
     $('screen-' + s).classList.toggle('hidden', s !== name);
   }
   const tab = Object.keys(TAB_SCREENS).find((t) => TAB_SCREENS[t] === name);
@@ -98,6 +104,7 @@ function switchTab(tab) {
   if (tab === 'diskisyon') { loadConversations().catch(() => {}); if (typeof checkUpdate === 'function') checkUpdate(false); }
   else if (tab === 'estati') {
     $('status-loading').classList.remove('hidden');
+    loadChannels().catch(() => {});
     loadStatuses().catch((e) => toast(e.message))
       .finally(() => $('status-loading').classList.add('hidden'));
   } else if (tab === 'kontak') {
@@ -222,6 +229,7 @@ function sessionExpired(message) {
   if (state.ws) { state.ws.onclose = null; try { state.ws.close(); } catch {} state.ws = null; }
   state.token = null; state.me = null; state.contacts = [];
   state.conversations = []; state.statuses = []; state.currentPeer = null;
+  state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   store.del('token'); store.del('me'); store.del('lastActiveAt');
   $('auth-step-code').classList.add('hidden');
   $('auth-step-register').classList.remove('hidden');
@@ -326,6 +334,7 @@ async function loadConversations() {
     }));
   }
   renderChats();
+  loadGroups().catch(() => {});
 }
 const PREVIEW_LABEL = { image: '📷 Foto', voice: '🎤 Vwa', document: '📄 Dokiman' };
 function chatRow(conv) {
@@ -360,28 +369,72 @@ function chatRow(conv) {
   row.addEventListener('click', () => openChat(conv));
   return row;
 }
+function groupRow(group) {
+  const row = document.createElement('div');
+  row.className = 'contact-row';
+  row.setAttribute('role', 'button');
+  const last = group.lastMessage;
+  let previewHtml, timeHtml = '';
+  if (last) {
+    const ticks = last.mine ? '<span class="ticks">✓✓</span>' : '';
+    const sender = (!last.mine && last.fromName)
+      ? escapeHtml(last.fromName) + ' : ' : '';
+    const preview = last.type === 'text'
+      ? escapeHtml(last.preview || '')
+      : escapeHtml(PREVIEW_LABEL[last.type] || last.type);
+    previewHtml = '<div class="contact-status chat-preview' +
+      (group.unread ? ' unread' : '') + '">' + ticks + sender + preview + '</div>';
+    timeHtml = '<span class="chat-row-time' + (group.unread ? ' unread' : '') +
+      '">' + escapeHtml(fmtChatTime(last.createdAt)) + '</span>';
+  } else {
+    previewHtml = '<div class="contact-status">👥 ' +
+      (group.memberCount || 0) + ' manm</div>';
+  }
+  row.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">' +
+    entityAvatarInner(group, '👥') + '</span></span>' +
+    '<span class="contact-main"><span class="contact-name">' +
+    escapeHtml(group.name) + '</span>' + previewHtml + '</span>' +
+    '<span class="chat-row-side">' + timeHtml +
+    (group.unread ? '<span class="unread-badge">' + group.unread + '</span>' : '') +
+    '</span>';
+  row.addEventListener('click', () => openGroupChat(group));
+  return row;
+}
 function renderChats() {
   const list = $('chats-list');
   if (!list) return;
   list.innerHTML = '';
   const q = state.chatsQuery;
   const shown = state.conversations.filter((c) => matchesQuery(c, q));
-  const withMessages = shown.filter((c) => c.lastMessage);
+  const shownGroups = (state.groups || []).filter((g) =>
+    !q || (g.name || '').toLowerCase().includes(q.trim().toLowerCase()));
+  // Diskisyon 1-1 ak gwoup melanje, pi resan anvan
+  const items = [
+    ...shown.filter((c) => c.lastMessage)
+      .map((c) => ({ at: c.lastMessage.createdAt, row: () => chatRow(c) })),
+    ...shownGroups.map((g) => ({
+      at: g.lastMessage ? g.lastMessage.createdAt : (g.createdAt || 0),
+      row: () => groupRow(g),
+    })),
+  ].sort((a, b) => b.at - a.at);
+  for (const item of items) list.appendChild(item.row());
   const others = shown.filter((c) => !c.lastMessage);
-  for (const c of withMessages) list.appendChild(chatRow(c));
   if (others.length) {
     list.appendChild(sectionTitle('Kontak'));
     for (const c of others) list.appendChild(chatRow(c));
   }
   const empty = $('chats-empty');
-  empty.classList.toggle('hidden', shown.length > 0);
-  if (!shown.length) {
+  const nothing = !items.length && !others.length;
+  empty.classList.toggle('hidden', !nothing);
+  if (nothing) {
     empty.textContent = q
       ? 'Pa gen diskisyon ki koresponn ak rechèch la.'
       : 'Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ' +
         'yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.';
   }
-  const totalUnread = state.conversations.reduce((n, c) => n + (c.unread || 0), 0);
+  const totalUnread = state.conversations.reduce((n, c) => n + (c.unread || 0), 0) +
+    (state.groups || []).reduce((n, g) => n + (g.unread || 0), 0);
   const badge = $('nav-unread-badge');
   badge.textContent = totalUnread;
   badge.classList.toggle('hidden', totalUnread === 0);
@@ -713,7 +766,13 @@ async function syncPhoneContacts(options = {}) {
 
 /* ---------------- Konvèsasyon ---------------- */
 async function openChat(contact) {
+  state.currentGroup = null;
   state.currentPeer = contact;
+  $('btn-call-voice').classList.remove('hidden');
+  $('btn-call-video').classList.remove('hidden');
+  $('chat-presence-dot').classList.remove('hidden');
+  closeEmojiPanel();
+  applyWallpaper();
   state.messages = [];
   renderChatHeader();
   renderMessages();
@@ -726,6 +785,15 @@ async function openChat(contact) {
   } catch (e) { toast(e.message); }
 }
 function renderChatHeader() {
+  if (state.currentGroup) {
+    const g = state.currentGroup;
+    $('chat-avatar').innerHTML = entityAvatarInner(g, '👥');
+    $('chat-name').textContent = g.name;
+    if ($('typing-bubble').classList.contains('hidden')) {
+      $('chat-status').textContent = (g.memberCount || state.groupMembers.length || 0) + ' manm';
+    }
+    return;
+  }
   const c = state.currentPeer;
   if (!c) return;
   setAvatarEl($('chat-avatar'), c);
@@ -750,17 +818,20 @@ function ticksHtml(m) {
 }
 function messageBodyHtml(m) {
   if (m.type === 'image') {
-    return '<img class="msg-img" alt="Foto" src="' + m.body + '">';
+    return '<img class="msg-img" alt="Foto" src="' + m.body + '">' +
+      '<button class="msg-download" title="Telechaje" aria-label="Telechaje foto a">⬇️</button>';
   }
   if (m.type === 'voice') {
-    return '<audio controls preload="metadata" src="' + m.body + '"></audio>';
+    return '<audio controls preload="metadata" src="' + m.body + '"></audio>' +
+      '<button class="msg-download" title="Telechaje" aria-label="Telechaje vwa a">⬇️</button>';
   }
   if (m.type === 'document') {
     let name = 'Dokiman', data = m.body;
     try { const parsed = JSON.parse(m.body); name = parsed.name || name; data = parsed.data; }
     catch {}
     return '<a class="doc-link" download="' + escapeHtml(name) + '" href="' + data +
-      '">📄 ' + escapeHtml(name) + '</a>';
+      '">📄 ' + escapeHtml(name) + '</a>' +
+      '<button class="msg-download" title="Telechaje" aria-label="Telechaje dokiman an">⬇️</button>';
   }
   return escapeHtml(m.body).replace(/\n/g, '<br>');
 }
@@ -769,15 +840,37 @@ function renderMessages(scrollBottom) {
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 160;
   box.innerHTML = '';
   for (const m of state.messages) {
+    const mine = state.me && m.from === state.me.phone;
     const div = document.createElement('div');
-    div.className = 'bubble ' + (m.from === state.me.phone ? 'mine' : 'theirs');
-    div.innerHTML = messageBodyHtml(m) +
-      '<div class="bubble-meta">' + fmtTime(m.createdAt) + ticksHtml(m) + '</div>';
+    div.className = 'bubble ' + (mine ? 'mine' : 'theirs');
+    let meta = fmtTime(m.createdAt);
+    if (state.currentGroup) {
+      if (mine) {
+        meta += (m.readCount > 0)
+          ? ' <span class="ticks read">✓✓</span> Li pa ' + m.readCount
+          : ' <span class="ticks">✓</span>';
+      }
+    } else {
+      meta += ticksHtml(m);
+    }
+    const senderHtml = (state.currentGroup && !mine && m.fromName)
+      ? '<div class="bubble-sender">' + escapeHtml(m.fromName) + '</div>' : '';
+    div.innerHTML = senderHtml + messageBodyHtml(m) +
+      '<div class="bubble-meta">' + meta + '</div>';
+    const dl = div.querySelector('.msg-download');
+    if (dl) {
+      dl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadMessage(m);
+      });
+    }
+    attachLongPress(div, () => openMessageMenu(m));
     box.appendChild(div);
   }
   if (scrollBottom || nearBottom) box.scrollTop = box.scrollHeight;
 }
 async function sendMessage(type, body) {
+  if (state.currentGroup) return sendGroupMessage(type, body);
   const peer = state.currentPeer;
   if (!peer) return;
   // Mesaj optimis : 1 tchèk gri (voye) touswit
@@ -815,6 +908,12 @@ composer.addEventListener('input', () => {
   state.typingTimer = setTimeout(() => sendTyping(false), 1800);
 });
 function sendTyping(typing) {
+  if (state.ws && state.ws.readyState === WebSocket.OPEN && state.currentGroup) {
+    state.ws.send(JSON.stringify({
+      kind: 'group-typing', groupId: state.currentGroup.id, typing,
+    }));
+    return;
+  }
   if (state.ws && state.ws.readyState === WebSocket.OPEN && state.currentPeer) {
     state.ws.send(JSON.stringify({
       kind: 'typing', to: state.currentPeer.phone, typing,
@@ -826,6 +925,7 @@ $('btn-send').addEventListener('click', () => {
   if (!text) return;
   composer.value = '';
   composer.dispatchEvent(new Event('input'));
+  closeEmojiPanel();
   sendTyping(false);
   sendMessage('text', text);
 });
@@ -834,6 +934,8 @@ composer.addEventListener('keydown', (e) => {
 });
 $('btn-back-contacts').addEventListener('click', () => {
   state.currentPeer = null;
+  state.currentGroup = null;
+  closeEmojiPanel();
   switchTab('diskisyon');
 });
 
@@ -905,6 +1007,7 @@ function connectWs() {
     state.wsRetryMs = 1000;
     loadContacts().catch(() => {});
     loadConversations().catch(() => {});
+    loadChannels().catch(() => {});
   };
   ws.onmessage = (event) => {
     let msg;
@@ -958,6 +1061,56 @@ function connectWs() {
     } else if (msg.kind === 'status') {
       // Nouvo estati (oswa estati efase) : rafrechi + pwen vèt la
       loadStatuses().catch(() => {});
+    } else if (msg.kind === 'group-message') {
+      const m = msg.message;
+      if (state.currentGroup && String(state.currentGroup.id) === String(msg.groupId)) {
+        if (!state.messages.some((x) => String(x.id) === String(m.id))) {
+          state.messages.push(m);
+          renderMessages(true);
+        }
+        markGroupRead(msg.groupId);
+      } else {
+        const g = (state.groups || []).find((x) => String(x.id) === String(msg.groupId));
+        toast('Nouvo mesaj' + (g ? ' nan gwoup ' + g.name : ' nan yon gwoup'));
+      }
+      loadGroups().catch(() => {});
+    } else if (msg.kind === 'group-typing') {
+      if (state.currentGroup && String(state.currentGroup.id) === String(msg.groupId)) {
+        const member = state.groupMembers.find((x) => x.phone === msg.from);
+        const who = member ? member.name : contactName(msg.from);
+        $('typing-bubble').classList.toggle('hidden', !msg.typing);
+        $('chat-status').textContent = msg.typing
+          ? who + ' ap ekri…'
+          : (state.currentGroup.memberCount || 0) + ' manm';
+        clearTimeout(state.peerTypingTimer);
+        if (msg.typing) {
+          state.peerTypingTimer = setTimeout(() => {
+            $('typing-bubble').classList.add('hidden');
+            renderChatHeader();
+          }, 4000);
+        }
+      }
+    } else if (msg.kind === 'group') {
+      loadGroups().catch(() => {});
+      if (state.currentGroup && String(state.currentGroup.id) === String(msg.groupId)) {
+        refreshOpenGroup().catch(() => {});
+      }
+    } else if (msg.kind === 'channel-post') {
+      loadChannels().catch(() => {});
+      if (state.currentChannel && String(state.currentChannel.id) === String(msg.channelId)) {
+        if (msg.post && !state.channelPosts.some((x) => String(x.id) === String(msg.post.id))) {
+          state.channelPosts.push(msg.post);
+          renderChannelPosts(true);
+        } else {
+          openChannel(state.currentChannel, true).catch(() => {});
+        }
+      }
+    } else if (msg.kind === 'message-deleted') {
+      const before = state.messages.length;
+      state.messages = state.messages.filter((x) => String(x.id) !== String(msg.id));
+      if (state.messages.length !== before) renderMessages();
+      loadConversations().catch(() => {});
+      loadGroups().catch(() => {});
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
     }
@@ -1600,6 +1753,7 @@ function renderStatusViewer() {
     video.src = s.content;
     box.appendChild(video);
   }
+  updateStatusViewerExtras(s, mine);
 }
 $('btn-viewer-close').addEventListener('click', closeStatusViewer);
 $('btn-viewer-prev').addEventListener('click', () => {
@@ -1640,6 +1794,7 @@ function openSettings(returnTo) {
   $('set-vibrate').checked = state.settings.vibrate;
   $('set-server-url').value = store.get('serverUrl', '') || DEFAULT_SERVER_URL;
   renderProfile();
+  updateWallpaperSettingsLabel();
   showScreen('settings');
   if (state.token) {
     api('/settings')
@@ -1725,6 +1880,7 @@ $('btn-logout').addEventListener('click', () => {
   if (state.ws) { state.ws.onclose = null; state.ws.close(); }
   state.token = null; state.me = null; state.contacts = []; state.currentPeer = null;
   state.statuses = []; state.conversations = [];
+  state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   sessionExpiryHandled = false;
   store.del('token'); store.del('me'); store.del('lastActiveAt');
   showScreen('auth');
@@ -1854,6 +2010,7 @@ async function enterApp() {
   try { await loadContacts(); }
   catch (e) { if (e.status !== 401) toast(e.message); }
   loadConversations().catch(() => {});
+  loadChannels().catch(() => {});
   loadStatuses().catch(() => {}); // pou pwen vèt Estati a
   // Senkronize foto profil mwen an ak sa sèvè a genyen an
   api('/settings').then((d) => {
@@ -1893,3 +2050,1225 @@ async function enterApp() {
   }
   showScreen('auth');
 })();
+
+/* ============================================================
+   1.6.0 : GWOUP, CHÈN, TRANSFERE, EMOJI, FOND EKRAN, TELECHAJE
+   ============================================================ */
+
+/* Avatar gwoup/chèn : foto si genyen, sinon emoji a (👥 / 📢) */
+function entityAvatarInner(entity, fallbackEmoji) {
+  if (entity && entity.avatar) {
+    return '<img alt="" src="' + entity.avatar + '">';
+  }
+  return escapeHtml(fallbackEmoji);
+}
+
+/* ---------------- Telechaje medya ---------------- */
+function extFromDataUrl(dataUrl, fallback) {
+  const m = /^data:([^;,]+)/.exec(dataUrl || '');
+  if (!m) return fallback;
+  const map = {
+    'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif',
+    'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm',
+    'video/quicktime': 'mov', 'audio/webm': 'webm', 'audio/ogg': 'ogg',
+    'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/wav': 'wav',
+    'application/pdf': 'pdf',
+  };
+  return map[m[1]] || fallback;
+}
+function downloadData(dataUrl, filename) {
+  try {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('Telechajman an kòmanse ⬇️ ' + filename);
+  } catch {
+    window.open(dataUrl, '_blank');
+  }
+}
+/* Dokiman : body a se JSON { name, data } (fòma ki deja egziste a) */
+function parseDocument(body) {
+  let name = 'Dokiman', data = body;
+  try {
+    const parsed = JSON.parse(body);
+    if (parsed && parsed.data) { name = parsed.name || name; data = parsed.data; }
+  } catch {}
+  return { name, data };
+}
+function downloadMessage(m) {
+  if (!m) return;
+  if (m.type === 'image' || m.type === 'photo') {
+    downloadData(m.body, 'neviatalk-foto.' + extFromDataUrl(m.body, 'jpg'));
+  } else if (m.type === 'voice' || m.type === 'audio') {
+    downloadData(m.body, 'neviatalk-vwa.' + extFromDataUrl(m.body, 'webm'));
+  } else if (m.type === 'video') {
+    downloadData(m.body, 'neviatalk-videyo.' + extFromDataUrl(m.body, 'mp4'));
+  } else if (m.type === 'document') {
+    const doc = parseDocument(m.body);
+    downloadData(doc.data, doc.name);
+  }
+}
+function downloadStatusMedia(s) {
+  if (!s) return;
+  if (s.type === 'photo') {
+    downloadData(s.content, 'neviatalk-estati-foto.' + extFromDataUrl(s.content, 'jpg'));
+  } else if (s.type === 'audio') {
+    downloadData(s.content, 'neviatalk-estati-audio.' + extFromDataUrl(s.content, 'webm'));
+  } else if (s.type === 'video') {
+    downloadData(s.content, 'neviatalk-estati-videyo.' + extFromDataUrl(s.content, 'mp4'));
+  }
+}
+function downloadChannelPost(post) {
+  if (!post) return;
+  if (post.type === 'photo') {
+    downloadData(post.content, 'neviatalk-chen-foto.' + extFromDataUrl(post.content, 'jpg'));
+  } else if (post.type === 'video') {
+    downloadData(post.content, 'neviatalk-chen-videyo.' + extFromDataUrl(post.content, 'mp4'));
+  } else if (post.type === 'audio') {
+    downloadData(post.content, 'neviatalk-chen-audio.' + extFromDataUrl(post.content, 'webm'));
+  }
+}
+
+/* ---------------- Long-press (peze long) sou mesaj ----------------
+   Pa dwe anpeche scroll la ni tape sou medya yo : nou anile si
+   dwèt la bouje, epi apre long-press la nou bloke klik ki swiv la. */
+function attachLongPress(el, handler) {
+  let timer = null, startX = 0, startY = 0, fired = false;
+  const cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  el.addEventListener('pointerdown', (e) => {
+    fired = false;
+    startX = e.clientX; startY = e.clientY;
+    cancel();
+    timer = setTimeout(() => {
+      timer = null;
+      fired = true;
+      if (navigator.vibrate) navigator.vibrate(30);
+      handler();
+    }, 550);
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (Math.abs(e.clientX - startX) > 12 || Math.abs(e.clientY - startY) > 12) cancel();
+  });
+  el.addEventListener('pointerup', cancel);
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('click', (e) => {
+    if (fired) { e.preventDefault(); e.stopPropagation(); fired = false; }
+  }, true);
+  el.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    handler();
+  });
+}
+
+/* ---------------- Meni mesaj : Kopye / Seleksyone / Transfere /
+   Telechaje / Efase ---------------- */
+let menuMessage = null; // { message, groupId|null }
+function openMessageMenu(message) {
+  menuMessage = {
+    message,
+    groupId: state.currentGroup ? state.currentGroup.id : null,
+  };
+  const isText = message.type === 'text';
+  const mine = state.me && message.from === state.me.phone;
+  const onServer = message.id && !String(message.id).startsWith('tmp-');
+  $('msg-menu-copy').classList.toggle('hidden', !isText);
+  $('msg-menu-select').classList.toggle('hidden', !isText);
+  $('msg-menu-download').classList.toggle('hidden', isText);
+  $('msg-menu-delete').classList.toggle('hidden', !(mine && onServer));
+  $('msg-menu-overlay').classList.remove('hidden');
+}
+function closeMessageMenu() { $('msg-menu-overlay').classList.add('hidden'); }
+$('btn-close-msg-menu').addEventListener('click', closeMessageMenu);
+$('msg-menu-overlay').addEventListener('click', (e) => {
+  if (e.target === $('msg-menu-overlay')) closeMessageMenu();
+});
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Kopye');
+    return;
+  } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); toast('Kopye'); }
+  catch { toast('Pa ka kopye tèks la.'); }
+  ta.remove();
+}
+$('msg-menu-copy').addEventListener('click', () => {
+  if (menuMessage) copyText(menuMessage.message.body || '');
+  closeMessageMenu();
+});
+$('msg-menu-select').addEventListener('click', () => {
+  if (!menuMessage) return;
+  $('select-text-content').textContent = menuMessage.message.body || '';
+  closeMessageMenu();
+  $('select-text-overlay').classList.remove('hidden');
+});
+$('btn-close-select-text').addEventListener('click', () =>
+  $('select-text-overlay').classList.add('hidden'));
+$('select-text-overlay').addEventListener('click', (e) => {
+  if (e.target === $('select-text-overlay')) $('select-text-overlay').classList.add('hidden');
+});
+$('btn-select-text-copy').addEventListener('click', () =>
+  copyText($('select-text-content').textContent));
+$('msg-menu-download').addEventListener('click', () => {
+  if (menuMessage) downloadMessage(menuMessage.message);
+  closeMessageMenu();
+});
+$('msg-menu-forward').addEventListener('click', () => {
+  const m = menuMessage && menuMessage.message;
+  closeMessageMenu();
+  if (m) openForward(m);
+});
+$('msg-menu-delete').addEventListener('click', async () => {
+  if (!menuMessage) return;
+  const { message, groupId } = menuMessage;
+  closeMessageMenu();
+  if (!confirm('Ou sèten ou vle efase mesaj sa a ?')) return;
+  try {
+    if (groupId) {
+      await api('/groups/' + encodeURIComponent(groupId) +
+        '/messages/' + encodeURIComponent(message.id), { method: 'DELETE' });
+    } else {
+      await api('/messages/' + encodeURIComponent(message.id), { method: 'DELETE' });
+    }
+    state.messages = state.messages.filter((x) => String(x.id) !== String(message.id));
+    renderMessages();
+    loadConversations().catch(() => {});
+    loadGroups().catch(() => {});
+    toast('Mesaj la efase.');
+  } catch (e) { toast(e.message); }
+});
+
+/* ---------------- Transfere (maksimòm 10) ---------------- */
+let forwardMessage = null;
+const forwardSelected = new Set(); // 'c:<phone>' oswa 'g:<id>'
+function openForward(message) {
+  forwardMessage = message;
+  forwardSelected.clear();
+  $('forward-search').value = '';
+  renderForwardList();
+  $('forward-overlay').classList.remove('hidden');
+  loadGroups().then(renderForwardList).catch(() => {});
+}
+function closeForward() { $('forward-overlay').classList.add('hidden'); }
+$('btn-close-forward').addEventListener('click', closeForward);
+$('forward-overlay').addEventListener('click', (e) => {
+  if (e.target === $('forward-overlay')) closeForward();
+});
+$('forward-search').addEventListener('input', renderForwardList);
+function renderForwardList() {
+  const q = $('forward-search').value;
+  const list = $('forward-list');
+  list.innerHTML = '';
+  let shown = 0;
+  const addRow = (key, avatarHtml, name, sub) => {
+    shown++;
+    const row = document.createElement('button');
+    row.className = 'pick-row' + (forwardSelected.has(key) ? ' selected' : '');
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + avatarHtml + '</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' + escapeHtml(name) +
+      '</span><div class="contact-status">' + escapeHtml(sub) + '</div></span>' +
+      '<span class="pick-check">' + (forwardSelected.has(key) ? '✓' : '') + '</span>';
+    row.addEventListener('click', () => {
+      if (forwardSelected.has(key)) {
+        forwardSelected.delete(key);
+      } else if (forwardSelected.size >= 10) {
+        toast('Ou ka transfere bay 10 moun maksimòm');
+        return;
+      } else {
+        forwardSelected.add(key);
+      }
+      renderForwardList();
+    });
+    list.appendChild(row);
+  };
+  for (const g of state.groups || []) {
+    if (q && !(g.name || '').toLowerCase().includes(q.trim().toLowerCase())) continue;
+    addRow('g:' + g.id, entityAvatarInner(g, '👥'), g.name, '👥 Gwoup · ' + (g.memberCount || 0) + ' manm');
+  }
+  for (const c of state.contacts) {
+    if (!matchesQuery(c, q)) continue;
+    addRow('c:' + c.phone, avatarInner(c), c.name, c.phone);
+  }
+  $('forward-empty').classList.toggle('hidden', shown > 0);
+  $('forward-count').textContent = forwardSelected.size + ' chwazi / 10';
+  $('btn-forward-send').textContent = forwardSelected.size
+    ? 'Transfere bay ' + forwardSelected.size : 'Transfere';
+}
+$('btn-forward-send').addEventListener('click', async () => {
+  if (!forwardMessage) return;
+  if (!forwardSelected.size) return toast('Chwazi omwen yon moun oswa yon gwoup.');
+  const btn = $('btn-forward-send');
+  btn.disabled = true; btn.textContent = 'Ap transfere…';
+  let ok = 0, failed = 0;
+  for (const key of forwardSelected) {
+    try {
+      if (key.startsWith('g:')) {
+        await api('/groups/' + encodeURIComponent(key.slice(2)) + '/messages', {
+          method: 'POST',
+          body: { type: forwardMessage.type, body: forwardMessage.body },
+        });
+      } else {
+        await api('/messages', {
+          method: 'POST',
+          body: { to: key.slice(2), type: forwardMessage.type, body: forwardMessage.body },
+        });
+      }
+      ok++;
+    } catch { failed++; }
+  }
+  btn.disabled = false;
+  closeForward();
+  loadConversations().catch(() => {});
+  loadGroups().catch(() => {});
+  if (ok && !failed) toast('Mesaj la transfere bay ' + ok + ' moun/gwoup ✅');
+  else if (ok) toast('Mesaj la transfere bay ' + ok + ', men ' + failed + ' pa pase.');
+  else toast('Transfè a pa mache. Eseye ankò.');
+});
+
+/* ---------------- Emoji (panèl, san bibliyotèk ekstèn) ---------------- */
+const EMOJI_CATEGORIES = [
+  { label: '😀 Figi', emojis: '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾' },
+  { label: '👋 Moun', emojis: '👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🦷 🦴 👀 👁️ 👅 👄 💋 🩸 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 🥷 👷 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🧍 🧎 🏃 💃 🕺 🧖 🧗 🤺 🏇 ⛷️ 🏂 🏌️ 🏄 🚣 🏊 ⛹️ 🏋️ 🚴 🚵 🤸 🤼 🤽 🤾 🤹 🧘 🛀 🛌 👭 👫 👬 💏 💑 👪' },
+  { label: '🐶 Bèt/Nati', emojis: '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪱 🐛 🦋 🐌 🐞 🐜 🪰 🪲 🪳 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦬 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐕‍🦺 🐈 🐈‍⬛ 🪶 🐓 🦃 🦤 🦚 🦜 🦢 🦩 🕊️ 🐇 🦝 🦨 🦡 🦦 🦥 🐁 🐀 🐿️ 🦔 🌵 🎄 🌲 🌳 🌴 🪵 🌱 🌿 ☘️ 🍀 🎍 🪴 🎋 🍃 🍂 🍁 🍄 🐚 🪨 🌾 💐 🌷 🌹 🥀 🌺 🌸 🌼 🌻 🌞 🌝 🌛 🌜 🌚 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌙 🌎 🌍 🌏 🪐 💫 ⭐ 🌟 ✨ ⚡ ☄️ 💥 🔥 🌪️ 🌈 ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 💧 💦 ☔ ☂️ 🌊 🌫️' },
+  { label: '🍔 Manje', emojis: '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🦴 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🫔 🥗 🥘 🫕 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍼 🫖 ☕ 🍵 🧃 🥤 🧋 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 🥄 🍴 🍽️ 🥣 🥡 🥢 🧂' },
+  { label: '⚽ Aktivite', emojis: '⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛼 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️ 🤼 🤸 ⛹️ 🤺 🤾 🏌️ 🏇 🧘 🏄 🏊 🚣 🧗 🚵 🚴 🏆 🥇 🥈 🥉 🏅 🎖️ 🏵️ 🎗️ 🎫 🎟️ 🎪 🤹 🎭 🩰 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🪘 🎷 🎺 🪗 🎸 🪕 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩' },
+  { label: '🚗 Vwayaj', emojis: '🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🦽 🦼 🛴 🚲 🛵 🏍️ 🛺 🚨 🚔 🚍 🚘 🚖 🚡 🚠 🚟 🚃 🚋 🚞 🚝 🚄 🚅 🚈 🚂 🚆 🚇 🚊 🚉 ✈️ 🛫 🛬 🛩️ 💺 🛰️ 🚀 🛸 🚁 🛶 ⛵ 🚤 🛥️ 🛳️ ⛴️ 🚢 ⚓ 🪝 ⛽ 🚧 🚦 🚥 🗺️ 🗿 🗽 🗼 🏰 🏯 🏟️ 🎡 🎢 🎠 ⛲ ⛱️ 🏖️ 🏝️ 🏜️ 🌋 ⛰️ 🏔️ 🗻 🏕️ ⛺ 🏠 🏡 🏘️ 🏚️ 🏗️ 🏭 🏢 🏬 🏣 🏤 🏥 🏦 🏨 🏪 🏫 🏩 💒 🏛️ ⛪ 🕌 🕍 🛕 🕋 🌁 🌃 🏙️ 🌄 🌅 🌆 🌇 🌉 ♨️ 🎑 🏞️ 🌅 🌠 🎇 🎆 🌇 🌆 🏙️ 🌃 🌌 🌉 🌁' },
+  { label: '💡 Objè', emojis: '⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 🗜️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🪜 🧰 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🪤 🧱 ⛓️ 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🪠 🧺 🧻 🚽 🚰 🚿 🛁 🛀 🧼 🪥 🪒 🧽 🪣 🧴 🛎️ 🔑 🗝️ 🚪 🪑 🛋️ 🛏️ 🛌 🧸 🪆 🖼️ 🪞 🪟 🛍️ 🛒 🎁 🎈 🎏 🎀 🪄 🪅 🎊 🎉 🎎 🏮 🎐 🧧 ✉️ 📩 📨 📧 💌 📥 📤 📦 🏷️ 🪧 📪 📫 📬 📭 📮 📯 📜 📃 📄 📑 🧾 📊 📈 📉 🗒️ 🗓️ 📆 📅 🗑️ 📇 🗃️ 🗳️ 🗄️ 📋 📁 📂 🗂️ 🗞️ 📰 📓 📔 📒 📕 📗 📘 📙 📚 📖 🔖 🧷 🔗 📎 🖇️ 📐 📏 🧮 📌 📍 ✂️ 🖊️ 🖋️ ✒️ 🖌️ 🖍️ 📝 ✏️ 🔍 🔎 🔏 🔐 🔒 🔓' },
+  { label: '❤️ Senbòl', emojis: '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 〽️ ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 ⚧️ 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔢 🔠 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔠 🔡 🔢 🔣 🎵 🎶 ➕ ➖ ➗ ✖️ ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ✔️ ☑️ 🔘 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷 🔳 🔲 ▪️ ▫️ ◾ ◽ ◼️ ◻️ 🟥 🟧 🟨 🟩 🟦 🟪 ⬛ ⬜ 🟫 🔈 🔇 🔉 🔊 🔔 🔕 📣 📢 💬 💭 🗯️ ♠️ ♣️ ♥️ ♦️ 🃏 🎴 🀄 🕐 🕑 🕒 🕓 🕔 🕕 🕖 🕗 🕘 🕙 🕚 🕛' },
+];
+let emojiTarget = null;
+let emojiCategoryIndex = 0;
+function renderEmojiPanel() {
+  const cats = $('emoji-cats');
+  cats.innerHTML = '';
+  EMOJI_CATEGORIES.forEach((cat, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'emoji-cat-btn' + (i === emojiCategoryIndex ? ' active' : '');
+    btn.textContent = cat.label;
+    btn.addEventListener('click', () => {
+      emojiCategoryIndex = i;
+      renderEmojiPanel();
+    });
+    cats.appendChild(btn);
+  });
+  const grid = $('emoji-grid');
+  grid.innerHTML = '';
+  for (const emoji of EMOJI_CATEGORIES[emojiCategoryIndex].emojis.split(' ')) {
+    if (!emoji) continue;
+    const btn = document.createElement('button');
+    btn.className = 'emoji-btn';
+    btn.textContent = emoji;
+    btn.setAttribute('aria-label', 'Emoji ' + emoji);
+    btn.addEventListener('click', () => insertEmoji(emoji));
+    grid.appendChild(btn);
+  }
+}
+function insertEmoji(emoji) {
+  const el = emojiTarget;
+  if (!el) return;
+  const start = el.selectionStart == null ? el.value.length : el.selectionStart;
+  const end = el.selectionEnd == null ? el.value.length : el.selectionEnd;
+  el.value = el.value.slice(0, start) + emoji + el.value.slice(end);
+  const pos = start + emoji.length;
+  el.focus();
+  try { el.setSelectionRange(pos, pos); } catch {}
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function toggleEmojiPanel(target) {
+  const panel = $('emoji-panel');
+  if (!panel.classList.contains('hidden') && emojiTarget === target) {
+    closeEmojiPanel();
+    return;
+  }
+  emojiTarget = target;
+  renderEmojiPanel();
+  panel.classList.remove('hidden');
+}
+function closeEmojiPanel() {
+  const panel = $('emoji-panel');
+  if (panel) panel.classList.add('hidden');
+}
+$('btn-emoji').addEventListener('click', () => toggleEmojiPanel(composer));
+$('btn-channel-emoji').addEventListener('click', () =>
+  toggleEmojiPanel($('channel-composer-text')));
+$('btn-status-emoji').addEventListener('click', () =>
+  toggleEmojiPanel($('status-text-input')));
+$('btn-close-emoji').addEventListener('click', closeEmojiPanel);
+
+/* ---------------- Fond ekran (wallpaper) ----------------
+   Global : whatching_wallpaper. Pa konvèsasyon :
+   whatching_wallpaper_<nimewo oswa groupId>. */
+const WALLPAPER_PRESETS = [
+  { id: 'defou', name: 'Pa defo', css: '' },
+  { id: 'nwit', name: 'Nwit', css: 'linear-gradient(160deg,#0b141a,#102a33)' },
+  { id: 'ble', name: 'Ble fonse', css: 'linear-gradient(160deg,#0a1f44,#123a6d)' },
+  { id: 'vet', name: 'Vèt fonse', css: 'linear-gradient(160deg,#06281a,#0b4d33)' },
+  { id: 'vyolet', name: 'Vyolèt', css: 'linear-gradient(160deg,#1d1033,#3b1d5e)' },
+  { id: 'wouj', name: 'Wouj fonse', css: 'linear-gradient(160deg,#2b0f14,#571c26)' },
+  { id: 'solèy', name: 'Solèy kouche', css: 'linear-gradient(160deg,#2b1608,#7a3b12 55%,#123a4d)' },
+  { id: 'pwason', name: 'Pwason', css: 'repeating-linear-gradient(45deg,#0d2229 0 18px,#0b1a20 18px 36px)' },
+  { id: 'pwen', name: 'Ti pwen', css: 'radial-gradient(circle at 8px 8px,#1f3a44 2px,transparent 2.5px) 0 0/26px 26px,#0b141a' },
+];
+let wallpaperScopeKey = null; // null = global, sinon kle konvèsasyon an
+function currentChatWallpaperKey() {
+  if (state.currentGroup) return 'wallpaper_' + state.currentGroup.id;
+  if (state.currentPeer) return 'wallpaper_' + state.currentPeer.phone;
+  return null;
+}
+function getWallpaperForChat() {
+  const key = currentChatWallpaperKey();
+  if (key) {
+    const perChat = store.get(key, null);
+    if (perChat) return perChat;
+  }
+  return store.get('wallpaper', null);
+}
+function applyWallpaper() {
+  const box = $('chat-messages');
+  if (!box) return;
+  const wp = getWallpaperForChat();
+  if (!wp || !wp.css && !wp.data) {
+    box.style.background = '';
+    box.style.backgroundImage = '';
+    return;
+  }
+  if (wp.type === 'photo' && wp.data) {
+    box.style.background = '';
+    box.style.backgroundImage = 'url("' + wp.data + '")';
+    box.style.backgroundSize = 'cover';
+    box.style.backgroundPosition = 'center';
+  } else {
+    box.style.backgroundImage = '';
+    box.style.background = wp.css || '';
+  }
+}
+function wallpaperLabel(wp) {
+  if (!wp) return 'pa defo';
+  if (wp.type === 'photo') return 'foto pa w';
+  const preset = WALLPAPER_PRESETS.find((x) => x.id === wp.id);
+  return preset ? preset.name : 'pèsonalize';
+}
+function updateWallpaperSettingsLabel() {
+  const el = $('wallpaper-current');
+  if (el) el.textContent = 'Fond ekran (tout konvèsasyon) : ' +
+    wallpaperLabel(store.get('wallpaper', null));
+}
+function openWallpaperPicker(scopeKey) {
+  wallpaperScopeKey = scopeKey; // null = global
+  $('wallpaper-scope').textContent = scopeKey
+    ? 'Fond sa a pou konvèsasyon sa a sèlman.'
+    : 'Fond sa a pou tout konvèsasyon yo.';
+  renderWallpaperGrid();
+  $('wallpaper-overlay').classList.remove('hidden');
+}
+function renderWallpaperGrid() {
+  const grid = $('wallpaper-grid');
+  grid.innerHTML = '';
+  const current = wallpaperScopeKey
+    ? store.get(wallpaperScopeKey, null)
+    : store.get('wallpaper', null);
+  for (const preset of WALLPAPER_PRESETS) {
+    const btn = document.createElement('button');
+    btn.className = 'wallpaper-swatch' +
+      (((current && current.id === preset.id) || (!current && preset.id === 'defou'))
+        ? ' selected' : '');
+    btn.style.background = preset.css || 'var(--bg)';
+    btn.textContent = preset.name;
+    btn.addEventListener('click', () => {
+      saveWallpaper(preset.id === 'defou'
+        ? null
+        : { type: 'preset', id: preset.id, css: preset.css });
+    });
+    grid.appendChild(btn);
+  }
+}
+function saveWallpaper(value) {
+  const key = wallpaperScopeKey || 'wallpaper';
+  if (value) {
+    try {
+      localStorage.setItem('whatching_' + key, JSON.stringify(value));
+    } catch {
+      toast('Foto a twò gwo pou sere kòm fond ekran. Chwazi yon pi piti.');
+      return;
+    }
+  } else {
+    store.del(key);
+  }
+  applyWallpaper();
+  updateWallpaperSettingsLabel();
+  renderWallpaperGrid();
+  toast(value ? 'Fond ekran an chanje 🖼️' : 'Fond la retire.');
+}
+$('btn-close-wallpaper').addEventListener('click', () =>
+  $('wallpaper-overlay').classList.add('hidden'));
+$('wallpaper-overlay').addEventListener('click', (e) => {
+  if (e.target === $('wallpaper-overlay')) $('wallpaper-overlay').classList.add('hidden');
+});
+$('btn-wallpaper-remove').addEventListener('click', () => saveWallpaper(null));
+$('btn-wallpaper-photo').addEventListener('click', () =>
+  $('wallpaper-photo-input').click());
+$('wallpaper-photo-input').addEventListener('change', () => {
+  const file = $('wallpaper-photo-input').files[0];
+  $('wallpaper-photo-input').value = '';
+  if (!file) return;
+  if (!file.type.startsWith('image/')) return toast('Chwazi yon foto (imaj).');
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const scale = Math.min(1, 1080 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    saveWallpaper({ type: 'photo', data: canvas.toDataURL('image/jpeg', 0.8) });
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    toast('Foto sa a pa ka li. Chwazi yon lòt foto.');
+  };
+  img.src = url;
+});
+$('btn-wallpaper-settings').addEventListener('click', () => openWallpaperPicker(null));
+$('btn-wallpaper-remove-settings').addEventListener('click', () => {
+  wallpaperScopeKey = null;
+  saveWallpaper(null);
+});
+
+/* Meni ⋮ anndan konvèsasyon an (fond ekran / enfòmasyon gwoup) */
+$('btn-chat-menu').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('chat-menu-group-info').classList.toggle('hidden', !state.currentGroup);
+  $('chat-menu').classList.toggle('hidden');
+});
+document.addEventListener('click', (e) => {
+  if (!$('chat-menu').contains(e.target)) $('chat-menu').classList.add('hidden');
+});
+$('chat-menu-wallpaper').addEventListener('click', () => {
+  $('chat-menu').classList.add('hidden');
+  openWallpaperPicker(currentChatWallpaperKey());
+});
+$('chat-menu-group-info').addEventListener('click', () => {
+  $('chat-menu').classList.add('hidden');
+  openGroupInfo();
+});
+$('chat-peer').addEventListener('click', () => {
+  if (state.currentGroup) openGroupInfo();
+});
+
+/* Redwi yon foto an kare 256x256 (foto gwoup / chèn) */
+function downscaleSquarePhoto(file, onDone) {
+  if (!file.type.startsWith('image/')) {
+    toast('Chwazi yon foto (imaj).');
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const size = Math.min(img.naturalWidth, img.naturalHeight);
+    const side = Math.min(256, size);
+    const canvas = document.createElement('canvas');
+    canvas.width = side; canvas.height = side;
+    canvas.getContext('2d').drawImage(img,
+      (img.naturalWidth - size) / 2, (img.naturalHeight - size) / 2,
+      size, size, 0, 0, side, side);
+    onDone(canvas.toDataURL('image/jpeg', 0.85));
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    toast('Foto sa a pa ka li. Chwazi yon lòt foto.');
+  };
+  img.src = url;
+}
+
+/* ---------------- Gwoup ---------------- */
+async function loadGroups() {
+  if (!state.token) return;
+  try {
+    const data = await api('/groups');
+    state.groups = data.groups || [];
+  } catch (e) {
+    if (e.status === 401) throw e;
+    state.groups = state.groups || []; // ansyen sèvè san gwoup : pa kraze
+  }
+  renderChats();
+}
+async function openGroupChat(group) {
+  state.currentPeer = null;
+  state.currentGroup = group;
+  state.groupMembers = [];
+  state.messages = [];
+  $('btn-call-voice').classList.add('hidden');
+  $('btn-call-video').classList.add('hidden');
+  $('chat-presence-dot').classList.add('hidden');
+  closeEmojiPanel();
+  applyWallpaper();
+  renderChatHeader();
+  renderMessages();
+  showScreen('chat');
+  try {
+    const [detail, msgs] = await Promise.all([
+      api('/groups/' + encodeURIComponent(group.id)).catch(() => null),
+      api('/groups/' + encodeURIComponent(group.id) + '/messages'),
+    ]);
+    if (detail && detail.group) {
+      state.currentGroup = { ...group, ...detail.group };
+      state.groupMembers = detail.group.members || [];
+      renderChatHeader();
+    }
+    state.messages = msgs.messages || [];
+    renderMessages(true);
+    markGroupRead(group.id).then(() => loadGroups().catch(() => {}));
+  } catch (e) { toast(e.message); }
+}
+async function refreshOpenGroup() {
+  if (!state.currentGroup) return;
+  try {
+    const detail = await api('/groups/' + encodeURIComponent(state.currentGroup.id));
+    if (detail.group) {
+      state.currentGroup = { ...state.currentGroup, ...detail.group };
+      state.groupMembers = detail.group.members || [];
+      renderChatHeader();
+      if (!$('screen-group-info').classList.contains('hidden')) renderGroupInfo();
+    }
+  } catch (e) {
+    if (e.status === 403 || e.status === 404) {
+      toast('Ou pa nan gwoup sa a ankò.');
+      state.currentGroup = null;
+      switchTab('diskisyon');
+    }
+  }
+}
+async function markGroupRead(groupId) {
+  try {
+    await api('/groups/' + encodeURIComponent(groupId) + '/read', { method: 'POST' });
+  } catch {}
+}
+async function sendGroupMessage(type, body) {
+  const group = state.currentGroup;
+  if (!group) return;
+  const temp = {
+    id: 'tmp-' + Date.now(), groupId: group.id, from: state.me.phone,
+    fromName: state.me.name, type, body, createdAt: Date.now(), readCount: 0,
+  };
+  state.messages.push(temp);
+  renderMessages(true);
+  try {
+    const data = await api('/groups/' + encodeURIComponent(group.id) + '/messages', {
+      method: 'POST', body: { type, body },
+    });
+    const idx = state.messages.indexOf(temp);
+    if (idx >= 0 && data.message) state.messages[idx] = data.message;
+    renderMessages();
+    loadGroups().catch(() => {});
+  } catch (e) {
+    toast(e.message);
+    state.messages = state.messages.filter((m) => m !== temp);
+    renderMessages();
+  }
+}
+
+/* Kreye gwoup */
+const createGroupSelected = new Set();
+function openCreateGroup() {
+  createGroupSelected.clear();
+  $('create-group-name').value = '';
+  $('create-group-search').value = '';
+  renderCreateGroupList();
+  $('create-group-overlay').classList.remove('hidden');
+  loadContacts().then(renderCreateGroupList).catch(() => {});
+}
+function closeCreateGroup() { $('create-group-overlay').classList.add('hidden'); }
+$('btn-close-create-group').addEventListener('click', closeCreateGroup);
+$('create-group-overlay').addEventListener('click', (e) => {
+  if (e.target === $('create-group-overlay')) closeCreateGroup();
+});
+$('create-group-search').addEventListener('input', renderCreateGroupList);
+function renderCreateGroupList() {
+  const q = $('create-group-search').value;
+  const list = $('create-group-list');
+  list.innerHTML = '';
+  let shown = 0;
+  for (const c of state.contacts) {
+    if (!matchesQuery(c, q)) continue;
+    shown++;
+    const selected = createGroupSelected.has(c.phone);
+    const row = document.createElement('button');
+    row.className = 'pick-row' + (selected ? ' selected' : '');
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + avatarInner(c) + '</span></span>' +
+      '<span class="contact-main"><span class="contact-name">' + escapeHtml(c.name) +
+      '</span><div class="contact-status">' + escapeHtml(c.phone) + '</div></span>' +
+      '<span class="pick-check">' + (selected ? '✓' : '') + '</span>';
+    row.addEventListener('click', () => {
+      if (createGroupSelected.has(c.phone)) createGroupSelected.delete(c.phone);
+      else createGroupSelected.add(c.phone);
+      renderCreateGroupList();
+    });
+    list.appendChild(row);
+  }
+  $('create-group-empty').classList.toggle('hidden', shown > 0);
+  $('create-group-count').textContent = createGroupSelected.size + ' manm chwazi';
+}
+$('btn-create-group').addEventListener('click', async () => {
+  const name = $('create-group-name').value.trim();
+  if (!name) return toast('Ekri non gwoup la anvan.');
+  if (!createGroupSelected.size) return toast('Chwazi omwen yon manm pou gwoup la.');
+  const btn = $('btn-create-group');
+  btn.disabled = true; btn.textContent = 'Ap kreye gwoup la…';
+  try {
+    const data = await api('/groups', {
+      method: 'POST',
+      body: { name, members: [...createGroupSelected] },
+    });
+    closeCreateGroup();
+    toast('Gwoup « ' + name + ' » kreye ✅');
+    await loadGroups().catch(() => {});
+    if (data.group) openGroupChat(data.group);
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; btn.textContent = 'Kreye gwoup la';
+});
+
+/* Enfòmasyon gwoup */
+function myGroupRole() {
+  if (!state.currentGroup || !state.me) return null;
+  const me = state.groupMembers.find((m) => m.phone === state.me.phone);
+  if (me && me.role) return me.role;
+  return state.currentGroup.createdBy === state.me.phone ? 'admin' : 'member';
+}
+async function openGroupInfo() {
+  if (!state.currentGroup) return;
+  renderGroupInfo();
+  showScreen('group-info');
+  try {
+    const detail = await api('/groups/' + encodeURIComponent(state.currentGroup.id));
+    if (detail.group) {
+      state.currentGroup = { ...state.currentGroup, ...detail.group };
+      state.groupMembers = detail.group.members || [];
+      renderGroupInfo();
+      renderChatHeader();
+    }
+  } catch (e) { toast(e.message); }
+}
+function renderGroupInfo() {
+  const g = state.currentGroup;
+  if (!g) return;
+  $('group-info-avatar').innerHTML = entityAvatarInner(g, '👥');
+  $('group-info-name').textContent = g.name;
+  $('group-info-count').textContent =
+    (g.memberCount || state.groupMembers.length || 0) + ' manm';
+  const isAdmin = myGroupRole() === 'admin';
+  $('btn-group-change-photo').classList.toggle('hidden', !isAdmin);
+  $('btn-group-remove-photo').classList.toggle('hidden', !(isAdmin && g.avatar));
+  const list = $('group-members-list');
+  list.innerHTML = '';
+  for (const m of state.groupMembers) {
+    const mine = state.me && m.phone === state.me.phone;
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.innerHTML =
+      '<span class="avatar-wrap"><span class="avatar">' + avatarInner(m) +
+      '</span><span class="presence-dot' + (m.online ? ' online' : '') + '"></span></span>' +
+      '<span class="contact-main"><span class="contact-name">' +
+      escapeHtml(mine ? m.name + ' (ou)' : m.name) + '</span>' +
+      '<div class="contact-status' + (m.online ? ' online' : '') + '">' +
+      (m.online ? 'An liy' : escapeHtml(fmtLastSeen(m.lastSeen))) +
+      ' · ' + escapeHtml(m.phone) + '</div></span>' +
+      (m.role === 'admin' ? '<span class="admin-badge">Admin</span>' : '');
+    if (isAdmin && !mine) {
+      const btn = document.createElement('button');
+      btn.className = 'contact-remove';
+      btn.textContent = '✕';
+      btn.title = 'Retire ' + m.name + ' nan gwoup la';
+      btn.setAttribute('aria-label', 'Retire ' + m.name);
+      btn.addEventListener('click', async () => {
+        if (!confirm('Retire ' + m.name + ' nan gwoup la ?')) return;
+        try {
+          await api('/groups/' + encodeURIComponent(g.id) + '/members/' +
+            encodeURIComponent(m.phone), { method: 'DELETE' });
+          toast(m.name + ' retire nan gwoup la.');
+          openGroupInfo();
+          loadGroups().catch(() => {});
+        } catch (e) { toast(e.message); }
+      });
+      row.appendChild(btn);
+    }
+    list.appendChild(row);
+  }
+}
+$('btn-back-group-info').addEventListener('click', () => {
+  if (state.currentGroup) showScreen('chat');
+  else switchTab('diskisyon');
+});
+$('btn-group-leave').addEventListener('click', async () => {
+  const g = state.currentGroup;
+  if (!g || !state.me) return;
+  if (!confirm('Ou sèten ou vle kite gwoup « ' + g.name + ' » la ?')) return;
+  try {
+    await api('/groups/' + encodeURIComponent(g.id) + '/members/' +
+      encodeURIComponent(state.me.phone), { method: 'DELETE' });
+    state.currentGroup = null;
+    state.groupMembers = [];
+    toast('Ou kite gwoup la.');
+    await loadGroups().catch(() => {});
+    switchTab('diskisyon');
+  } catch (e) { toast(e.message); }
+});
+$('btn-group-change-photo').addEventListener('click', () =>
+  $('group-avatar-input').click());
+$('group-avatar-input').addEventListener('change', () => {
+  const file = $('group-avatar-input').files[0];
+  $('group-avatar-input').value = '';
+  if (!file || !state.currentGroup) return;
+  downscaleSquarePhoto(file, async (dataUrl) => {
+    try {
+      await api('/groups/' + encodeURIComponent(state.currentGroup.id) + '/avatar', {
+        method: 'POST', body: { avatar: dataUrl },
+      });
+      state.currentGroup.avatar = dataUrl;
+      renderGroupInfo();
+      renderChatHeader();
+      loadGroups().catch(() => {});
+      toast('Foto gwoup la chanje ✅');
+    } catch (e) { toast(e.message); }
+  });
+});
+$('btn-group-remove-photo').addEventListener('click', async () => {
+  if (!state.currentGroup) return;
+  try {
+    await api('/groups/' + encodeURIComponent(state.currentGroup.id) + '/avatar', {
+      method: 'POST', body: { avatar: null },
+    });
+    state.currentGroup.avatar = null;
+    renderGroupInfo();
+    renderChatHeader();
+    loadGroups().catch(() => {});
+    toast('Foto gwoup la retire.');
+  } catch (e) { toast(e.message); }
+});
+
+/* Ajoute manm nan gwoup la */
+function openAddMember() {
+  $('add-member-search').value = '';
+  renderAddMemberList();
+  $('add-member-overlay').classList.remove('hidden');
+  loadContacts().then(renderAddMemberList).catch(() => {});
+}
+function closeAddMember() { $('add-member-overlay').classList.add('hidden'); }
+$('btn-group-add-member').addEventListener('click', openAddMember);
+$('btn-close-add-member').addEventListener('click', closeAddMember);
+$('add-member-overlay').addEventListener('click', (e) => {
+  if (e.target === $('add-member-overlay')) closeAddMember();
+});
+$('add-member-search').addEventListener('input', renderAddMemberList);
+function renderAddMemberList() {
+  const q = $('add-member-search').value;
+  const inGroup = new Set(state.groupMembers.map((m) => m.phone));
+  const list = $('add-member-list');
+  list.innerHTML = '';
+  let shown = 0;
+  for (const c of state.contacts) {
+    if (inGroup.has(c.phone) || !matchesQuery(c, q)) continue;
+    shown++;
+    list.appendChild(contactRow(c, {
+      onPick: async (contact) => {
+        try {
+          await api('/groups/' + encodeURIComponent(state.currentGroup.id) + '/members', {
+            method: 'POST', body: { phone: contact.phone },
+          });
+          toast(contact.name + ' ajoute nan gwoup la ✅');
+          closeAddMember();
+          openGroupInfo();
+          loadGroups().catch(() => {});
+        } catch (e) { toast(e.message); }
+      },
+    }));
+  }
+  $('add-member-empty').classList.toggle('hidden', shown > 0);
+}
+
+/* ---------------- Chèn ---------------- */
+async function loadChannels() {
+  if (!state.token) return;
+  try {
+    const data = await api('/channels');
+    state.channels = data.channels || [];
+  } catch (e) {
+    if (e.status === 401) throw e;
+    state.channels = state.channels || [];
+  }
+  renderChannels();
+}
+function channelIsMine(channel) {
+  return !!(channel && (channel.mine ||
+    (state.me && channel.createdBy === state.me.phone)));
+}
+function channelRow(channel) {
+  const row = document.createElement('div');
+  row.className = 'contact-row';
+  row.setAttribute('role', 'button');
+  const last = channel.lastPost;
+  const preview = last
+    ? (last.type === 'text'
+      ? escapeHtml(last.preview || '')
+      : escapeHtml({ photo: '📷 Foto', video: '🎬 Videyo', audio: '🎤 Audio' }[last.type] || last.type))
+    : escapeHtml(channel.description || 'Chèn NEVIATALK');
+  row.innerHTML =
+    '<span class="avatar-wrap"><span class="avatar">' +
+    entityAvatarInner(channel, '📢') + '</span></span>' +
+    '<span class="contact-main"><span class="contact-name">' +
+    escapeHtml(channel.name) + '</span>' +
+    '<div class="contact-status">' + (channel.followerCount || 0) +
+    ' moun ap swiv · ' + preview + '</div></span>';
+  const btn = document.createElement('button');
+  const following = !!channel.following;
+  btn.className = 'follow-btn-small' + (following ? ' following' : '');
+  btn.textContent = channelIsMine(channel) ? 'Pa w' : (following ? 'Sispann suiv' : 'Suiv');
+  btn.disabled = channelIsMine(channel);
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleFollowChannel(channel);
+  });
+  row.appendChild(btn);
+  row.addEventListener('click', () => openChannel(channel));
+  return row;
+}
+function renderChannels() {
+  for (const [listId, emptyId] of [
+    ['channels-list', 'channels-empty'],
+    ['channels-list-estati', 'channels-empty-estati'],
+  ]) {
+    const list = $(listId);
+    if (!list) continue;
+    list.innerHTML = '';
+    for (const channel of state.channels || []) list.appendChild(channelRow(channel));
+    const empty = $(emptyId);
+    if (empty) empty.classList.toggle('hidden', (state.channels || []).length > 0);
+  }
+}
+async function toggleFollowChannel(channel) {
+  try {
+    if (channel.following) {
+      await api('/channels/' + encodeURIComponent(channel.id) + '/follow',
+        { method: 'DELETE' });
+      toast('Ou sispann suiv chèn « ' + channel.name + ' » la.');
+    } else {
+      await api('/channels/' + encodeURIComponent(channel.id) + '/follow',
+        { method: 'POST' });
+      toast('Ou ap suiv chèn « ' + channel.name + ' » la ✅');
+    }
+    await loadChannels().catch(() => {});
+    if (state.currentChannel &&
+        String(state.currentChannel.id) === String(channel.id)) {
+      const fresh = (state.channels || [])
+        .find((c) => String(c.id) === String(channel.id));
+      if (fresh) {
+        state.currentChannel = { ...state.currentChannel, ...fresh };
+        renderChannelHeader();
+      }
+    }
+  } catch (e) { toast(e.message); }
+}
+let channelReturnTo = 'channels';
+async function openChannel(channel, keepScreen) {
+  if (!keepScreen) {
+    channelReturnTo = $('screen-status').classList.contains('hidden')
+      ? 'channels' : 'status';
+  }
+  state.currentChannel = channel;
+  if (!keepScreen) {
+    state.channelPosts = [];
+    renderChannelHeader();
+    renderChannelPosts();
+    showScreen('channel');
+  }
+  try {
+    const data = await api('/channels/' + encodeURIComponent(channel.id));
+    if (data.channel) state.currentChannel = { ...channel, ...data.channel };
+    state.channelPosts = data.posts || [];
+    renderChannelHeader();
+    renderChannelPosts(true);
+  } catch (e) { toast(e.message); }
+}
+function renderChannelHeader() {
+  const c = state.currentChannel;
+  if (!c) return;
+  $('channel-avatar').innerHTML = entityAvatarInner(c, '📢');
+  $('channel-name').textContent = c.name;
+  $('channel-sub').textContent = (c.followerCount || 0) + ' moun ap swiv';
+  const desc = $('channel-desc');
+  desc.textContent = c.description || '';
+  desc.classList.toggle('hidden', !c.description);
+  const mine = channelIsMine(c);
+  const followBtn = $('btn-channel-follow');
+  followBtn.textContent = mine ? 'Pa w' : (c.following ? 'Sispann suiv' : 'Suiv');
+  followBtn.classList.toggle('following', !!c.following || mine);
+  followBtn.disabled = mine;
+  $('btn-channel-change-photo').classList.toggle('hidden', !mine);
+  $('btn-channel-remove-photo').classList.toggle('hidden', !(mine && c.avatar));
+  $('channel-composer').classList.toggle('hidden', !mine);
+  $('channel-readonly-note').classList.toggle('hidden', mine);
+}
+function channelPostBodyHtml(post) {
+  if (post.type === 'photo') {
+    return '<img class="msg-img" alt="Foto" src="' + post.content + '">';
+  }
+  if (post.type === 'video') {
+    return '<video class="msg-video" controls playsinline src="' + post.content + '"></video>';
+  }
+  if (post.type === 'audio') {
+    return '<audio controls preload="metadata" src="' + post.content + '"></audio>';
+  }
+  return escapeHtml(post.content || '').replace(/\n/g, '<br>');
+}
+function renderChannelPosts(scrollBottom) {
+  const box = $('channel-posts');
+  if (!box) return;
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 160;
+  box.innerHTML = '';
+  const mine = channelIsMine(state.currentChannel);
+  for (const post of state.channelPosts) {
+    const div = document.createElement('div');
+    div.className = 'bubble theirs channel-post';
+    div.innerHTML = channelPostBodyHtml(post) +
+      '<div class="post-actions">' +
+      (post.type !== 'text'
+        ? '<button class="msg-download" title="Telechaje" aria-label="Telechaje">⬇️ Telechaje</button>'
+        : '') +
+      (mine
+        ? '<button class="post-delete" title="Efase piblikasyon an" aria-label="Efase piblikasyon an">🗑️ Efase</button>'
+        : '') +
+      '</div>' +
+      '<div class="bubble-meta">' + fmtChatTime(post.createdAt) + ' ' +
+      fmtTime(post.createdAt) + '</div>';
+    const dl = div.querySelector('.msg-download');
+    if (dl) dl.addEventListener('click', () => downloadChannelPost(post));
+    const del = div.querySelector('.post-delete');
+    if (del) {
+      del.addEventListener('click', async () => {
+        if (!confirm('Ou sèten ou vle efase piblikasyon sa a ?')) return;
+        try {
+          await api('/channels/' + encodeURIComponent(state.currentChannel.id) +
+            '/posts/' + encodeURIComponent(post.id), { method: 'DELETE' });
+          state.channelPosts = state.channelPosts
+            .filter((x) => String(x.id) !== String(post.id));
+          renderChannelPosts();
+          loadChannels().catch(() => {});
+          toast('Piblikasyon an efase.');
+        } catch (e) { toast(e.message); }
+      });
+    }
+    box.appendChild(div);
+  }
+  $('channel-posts-empty').classList.toggle('hidden', state.channelPosts.length > 0);
+  if (scrollBottom || nearBottom) box.scrollTop = box.scrollHeight;
+}
+$('btn-back-channel').addEventListener('click', () => {
+  state.currentChannel = null;
+  closeEmojiPanel();
+  if (channelReturnTo === 'status') switchTab('estati');
+  else showScreen('channels');
+  loadChannels().catch(() => {});
+});
+$('btn-back-channels').addEventListener('click', () => switchTab('diskisyon'));
+$('btn-channel-follow').addEventListener('click', () => {
+  if (state.currentChannel && !channelIsMine(state.currentChannel)) {
+    toggleFollowChannel(state.currentChannel);
+  }
+});
+async function publishChannelPost(type, content) {
+  const channel = state.currentChannel;
+  if (!channel) return;
+  try {
+    const data = await api('/channels/' + encodeURIComponent(channel.id) + '/posts', {
+      method: 'POST', body: { type, content },
+    });
+    if (data.post) {
+      state.channelPosts.push(data.post);
+      renderChannelPosts(true);
+    } else {
+      await openChannel(channel, true);
+    }
+    loadChannels().catch(() => {});
+    toast('Piblikasyon an parèt nan chèn nan ✅');
+  } catch (e) { toast(e.message); }
+}
+const channelComposer = $('channel-composer-text');
+channelComposer.addEventListener('input', () => {
+  channelComposer.style.height = 'auto';
+  channelComposer.style.height = Math.min(channelComposer.scrollHeight, 110) + 'px';
+  $('btn-channel-send').classList.toggle('hidden',
+    channelComposer.value.trim().length === 0);
+});
+$('btn-channel-send').addEventListener('click', () => {
+  const text = channelComposer.value.trim();
+  if (!text) return;
+  channelComposer.value = '';
+  channelComposer.dispatchEvent(new Event('input'));
+  closeEmojiPanel();
+  publishChannelPost('text', text);
+});
+channelComposer.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    $('btn-channel-send').click();
+  }
+});
+$('btn-channel-attach').addEventListener('click', () =>
+  $('channel-file-input').click());
+$('channel-file-input').addEventListener('change', () => {
+  const file = $('channel-file-input').files[0];
+  $('channel-file-input').value = '';
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) return toast('Fichye a twò gwo (limit 8 Mo).');
+  let type = null;
+  if (file.type.startsWith('image/')) type = 'photo';
+  else if (file.type.startsWith('video/')) type = 'video';
+  else if (file.type.startsWith('audio/')) type = 'audio';
+  if (!type) return toast('Chwazi yon foto, yon videyo oswa yon audio.');
+  const reader = new FileReader();
+  reader.onload = () => publishChannelPost(type, reader.result);
+  reader.readAsDataURL(file);
+});
+$('btn-channel-change-photo').addEventListener('click', () =>
+  $('channel-avatar-input').click());
+$('channel-avatar-input').addEventListener('change', () => {
+  const file = $('channel-avatar-input').files[0];
+  $('channel-avatar-input').value = '';
+  if (!file || !state.currentChannel) return;
+  downscaleSquarePhoto(file, async (dataUrl) => {
+    try {
+      await api('/channels/' + encodeURIComponent(state.currentChannel.id) + '/avatar', {
+        method: 'POST', body: { avatar: dataUrl },
+      });
+      state.currentChannel.avatar = dataUrl;
+      renderChannelHeader();
+      loadChannels().catch(() => {});
+      toast('Foto chèn nan chanje ✅');
+    } catch (e) { toast(e.message); }
+  });
+});
+$('btn-channel-remove-photo').addEventListener('click', async () => {
+  if (!state.currentChannel) return;
+  try {
+    await api('/channels/' + encodeURIComponent(state.currentChannel.id) + '/avatar', {
+      method: 'POST', body: { avatar: null },
+    });
+    state.currentChannel.avatar = null;
+    renderChannelHeader();
+    loadChannels().catch(() => {});
+    toast('Foto chèn nan retire.');
+  } catch (e) { toast(e.message); }
+});
+
+/* Kreye chèn */
+function openCreateChannel() {
+  $('create-channel-name').value = '';
+  $('create-channel-desc').value = '';
+  $('create-channel-overlay').classList.remove('hidden');
+}
+function closeCreateChannel() { $('create-channel-overlay').classList.add('hidden'); }
+$('btn-close-create-channel').addEventListener('click', closeCreateChannel);
+$('create-channel-overlay').addEventListener('click', (e) => {
+  if (e.target === $('create-channel-overlay')) closeCreateChannel();
+});
+$('btn-create-channel').addEventListener('click', async () => {
+  const name = $('create-channel-name').value.trim();
+  const description = $('create-channel-desc').value.trim();
+  if (!name) return toast('Ekri non chèn nan anvan.');
+  const btn = $('btn-create-channel');
+  btn.disabled = true; btn.textContent = 'Ap kreye chèn nan…';
+  try {
+    const data = await api('/channels', {
+      method: 'POST', body: { name, description },
+    });
+    closeCreateChannel();
+    toast('Chèn « ' + name + ' » kreye ✅');
+    await loadChannels().catch(() => {});
+    if (data.channel) openChannel({ ...data.channel, mine: true });
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; btn.textContent = 'Kreye chèn nan';
+});
+
+/* ---------------- Estati : moun ki wè l + telechaje ---------------- */
+const viewedStatusIds = new Set();
+function updateStatusViewerExtras(s, mine) {
+  const dlBtn = $('btn-viewer-download');
+  dlBtn.classList.toggle('hidden', s.type === 'text');
+  dlBtn.onclick = () => downloadStatusMedia(s);
+  const viewsBtn = $('btn-viewer-views');
+  viewsBtn.classList.toggle('hidden', !mine);
+  if (mine) {
+    viewsBtn.textContent = '👁 ' + (s.viewCount || 0) + ' moun wè l';
+    viewsBtn.onclick = () => openStatusViews(s);
+    // Rafrechi kantite a depi sèvè a
+    api('/status/' + encodeURIComponent(s.id) + '/views')
+      .then((data) => {
+        s.viewCount = data.count;
+        if (viewerGroup && viewerGroup.items[viewerIndex] === s) {
+          viewsBtn.textContent = '👁 ' + (data.count || 0) + ' moun wè l';
+        }
+      })
+      .catch(() => {});
+  } else if (!viewedStatusIds.has(String(s.id))) {
+    viewedStatusIds.add(String(s.id));
+    api('/status/' + encodeURIComponent(s.id) + '/view', { method: 'POST' })
+      .catch(() => {});
+  }
+}
+async function openStatusViews(s) {
+  $('status-views-list').innerHTML = '';
+  $('status-views-count').textContent = 'Ap chaje…';
+  $('status-views-empty').classList.add('hidden');
+  $('status-views-overlay').classList.remove('hidden');
+  try {
+    const data = await api('/status/' + encodeURIComponent(s.id) + '/views');
+    const viewers = data.viewers || [];
+    $('status-views-count').textContent =
+      '👁 ' + (data.count || 0) + ' moun wè estati sa a';
+    const list = $('status-views-list');
+    list.innerHTML = '';
+    for (const v of viewers) {
+      const row = document.createElement('div');
+      row.className = 'contact-row';
+      row.innerHTML =
+        '<span class="avatar-wrap"><span class="avatar">' + avatarInner(v) + '</span></span>' +
+        '<span class="contact-main"><span class="contact-name">' + escapeHtml(v.name) +
+        '</span><div class="contact-status">' + escapeHtml(fmtTimeAgo(v.viewedAt)) +
+        '</div></span>';
+      list.appendChild(row);
+    }
+    $('status-views-empty').classList.toggle('hidden', viewers.length > 0);
+  } catch (e) {
+    $('status-views-count').textContent = '';
+    toast(e.message);
+  }
+}
+$('btn-close-status-views').addEventListener('click', () =>
+  $('status-views-overlay').classList.add('hidden'));
+$('status-views-overlay').addEventListener('click', (e) => {
+  if (e.target === $('status-views-overlay')) {
+    $('status-views-overlay').classList.add('hidden');
+  }
+});
+
+/* ---------------- Meni ⋮ + bouton 1.6.0 yo ---------------- */
+$('menu-new-group').addEventListener('click', openCreateGroup);
+$('btn-new-group-kontak').addEventListener('click', openCreateGroup);
+$('menu-new-channel').addEventListener('click', openCreateChannel);
+$('btn-new-channel-estati').addEventListener('click', openCreateChannel);
+$('btn-new-channel-main').addEventListener('click', openCreateChannel);
+$('menu-channels').addEventListener('click', () => {
+  showScreen('channels');
+  loadChannels().catch((e) => toast(e.message));
+});
