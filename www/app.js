@@ -10,8 +10,8 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '1.9.1';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.9.1';
+const APP_VERSION = '1.9.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v1.9.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -106,6 +106,19 @@ Object.assign(I18N_DICT.zh, {"Yon sèl kont pa email.":"每个邮箱只能注册
 Object.assign(I18N_DICT.ja, {"Yon sèl kont pa email.":"1つのメールアドレスにつきアカウントは1つだけです。","Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa enskri ak nimewo kont ou a.":"このメールアドレスにはすでに NEVIATALK アカウントがあります。別のメールアドレスを使うか、アカウントの電話番号で登録してください。","NEVIATALK vèsyon 1.9.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.1 : yon sèl kont pa email — yon moun pa ka ouvri plizyè kont ak menm email la. Anvan : 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK バージョン 1.9.1 — 同じアプリを持つ人とリアルタイムでチャット。1.9.1 の新機能：1つのメールアドレスにつきアカウントは1つだけ — 同じメールアドレスで複数のアカウントは開けません。これまで：13言語（デフォルトはハイチ・クレオール語）、国セレクター付き国際登録、連絡先のブロックとブラックリスト、ステータスのプライバシー、ステータスの再共有とメンション、15分間のメッセージ編集、テキストフォント、アプリの色、NEVIATALK ロゴ、名前のみ表示、連絡先ごとの着信音、グループ通話、ロックされたチャット、フォロワーとライブ。"});
 Object.assign(I18N_DICT.ko, {"Yon sèl kont pa email.":"이메일 하나당 계정은 하나만 만들 수 있습니다.","Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa enskri ak nimewo kont ou a.":"이 이메일에는 이미 NEVIATALK 계정이 있습니다. 다른 이메일을 사용하거나 계정의 전화번호로 가입하세요.","NEVIATALK vèsyon 1.9.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.1 : yon sèl kont pa email — yon moun pa ka ouvri plizyè kont ak menm email la. Anvan : 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK 버전 1.9.1 — 같은 앱을 가진 사람들과 실시간으로 채팅하세요. 1.9.1 새 기능: 이메일 하나당 계정 하나 — 같은 이메일로 여러 계정을 만들 수 없습니다. 이전: 13개 언어(기본값 아이티 크레올어), 국가 선택기가 있는 국제 가입, 연락처 차단 및 블랙리스트, 상태 개인정보, 상태 다시 공유 및 멘션, 15분 동안 메시지 수정, 텍스트 글꼴, 앱 색상, NEVIATALK 로고, 이름만 표시, 연락처별 벨소리, 그룹 통화, 잠긴 대화, 팔로워 및 라이브."});
 Object.assign(I18N_DICT.ru, {"Yon sèl kont pa email.":"Только один аккаунт на один адрес электронной почты.","Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa enskri ak nimewo kont ou a.":"На этот адрес электронной почты уже зарегистрирован аккаунт NEVIATALK. Используйте другой адрес или зарегистрируйтесь с номером вашего аккаунта.","NEVIATALK vèsyon 1.9.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.1 : yon sèl kont pa email — yon moun pa ka ouvri plizyè kont ak menm email la. Anvan : 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK версия 1.9.1 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 1.9.1: только один аккаунт на один адрес электронной почты — нельзя открыть несколько аккаунтов с одним адресом. Ранее: 13 языков (гаитянский креольский по умолчанию), международная регистрация с выбором страны, блокировка контактов и чёрный список, конфиденциальность статуса, повторная публикация статуса и упоминания, редактирование сообщений в течение 15 минут, шрифт текста, цвет приложения, логотип NEVIATALK, показываются только имена, мелодия для каждого контакта, групповые звонки, заблокированные чаты, подписчики и прямые эфиры."});
+/* 1.9.2 : bouton retour telefon nan */
+Object.assign(I18N_DICT.fr, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK version 1.9.2 — discutez en temps réel avec les personnes qui ont la même application. Nouveauté 1.9.2 : le bouton retour du téléphone fonctionne dans l'application — il ferme les fenêtres, revient à l'écran précédent et quitte l'application depuis Discussions. Avant : un seul compte par email, 13 langues (créole haïtien par défaut), inscription internationale, blocage de contacts, confidentialité des statuts, modification des messages, sonnerie par contact, appels de groupe, abonnés et directs."});
+Object.assign(I18N_DICT.en, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK version 1.9.2 — chat in real time with people who have the same app. New in 1.9.2: the phone's back button works in the app — it closes windows, returns to the previous screen, and exits the app from Chats. Before: one account per email, 13 languages (Haitian Creole by default), international registration, contact blocking, status privacy, editing messages, ringtone per contact, group calls, followers and live."});
+Object.assign(I18N_DICT.es, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK versión 1.9.2 — chatea en tiempo real con personas que tienen la misma app. Novedad en 1.9.2: el botón de retroceso del teléfono funciona en la app — cierra ventanas, vuelve a la pantalla anterior y sale de la app desde Chats. Antes: una sola cuenta por correo, 13 idiomas (criollo haitiano por defecto), registro internacional, bloqueo de contactos, privacidad de estados, editar mensajes, tono por contacto, llamadas grupales, seguidores y directos."});
+Object.assign(I18N_DICT.pt, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK versão 1.9.2 — converse em tempo real com pessoas que têm o mesmo app. Novidade na 1.9.2: o botão voltar do telefone funciona no app — fecha janelas, volta à tela anterior e sai do app a partir de Conversas. Antes: uma única conta por e-mail, 13 idiomas (crioulo haitiano por padrão), cadastro internacional, bloqueio de contatos, privacidade de status, editar mensagens, toque por contato, chamadas em grupo, seguidores e lives."});
+Object.assign(I18N_DICT.de, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK Version 1.9.2 — chatte in Echtzeit mit Personen, die dieselbe App haben. Neu in 1.9.2: die Zurück-Taste des Telefons funktioniert in der App — sie schließt Fenster, kehrt zum vorherigen Bildschirm zurück und beendet die App von Chats aus. Vorher: nur ein Konto pro E-Mail-Adresse, 13 Sprachen (Haitianisches Kreolisch als Standard), internationale Registrierung, Kontakte blockieren, Status-Privatsphäre, Nachrichten bearbeiten, Klingelton pro Kontakt, Gruppenanrufe, Follower und Live."});
+Object.assign(I18N_DICT.it, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK versione 1.9.2 — chatta in tempo reale con le persone che hanno la stessa app. Novità nella 1.9.2: il pulsante Indietro del telefono funziona nell'app — chiude le finestre, torna alla schermata precedente ed esce dall'app da Chat. Prima: un solo account per email, 13 lingue (creolo haitiano predefinita), registrazione internazionale, blocco dei contatti, privacy dello stato, modifica dei messaggi, suoneria per contatto, chiamate di gruppo, follower e dirette."});
+Object.assign(I18N_DICT.nl, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK versie 1.9.2 — chat in realtime met mensen die dezelfde app hebben. Nieuw in 1.9.2: de terugknop van de telefoon werkt in de app — hij sluit vensters, keert terug naar het vorige scherm en sluit de app af vanuit Chats. Eerder: één account per e-mailadres, 13 talen (Haïtiaans-Creools als standaard), internationale registratie, contacten blokkeren, statusprivacy, berichten bewerken, beltoon per contact, groepsgesprekken, volgers en live."});
+Object.assign(I18N_DICT.ar, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK الإصدار 1.9.2 — تحدث في الوقت الحقيقي مع الأشخاص الذين لديهم التطبيق نفسه. جديد في 1.9.2: زر الرجوع في الهاتف يعمل داخل التطبيق — يغلق النوافذ، ويعود إلى الشاشة السابقة، ويخرج من التطبيق من الدردشات. قبل ذلك: حساب واحد فقط لكل بريد إلكتروني، 13 لغة (الكريولية الهايتية افتراضيًا)، تسجيل دولي، حظر جهات الاتصال، خصوصية الحالة، تعديل الرسائل، نغمة لكل جهة اتصال، مكالمات جماعية، متابعون وبث مباشر."});
+Object.assign(I18N_DICT.zh, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK 1.9.2 版 — 与使用同一应用的人实时聊天。1.9.2 新功能：手机的返回键可在应用内使用 — 关闭窗口、返回上一屏幕，并在聊天列表退出应用。此前：每个邮箱只能注册一个账号、13 种语言（默认海地克里奥尔语）、国际注册、屏蔽联系人、状态隐私、编辑消息、每个联系人专属铃声、群组通话、关注者与直播。"});
+Object.assign(I18N_DICT.ja, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK バージョン 1.9.2 — 同じアプリを持つ人とリアルタイムでチャット。1.9.2 の新機能：電話の戻るボタンがアプリ内で使えます — ウィンドウを閉じ、前の画面に戻り、チャット一覧からアプリを終了します。これまで：1つのメールアドレスにつきアカウントは1つだけ、13言語（デフォルトはハイチ・クレオール語）、国際登録、連絡先のブロック、ステータスのプライバシー、メッセージ編集、連絡先ごとの着信音、グループ通話、フォロワーとライブ。"});
+Object.assign(I18N_DICT.ko, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK 버전 1.9.2 — 같은 앱을 가진 사람들과 실시간으로 채팅하세요. 1.9.2 새 기능: 휴대폰의 뒤로 버튼이 앱에서 작동합니다 — 창을 닫고, 이전 화면으로 돌아가고, 채팅 목록에서 앱을 종료합니다. 이전: 이메일 하나당 계정 하나, 13개 언어(기본값 아이티 크레올어), 국제 가입, 연락처 차단, 상태 개인정보, 메시지 수정, 연락처별 벨소리, 그룹 통화, 팔로워 및 라이브."});
+Object.assign(I18N_DICT.ru, {"NEVIATALK vèsyon 1.9.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.2 : bouton retour telefòn nan mache nan app la — li fèmen fenèt yo, li retounen nan ekran anvan an, epi li soti nan app la lè w sou Diskisyon. Anvan : yon sèl kont pa email, 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal, bloke kontak, vi prive estati, modifye mesaj, sonri pa kontak, apèl gwoup, abòne ak live.": "NEVIATALK версия 1.9.2 — общайтесь в реальном времени с людьми, у которых то же приложение. Новое в 1.9.2: кнопка «Назад» телефона работает в приложении — закрывает окна, возвращается на предыдущий экран и выходит из приложения из списка чатов. Ранее: только один аккаунт на один адрес электронной почты, 13 языков (гаитянский креольский по умолчанию), международная регистрация, блокировка контактов, конфиденциальность статуса, редактирование сообщений, мелодия для каждого контакта, групповые звонки, подписчики и прямые эфиры."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
@@ -5923,3 +5936,117 @@ updateAppearanceUI();
 /* Lang : aplike lang ki sere a epi tradui ekran yo an dirèk */
 initCountrySelectors();
 initI18n();
+
+/* ============================================================
+   1.9.2 : bouton retour telefòn nan (hardware back)
+   Priorite : 1) fèmen fenèt/meni ki louvri ; 2) pandan apèl
+   oswa live, retour pa koupe anyen ; 3) retounen nan ekran
+   anvan an (menm aksyon ak flèch retour nan app la) ;
+   4) sou Diskisyon (oswa enskripsyon), soti nan app la.
+   ============================================================ */
+function backDecision(ctx) {
+  if (ctx.overlay) return 'close-overlay';
+  if (ctx.inCall || ctx.incomingCall) return 'ignore';
+  if (ctx.screen === 'auth') return ctx.authCodeStep ? 'auth-register' : 'exit';
+  const backButtons = {
+    'chat': 'btn-back-contacts',
+    'group-info': 'btn-back-group-info',
+    'channel': 'btn-back-channel',
+    'channels': 'btn-back-channels',
+    'user-profile': 'btn-back-user-profile',
+    'follow-list': 'btn-back-follow-list',
+    'settings': 'btn-back-settings',
+    'blocked': 'btn-back-blocked',
+    'locked': 'btn-back-locked',
+    'live': 'btn-back-live',
+    'status': 'btn-back-status',
+  };
+  if (backButtons[ctx.screen]) return 'click:' + backButtons[ctx.screen];
+  if (ctx.screen === 'kontak' || ctx.screen === 'apel') return 'tab:diskisyon';
+  return 'exit'; // contacts (Diskisyon) = ekran rasin
+}
+/* Fenèt/meni ki ka louvri, nan lòd pou fèmen yo (sa ki anlè an premye).
+   Valè a = bouton fèmen ki deja egziste a, oswa null pou jis kache l. */
+const BACK_OVERLAYS = [
+  ['edit-message-overlay', 'btn-close-edit-message'],
+  ['pick-multi-overlay', 'btn-close-pick-multi'],
+  ['status-privacy-overlay', 'btn-close-status-privacy'],
+  ['pin-overlay', 'btn-close-pin'],
+  ['ringtone-overlay', 'btn-close-ringtone'],
+  ['emoji-panel', 'btn-close-emoji'],
+  ['wallpaper-overlay', 'btn-close-wallpaper'],
+  ['status-views-overlay', 'btn-close-status-views'],
+  ['select-text-overlay', 'btn-close-select-text'],
+  ['msg-menu-overlay', 'btn-close-msg-menu'],
+  ['forward-overlay', 'btn-close-forward'],
+  ['create-channel-overlay', 'btn-close-create-channel'],
+  ['add-member-overlay', 'btn-close-add-member'],
+  ['create-group-overlay', 'btn-close-create-group'],
+  ['status-viewer', 'btn-viewer-close'],
+  ['status-video-overlay', 'btn-close-status-video'],
+  ['status-photo-overlay', 'btn-close-status-photo'],
+  ['status-audio-overlay', 'btn-close-status-audio'],
+  ['status-text-overlay', 'btn-close-status-text'],
+  ['add-contact-overlay', 'btn-close-add-contact'],
+  ['picker-overlay', 'btn-close-picker'],
+  ['chat-menu', null],
+  ['overflow-menu', null],
+];
+function currentScreenName() {
+  for (const s of ['auth', 'chat', 'group-info', 'channel', 'channels',
+      'user-profile', 'follow-list', 'settings', 'blocked', 'locked',
+      'live', 'status', 'kontak', 'apel', 'contacts']) {
+    const el = $('screen-' + s);
+    if (el && !el.classList.contains('hidden')) return s;
+  }
+  return 'contacts';
+}
+function isVisible(id) {
+  const el = $(id);
+  return !!el && !el.classList.contains('hidden');
+}
+function handleHardwareBack() {
+  const open = BACK_OVERLAYS.find(([id]) => isVisible(id));
+  const action = backDecision({
+    overlay: !!open,
+    inCall: isVisible('call-screen') || isVisible('group-call-screen') ||
+      isVisible('live-screen'),
+    incomingCall: isVisible('incoming-call') || isVisible('incoming-group-call'),
+    screen: currentScreenName(),
+    authCodeStep: isVisible('auth-step-code'),
+  });
+  if (action === 'close-overlay' && open) {
+    const [id, closeBtn] = open;
+    if (closeBtn && $(closeBtn)) $(closeBtn).click();
+    else $(id).classList.add('hidden');
+  } else if (action === 'auth-register') {
+    $('btn-back-register').click();
+  } else if (action.startsWith('click:')) {
+    const btn = $(action.slice(6));
+    if (btn) btn.click();
+  } else if (action === 'tab:diskisyon') {
+    switchTab('diskisyon');
+  }
+  return action; // 'ignore' / 'exit' jere pa moun k ap rele a
+}
+(function initHardwareBack() {
+  const cap = window.Capacitor;
+  const appPlugin = cap && cap.Plugins && cap.Plugins.App;
+  if (appPlugin && appPlugin.addListener) {
+    // Android (Capacitor) : @capacitor/app. Depi gen yon listener,
+    // se nou ki deside ; exitApp sèlman sou ekran rasin nan.
+    appPlugin.addListener('backButton', () => {
+      if (handleHardwareBack() === 'exit') appPlugin.exitApp();
+    });
+  } else if (window.history && window.history.pushState) {
+    // Navigatè (tès web) : menm konpòtman ak bouton retour navigatè a.
+    window.history.pushState({ neviatalkBack: true }, '');
+    window.addEventListener('popstate', () => {
+      if (handleHardwareBack() === 'exit') {
+        window.history.back();
+      } else {
+        window.history.pushState({ neviatalkBack: true }, '');
+      }
+    });
+  }
+})();
