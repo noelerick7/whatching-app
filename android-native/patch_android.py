@@ -18,7 +18,16 @@ kidonk tout personnalizasyon natif yo fèt isit la, apre
    pa defo pou FCM.
 4. MainActivity : kreye chanèl yo epi anile notifikasyon apèl
    aktif yo lè app la louvri (ekran apèl JS la pran relè a).
+5. Gradle : plugin google-services (classpath nan build.gradle
+   rasin nan + apply nan app/build.gradle) epi depandans
+   com.google.firebase:firebase-messaging (via firebase-bom)
+   nan app la — san sa, Java natif la pa konpile
+   (package com.google.firebase.messaging does not exist).
+   Plugin Capacitor push-notifications la deklare depandans la
+   nan pwòp modil li sèlman (implementation), li pa ekspoze l
+   sou classpath konpilasyon app la.
 """
+import re
 import pathlib
 import shutil
 import sys
@@ -34,6 +43,82 @@ NATIVE_DIR = ROOT / 'android-native'
 def fail(message):
     print(f'::error::{message}')
     sys.exit(1)
+
+
+# Vèsyon konpatib ak Capacitor 7 / AGP 8.7 / compileSdk 35 / minSdk 23.
+GOOGLE_SERVICES_CLASSPATH = "classpath 'com.google.gms:google-services:4.4.2'"
+FIREBASE_BOM = "implementation platform('com.google.firebase:firebase-bom:33.7.0')"
+FIREBASE_MESSAGING = "implementation 'com.google.firebase:firebase-messaging'"
+
+
+def patch_gradle():
+    """Plugin google-services + depandans firebase-messaging (idempotent)."""
+    root_gradle = ANDROID / 'build.gradle'
+    app_gradle = APP / 'build.gradle'
+    for path in (root_gradle, app_gradle):
+        if not path.exists():
+            fail(f'{path} pa jwenn — èske cap add android te pase ?')
+
+    # Rasin : classpath plugin google-services la nan buildscript la.
+    s = root_gradle.read_text()
+    if 'com.google.gms:google-services' not in s:
+        anchor = re.search(r"(classpath\s+'com\.android\.tools\.build:gradle:[^']*'\n)", s)
+        if anchor:
+            s = (s[:anchor.end()] + '        ' + GOOGLE_SERVICES_CLASSPATH + '\n'
+                 + s[anchor.end():])
+        else:
+            deps = re.search(r'(buildscript\s*\{.*?dependencies\s*\{\n)', s, re.S)
+            if not deps:
+                fail('buildscript dependencies pa jwenn nan android/build.gradle')
+            s = (s[:deps.end()] + '        ' + GOOGLE_SERVICES_CLASSPATH + '\n'
+                 + s[deps.end():])
+        root_gradle.write_text(s)
+        print('android/build.gradle : classpath google-services ajoute')
+    else:
+        print('android/build.gradle : classpath google-services deja la')
+
+    # App : depandans firebase-messaging + apply plugin an.
+    s = app_gradle.read_text()
+    changed = False
+    if 'com.google.firebase:firebase-messaging' not in s:
+        deps = re.search(r'(?m)^dependencies\s*\{\n', s)
+        if not deps:
+            fail('dependencies block pa jwenn nan android/app/build.gradle')
+        insert = ''
+        if 'com.google.firebase:firebase-bom' not in s:
+            insert += '    ' + FIREBASE_BOM + '\n'
+        insert += '    ' + FIREBASE_MESSAGING + '\n'
+        s = s[:deps.end()] + insert + s[deps.end():]
+        changed = True
+        print('android/app/build.gradle : firebase-bom + firebase-messaging ajoute')
+    else:
+        print('android/app/build.gradle : firebase-messaging deja la')
+
+    if 'com.google.gms.google-services' not in s:
+        # Menm fòm kondisyonèl ak template Capacitor a : si
+        # google-services.json pa la, build la pase san push.
+        s = s.rstrip('\n') + (
+            '\n\ntry {\n'
+            "    def servicesJSON = file('google-services.json')\n"
+            '    if (servicesJSON.text) {\n'
+            "        apply plugin: 'com.google.gms.google-services'\n"
+            '    }\n'
+            '} catch(Exception e) {\n'
+            '    logger.info("google-services.json not found, '
+            'google-services plugin not applied. '
+            'Push Notifications won\'t work")\n'
+            '}\n')
+        changed = True
+        print('android/app/build.gradle : apply plugin google-services ajoute')
+    else:
+        print('android/app/build.gradle : apply plugin google-services deja la')
+
+    if changed:
+        app_gradle.write_text(s)
+    print('android/build.gradle :')
+    print(root_gradle.read_text())
+    print('android/app/build.gradle :')
+    print(app_gradle.read_text())
 
 
 def main():
@@ -148,6 +233,9 @@ def main():
         main_activity.write_text(java)
     print('MainActivity.java patche :')
     print(main_activity.read_text())
+
+    # 5. Gradle : google-services + firebase-messaging
+    patch_gradle()
 
 
 if __name__ == '__main__':
