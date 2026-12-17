@@ -1302,3 +1302,36 @@ select.shop-input { appearance: auto; }
 .live-trim-end-label { margin: 8px 0 0; font-weight: 700; font-size: 14px; }
 #live-host-source .live-trim { max-height: 46dvh; overflow-y: auto;
   color: #fff; }
+
+/* ---------- 2.9.3 : ⛔ FINI LIVE toujou vizib + kanpe live bloke ---------- */
+/* Gwo bouton anlè adwat ekran live la : z-index 30, anwo
+   live-interact (6), panèl estatistik la (7), ba sous
+   animatè a (5) ak trim nan, anba overlay « Emisyon an
+   fini » a (90). Tit/stati a gen padding adwat pou tèks la
+   pa pase anba bouton an. */
+#btn-live-finish-top { position: absolute; z-index: 30;
+  top: calc(12px + env(safe-area-inset-top)); right: 12px;
+  min-height: 56px; min-width: 148px; padding: 14px 18px;
+  border-radius: 999px; background: #ea0038; color: #fff;
+  border: 2px solid rgba(255,255,255,.9);
+  font-size: 17px; font-weight: 900; letter-spacing: .02em;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55); cursor: pointer; }
+#btn-live-finish-top:active { transform: scale(.98); }
+#btn-live-finish-top:disabled { opacity: .65; }
+#btn-live-finish-top.live-finish-viewer { background: #b00030; }
+#live-screen .call-name, #live-screen .call-status {
+  padding-left: 12px; padding-right: 168px; box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) {
+  #btn-live-finish-top:active { transform: none; } }
+/* Live aktif yo (admin) : anlè istorik la + panèl Admin lan */
+.nvlive-active-title { margin: 16px 0 10px; font-size: 16px;
+  font-weight: 900; }
+.nvlive-active-row { border: 1.5px solid #ea0038; }
+.btn-admin-live-stop { display: block; width: 100%;
+  min-height: 52px; padding: 13px; margin-top: 10px;
+  border-radius: 14px; background: #ea0038; color: #fff;
+  font-size: 16px; font-weight: 900;
+  box-shadow: 0 8px 24px rgba(234,0,56,.35); cursor: pointer; }
+.btn-admin-live-stop:active { transform: scale(.99); }
+.btn-admin-live-stop:disabled { opacity: .55; }
+#btn-admin-active-lives-refresh { margin-top: 4px; }

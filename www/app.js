@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.2';
+const APP_VERSION = '2.9.3';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -405,6 +405,18 @@ Object.assign(I18N_DICT.zh, {"✂️ Koupe videyo a": "✂️ 裁剪视频", "K�
 Object.assign(I18N_DICT.ja, {"✂️ Koupe videyo a": "✂️ 動画をトリミング", "Kòmansman": "開始", "Fen": "終了", "Mete kòmansman an isit la": "ここを開始に設定", "Mete fen an isit la": "ここを終了に設定", "Dire pati a : ": "区間の長さ：", "Lè pati a fini :": "区間が終わったら：", "🔁 Repete pati a": "🔁 区間を繰り返す", "⛔ Fini live la": "⛔ ライブを終了", "↺ Retire koupe a (tout videyo a)": "↺ トリミングを解除（動画全体）", "Videyo a fini, live la fini.": "動画が終わり、ライブを終了します。"}); // 2.9.2 trim
 Object.assign(I18N_DICT.ko, {"✂️ Koupe videyo a": "✂️ 동영상 자르기", "Kòmansman": "시작", "Fen": "종료", "Mete kòmansman an isit la": "여기를 시작으로 설정", "Mete fen an isit la": "여기를 종료로 설정", "Dire pati a : ": "구간 길이: ", "Lè pati a fini :": "구간이 끝나면:", "🔁 Repete pati a": "🔁 구간 반복", "⛔ Fini live la": "⛔ 라이브 종료", "↺ Retire koupe a (tout videyo a)": "↺ 자르기 제거 (전체 동영상)", "Videyo a fini, live la fini.": "동영상이 끝나 라이브가 종료됩니다."}); // 2.9.2 trim
 Object.assign(I18N_DICT.ru, {"✂️ Koupe videyo a": "✂️ Обрезать видео", "Kòmansman": "Начало", "Fen": "Конец", "Mete kòmansman an isit la": "Установить начало здесь", "Mete fen an isit la": "Установить конец здесь", "Dire pati a : ": "Длительность отрезка: ", "Lè pati a fini :": "Когда отрезок закончится:", "🔁 Repete pati a": "🔁 Повторять отрезок", "⛔ Fini live la": "⛔ Завершить эфир", "↺ Retire koupe a (tout videyo a)": "↺ Убрать обрезку (всё видео)", "Videyo a fini, live la fini.": "Видео закончилось, эфир завершается."}); // 2.9.2 trim
+Object.assign(I18N_DICT.fr, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Vous êtes sûr de vouloir terminer le live ? Tous les spectateurs vont sortir.", "Ou sèten ou vle kite live la ?": "Vous êtes sûr de vouloir quitter le live ?", "Ap fini live la…": "Fin du live en cours…", "Ap kite live la…": "Sortie du live en cours…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "Le live est terminé sur votre téléphone, mais le serveur n'a pas confirmé. S'il reste actif, arrêtez-le dans NEVIATALK LIVE ou Admin.", "Ou kite live la, men sèvè a pa konfime.": "Vous avez quitté le live, mais le serveur n'a pas confirmé.", "🔴 Live aktif yo": "🔴 Lives actifs", "Poko gen live aktif.": "Aucun live actif pour le moment.", "Pa ka chaje live aktif yo kounye a.": "Impossible de charger les lives actifs pour le moment.", "⛔ Kanpe live": "⛔ Arrêter le live", "Ap kanpe live la…": "Arrêt du live en cours…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Vous êtes sûr de vouloir arrêter ce live ? Tous les spectateurs vont sortir.", "Live la kanpe ✅": "Le live est arrêté ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Impossible d'arrêter le live pour le moment. Réessayez.", "Live pa w": "Votre live"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.en, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Are you sure you want to end the live? All viewers will leave.", "Ou sèten ou vle kite live la ?": "Are you sure you want to leave the live?", "Ap fini live la…": "Ending the live…", "Ap kite live la…": "Leaving the live…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "The live ended on your phone, but the server did not confirm. If it stays active, stop it in NEVIATALK LIVE or Admin.", "Ou kite live la, men sèvè a pa konfime.": "You left the live, but the server did not confirm.", "🔴 Live aktif yo": "🔴 Active lives", "Poko gen live aktif.": "No active lives yet.", "Pa ka chaje live aktif yo kounye a.": "Could not load active lives right now.", "⛔ Kanpe live": "⛔ Stop live", "Ap kanpe live la…": "Stopping the live…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Are you sure you want to stop this live? All viewers will leave.", "Live la kanpe ✅": "Live stopped ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Could not stop the live right now. Try again.", "Live pa w": "Your live"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.es, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "¿Seguro que quieres terminar el directo? Todos los espectadores saldrán.", "Ou sèten ou vle kite live la ?": "¿Seguro que quieres salir del directo?", "Ap fini live la…": "Terminando el directo…", "Ap kite live la…": "Saliendo del directo…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "El directo terminó en tu teléfono, pero el servidor no confirmó. Si sigue activo, detenlo en NEVIATALK LIVE o Admin.", "Ou kite live la, men sèvè a pa konfime.": "Saliste del directo, pero el servidor no confirmó.", "🔴 Live aktif yo": "🔴 Directos activos", "Poko gen live aktif.": "Aún no hay directos activos.", "Pa ka chaje live aktif yo kounye a.": "No se pudieron cargar los directos activos ahora.", "⛔ Kanpe live": "⛔ Detener el directo", "Ap kanpe live la…": "Deteniendo el directo…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "¿Seguro que quieres detener este directo? Todos los espectadores saldrán.", "Live la kanpe ✅": "Directo detenido ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "No se pudo detener el directo ahora. Inténtalo de nuevo.", "Live pa w": "Tu directo"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.pt, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Tem certeza de que quer encerrar a live? Todos os espectadores sairão.", "Ou sèten ou vle kite live la ?": "Tem certeza de que quer sair da live?", "Ap fini live la…": "Encerrando a live…", "Ap kite live la…": "Saindo da live…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "A live terminou no seu telefone, mas o servidor não confirmou. Se continuar ativa, pare-a em NEVIATALK LIVE ou Admin.", "Ou kite live la, men sèvè a pa konfime.": "Você saiu da live, mas o servidor não confirmou.", "🔴 Live aktif yo": "🔴 Lives ativas", "Poko gen live aktif.": "Ainda não há lives ativas.", "Pa ka chaje live aktif yo kounye a.": "Não foi possível carregar as lives ativas agora.", "⛔ Kanpe live": "⛔ Parar a live", "Ap kanpe live la…": "Parando a live…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Tem certeza de que quer parar esta live? Todos os espectadores sairão.", "Live la kanpe ✅": "Live parada ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Não foi possível parar a live agora. Tente de novo.", "Live pa w": "Sua live"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.de, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Bist du sicher, dass du den Live beenden willst? Alle Zuschauer werden gehen.", "Ou sèten ou vle kite live la ?": "Bist du sicher, dass du den Live verlassen willst?", "Ap fini live la…": "Live wird beendet…", "Ap kite live la…": "Live wird verlassen…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "Der Live ist auf deinem Telefon beendet, aber der Server hat nicht bestätigt. Falls er aktiv bleibt, stoppe ihn in NEVIATALK LIVE oder Admin.", "Ou kite live la, men sèvè a pa konfime.": "Du hast den Live verlassen, aber der Server hat nicht bestätigt.", "🔴 Live aktif yo": "🔴 Aktive Lives", "Poko gen live aktif.": "Noch keine aktiven Lives.", "Pa ka chaje live aktif yo kounye a.": "Aktive Lives konnten gerade nicht geladen werden.", "⛔ Kanpe live": "⛔ Live stoppen", "Ap kanpe live la…": "Live wird gestoppt…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Bist du sicher, dass du diesen Live stoppen willst? Alle Zuschauer werden gehen.", "Live la kanpe ✅": "Live gestoppt ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Live konnte gerade nicht gestoppt werden. Versuche es erneut.", "Live pa w": "Dein Live"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.it, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Sei sicuro di voler terminare la live? Tutti gli spettatori usciranno.", "Ou sèten ou vle kite live la ?": "Sei sicuro di voler lasciare la live?", "Ap fini live la…": "Chiusura della live…", "Ap kite live la…": "Uscita dalla live…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "La live è terminata sul tuo telefono, ma il server non ha confermato. Se resta attiva, fermala in NEVIATALK LIVE o Admin.", "Ou kite live la, men sèvè a pa konfime.": "Hai lasciato la live, ma il server non ha confermato.", "🔴 Live aktif yo": "🔴 Live attive", "Poko gen live aktif.": "Nessuna live attiva per ora.", "Pa ka chaje live aktif yo kounye a.": "Impossibile caricare le live attive ora.", "⛔ Kanpe live": "⛔ Ferma la live", "Ap kanpe live la…": "Arresto della live…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Sei sicuro di voler fermare questa live? Tutti gli spettatori usciranno.", "Live la kanpe ✅": "Live fermata ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Impossibile fermare la live ora. Riprova.", "Live pa w": "La tua live"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.nl, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Weet je zeker dat je de live wilt beëindigen? Alle kijkers gaan weg.", "Ou sèten ou vle kite live la ?": "Weet je zeker dat je de live wilt verlaten?", "Ap fini live la…": "Live wordt beëindigd…", "Ap kite live la…": "Live wordt verlaten…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "De live is beëindigd op je telefoon, maar de server bevestigde niet. Als hij actief blijft, stop hem in NEVIATALK LIVE of Admin.", "Ou kite live la, men sèvè a pa konfime.": "Je hebt de live verlaten, maar de server bevestigde niet.", "🔴 Live aktif yo": "🔴 Actieve lives", "Poko gen live aktif.": "Nog geen actieve lives.", "Pa ka chaje live aktif yo kounye a.": "Actieve lives konden nu niet worden geladen.", "⛔ Kanpe live": "⛔ Live stoppen", "Ap kanpe live la…": "Live wordt gestopt…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Weet je zeker dat je deze live wilt stoppen? Alle kijkers gaan weg.", "Live la kanpe ✅": "Live gestopt ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Live kon nu niet worden gestopt. Probeer opnieuw.", "Live pa w": "Jouw live"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.ar, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "هل أنت متأكد أنك تريد إنهاء البث؟ سيغادر جميع المشاهدين.", "Ou sèten ou vle kite live la ?": "هل أنت متأكد أنك تريد مغادرة البث؟", "Ap fini live la…": "جارٍ إنهاء البث…", "Ap kite live la…": "جارٍ مغادرة البث…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "انتهى البث على هاتفك، لكن الخادم لم يؤكد. إذا بقي نشطاً، أوقفه في NEVIATALK LIVE أو Admin.", "Ou kite live la, men sèvè a pa konfime.": "غادرت البث، لكن الخادم لم يؤكد.", "🔴 Live aktif yo": "🔴 البثوث النشطة", "Poko gen live aktif.": "لا بث نشط بعد.", "Pa ka chaje live aktif yo kounye a.": "تعذر تحميل البثوث النشطة الآن.", "⛔ Kanpe live": "⛔ إيقاف البث", "Ap kanpe live la…": "جارٍ إيقاف البث…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "هل أنت متأكد أنك تريد إيقاف هذا البث؟ سيغادر جميع المشاهدين.", "Live la kanpe ✅": "تم إيقاف البث ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "تعذر إيقاف البث الآن. حاول مجدداً.", "Live pa w": "بثك"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.zh, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "确定要结束直播吗？所有观众都会离开。", "Ou sèten ou vle kite live la ?": "确定要离开直播吗？", "Ap fini live la…": "正在结束直播…", "Ap kite live la…": "正在离开直播…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "直播已在你的手机上结束，但服务器未确认。如果它仍处于活动状态，请在 NEVIATALK LIVE 或 Admin 中停止它。", "Ou kite live la, men sèvè a pa konfime.": "你已离开直播，但服务器未确认。", "🔴 Live aktif yo": "🔴 正在直播", "Poko gen live aktif.": "暂无正在进行的直播。", "Pa ka chaje live aktif yo kounye a.": "现在无法加载正在进行的直播。", "⛔ Kanpe live": "⛔ 停止直播", "Ap kanpe live la…": "正在停止直播…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "确定要停止这个直播吗？所有观众都会离开。", "Live la kanpe ✅": "直播已停止 ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "现在无法停止直播。请重试。", "Live pa w": "你的直播"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.ja, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "ライブを終了してもよろしいですか？すべての視聴者が退出します。", "Ou sèten ou vle kite live la ?": "ライブを退出してもよろしいですか？", "Ap fini live la…": "ライブを終了しています…", "Ap kite live la…": "ライブを退出しています…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "ライブはあなたのスマートフォンでは終了しましたが、サーバーが確認できませんでした。アクティブなままの場合は、NEVIATALK LIVE または Admin で停止してください。", "Ou kite live la, men sèvè a pa konfime.": "ライブを退出しましたが、サーバーが確認できませんでした。", "🔴 Live aktif yo": "🔴 配信中のライブ", "Poko gen live aktif.": "配信中のライブはまだありません。", "Pa ka chaje live aktif yo kounye a.": "配信中のライブを今読み込めませんでした。", "⛔ Kanpe live": "⛔ ライブを停止", "Ap kanpe live la…": "ライブを停止しています…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "このライブを停止してもよろしいですか？すべての視聴者が退出します。", "Live la kanpe ✅": "ライブを停止しました ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "今ライブを停止できませんでした。もう一度お試しください。", "Live pa w": "あなたのライブ"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.ko, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "라이브를 종료하시겠습니까? 모든 시청자가 나갑니다.", "Ou sèten ou vle kite live la ?": "라이브를 나가시겠습니까?", "Ap fini live la…": "라이브를 종료하는 중…", "Ap kite live la…": "라이브를 나가는 중…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "라이브가 휴대폰에서는 종료되었지만 서버가 확인하지 못했습니다. 계속 활성 상태이면 NEVIATALK LIVE 또는 Admin에서 중지하세요.", "Ou kite live la, men sèvè a pa konfime.": "라이브를 나갔지만 서버가 확인하지 못했습니다.", "🔴 Live aktif yo": "🔴 진행 중인 라이브", "Poko gen live aktif.": "진행 중인 라이브가 아직 없습니다.", "Pa ka chaje live aktif yo kounye a.": "지금 진행 중인 라이브를 불러올 수 없습니다.", "⛔ Kanpe live": "⛔ 라이브 중지", "Ap kanpe live la…": "라이브를 중지하는 중…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "이 라이브를 중지하시겠습니까? 모든 시청자가 나갑니다.", "Live la kanpe ✅": "라이브가 중지되었습니다 ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "지금 라이브를 중지할 수 없습니다. 다시 시도하세요.", "Live pa w": "내 라이브"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.ru, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Вы уверены, что хотите завершить эфир? Все зрители выйдут.", "Ou sèten ou vle kite live la ?": "Вы уверены, что хотите покинуть эфир?", "Ap fini live la…": "Завершение эфира…", "Ap kite live la…": "Выход из эфира…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "Эфир завершён на вашем телефоне, но сервер не подтвердил. Если он останется активным, остановите его в NEVIATALK LIVE или Admin.", "Ou kite live la, men sèvè a pa konfime.": "Вы покинули эфир, но сервер не подтвердил.", "🔴 Live aktif yo": "🔴 Активные эфиры", "Poko gen live aktif.": "Активных эфиров пока нет.", "Pa ka chaje live aktif yo kounye a.": "Не удалось загрузить активные эфиры сейчас.", "⛔ Kanpe live": "⛔ Остановить эфир", "Ap kanpe live la…": "Остановка эфира…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Вы уверены, что хотите остановить этот эфир? Все зрители выйдут.", "Live la kanpe ✅": "Эфир остановлен ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Не удалось остановить эфир сейчас. Попробуйте снова.", "Live pa w": "Ваш эфир"}); // 2.9.3 stop live
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -498,6 +510,7 @@ function setLang(lang) {
     if (currentProfile) renderUserProfile();
     if (liveSession) { renderLiveInteractMeta(); renderLiveComments(); }
     renderLiveStats(); // 2.8.0
+    renderLiveFinishTopButton(); // 2.9.3
     renderAdminLiveHistory(); // 2.8.0
     renderNeviatalkLiveMode(); // 2.8.0
     updateLiveSourceUI();
@@ -7775,16 +7788,133 @@ function startLiveStatsPolling() {
     } finally { liveStatsPollBusy = false; }
   }, delay);
 }
-function finishLiveFromUi() {
+/* ============================================================
+   2.9.3 : ⛔ FINI LIVE TOUJOU VIZIB + KANPE LIVE BLOKE (admin)
+   Pwoblèm nan : bouton wouj call-actions la (z-index 2) te
+   kouvri pa live-interact (z 6), panèl estatistik la (z 7),
+   ba sous animatè a ak trim nan ; epi « ⛔ FINI LIVE » te
+   sèlman anndan panèl estatistik ofisyèl la (scroll). Kounye
+   a gen yon gwo bouton #btn-live-finish-top anlè adwat ekran
+   live la (z-index 30, anba overlay « Emisyon an fini » z 90),
+   pou animatè a (nòmal + ofisyèl, tout sous) kou espektatè a
+   (« ⛔ Kite live la »). Yon peze + konfimasyon, netwayaj lokal
+   touswit, epi POST /live/:id/end (oswa DELETE join pou
+   espektatè) reeseye 3 fwa an aryèplan si sèvè a rate.
+   Admin lan wè live aktif yo (GET /admin/lives?scope=all)
+   anlè istorik NEVIATALK LIVE la ak nan panèl Admin lan, ak
+   bouton « ⛔ Kanpe live » (POST /admin/lives/:id/end) pou
+   kanpe yon live ki rete bloke apre app la te fèmen.
+   ============================================================ */
+let liveFinishBusy = false;
+let adminActiveLives = []; // live aktif yo (scope=all)
+let adminActiveLivesLoaded = false;
+let adminActiveLivesError = false;
+const adminLiveStopBusyIds = new Set(); // anti doub peze
+function ensureLiveFinishTopButton() {
+  let btn = $('btn-live-finish-top');
+  if (btn) return btn;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  btn = document.createElement('button');
+  btn.id = 'btn-live-finish-top';
+  btn.type = 'button';
+  btn.className = 'hidden';
+  btn.textContent = '⛔ FINI LIVE';
+  btn.addEventListener('click', finishLiveFromUi);
+  screen.appendChild(btn);
+  return btn;
+}
+function renderLiveFinishTopButton() {
+  const btn = ensureLiveFinishTopButton();
+  if (!btn) return null;
   const session = liveSession;
-  const wasHost = !!(session && session.role === 'host');
-  const official = !!(session && session.official);
-  const summary = session ? { ...session } : null;
-  endLiveSession(true);
-  if (wasHost && official && summary) {
-    showLiveEndedScreen(summary);
-  } else {
-    toast(wasHost ? 'Live la fini.' : 'Ou kite live la.');
+  btn.classList.toggle('hidden', !session);
+  if (!session) { btn.disabled = false; return btn; }
+  const host = session.role === 'host';
+  btn.dataset.role = host ? 'host' : 'viewer';
+  btn.classList.toggle('live-finish-viewer', !host);
+  btn.disabled = liveFinishBusy;
+  btn.textContent = trText(liveFinishBusy
+    ? (host ? 'Ap fini live la…' : 'Ap kite live la…')
+    : (host ? '⛔ FINI LIVE' : '⛔ Kite live la'));
+  btn.setAttribute('aria-label',
+    trText(host ? 'Fini live la' : 'Kite live la'));
+  return btn;
+}
+/* Konfimasyon natif la pa janm kache dèyè overlay yo ; si l pa
+   disponib (oswa li voye erè), nou kontinye kanmenm. */
+function liveConfirm(text) {
+  try {
+    if (typeof confirm === 'function') return !!confirm(trText(text));
+  } catch {}
+  return true;
+}
+/* Reeseye apèl fen live la 3 fwa (backoff) sou erè rezo / 5xx /
+   429. 410 live_ended = deja fini sou sèvè a : se yon siksè.
+   Lòt 4xx yo pa reeseye (yo p ap chanje). */
+async function liveApiWithRetries(path, options) {
+  let lastError = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await api(path, options);
+    } catch (e) {
+      if (e && (e.status === 410 || e.errorCode === 'live_ended')) {
+        return { alreadyEnded: true };
+      }
+      lastError = e;
+      const status = e && e.status;
+      if (status && status >= 400 && status < 500 && status !== 429) break;
+      if (attempt < 2) {
+        await new Promise((resolve) =>
+          setTimeout(resolve, 400 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError || new Error('live_end_failed');
+}
+async function finishLiveFromUi() {
+  if (liveFinishBusy) return; // doub peze : inyore
+  const session = liveSession;
+  if (!session) { renderLiveFinishTopButton(); return; }
+  const wasHost = session.role === 'host';
+  const official = !!session.official;
+  const summary = { ...session };
+  liveFinishBusy = true;
+  renderLiveFinishTopButton(); // bouton an dezaktive pandan konfimasyon an
+  const ok = liveConfirm(wasHost
+    ? 'Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.'
+    : 'Ou sèten ou vle kite live la ?');
+  if (!ok) {
+    liveFinishBusy = false;
+    renderLiveFinishTopButton();
+    return;
+  }
+  try {
+    // WS « ended »/« leave » + POST/DELETE ak retries pati touswit,
+    // netwayaj lokal la fèt senkron anndan endLiveSession : ekran
+    // an fèmen menm si sèvè a pa reponn.
+    const persisted = endLiveSession(true);
+    if (wasHost && official) {
+      showLiveEndedScreen(summary);
+    } else {
+      toast(wasHost ? 'Live la fini.' : 'Ou kite live la.');
+    }
+    const confirmed = await persisted;
+    if (!confirmed) {
+      toast(wasHost
+        ? 'Live la fini sou telefòn ou, men sèvè a pa konfime. ' +
+          'Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.'
+        : 'Ou kite live la, men sèvè a pa konfime.');
+    }
+    // Admin : rafrechi lis live aktif yo pou yon live ki rete
+    // bloke parèt touswit ak bouton « ⛔ Kanpe live » la.
+    if (isAdminUser && state.token &&
+        typeof loadAdminLiveHistory === 'function') {
+      loadAdminLiveHistory().catch(() => {});
+    }
+  } finally {
+    liveFinishBusy = false;
+    renderLiveFinishTopButton();
   }
 }
 
@@ -7808,6 +7938,7 @@ function showLiveOverlay(title, status, actionLabel) {
   }
   ensureLiveStatsPanel();
   renderLiveStats();
+  renderLiveFinishTopButton(); // 2.9.3 : ⛔ toujou vizib
   startLiveStatsPolling(); // 2.8.0
   $('live-screen').classList.remove('hidden');
 }
@@ -8072,6 +8203,8 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
+  const finishTop = $('btn-live-finish-top'); // 2.9.3
+  if (finishTop) finishTop.classList.add('hidden');
   stopLiveHudTimer();
   stopLiveStatsPolling(); // 2.8.0
   liveStatsViewersSig = '';
@@ -8097,34 +8230,46 @@ function cleanupLiveLocal() {
   }
   liveOfficialNext = false;
   updateLiveOfficialVisibility();
-  if (!liveSession) { updateLiveSourceUI(); return; }
+  if (!liveSession) {
+    renderLiveFinishTopButton(); // 2.9.3
+    updateLiveSourceUI();
+    return;
+  }
   for (const peer of liveSession.peers.values()) {
     try { peer.pc.close(); } catch {}
   }
   if (liveSession.pc) { try { liveSession.pc.close(); } catch {} }
   stopLiveStream(liveSession.stream); // tras + mikwo anplis si te genyen
   liveSession = null;
+  renderLiveFinishTopButton(); // 2.9.3
   updateLiveSourceUI();
 }
 
+/* 2.9.3 : voye WS la, kòmanse POST /live/:id/end (animatè) oswa
+   DELETE /live/:id/join (espektatè) ak 3 retries, epi netwaye
+   lokalman TOUSWIT san tann sèvè a. Retounen yon pwomès boolean :
+   true si sèvè a konfime fen an (oswa li te deja fini). */
 function endLiveSession(notify = true) {
-  if (!liveSession) { cleanupLiveLocal(); return; }
+  if (!liveSession) { cleanupLiveLocal(); return Promise.resolve(true); }
   const session = liveSession;
+  let persisted = Promise.resolve(true);
   if (notify && session.id) {
     if (session.role === 'host') {
       for (const viewerPhone of session.peers.keys()) {
         sendWs({ kind: 'live-signal', liveId: session.id, to: viewerPhone,
           signal: { type: 'ended' } });
       }
-      api('/live/' + encodeURIComponent(session.id) + '/end',
-        { method: 'POST' }).catch(() => {});
+      persisted = liveApiWithRetries(
+        '/live/' + encodeURIComponent(session.id) + '/end',
+        { method: 'POST' }).then(() => true).catch(() => false);
     } else {
       if (session.hostPhone) {
         sendWs({ kind: 'live-signal', liveId: session.id,
           to: session.hostPhone, signal: { type: 'leave' } });
       }
-      api('/live/' + encodeURIComponent(session.id) + '/join',
-        { method: 'DELETE' }).catch(() => {});
+      persisted = liveApiWithRetries(
+        '/live/' + encodeURIComponent(session.id) + '/join',
+        { method: 'DELETE' }).then(() => true).catch(() => false);
     }
   }
   cleanupLiveLocal();
@@ -8132,6 +8277,7 @@ function endLiveSession(notify = true) {
     loadActiveLives().catch(() => {});
     loadLiveEligibility().catch(() => {});
   }
+  return persisted;
 }
 $('btn-live-end').addEventListener('click', finishLiveFromUi);
 $('btn-start-live').addEventListener('click', startLive);
@@ -8836,16 +8982,23 @@ function injectAdminOfficialLiveEntry() {
     '<p class="settings-note">Live ofisyèl NEVIATALK la pou tout ' +
     'moun (admin sèlman)</p>' +
     '<button id="btn-admin-official-live" type="button" ' +
-    'class="btn-live-start">🔴 NEVIATALK LIVE</button>';
+    'class="btn-live-start">🔴 NEVIATALK LIVE</button>' +
+    '<div id="admin-active-lives"></div>' +
+    '<button id="btn-admin-active-lives-refresh" type="button" ' +
+    'class="btn-secondary btn-block">🔄 Rafrechi</button>';
   body.insertBefore(wrap, body.children[1] || null);
   $('btn-admin-official-live').addEventListener('click',
     openNeviatalkLive); // 2.8.0 : ekran dedye a
+  $('btn-admin-active-lives-refresh').addEventListener('click',
+    () => loadAdminLiveHistory().catch(() => {})); // 2.9.3
+  renderAdminActiveLives(); // 2.9.3
   updateLiveOfficialVisibility();
 }
 
 /* ---------- Kè, kòmantè, kado (animatè + espektatè) ---------- */
 function initLiveInteract() {
   ensureLiveInteractUI();
+  renderLiveFinishTopButton(); // 2.9.3
   renderLiveInteractMeta();
   renderLiveComments();
   updateLiveSourceUI();
@@ -9413,6 +9566,7 @@ function injectNeviatalkLiveUI() {
     'class="btn-secondary admin-refresh-btn">🔄 Rafrechi</button></div>' +
     '<p id="nvlive-history-loading" class="settings-note hidden">' +
     'Ap chaje istorik la…</p>' +
+    '<div id="nvlive-active-lives"></div>' +
     '<div id="nvlive-history-list"></div>' +
     '<p id="nvlive-history-empty" class="empty-note hidden">' +
     'Poko gen live ofisyèl ki fini.</p>' +
@@ -9528,25 +9682,150 @@ async function startNeviatalkLive() {
     renderLiveStats();
   }
 }
+/* 2.9.3 : yon live aktif = li poko fini (pa gen endedAt, estati
+   a pa ended/closed/finished). Yon live ki rete bloke apre app
+   la te fèmen parèt isit la ak bouton pou kanpe l. */
+function adminLiveIsActive(live) {
+  if (!live || live.id == null || liveIsEnded(live)) return false;
+  const status = String(live.status || '').toLowerCase();
+  return !['ended', 'closed', 'finished', 'done'].includes(status);
+}
 async function loadAdminLiveHistory() {
   if (!canOpenNeviatalkLive(isAdminUser, state.token)) return;
   injectNeviatalkLiveUI();
   const loading = $('nvlive-history-loading');
   if (loading) loading.classList.remove('hidden');
   try {
-    const data = await api('/admin/lives');
-    adminLiveHistory = (data && (data.lives || data.list)) || [];
+    const data = await api('/admin/lives?scope=all');
+    const all = (data && (data.lives || data.list || data.history)) || [];
+    const explicitActive = data && (data.active || data.activeLives);
+    if (Array.isArray(explicitActive)) {
+      adminActiveLives = explicitActive.filter(adminLiveIsActive);
+      adminLiveHistory = Array.isArray(data.history)
+        ? data.history : all;
+    } else {
+      adminActiveLives = all.filter(adminLiveIsActive);
+      adminLiveHistory = all.filter((live) => !adminLiveIsActive(live));
+    }
+    // Dedup pa id (sèvè a ka voye menm live la de fwa).
+    const seen = new Set();
+    adminActiveLives = adminActiveLives.filter((live) => {
+      const key = String(live.id);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
     adminLiveHistoryError = false;
+    adminActiveLivesError = false;
+    adminActiveLivesLoaded = true;
   } catch (e) {
     if (e.status !== 401 && !e.suspended) {
       adminLiveHistoryError = true;
+      adminActiveLivesError = true;
+      adminActiveLivesLoaded = true;
       if (!adminLiveHistory) adminLiveHistory = [];
     }
   }
   if (loading) loading.classList.add('hidden');
   renderAdminLiveHistory();
 }
+/* 2.9.3 : live aktif yo anlè istorik la (ekran NEVIATALK LIVE)
+   epi nan panèl Admin lan, chak ak « ⛔ Kanpe live ». */
+function renderAdminActiveLives() {
+  for (const containerId of ['nvlive-active-lives',
+      'admin-active-lives']) {
+    const box = $(containerId);
+    if (!box) continue;
+    if (!adminActiveLivesLoaded && !adminActiveLives.length) {
+      box.innerHTML = '';
+      continue;
+    }
+    let html = '<h3 class="nvlive-active-title">' +
+      escapeHtml(trText('🔴 Live aktif yo')) + '</h3>';
+    if (adminActiveLivesError && !adminActiveLives.length) {
+      html += '<p class="empty-note">' +
+        escapeHtml(trText('Pa ka chaje live aktif yo kounye a.')) +
+        '</p>';
+    } else if (!adminActiveLives.length) {
+      html += '<p class="empty-note">' +
+        escapeHtml(trText('Poko gen live aktif.')) + '</p>';
+    } else {
+      html += adminActiveLives.map((live) => {
+        const stats = liveStatsSummary(live);
+        const host = stats.hostName || liveHostName(live);
+        const mine = isMyPhone(liveHostPhone(live));
+        const busy = adminLiveStopBusyIds.has(String(live.id));
+        return '<div class="nvlive-history-row nvlive-active-row">' +
+          '<div class="nvlive-history-head">' +
+          '<span class="nvlive-history-title" data-no-i18n>🔴 ' +
+          escapeHtml(stats.title) + '</span>' +
+          '<span class="nvlive-history-date">' +
+          escapeHtml(stats.startedAt
+            ? fmtDateTime(stats.startedAt) : '') +
+          '</span></div>' +
+          '<div class="nvlive-history-stats" data-no-i18n>' +
+          escapeHtml(host) +
+          (live.official ? ' · 👑' : '') +
+          (mine ? ' · ' + escapeHtml(trText('Live pa w')) : '') +
+          ' · 👁 ' + stats.viewerCount +
+          ' · ⏱️ ' + formatLiveDuration(stats.durationSec * 1000) +
+          '</div>' +
+          '<button type="button" class="btn-admin-live-stop" ' +
+          'data-admin-live-stop="' + escapeHtml(String(live.id)) + '"' +
+          (busy ? ' disabled' : '') + '>' +
+          escapeHtml(trText(busy
+            ? 'Ap kanpe live la…' : '⛔ Kanpe live')) +
+          '</button></div>';
+      }).join('');
+    }
+    box.innerHTML = html;
+    for (const btn of box.querySelectorAll('[data-admin-live-stop]')) {
+      btn.addEventListener('click', () => {
+        const live = adminActiveLives.find(
+          (l) => String(l.id) === btn.dataset.adminLiveStop);
+        if (live) stopAdminLive(live, btn);
+      });
+    }
+  }
+}
+async function stopAdminLive(live, btn) {
+  if (!live || live.id == null) return;
+  const key = String(live.id);
+  if (adminLiveStopBusyIds.has(key)) return; // doub peze
+  const title = liveStatsSummary(live).title;
+  if (!liveConfirm(
+      'Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.' +
+      '\n🔴 ' + title)) return;
+  adminLiveStopBusyIds.add(key);
+  if (btn) btn.disabled = true;
+  renderAdminActiveLives();
+  try {
+    await liveApiWithRetries(
+      '/admin/lives/' + encodeURIComponent(live.id) + '/end',
+      { method: 'POST' });
+    adminActiveLives = adminActiveLives.filter(
+      (l) => String(l.id) !== key);
+    // Si se live pa nou k ap pase a, netwaye ekran an tou.
+    if (liveSession && String(liveSession.id) === key) {
+      const summary = { ...liveSession };
+      cleanupLiveLocal();
+      showLiveEndedScreen(summary);
+    }
+    toast('Live la kanpe ✅');
+    loadActiveLives().catch(() => {});
+    if (typeof loadAdminStats === 'function') {
+      loadAdminStats().catch(() => {});
+    }
+  } catch (e) {
+    toast('Pa ka kanpe live la kounye a. Eseye ankò.');
+  } finally {
+    adminLiveStopBusyIds.delete(key);
+    renderAdminActiveLives();
+    loadAdminLiveHistory().catch(() => {}); // rafrechi aktif + istorik
+  }
+}
 function renderAdminLiveHistory() {
+  renderAdminActiveLives(); // 2.9.3
   const list = $('nvlive-history-list');
   if (!list) return;
   const lives = Array.isArray(adminLiveHistory) ? adminLiveHistory : [];
@@ -10723,6 +11002,7 @@ function refreshAdminAll() {
   loadAdminStats();
   loadAdminUsers();
   loadAdminContent();
+  loadAdminLiveHistory().catch(() => {}); // 2.9.3 : live aktif yo
 }
 function adminErrorToast(e) {
   // 401 / kont sispann : sessionExpired() deja montre mesaj la
