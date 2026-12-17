@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.1';
+const APP_VERSION = '2.9.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -393,6 +393,18 @@ Object.assign(I18N_DICT.zh, {"Chwazi yon sous pou live la : kamera, videyo nan g
 Object.assign(I18N_DICT.ja, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "ライブのソースを選んでください：カメラ、ギャラリーの動画、画面共有。"});
 Object.assign(I18N_DICT.ko, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "라이브 소스를 선택하세요: 카메라, 갤러리 동영상 또는 화면 공유."});
 Object.assign(I18N_DICT.ru, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Выберите источник эфира: камера, видео из галереи или демонстрация экрана."});
+Object.assign(I18N_DICT.fr, {"✂️ Koupe videyo a": "✂️ Couper la vidéo", "Kòmansman": "Début", "Fen": "Fin", "Mete kòmansman an isit la": "Mettre le début ici", "Mete fen an isit la": "Mettre la fin ici", "Dire pati a : ": "Durée de la partie : ", "Lè pati a fini :": "Quand la partie se termine :", "🔁 Repete pati a": "🔁 Répéter la partie", "⛔ Fini live la": "⛔ Terminer le live", "↺ Retire koupe a (tout videyo a)": "↺ Retirer la coupe (toute la vidéo)", "Videyo a fini, live la fini.": "La vidéo est terminée, le live se termine."}); // 2.9.2 trim
+Object.assign(I18N_DICT.en, {"✂️ Koupe videyo a": "✂️ Trim the video", "Kòmansman": "Start", "Fen": "End", "Mete kòmansman an isit la": "Set start here", "Mete fen an isit la": "Set end here", "Dire pati a : ": "Segment length: ", "Lè pati a fini :": "When the segment ends:", "🔁 Repete pati a": "🔁 Repeat the segment", "⛔ Fini live la": "⛔ End the live", "↺ Retire koupe a (tout videyo a)": "↺ Remove trim (whole video)", "Videyo a fini, live la fini.": "The video ended, the live is ending."}); // 2.9.2 trim
+Object.assign(I18N_DICT.es, {"✂️ Koupe videyo a": "✂️ Recortar el video", "Kòmansman": "Inicio", "Fen": "Fin", "Mete kòmansman an isit la": "Poner el inicio aquí", "Mete fen an isit la": "Poner el fin aquí", "Dire pati a : ": "Duración del fragmento: ", "Lè pati a fini :": "Cuando termine el fragmento:", "🔁 Repete pati a": "🔁 Repetir el fragmento", "⛔ Fini live la": "⛔ Terminar el directo", "↺ Retire koupe a (tout videyo a)": "↺ Quitar el recorte (video completo)", "Videyo a fini, live la fini.": "El video terminó, el directo finaliza."}); // 2.9.2 trim
+Object.assign(I18N_DICT.pt, {"✂️ Koupe videyo a": "✂️ Cortar o vídeo", "Kòmansman": "Início", "Fen": "Fim", "Mete kòmansman an isit la": "Definir início aqui", "Mete fen an isit la": "Definir fim aqui", "Dire pati a : ": "Duração do trecho: ", "Lè pati a fini :": "Quando o trecho terminar:", "🔁 Repete pati a": "🔁 Repetir o trecho", "⛔ Fini live la": "⛔ Encerrar a live", "↺ Retire koupe a (tout videyo a)": "↺ Remover o corte (vídeo inteiro)", "Videyo a fini, live la fini.": "O vídeo terminou, a live está encerrando."}); // 2.9.2 trim
+Object.assign(I18N_DICT.de, {"✂️ Koupe videyo a": "✂️ Video zuschneiden", "Kòmansman": "Start", "Fen": "Ende", "Mete kòmansman an isit la": "Start hier setzen", "Mete fen an isit la": "Ende hier setzen", "Dire pati a : ": "Dauer des Abschnitts: ", "Lè pati a fini :": "Wenn der Abschnitt endet:", "🔁 Repete pati a": "🔁 Abschnitt wiederholen", "⛔ Fini live la": "⛔ Live beenden", "↺ Retire koupe a (tout videyo a)": "↺ Zuschnitt entfernen (ganzes Video)", "Videyo a fini, live la fini.": "Das Video ist zu Ende, der Live endet."}); // 2.9.2 trim
+Object.assign(I18N_DICT.it, {"✂️ Koupe videyo a": "✂️ Taglia il video", "Kòmansman": "Inizio", "Fen": "Fine", "Mete kòmansman an isit la": "Imposta inizio qui", "Mete fen an isit la": "Imposta fine qui", "Dire pati a : ": "Durata del segmento: ", "Lè pati a fini :": "Quando il segmento finisce:", "🔁 Repete pati a": "🔁 Ripeti il segmento", "⛔ Fini live la": "⛔ Termina la live", "↺ Retire koupe a (tout videyo a)": "↺ Rimuovi il taglio (video intero)", "Videyo a fini, live la fini.": "Il video è finito, la live termina."}); // 2.9.2 trim
+Object.assign(I18N_DICT.nl, {"✂️ Koupe videyo a": "✂️ Video bijsnijden", "Kòmansman": "Start", "Fen": "Einde", "Mete kòmansman an isit la": "Start hier instellen", "Mete fen an isit la": "Einde hier instellen", "Dire pati a : ": "Duur van het fragment: ", "Lè pati a fini :": "Als het fragment eindigt:", "🔁 Repete pati a": "🔁 Fragment herhalen", "⛔ Fini live la": "⛔ Live beëindigen", "↺ Retire koupe a (tout videyo a)": "↺ Bijsnijden verwijderen (hele video)", "Videyo a fini, live la fini.": "De video is afgelopen, de live eindigt."}); // 2.9.2 trim
+Object.assign(I18N_DICT.ar, {"✂️ Koupe videyo a": "✂️ قص الفيديو", "Kòmansman": "البداية", "Fen": "النهاية", "Mete kòmansman an isit la": "تعيين البداية هنا", "Mete fen an isit la": "تعيين النهاية هنا", "Dire pati a : ": "مدة الجزء: ", "Lè pati a fini :": "عند انتهاء الجزء:", "🔁 Repete pati a": "🔁 تكرار الجزء", "⛔ Fini live la": "⛔ إنهاء البث", "↺ Retire koupe a (tout videyo a)": "↺ إزالة القص (الفيديو كاملاً)", "Videyo a fini, live la fini.": "انتهى الفيديو، وينتهي البث."}); // 2.9.2 trim
+Object.assign(I18N_DICT.zh, {"✂️ Koupe videyo a": "✂️ 裁剪视频", "Kòmansman": "开始", "Fen": "结束", "Mete kòmansman an isit la": "在此设置开始", "Mete fen an isit la": "在此设置结束", "Dire pati a : ": "片段时长：", "Lè pati a fini :": "片段结束时：", "🔁 Repete pati a": "🔁 重复片段", "⛔ Fini live la": "⛔ 结束直播", "↺ Retire koupe a (tout videyo a)": "↺ 移除裁剪（整个视频）", "Videyo a fini, live la fini.": "视频已结束，直播即将结束。"}); // 2.9.2 trim
+Object.assign(I18N_DICT.ja, {"✂️ Koupe videyo a": "✂️ 動画をトリミング", "Kòmansman": "開始", "Fen": "終了", "Mete kòmansman an isit la": "ここを開始に設定", "Mete fen an isit la": "ここを終了に設定", "Dire pati a : ": "区間の長さ：", "Lè pati a fini :": "区間が終わったら：", "🔁 Repete pati a": "🔁 区間を繰り返す", "⛔ Fini live la": "⛔ ライブを終了", "↺ Retire koupe a (tout videyo a)": "↺ トリミングを解除（動画全体）", "Videyo a fini, live la fini.": "動画が終わり、ライブを終了します。"}); // 2.9.2 trim
+Object.assign(I18N_DICT.ko, {"✂️ Koupe videyo a": "✂️ 동영상 자르기", "Kòmansman": "시작", "Fen": "종료", "Mete kòmansman an isit la": "여기를 시작으로 설정", "Mete fen an isit la": "여기를 종료로 설정", "Dire pati a : ": "구간 길이: ", "Lè pati a fini :": "구간이 끝나면:", "🔁 Repete pati a": "🔁 구간 반복", "⛔ Fini live la": "⛔ 라이브 종료", "↺ Retire koupe a (tout videyo a)": "↺ 자르기 제거 (전체 동영상)", "Videyo a fini, live la fini.": "동영상이 끝나 라이브가 종료됩니다."}); // 2.9.2 trim
+Object.assign(I18N_DICT.ru, {"✂️ Koupe videyo a": "✂️ Обрезать видео", "Kòmansman": "Начало", "Fen": "Конец", "Mete kòmansman an isit la": "Установить начало здесь", "Mete fen an isit la": "Установить конец здесь", "Dire pati a : ": "Длительность отрезка: ", "Lè pati a fini :": "Когда отрезок закончится:", "🔁 Repete pati a": "🔁 Повторять отрезок", "⛔ Fini live la": "⛔ Завершить эфир", "↺ Retire koupe a (tout videyo a)": "↺ Убрать обрезку (всё видео)", "Videyo a fini, live la fini.": "Видео закончилось, эфир завершается."}); // 2.9.2 trim
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -8152,6 +8164,259 @@ const LIVE_GIFTS = [
 let liveSource = 'camera'; // camera | video | screen (chwa anvan live la)
 let liveOfficialNext = false; // admin sèlman : pwochen live la ofisyèl
 let liveFileObjectUrl = null;
+
+/* ============================================================
+   2.9.2 : ✂️ KOUPE VIDEYO LIVE LA (trim)
+   Animatè a chwazi yon pati nan videyo galri a (kòmansman +
+   fen) : preview a jwe sèlman pati sa a, live la kòmanse nan
+   kòmansman an, epi lè pati a fini li repete oswa li fini
+   live la (chwa animatè a). Kontwòl yo nan 3 kote : preview
+   live nòmal la, panèl NEVIATALK LIVE la, epi pandan live la
+   nan ba sous animatè a. captureStream la pa chanje.
+   Pa gen anrejistreman live ki sere sou sèvè a, donk pa gen
+   ekspòtasyon klip depi istorik la.
+   ============================================================ */
+let liveTrim = { start: 0, end: null, duration: 0,
+  endAction: 'loop' }; // endAction : 'loop' | 'end'
+const LIVE_TRIM_MIN_SEGMENT = 1; // segonn
+function clampLiveTrim(start, end, duration) {
+  const dur = Number.isFinite(duration) && duration > 0 ? duration : 0;
+  let st = Number.isFinite(start) ? start : 0;
+  let en = Number.isFinite(end) ? end : (dur || null);
+  st = Math.max(0, st);
+  if (dur) st = Math.min(st, Math.max(0, dur - LIVE_TRIM_MIN_SEGMENT));
+  if (en != null) {
+    en = Math.max(st + LIVE_TRIM_MIN_SEGMENT, en);
+    if (dur) en = Math.min(en, dur);
+    if (en <= st) en = st + LIVE_TRIM_MIN_SEGMENT;
+  }
+  return { start: st, end: en, duration: dur };
+}
+function formatLiveTrimTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) sec = 0;
+  const total = Math.floor(sec);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const ss = String(total % 60).padStart(2, '0');
+  return h > 0 ? h + ':' + String(m).padStart(2, '0') + ':' + ss
+    : m + ':' + ss;
+}
+function parseLiveTrimTime(text) {
+  if (text == null) return null;
+  const t = String(text).trim();
+  if (!t) return null;
+  if (/^\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+  const parts = t.split(':').map((p) => p.trim());
+  if (parts.length < 2 || parts.length > 3 ||
+      parts.some((p) => !/^\d+(\.\d+)?$/.test(p))) return null;
+  const nums = parts.map(Number);
+  return nums.length === 2 ? nums[0] * 60 + nums[1]
+    : nums[0] * 3600 + nums[1] * 60 + nums[2];
+}
+function liveTrimEnd() {
+  return liveTrim.end != null ? liveTrim.end
+    : (liveTrim.duration || null);
+}
+function liveTrimSegmentDuration() {
+  const en = liveTrimEnd();
+  return en == null ? null : Math.max(0, en - liveTrim.start);
+}
+/* Desizyon pi : kisa pou fè lè playhead la nan pozisyon `time`. */
+function liveTrimActionAt(time, trim, isHostLive) {
+  if (!Number.isFinite(time) || !trim) return null;
+  const en = trim.end != null ? trim.end : (trim.duration || null);
+  if (time < trim.start - 0.25) return 'seek-start';
+  if (en != null && time >= en - 0.05) {
+    if (trim.endAction === 'end') {
+      return isHostLive ? 'end-live' : 'pause-end';
+    }
+    return 'loop';
+  }
+  return null;
+}
+function setLiveTrim(start, end, opts) {
+  opts = opts || {};
+  const c = clampLiveTrim(start, end,
+    opts.duration != null ? opts.duration : liveTrim.duration);
+  liveTrim.start = c.start;
+  liveTrim.end = c.end;
+  if (c.duration) liveTrim.duration = c.duration;
+  if (opts.endAction === 'loop' || opts.endAction === 'end') {
+    liveTrim.endAction = opts.endAction;
+  }
+  syncLiveTrimUI();
+  if (opts.seek !== false) enforceLiveTrimAll(true);
+  return liveTrim;
+}
+function resetLiveTrim() {
+  liveTrim = { start: 0, end: liveTrim.duration || null,
+    duration: liveTrim.duration || 0, endAction: 'loop' };
+  syncLiveTrimUI();
+  enforceLiveTrimAll(true);
+}
+function liveTrimControlsHtml(prefix) {
+  return '<div id="' + prefix + '-trim" class="live-trim hidden" ' +
+    'data-trim-prefix="' + prefix + '">' +
+    '<div class="live-trim-title">✂️ Koupe videyo a</div>' +
+    '<label class="live-trim-row"><span>Kòmansman</span>' +
+    '<input type="range" class="live-trim-start-range" min="0" ' +
+    'max="0" step="0.1" value="0">' +
+    '<input type="text" class="live-trim-start-text" ' +
+    'inputmode="numeric" value="0:00" aria-label="Kòmansman"></label>' +
+    '<label class="live-trim-row"><span>Fen</span>' +
+    '<input type="range" class="live-trim-end-range" min="0" ' +
+    'max="0" step="0.1" value="0">' +
+    '<input type="text" class="live-trim-end-text" ' +
+    'inputmode="numeric" value="0:00" aria-label="Fen"></label>' +
+    '<div class="live-trim-btns">' +
+    '<button type="button" class="live-trim-set-start">' +
+    'Mete kòmansman an isit la</button>' +
+    '<button type="button" class="live-trim-set-end">' +
+    'Mete fen an isit la</button></div>' +
+    '<p class="live-trim-duration" data-no-i18n></p>' +
+    '<p class="live-trim-end-label">Lè pati a fini :</p>' +
+    '<div class="live-trim-btns">' +
+    '<button type="button" class="live-trim-action-loop">' +
+    '🔁 Repete pati a</button>' +
+    '<button type="button" class="live-trim-action-end">' +
+    '⛔ Fini live la</button></div>' +
+    '<button type="button" class="live-trim-reset">' +
+    '↺ Retire koupe a (tout videyo a)</button></div>';
+}
+function syncLiveTrimUI() {
+  const en = liveTrimEnd();
+  const seg = liveTrimSegmentDuration();
+  for (const box of document.querySelectorAll('.live-trim')) {
+    box.classList.toggle('hidden', !liveFileObjectUrl);
+    const sr = box.querySelector('.live-trim-start-range');
+    const er = box.querySelector('.live-trim-end-range');
+    const st = box.querySelector('.live-trim-start-text');
+    const et = box.querySelector('.live-trim-end-text');
+    const dur = liveTrim.duration || 0;
+    if (sr) { sr.max = dur; sr.value = liveTrim.start; }
+    if (er) { er.max = dur; er.value = en == null ? dur : en; }
+    if (st && document.activeElement !== st) {
+      st.value = formatLiveTrimTime(liveTrim.start);
+    }
+    if (et && document.activeElement !== et) {
+      et.value = formatLiveTrimTime(en == null ? dur : en);
+    }
+    const label = box.querySelector('.live-trim-duration');
+    if (label) {
+      label.textContent = trText('Dire pati a : ') +
+        (seg == null ? '—' : formatLiveTrimTime(seg)) +
+        ' (' + formatLiveTrimTime(liveTrim.start) + ' → ' +
+        formatLiveTrimTime(en == null ? dur : en) + ')';
+    }
+    const loopBtn = box.querySelector('.live-trim-action-loop');
+    const endBtn = box.querySelector('.live-trim-action-end');
+    if (loopBtn) loopBtn.classList.toggle('active',
+      liveTrim.endAction === 'loop');
+    if (endBtn) endBtn.classList.toggle('active',
+      liveTrim.endAction === 'end');
+  }
+  // Ansyen bouton bouk yo reflete menm chwa a.
+  const fileEl = $('live-file-video');
+  if (fileEl) fileEl.loop = false;
+  const preview = $('nvlive-preview');
+  if (preview) preview.loop = false;
+  const loop1 = $('btn-live-video-loop');
+  if (loop1) loop1.classList.toggle('active',
+    liveTrim.endAction === 'loop');
+  const loop2 = $('btn-nvlive-loop');
+  if (loop2) loop2.classList.toggle('active',
+    liveTrim.endAction === 'loop');
+}
+function bindLiveTrimControls(prefix, getVideoEl) {
+  const box = $(prefix + '-trim');
+  if (!box || box.dataset.trimBound) return;
+  box.dataset.trimBound = '1';
+  const sr = box.querySelector('.live-trim-start-range');
+  const er = box.querySelector('.live-trim-end-range');
+  const st = box.querySelector('.live-trim-start-text');
+  const et = box.querySelector('.live-trim-end-text');
+  if (sr) sr.addEventListener('input', () =>
+    setLiveTrim(parseFloat(sr.value), liveTrimEnd()));
+  if (er) er.addEventListener('input', () =>
+    setLiveTrim(liveTrim.start, parseFloat(er.value)));
+  if (st) st.addEventListener('change', () => {
+    const v = parseLiveTrimTime(st.value);
+    if (v != null) setLiveTrim(v, liveTrimEnd());
+    syncLiveTrimUI();
+  });
+  if (et) et.addEventListener('change', () => {
+    const v = parseLiveTrimTime(et.value);
+    if (v != null) setLiveTrim(liveTrim.start, v);
+    syncLiveTrimUI();
+  });
+  const setStart = box.querySelector('.live-trim-set-start');
+  if (setStart) setStart.addEventListener('click', () => {
+    const el = getVideoEl && getVideoEl();
+    if (el) setLiveTrim(el.currentTime, liveTrimEnd());
+  });
+  const setEnd = box.querySelector('.live-trim-set-end');
+  if (setEnd) setEnd.addEventListener('click', () => {
+    const el = getVideoEl && getVideoEl();
+    if (el) setLiveTrim(liveTrim.start, el.currentTime);
+  });
+  const loopBtn = box.querySelector('.live-trim-action-loop');
+  if (loopBtn) loopBtn.addEventListener('click', () =>
+    setLiveTrim(liveTrim.start, liveTrimEnd(),
+      { endAction: 'loop', seek: false }));
+  const endBtn = box.querySelector('.live-trim-action-end');
+  if (endBtn) endBtn.addEventListener('click', () =>
+    setLiveTrim(liveTrim.start, liveTrimEnd(),
+      { endAction: 'end', seek: false }));
+  const reset = box.querySelector('.live-trim-reset');
+  if (reset) reset.addEventListener('click', resetLiveTrim);
+  syncLiveTrimUI();
+}
+function enforceLiveTrim(el, isActual, force) {
+  if (!el || !liveFileObjectUrl) return;
+  const isHostLive = !!(isActual && liveSession &&
+    liveSession.role === 'host' && liveSession.source === 'video');
+  const action = liveTrimActionAt(el.currentTime, liveTrim, isHostLive);
+  if (action === 'seek-start' || action === 'loop' ||
+      (force && (el.currentTime < liveTrim.start ||
+        (liveTrimEnd() != null && el.currentTime >= liveTrimEnd())))) {
+    try { el.currentTime = liveTrim.start; } catch {}
+    if (!el.paused || action === 'loop') el.play().catch(() => {});
+  } else if (action === 'pause-end') {
+    el.pause();
+    try { el.currentTime = Math.max(liveTrim.start,
+      (liveTrimEnd() || el.currentTime) - 0.05); } catch {}
+  } else if (action === 'end-live') {
+    toast('Videyo a fini, live la fini.');
+    endLiveSession(true);
+  }
+}
+function enforceLiveTrimAll(force) {
+  enforceLiveTrim($('live-file-video'), true, force);
+  enforceLiveTrim($('nvlive-preview'), false, force);
+}
+function attachLiveTrimVideo(el, isActual) {
+  if (!el || el.dataset.trimAttached) return;
+  el.dataset.trimAttached = '1';
+  el.loop = false;
+  el.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(el.duration) && el.duration > 0) {
+      const wasFull = liveTrim.end == null ||
+        liveTrim.end >= (liveTrim.duration || 0);
+      liveTrim.duration = el.duration;
+      const c = clampLiveTrim(liveTrim.start,
+        wasFull ? el.duration : liveTrim.end, el.duration);
+      liveTrim.start = c.start; liveTrim.end = c.end;
+      syncLiveTrimUI();
+      enforceLiveTrim(el, isActual, true);
+    }
+  });
+  el.addEventListener('timeupdate', () =>
+    enforceLiveTrim(el, isActual, false));
+  el.addEventListener('ended', () =>
+    enforceLiveTrim(el, isActual, false));
+  el.addEventListener('seeked', () =>
+    enforceLiveTrim(el, isActual, false));
+}
 let livePendingSourceSwitch = false;
 let lastLocalLiveLikeAt = 0;
 let lastLocalLiveGift = { id: null, at: 0 };
@@ -8311,6 +8576,8 @@ async function getLiveSourceStream(source) {
       throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
         '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
     }
+    el.loop = false; // 2.9.2 : trim la jere bouk/fen an
+    try { el.currentTime = liveTrim.start; } catch {}
     try { await el.play(); } catch {}
     let stream;
     try { stream = capture.call(el); } catch {
@@ -8482,7 +8749,9 @@ async function onLiveFileChosen(file) {
   if (liveFileObjectUrl) URL.revokeObjectURL(liveFileObjectUrl);
   liveFileObjectUrl = URL.createObjectURL(file);
   el.src = liveFileObjectUrl;
-  el.loop = true;
+  el.loop = false; // 2.9.2 trim
+  liveTrim = { start: 0, end: null, duration: 0, endAction: 'loop' };
+  attachLiveTrimVideo(el, true);
   el.classList.remove('hidden');
   const nameEl = $('live-file-name');
   if (nameEl) { nameEl.textContent = file.name; }
@@ -8490,6 +8759,7 @@ async function onLiveFileChosen(file) {
   if (typeof syncNeviatalkLivePreview === 'function') {
     syncNeviatalkLivePreview(file.name); // 2.8.0
   }
+  syncLiveTrimUI();
   updateLiveSourceUI();
   // Pandan live la : pase sou nouvo videyo a touswit.
   if (liveSession && liveSession.role === 'host') {
@@ -8515,8 +8785,9 @@ function updateLiveSourceUI() {
   }
   if (liveSession) updateLiveHud();
   const loopBtn = $('btn-live-video-loop');
-  const fileEl = $('live-file-video');
-  if (loopBtn && fileEl) loopBtn.classList.toggle('active', !!fileEl.loop);
+  if (loopBtn) loopBtn.classList.toggle('active',
+    liveTrim.endAction === 'loop');
+  syncLiveTrimUI();
   updateLiveOfficialVisibility();
 }
 function setLiveOfficialNext(on) {
@@ -8892,7 +9163,8 @@ function ensureLiveInteractUI() {
     '<button type="button" id="btn-live-video-fwd" ' +
     'aria-label="⏩ Avanse 10 segonn">⏩</button>' +
     '<button type="button" id="btn-live-video-loop" ' +
-    'aria-label="Repete videyo a an bouk">🔁 Bouk</button></div></div>';
+    'aria-label="Repete videyo a an bouk">🔁 Bouk</button></div>' +
+    liveTrimControlsHtml('live-host') + '</div>';
   screen.appendChild(hostBar);
   const interact = document.createElement('div');
   interact.id = 'live-interact';
@@ -8958,11 +9230,16 @@ function ensureLiveInteractUI() {
       sendLiveGift(liveGiftById(btn.dataset.liveGift)));
   }
   const fileEl = () => $('live-file-video');
+  bindLiveTrimControls('live-host', fileEl); // 2.9.2
   $('btn-live-video-back').addEventListener('click', () => {
-    const el = fileEl(); if (el) el.currentTime = Math.max(0, el.currentTime - 10);
+    const el = fileEl();
+    if (el) el.currentTime = Math.max(liveTrim.start, el.currentTime - 10);
   });
   $('btn-live-video-fwd').addEventListener('click', () => {
-    const el = fileEl(); if (el) el.currentTime += 10;
+    const el = fileEl();
+    if (el) el.currentTime = Math.min(
+      (liveTrimEnd() || el.duration || el.currentTime + 10) - 0.1,
+      el.currentTime + 10);
   });
   $('btn-live-video-play').addEventListener('click', (e) => {
     const el = fileEl(); if (!el) return;
@@ -8970,8 +9247,8 @@ function ensureLiveInteractUI() {
     else { el.pause(); e.currentTarget.textContent = '▶️'; }
   });
   $('btn-live-video-loop').addEventListener('click', () => {
-    const el = fileEl(); if (!el) return;
-    el.loop = !el.loop;
+    setLiveTrim(liveTrim.start, liveTrimEnd(), { seek: false,
+      endAction: liveTrim.endAction === 'loop' ? 'end' : 'loop' });
     updateLiveSourceUI();
   });
 }
@@ -9018,6 +9295,7 @@ function injectLive270UI() {
     '<p id="live-file-name" class="settings-note" data-no-i18n></p>' +
     '<button id="btn-live-choose-video" type="button" ' +
     'class="btn-secondary btn-block">🎬 Chwazi videyo a</button>' +
+    liveTrimControlsHtml('live') +
     '</div>' +
     '<input id="live-file-input" type="file" class="hidden" ' +
     'accept="video/*">';
@@ -9036,6 +9314,8 @@ function injectLive270UI() {
     e.target.value = '';
     onLiveFileChosen(file);
   });
+  bindLiveTrimControls('live', () => $('live-file-video')); // 2.9.2
+  attachLiveTrimVideo($('live-file-video'), true); // 2.9.2
   $('live-file-video').addEventListener('error', () => {
     if (liveFileObjectUrl) {
       toast('Videyo a pa ka li sou aparèy sa a. ' +
@@ -9104,13 +9384,14 @@ function injectNeviatalkLiveUI() {
     'anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile ' +
     'oswa repete l an bouk pandan live la.</p>' +
     '<video id="nvlive-preview" class="live-file-video hidden" ' +
-    'controls loop playsinline muted></video>' +
+    'controls playsinline muted></video>' +
     '<p id="nvlive-file-name" class="settings-note" data-no-i18n></p>' +
     '<button id="btn-nvlive-choose" type="button" ' +
     'class="btn-secondary btn-block">🎬 Chwazi videyo nan galri a</button>' +
     '<button id="btn-nvlive-loop" type="button" ' +
     'class="btn-secondary btn-block nvlive-loop-btn active">' +
     '🔁 Repete an bouk</button>' +
+    liveTrimControlsHtml('nvlive') +
     '<input id="nvlive-file-input" type="file" class="hidden" ' +
     'accept="video/*"></div>' +
     '<div id="nvlive-camera-panel" class="nvlive-panel hidden">' +
@@ -9154,13 +9435,11 @@ function injectNeviatalkLiveUI() {
     e.target.value = '';
     if (file) onLiveFileChosen(file);
   });
+  bindLiveTrimControls('nvlive', () => $('nvlive-preview')); // 2.9.2
+  attachLiveTrimVideo($('nvlive-preview'), false); // 2.9.2
   $('btn-nvlive-loop').addEventListener('click', () => {
-    const preview = $('nvlive-preview');
-    const fileEl = $('live-file-video');
-    const loop = !(preview && preview.loop);
-    if (preview) preview.loop = loop;
-    if (fileEl) fileEl.loop = loop;
-    $('btn-nvlive-loop').classList.toggle('active', loop);
+    setLiveTrim(liveTrim.start, liveTrimEnd(), { seek: false,
+      endAction: liveTrim.endAction === 'loop' ? 'end' : 'loop' });
     updateLiveSourceUI();
   });
   $('btn-nvlive-start').addEventListener('click', startNeviatalkLive);
@@ -9194,14 +9473,17 @@ function syncNeviatalkLivePreview(fileName) {
     if (preview.src !== liveFileObjectUrl) {
       preview.src = liveFileObjectUrl;
     }
-    preview.loop = true;
+    preview.loop = false; // 2.9.2 trim
+    attachLiveTrimVideo(preview, false);
     preview.classList.remove('hidden');
     preview.play().catch(() => {});
   }
   const nameEl = $('nvlive-file-name');
   if (nameEl && fileName) nameEl.textContent = fileName;
   const loopBtn = $('btn-nvlive-loop');
-  if (loopBtn) loopBtn.classList.toggle('active', !!preview.loop);
+  if (loopBtn) loopBtn.classList.toggle('active',
+    liveTrim.endAction === 'loop');
+  syncLiveTrimUI();
 }
 function openNeviatalkLive() {
   if (!canOpenNeviatalkLive(isAdminUser, state.token)) return;
