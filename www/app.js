@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.6';
+const APP_VERSION = '2.11.7';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.6';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.7';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -956,14 +956,23 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
-  // 2.11.2 : klas pre-penti a dwe swiv ekran reyèl la — sinon
-  // CSS la ka fòse Akèy/auth kontrè ak sa app la deside.
+  // 2.11.7 : YON SÈL ekran vizib alafwa. Anvan, règ pre-penti
+  // html.session-home #screen-home {display:flex !important} la
+  // te gen plis espesifisite pase .hidden, donk Akèy la te rete
+  // parèt anwo epi Chat/Estati/Paramèt te parèt anba l nan menm
+  // paj defilman an. Kounye a ekran aktif la make eksplisitman
+  // (data-active-screen + .active-screen) epi TOUT lòt .screen
+  // (shell kou enjekte) resevwa .hidden san .active-screen.
   document.documentElement.classList.toggle(
-    'session-home', name !== 'auth' && !!(state.token && state.me));
-  for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'neviatalk-live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends',
-      'shops', 'shop', 'cart', 'orders', 'my-business']) {
-    const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
-    if (el) el.classList.toggle('hidden', s !== name);
+    'session-home', name === 'home' && !!(state.token && state.me));
+  document.documentElement.dataset.activeScreen = name;
+  if (document.body) document.body.dataset.activeScreen = name;
+  for (const el of document.querySelectorAll('.screen[id^="screen-"]')) {
+    const active = el.id === 'screen-' + name;
+    el.classList.toggle('hidden', !active);
+    el.classList.toggle('active-screen', active);
+    el.setAttribute('aria-hidden', active ? 'false' : 'true');
+    if (active) el.scrollTop = 0;
   }
   const tab = Object.keys(TAB_SCREENS).find((t) => TAB_SCREENS[t] === name);
   $('bottom-nav').classList.toggle('hidden', !tab);

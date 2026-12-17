@@ -26,8 +26,38 @@ try {
 } catch (e) {}
 </script>
 <style>
-html.session-home #screen-auth { display: none !important; }
-html.session-home #screen-home { display: flex !important; }
+/* 2.11.7 : pre-penti sèlman anvan app.js chwazi ekran aktif la.
+   Depi data-active-screen egziste, se sèlman ekran sa a ki parèt —
+   Akèy la pa janm rete anwo Chat/Estati/Paramèt ankò. */
+html.session-home:not([data-active-screen]) #screen-auth { display: none !important; }
+html.session-home:not([data-active-screen]) #screen-home { display: flex !important; }
+html[data-active-screen] body > .screen { display: none !important; }
+html[data-active-screen="auth"] #screen-auth,
+html[data-active-screen="home"] #screen-home,
+html[data-active-screen="contacts"] #screen-contacts,
+html[data-active-screen="kontak"] #screen-kontak,
+html[data-active-screen="apel"] #screen-apel,
+html[data-active-screen="chat"] #screen-chat,
+html[data-active-screen="settings"] #screen-settings,
+html[data-active-screen="status"] #screen-status,
+html[data-active-screen="group-info"] #screen-group-info,
+html[data-active-screen="channels"] #screen-channels,
+html[data-active-screen="channel"] #screen-channel,
+html[data-active-screen="user-profile"] #screen-user-profile,
+html[data-active-screen="follow-list"] #screen-follow-list,
+html[data-active-screen="live"] #screen-live,
+html[data-active-screen="neviatalk-live"] #screen-neviatalk-live,
+html[data-active-screen="locked"] #screen-locked,
+html[data-active-screen="blocked"] #screen-blocked,
+html[data-active-screen="reviews"] #screen-reviews,
+html[data-active-screen="admin"] #screen-admin,
+html[data-active-screen="discover"] #screen-discover,
+html[data-active-screen="friends"] #screen-friends,
+html[data-active-screen="shops"] #screen-shops,
+html[data-active-screen="shop"] #screen-shop,
+html[data-active-screen="cart"] #screen-cart,
+html[data-active-screen="orders"] #screen-orders,
+html[data-active-screen="my-business"] #screen-my-business { display: flex !important; }
 html.known-account .auth-name-field { display: none !important; }
 /* 2.11.4 : chan non an kache pa defo (koneksyon) — li parèt
    sèlman lè itilizatè a tape eksplisitman « Kreye kont ». */
@@ -98,7 +128,7 @@ html.auth-register .auth-name-field { display: block !important; }
       </select>
     </label>
     <button id="btn-auth-settings" class="btn-link">Paramèt sèvè a</button>
-    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.6</p>
+    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.7</p>
   </div>
 </section>
 
@@ -298,7 +328,7 @@ html.auth-register .auth-name-field { display: block !important; }
   <header class="topbar">
     <button id="btn-back-settings" class="icon-btn" aria-label="Retounen">←</button>
     <div class="topbar-title">Anviwònman</div>
-    <span id="settings-version" class="settings-version" data-no-i18n>v2.11.6</span>
+    <span id="settings-version" class="settings-version" data-no-i18n>v2.11.7</span>
   </header>
   <div class="settings-body">
 
@@ -1120,7 +1150,7 @@ html.auth-register .auth-name-field { display: block !important; }
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.11.6'; // 2.11.6 : ansyen bundle OTA pa janm kouvri nouvo APK a
+  var BUNDLED_VERSION = '2.11.7'; // 2.11.7 : ansyen bundle OTA pa janm kouvri nouvo APK a
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');
