@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NEVIATALK — enjeksyon natif push / apèl / kontak telefòn (2.7.1).
+"""NEVIATALK — enjeksyon natif push / apèl / kontak / ekran (2.9.0).
 
 Workflow la jenere android/ fre chak build (cap add android),
 kidonk tout personnalizasyon natif yo fèt isit la, apre
@@ -141,7 +141,9 @@ def main():
     # 2. Fichye Java natif yo
     PACKAGE_DIR.mkdir(parents=True, exist_ok=True)
     for name in ('NeviatalkMessagingService.java', 'NeviatalkChannels.java',
-                 'NeviatalkContactsPlugin.java'):
+                 'NeviatalkContactsPlugin.java',
+                 'NeviatalkScreenSharePlugin.java',
+                 'NeviatalkScreenService.java'):
         src = NATIVE_DIR / name
         if not src.exists():
             fail(f'{name} pa jwenn nan android-native/')
@@ -159,6 +161,8 @@ def main():
         'android.permission.POST_NOTIFICATIONS',
         'android.permission.USE_FULL_SCREEN_INTENT',
         'android.permission.WAKE_LOCK',
+        'android.permission.FOREGROUND_SERVICE',
+        'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
     ]
     add = ''.join(f'    <uses-permission android:name="{p}" />\n'
                   for p in perms if p not in s)
@@ -201,6 +205,16 @@ def main():
             '            android:value="neviatalk_messages" />\n')
         assert '</application>' in s
         s = s.replace('</application>', service + '    </application>', 1)
+    # 2.9.0 : sèvis pataje ekran (MediaProjection, foreground)
+    if 'NeviatalkScreenService' not in s:
+        screen_service = (
+            '        <service\n'
+            '            android:name=".NeviatalkScreenService"\n'
+            '            android:exported="false"\n'
+            '            android:foregroundServiceType="mediaProjection" />\n')
+        assert '</application>' in s
+        s = s.replace('</application>',
+                      screen_service + '    </application>', 1)
     MANIFEST.write_text(s)
     print('AndroidManifest.xml patche :')
     print(s)
@@ -215,6 +229,15 @@ def main():
             java = java.replace(
                 'super.onCreate(savedInstanceState);',
                 'registerPlugin(NeviatalkContactsPlugin.class);\n'
+                '        registerPlugin(NeviatalkScreenSharePlugin.class);\n'
+                '        super.onCreate(savedInstanceState);', 1)
+            main_activity.write_text(java)
+            java = main_activity.read_text()
+    if 'NeviatalkScreenSharePlugin' not in java:
+        if 'super.onCreate(savedInstanceState);' in java:
+            java = java.replace(
+                'super.onCreate(savedInstanceState);',
+                'registerPlugin(NeviatalkScreenSharePlugin.class);\n'
                 '        super.onCreate(savedInstanceState);', 1)
             main_activity.write_text(java)
             java = main_activity.read_text()
@@ -231,6 +254,7 @@ def main():
             '    @Override\n'
             '    protected void onCreate(Bundle savedInstanceState) {\n'
             '        registerPlugin(NeviatalkContactsPlugin.class);\n'
+            '        registerPlugin(NeviatalkScreenSharePlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        NeviatalkChannels.create(this);\n'
             '        NeviatalkChannels.cancelActiveCallNotifications(this);\n'
