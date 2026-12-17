@@ -29,6 +29,11 @@ try {
 html.session-home #screen-auth { display: none !important; }
 html.session-home #screen-home { display: flex !important; }
 html.known-account .auth-name-field { display: none !important; }
+/* 2.11.3 : chan non an kache pa defo (koneksyon) — li parèt
+   sèlman lè itilizatè a tape eksplisitman « Kreye kont ». */
+.auth-name-field { display: none !important; }
+html.auth-register .auth-name-field { display: block !important; }
+.auth-version { color: #8b9bab; font-size: 12px; text-align: center; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -55,12 +60,12 @@ html.known-account .auth-name-field { display: none !important; }
       <label>Nimewo telefòn ou
         <input id="auth-phone" type="tel" autocomplete="tel-national" placeholder="Egzanp : 3456 7890">
       </label>
-      <p class="auth-note country-helper">Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.</p>
+      <p class="auth-note country-helper">Konekte ak nimewo w ak email kont ou a. N ap voye yon kòd konfimasyon nan email la.</p>
       <label>Email ou
         <input id="auth-email" type="email" autocomplete="email" placeholder="Egzanp : non@egzanp.com">
       </label>
       <p class="auth-note">Kòd konfimasyon an ap rive nan email ou a.</p>
-      <p class="auth-note">Yon sèl kont pa email.</p>
+      <p class="auth-note hidden">Yon sèl kont pa email.</p>
       <button id="btn-register" class="btn-primary">Voye kòd koneksyon an</button>
     </div>
 
@@ -93,6 +98,7 @@ html.known-account .auth-name-field { display: none !important; }
       </select>
     </label>
     <button id="btn-auth-settings" class="btn-link">Paramèt sèvè a</button>
+    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.3</p>
   </div>
 </section>
 
@@ -1113,7 +1119,7 @@ html.known-account .auth-name-field { display: none !important; }
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.3.0';
+  var BUNDLED_VERSION = '2.11.3'; // 2.11.3 : ansyen bundle OTA pa janm kouvri nouvo APK a
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');

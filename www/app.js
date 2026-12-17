@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.2';
+const APP_VERSION = '2.11.3';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -1173,8 +1173,8 @@ function sessionExpired(message) {
 let pendingPhone = null;
 let pendingEmail = null;
 let pendingName = null;
-let authMode = 'register';        // 'register' | 'login'
-let pendingAuthMode = 'register'; // mòd kòd an atant la
+let authMode = 'login';           // 2.11.3 : koneksyon TOUJOU pa defo
+let pendingAuthMode = 'login';    // mòd kòd an atant la
 
 function authError(text) {
   const el = $('auth-error');
@@ -1191,10 +1191,13 @@ function authError(text) {
   toggle.id = 'btn-auth-mode-toggle';
   toggle.type = 'button';
   toggle.className = 'btn-link auth-mode-toggle';
-  toggle.textContent = 'Mwen gen kont deja — Konekte';
+  toggle.textContent = 'Mwen poko gen kont — Kreye kont';
   step.appendChild(toggle);
   toggle.addEventListener('click', () => {
-    setAuthMode(authMode === 'login' ? 'register' : 'login');
+    // 2.11.3 : enskripsyon an parèt SÈLMAN si itilizatè a tape
+    // eksplisitman « Mwen poko gen kont — Kreye kont ».
+    if (authMode === 'login') setAuthMode('register', true);
+    else setAuthMode('login');
   });
   if (codeStep && !$('btn-resend-code')) {
     const resend = document.createElement('button');
@@ -1207,11 +1210,13 @@ function authError(text) {
   }
 })();
 
-function setAuthMode(mode) {
-  // 2.11.2 : kont deja konnen = koneksyon sèlman, pa enskripsyon.
-  if (mode !== 'login' && knownAccount()) mode = 'login';
+function setAuthMode(mode, explicitRegister) {
+  // 2.11.3 : app la PA JANM montre enskripsyon an otomatikman.
+  // San yon tape eksplisit sou « Kreye kont », mòd la se koneksyon.
+  if (mode === 'register' && !explicitRegister) mode = 'login';
   authMode = mode === 'login' ? 'login' : 'register';
   const login = authMode === 'login';
+  document.documentElement.classList.toggle('auth-register', !login);
   const nameLabel = $('auth-name').closest('label');
   if (nameLabel) nameLabel.classList.toggle('hidden', login);
   const notes = document.querySelectorAll('#auth-step-register .auth-note');
@@ -1226,7 +1231,7 @@ function setAuthMode(mode) {
     ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
   const toggle = $('btn-auth-mode-toggle');
   if (toggle) {
-    toggle.classList.toggle('hidden', !!knownAccount());
+    toggle.classList.remove('hidden'); // 2.11.3 : toggle la toujou vizib
     toggle.textContent = login
       ? 'Mwen poko gen kont — Kreye kont'
       : 'Mwen gen kont deja — Konekte';
@@ -1330,7 +1335,7 @@ $('btn-register').addEventListener('click', async () => {
 $('btn-back-register').addEventListener('click', () => {
   $('auth-step-code').classList.add('hidden');
   $('auth-step-register').classList.remove('hidden');
-  setAuthMode(pendingAuthMode); // retounen nan menm mòd la
+  setAuthMode(pendingAuthMode, pendingAuthMode === 'register'); // mòd itilizatè a te chwazi a
 });
 
 $('btn-verify').addEventListener('click', async () => {
@@ -1587,7 +1592,10 @@ function showPendingApproval2100(data, login) {
           (e.data && e.data.errorCode === 'google_no_account')) {
         const email = (e.data && e.data.googleEmail) || '';
         const name = (e.data && e.data.googleName) || '';
-        setAuthMode('register');
+        // 2.11.3 : pa janm pase an enskripsyon otomatikman —
+        // rete sou koneksyon an, itilizatè a tape « Kreye kont »
+        // li menm si l vle kreye kont la.
+        setAuthMode('login');
         if (email) $('auth-email').value = email;
         if (name && !$('auth-name').value.trim()) {
           $('auth-name').value = name;
@@ -5396,13 +5404,11 @@ async function enterApp() {
     await enterApp();
     return;
   }
-  if (known || state.me) {
-    rememberKnownAccount(state.me || known);
-    setAuthMode('login');
-    prefillKnownAccount();
-  } else {
-    setAuthMode('register');
-  }
+  // 2.11.3 : demaraj la toujou sou koneksyon an (ranpli si kont
+  // la konnen) — enskripsyon sèlman sou tape eksplisit itilizatè a.
+  if (known || state.me) rememberKnownAccount(state.me || known);
+  setAuthMode('login');
+  prefillKnownAccount();
   showScreen('auth');
 })();
 
