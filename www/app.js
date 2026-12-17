@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.4';
+const APP_VERSION = '2.10.5';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.5';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9734,7 +9734,7 @@ function livePlaylistHtml(prefix) {
     '<button type="button" class="live-playlist-replace" ' +
     'data-pl-action="replace">🔄 Ranplase playlist la</button>' +
     '<input type="file" class="live-playlist-file hidden" ' +
-    'accept="video/*" multiple>' +
+    'accept="video/*,.mp4,.mov,.mkv,.webm,.3gp,.m4v" multiple>' +
     '<p class="live-playlist-current" data-no-i18n></p>' +
     '<p class="live-playlist-total" data-no-i18n></p>' +
     '<div class="live-playlist-btns">' +
@@ -9840,7 +9840,10 @@ function bindLivePlaylistPanel(prefix) {
   const fileInput = box.querySelector('.live-playlist-file');
   if (fileInput) {
     fileInput.addEventListener('change', (e) => {
-      const files = e.target.files;
+      // 2.10.5 : FileList la se yon objè vivan — kopye l
+      // ANVAN nou efase value a, sinon li vin vid epi videyo
+      // yo chwazi yo pa janm monte nan playlist la.
+      const files = Array.from(e.target.files || []);
       const mode = e.target.dataset.plMode || 'add';
       e.target.value = '';
       onLiveFilesChosen(files, { mode });
@@ -9860,6 +9863,7 @@ function probeLivePlaylistDuration(item) {
       }
       probe.removeAttribute('src');
     };
+    probe.onerror = () => probe.removeAttribute('src');
     probe.src = item.url;
   } catch {}
 }
@@ -9877,7 +9881,7 @@ async function loadLivePlaylistItem(index) {
       duration: item.duration || 0, endAction: liveTrim.endAction };
     attachLiveTrimVideo(el, true);
     el.classList.remove('hidden');
-    try { await el.play(); } catch {}
+    try { el.load(); } catch {}
   }
   const label = livePlaylistCurrentLabel();
   const nameEl = $('live-file-name');
@@ -9886,8 +9890,16 @@ async function loadLivePlaylistItem(index) {
     syncNeviatalkLivePreview(label);
   }
   syncLiveTrimUI();
+  // 2.10.5 : playlist/kontè/bouton KÒMANSE LIVE mete ajou
+  // touswit, san tann videyo a kòmanse jwe.
   renderLivePlaylistPanels();
   updateLiveSourceUI();
+  if (el) {
+    try {
+      const playing = el.play();
+      if (playing && playing.catch) playing.catch(() => {});
+    } catch {}
+  }
   if (liveSession && liveSession.role === 'host' &&
       liveSession.source !== 'video') {
     switchLiveSource('video');
@@ -9981,7 +9993,11 @@ function onLiveFilesChosen(fileList, options) {
   const files = [...(fileList || [])].filter((file) => file &&
     (!file.type || file.type.startsWith('video/') ||
       /\.(mp4|webm|mov|m4v|3gp|mkv)$/i.test(file.name || '')));
-  if (!files.length) return;
+  if (!files.length) {
+    toast(trText(LIVE_PLAYLIST_MIN_MSG));
+    renderLivePlaylistPanels();
+    return;
+  }
   const wasLiveHost = isLiveHostPlaying();
   const plan = playlistAppendPlan(livePlaylist.length, files.length,
     mode, livePlaylistIndex, wasLiveHost);
@@ -9989,10 +10005,22 @@ function onLiveFilesChosen(fileList, options) {
     toast('Playlist la plen.');
   }
   if (!plan.take) return;
-  const added = files.slice(0, plan.take).map((file) => ({
-    id: Date.now() + '-' + Math.random().toString(36).slice(2),
-    file, url: URL.createObjectURL(file), name: file.name, duration: 0,
-  }));
+  const added = [];
+  for (const file of files.slice(0, plan.take)) {
+    try {
+      added.push({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2),
+        file, url: URL.createObjectURL(file),
+        name: file.name || 'Videyo', duration: 0,
+      });
+    } catch {}
+  }
+  if (!added.length) {
+    toast('Videyo a pa ka li sou aparèy sa a. ' +
+      'Chwazi yon lòt videyo.');
+    renderLivePlaylistPanels();
+    return;
+  }
   const previousIndex = livePlaylistIndex;
   const previousLength = livePlaylist.length;
   if (mode === 'replace') {
@@ -10008,6 +10036,9 @@ function onLiveFilesChosen(fileList, options) {
     // deranje videyo aktyèl la.
     livePlaylist.push(...added);
   }
+  // 2.10.5 : montre playlist la + aktive KÒMANSE LIVE
+  // touswit ; sondaj dire a fèt an background, li pa bloke.
+  renderLivePlaylistPanels();
   for (const item of added) probeLivePlaylistDuration(item);
   toast(added.length + trText(mode === 'replace'
     ? ' videyo nan playlist la (' : ' videyo ajoute nan playlist la (') +
@@ -10950,7 +10981,7 @@ function injectLive270UI() {
     liveTrimControlsHtml('live') + livePlaylistHtml('live') +
     '</div>' +
     '<input id="live-file-input" type="file" class="hidden" ' +
-    'accept="video/*" multiple>';
+    'accept="video/*,.mp4,.mov,.mkv,.webm,.3gp,.m4v" multiple>';
   startBtn.parentNode.insertBefore(panel, startBtn);
   for (const btn of panel.querySelectorAll('[data-live-source]')) {
     btn.addEventListener('click', () =>
@@ -10962,7 +10993,8 @@ function injectLive270UI() {
   $('btn-live-choose-video').addEventListener('click', () =>
     $('live-file-input').click());
   $('live-file-input').addEventListener('change', (e) => {
-    const files = e.target.files;
+    // 2.10.5 : kopye FileList vivan an anvan efase value a.
+    const files = Array.from(e.target.files || []);
     e.target.value = '';
     onLiveFilesChosen(files, { mode: 'add' }); // 2.10.1 ajoute
   });
@@ -11078,7 +11110,7 @@ function injectNeviatalkLiveUI() {
     '🔁 Repete an bouk</button>' +
     liveTrimControlsHtml('nvlive') + livePlaylistHtml('nvlive') +
     '<input id="nvlive-file-input" type="file" class="hidden" ' +
-    'accept="video/*" multiple></div>' +
+    'accept="video/*,.mp4,.mov,.mkv,.webm,.3gp,.m4v" multiple></div>' +
     '<div id="nvlive-camera-panel" class="nvlive-panel hidden">' +
     '<p class="settings-note">Kamera telefòn ou a ap pase an dirèk ' +
     'pou tout moun.</p></div>' +
@@ -11120,13 +11152,20 @@ function injectNeviatalkLiveUI() {
   $('btn-nvlive-choose').addEventListener('click', () =>
     $('nvlive-file-input').click());
   $('nvlive-file-input').addEventListener('change', (e) => {
-    const files = e.target.files;
+    // 2.10.5 : kopye FileList vivan an anvan efase value a.
+    const files = Array.from(e.target.files || []);
     e.target.value = '';
     onLiveFilesChosen(files, { mode: 'add' }); // 2.10.1 ajoute
   });
   bindLiveTrimControls('nvlive', () => $('nvlive-preview')); // 2.9.2
   bindLivePlaylistPanel('nvlive'); // 2.9.6
   attachLiveTrimVideo($('nvlive-preview'), false); // 2.9.2
+  $('nvlive-preview').addEventListener('error', () => {
+    if (liveFileObjectUrl) {
+      toast('Videyo a pa ka li sou aparèy sa a. ' +
+        'Chwazi yon lòt videyo.');
+    }
+  });
   $('btn-nvlive-loop').addEventListener('click', () => {
     setLiveTrim(liveTrim.start, liveTrimEnd(), { seek: false,
       endAction: liveTrim.endAction === 'loop' ? 'end' : 'loop' });
