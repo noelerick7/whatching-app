@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.8';
+const APP_VERSION = '2.10.9';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.8';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.9';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -543,6 +543,19 @@ Object.assign(I18N_DICT.zh, {"Chwazi videyo pou w kòmanse live la": "选择视�
 Object.assign(I18N_DICT.ja, {"Chwazi videyo pou w kòmanse live la": "ライブを開始するには動画を選んでください", "Chwazi videyo w vle yo : yo ap jwe youn apre lòt nan live la.": "好きな動画を選んでください：ライブで順番に再生されます。", "🎞️ Videyo chwazi : ": "🎞️ 選択した動画："}); // 2.10.3 playlist min 1 max 100
 Object.assign(I18N_DICT.ko, {"Chwazi videyo pou w kòmanse live la": "라이브를 시작하려면 동영상을 선택하세요", "Chwazi videyo w vle yo : yo ap jwe youn apre lòt nan live la.": "원하는 동영상을 선택하세요: 라이브에서 차례로 재생됩니다.", "🎞️ Videyo chwazi : ": "🎞️ 선택한 동영상: "}); // 2.10.3 playlist min 1 max 100
 Object.assign(I18N_DICT.ru, {"Chwazi videyo pou w kòmanse live la": "Выберите видео, чтобы начать эфир", "Chwazi videyo w vle yo : yo ap jwe youn apre lòt nan live la.": "Выберите видео, которые хотите: они будут играть одно за другим в эфире.", "🎞️ Videyo chwazi : ": "🎞️ Выбранные видео: "}); // 2.10.3 playlist min 1 max 100
+/* 2.10.9 : fenèt live flotan */
+Object.assign(I18N_DICT.fr, {"Fenèt live la": "Fenêtre du live", "Deplase fenèt la": "Déplacer la fenêtre", "Agrandi fenèt la": "Agrandir la fenêtre", "Redwi fenèt la": "Réduire la fenêtre", "Louvri live la an plen ekran": "Ouvrir le live en plein écran", "Fèmen fenèt la (live la kontinye)": "Fermer la fenêtre (le live continue)", "Ajoute videyo": "Ajouter des vidéos", "Supp": "Supp", "Videyo playlist yo": "Vidéos de la playlist", "Pa gen videyo nan playlist la": "Aucune vidéo dans la playlist", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "Le live continue dans la fenêtre. Touchez-la pour la rouvrir."});
+Object.assign(I18N_DICT.en, {"Fenèt live la": "Live window", "Deplase fenèt la": "Move the window", "Agrandi fenèt la": "Enlarge the window", "Redwi fenèt la": "Shrink the window", "Louvri live la an plen ekran": "Open the live full screen", "Fèmen fenèt la (live la kontinye)": "Close the window (live continues)", "Ajoute videyo": "Add videos", "Supp": "Delete", "Videyo playlist yo": "Playlist videos", "Pa gen videyo nan playlist la": "No videos in the playlist", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "The live continues in the window. Tap it to reopen."});
+Object.assign(I18N_DICT.es, {"Fenèt live la": "Ventana del directo", "Deplase fenèt la": "Mover la ventana", "Agrandi fenèt la": "Ampliar la ventana", "Redwi fenèt la": "Reducir la ventana", "Louvri live la an plen ekran": "Abrir el directo a pantalla completa", "Fèmen fenèt la (live la kontinye)": "Cerrar la ventana (el directo continúa)", "Ajoute videyo": "Añadir videos", "Supp": "Eliminar", "Videyo playlist yo": "Videos de la lista", "Pa gen videyo nan playlist la": "No hay videos en la lista", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "El directo continúa en la ventana. Tócala para reabrirla."});
+Object.assign(I18N_DICT.pt, {"Fenèt live la": "Janela da live", "Deplase fenèt la": "Mover a janela", "Agrandi fenèt la": "Ampliar a janela", "Redwi fenèt la": "Reduzir a janela", "Louvri live la an plen ekran": "Abrir a live em tela cheia", "Fèmen fenèt la (live la kontinye)": "Fechar a janela (a live continua)", "Ajoute videyo": "Adicionar vídeos", "Supp": "Excluir", "Videyo playlist yo": "Vídeos da playlist", "Pa gen videyo nan playlist la": "Nenhum vídeo na playlist", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "A live continua na janela. Toque para reabrir."});
+Object.assign(I18N_DICT.de, {"Fenèt live la": "Live-Fenster", "Deplase fenèt la": "Fenster verschieben", "Agrandi fenèt la": "Fenster vergrößern", "Redwi fenèt la": "Fenster verkleinern", "Louvri live la an plen ekran": "Live im Vollbild öffnen", "Fèmen fenèt la (live la kontinye)": "Fenster schließen (Live läuft weiter)", "Ajoute videyo": "Videos hinzufügen", "Supp": "Löschen", "Videyo playlist yo": "Playlist-Videos", "Pa gen videyo nan playlist la": "Keine Videos in der Playlist", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "Das Live läuft im Fenster weiter. Tippen zum Öffnen."});
+Object.assign(I18N_DICT.it, {"Fenèt live la": "Finestra della diretta", "Deplase fenèt la": "Sposta la finestra", "Agrandi fenèt la": "Ingrandisci la finestra", "Redwi fenèt la": "Riduci la finestra", "Louvri live la an plen ekran": "Apri la diretta a schermo intero", "Fèmen fenèt la (live la kontinye)": "Chiudi la finestra (la diretta continua)", "Ajoute videyo": "Aggiungi video", "Supp": "Elimina", "Videyo playlist yo": "Video della playlist", "Pa gen videyo nan playlist la": "Nessun video nella playlist", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "La diretta continua nella finestra. Toccala per riaprirla."});
+Object.assign(I18N_DICT.nl, {"Fenèt live la": "Livevenster", "Deplase fenèt la": "Venster verplaatsen", "Agrandi fenèt la": "Venster vergroten", "Redwi fenèt la": "Venster verkleinen", "Louvri live la an plen ekran": "Live volledig scherm openen", "Fèmen fenèt la (live la kontinye)": "Venster sluiten (live gaat door)", "Ajoute videyo": "Video’s toevoegen", "Supp": "Verwijderen", "Videyo playlist yo": "Playlistvideo’s", "Pa gen videyo nan playlist la": "Geen video’s in de playlist", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "De live gaat door in het venster. Tik om te openen."});
+Object.assign(I18N_DICT.ar, {"Fenèt live la": "نافذة البث", "Deplase fenèt la": "تحريك النافذة", "Agrandi fenèt la": "تكبير النافذة", "Redwi fenèt la": "تصغير النافذة", "Louvri live la an plen ekran": "فتح البث بملء الشاشة", "Fèmen fenèt la (live la kontinye)": "إغلاق النافذة (يستمر البث)", "Ajoute videyo": "إضافة فيديوهات", "Supp": "حذف", "Videyo playlist yo": "فيديوهات قائمة التشغيل", "Pa gen videyo nan playlist la": "لا توجد فيديوهات في القائمة", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "يستمر البث في النافذة. المسها لإعادة فتحها."});
+Object.assign(I18N_DICT.zh, {"Fenèt live la": "直播窗口", "Deplase fenèt la": "移动窗口", "Agrandi fenèt la": "放大窗口", "Redwi fenèt la": "缩小窗口", "Louvri live la an plen ekran": "全屏打开直播", "Fèmen fenèt la (live la kontinye)": "关闭窗口（直播继续）", "Ajoute videyo": "添加视频", "Supp": "删除", "Videyo playlist yo": "播放列表视频", "Pa gen videyo nan playlist la": "播放列表中没有视频", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "直播在窗口中继续。点按重新打开。"});
+Object.assign(I18N_DICT.ja, {"Fenèt live la": "ライブウィンドウ", "Deplase fenèt la": "ウィンドウを移動", "Agrandi fenèt la": "ウィンドウを拡大", "Redwi fenèt la": "ウィンドウを縮小", "Louvri live la an plen ekran": "ライブを全画面で開く", "Fèmen fenèt la (live la kontinye)": "ウィンドウを閉じる（ライブ継続）", "Ajoute videyo": "動画を追加", "Supp": "削除", "Videyo playlist yo": "プレイリストの動画", "Pa gen videyo nan playlist la": "プレイリストに動画がありません", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "ライブはウィンドウで続きます。タップして開きます。"});
+Object.assign(I18N_DICT.ko, {"Fenèt live la": "라이브 창", "Deplase fenèt la": "창 이동", "Agrandi fenèt la": "창 확대", "Redwi fenèt la": "창 축소", "Louvri live la an plen ekran": "라이브 전체 화면 열기", "Fèmen fenèt la (live la kontinye)": "창 닫기 (라이브 계속)", "Ajoute videyo": "동영상 추가", "Supp": "삭제", "Videyo playlist yo": "재생목록 동영상", "Pa gen videyo nan playlist la": "재생목록에 동영상이 없습니다", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "라이브가 창에서 계속됩니다. 눌러서 다시 여세요."});
+Object.assign(I18N_DICT.ru, {"Fenèt live la": "Окно эфира", "Deplase fenèt la": "Переместить окно", "Agrandi fenèt la": "Увеличить окно", "Redwi fenèt la": "Уменьшить окно", "Louvri live la an plen ekran": "Открыть эфир на весь экран", "Fèmen fenèt la (live la kontinye)": "Закрыть окно (эфир продолжается)", "Ajoute videyo": "Добавить видео", "Supp": "Удалить", "Videyo playlist yo": "Видео плейлиста", "Pa gen videyo nan playlist la": "В плейлисте нет видео", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "Эфир продолжается в окне. Нажмите, чтобы открыть."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -9150,36 +9163,241 @@ function handleLiveWaiting(msg) {
    Sèlman ⛔ FINI LIVE / Kite live la ki fini live la.
    ============================================================ */
 let liveMinimized = false;
+let liveFloatCollapsed = false;
+let liveFloatGeom = null;
+const LIVE_FLOAT_PRESETS = [
+  { name: 'small', w: 270, h: 430 },
+  { name: 'medium', w: 340, h: 540 },
+  { name: 'large', w: 430, h: 680 },
+];
+function liveFloatClampGeometry(g, vw, vh) {
+  vw = Math.max(280, Number(vw) || 360);
+  vh = Math.max(420, Number(vh) || 640);
+  const w = Math.max(240, Math.min(vw - 12, Number(g && g.w) || 340));
+  const h = Math.max(340, Math.min(vh - 92, Number(g && g.h) || 540));
+  const x = Math.max(6, Math.min(vw - w - 6,
+    g && Number.isFinite(g.x) ? g.x : vw - w - 10));
+  const y = Math.max(6, Math.min(vh - h - 82,
+    g && Number.isFinite(g.y) ? g.y : vh - h - 86));
+  return { x: Math.round(x), y: Math.round(y),
+    w: Math.round(w), h: Math.round(h),
+    size: (g && g.size) || 'medium' };
+}
+function loadLiveFloatGeom() {
+  if (liveFloatGeom) return liveFloatGeom;
+  try {
+    liveFloatGeom = JSON.parse(
+      sessionStorage.getItem('neviatalk_live_float') || 'null');
+  } catch { liveFloatGeom = null; }
+  liveFloatGeom = liveFloatClampGeometry(liveFloatGeom,
+    window.innerWidth, window.innerHeight);
+  return liveFloatGeom;
+}
+function saveLiveFloatGeom() {
+  try {
+    sessionStorage.setItem('neviatalk_live_float',
+      JSON.stringify(liveFloatGeom));
+  } catch {}
+}
+function applyLiveFloatGeom(box) {
+  const g = liveFloatClampGeometry(loadLiveFloatGeom(),
+    window.innerWidth, window.innerHeight);
+  liveFloatGeom = g;
+  box.style.left = g.x + 'px'; box.style.top = g.y + 'px';
+  box.style.width = g.w + 'px'; box.style.height = g.h + 'px';
+  box.dataset.floatSize = g.size;
+  saveLiveFloatGeom();
+  return g;
+}
+function setLiveFloatSize(delta) {
+  const box = $('live-mini-player'); if (!box) return;
+  const g = loadLiveFloatGeom();
+  const idx = Math.max(0, Math.min(LIVE_FLOAT_PRESETS.length - 1,
+    LIVE_FLOAT_PRESETS.findIndex((p) => p.name === g.size) + delta));
+  const p = LIVE_FLOAT_PRESETS[idx];
+  liveFloatGeom = { ...g, w: p.w, h: p.h, size: p.name };
+  applyLiveFloatGeom(box);
+}
+function syncLiveFloatVideo() {
+  const v = $('live-float-video');
+  if (!v || !liveSession) return;
+  const stream = liveSession.stream ||
+    ($('live-video') && $('live-video').srcObject);
+  if (stream && v.srcObject !== stream) v.srcObject = stream;
+  v.muted = true;
+  if (v.paused) v.play().catch(() => {});
+}
 function ensureLiveMiniPlayer() {
   let box = $('live-mini-player');
   if (box) return box;
-  box = document.createElement('div');
+  box = document.createElement('section');
   box.id = 'live-mini-player';
   box.className = 'hidden';
+  box.setAttribute('aria-label', trText('Fenèt live la'));
   box.innerHTML =
+    '<div id="live-float-header">' +
     '<button type="button" id="live-mini-main"></button>' +
-    '<button type="button" id="live-mini-finish">⛔</button>';
+    '<button type="button" data-float-action="smaller" aria-label="' +
+    escapeHtml(trText('Redwi fenèt la')) + '">−</button>' +
+    '<button type="button" data-float-action="bigger" aria-label="' +
+    escapeHtml(trText('Agrandi fenèt la')) + '">+</button>' +
+    '<button type="button" data-float-action="expand" aria-label="' +
+    escapeHtml(trText('Louvri live la an plen ekran')) + '">⛶</button>' +
+    '<button type="button" data-float-action="close" aria-label="' +
+    escapeHtml(trText('Fèmen fenèt la (live la kontinye)')) +
+    '">×</button></div>' +
+    '<div id="live-float-body">' +
+    '<video id="live-float-video" autoplay playsinline muted></video>' +
+    '<div id="live-float-current" data-no-i18n></div>' +
+    '<div id="live-float-controls">' +
+    '<button type="button" data-float-action="prev">⏮ Anvan</button>' +
+    '<button type="button" data-float-action="add" ' +
+    'class="live-float-add">+ ' +
+    escapeHtml(trText('Ajoute videyo')) + '</button>' +
+    '<button type="button" data-float-action="next">⏭ Apre</button>' +
+    '<button type="button" id="live-mini-finish">⛔ FINI</button></div>' +
+    '<div class="live-float-playlist-title">' +
+    escapeHtml(trText('Videyo playlist yo')) + '</div>' +
+    '<ol id="live-float-playlist"></ol>' +
+    '<input type="file" id="live-float-file" class="hidden" ' +
+    'accept="video/*,.mp4,.mov,.mkv,.webm,.3gp,.m4v" multiple>' +
+    '</div><div id="live-float-resize" aria-hidden="true">↘</div>';
   document.body.appendChild(box);
-  box.querySelector('#live-mini-main')
-    .addEventListener('click', restoreLiveOverlay);
+  box.querySelector('#live-mini-main').addEventListener('click', () => {
+    if (liveFloatCollapsed) {
+      liveFloatCollapsed = false; renderLiveMiniPlayer();
+    }
+  });
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-float-action]');
+    if (!btn || btn.disabled) return;
+    const action = btn.dataset.floatAction;
+    const index = Number(btn.dataset.floatIndex);
+    if (action === 'close') {
+      liveFloatCollapsed = true; renderLiveMiniPlayer();
+    } else if (action === 'expand') restoreLiveOverlay();
+    else if (action === 'smaller') setLiveFloatSize(-1);
+    else if (action === 'bigger') setLiveFloatSize(1);
+    else if (action === 'add') $('live-float-file').click();
+    else if (action === 'prev') advanceLivePlaylist(-1, false);
+    else if (action === 'next') advanceLivePlaylist(1, false);
+    else if (action === 'play') playLivePlaylistItemNow(index);
+    else if (action === 'remove') removeLivePlaylistItem(index);
+  });
   box.querySelector('#live-mini-finish')
     .addEventListener('click', finishLiveFromUi);
+  box.querySelector('#live-float-file')
+    .addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      onLiveFilesChosen(files, { mode: 'add' });
+      renderLiveMiniPlayer();
+    });
+  // Deplase fenèt la pa header a (pa sou bouton yo).
+  const header = box.querySelector('#live-float-header');
+  header.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') && e.target.id !== 'live-mini-main') return;
+    if (liveFloatCollapsed) return;
+    const g = loadLiveFloatGeom();
+    const sx = e.clientX, sy = e.clientY, ox = g.x, oy = g.y;
+    header.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      liveFloatGeom = { ...loadLiveFloatGeom(),
+        x: ox + ev.clientX - sx, y: oy + ev.clientY - sy };
+      applyLiveFloatGeom(box);
+    };
+    const up = () => {
+      header.removeEventListener('pointermove', move);
+      header.removeEventListener('pointerup', up);
+      header.removeEventListener('pointercancel', up);
+    };
+    header.addEventListener('pointermove', move);
+    header.addEventListener('pointerup', up);
+    header.addEventListener('pointercancel', up);
+  });
+  // Redimansyone pa kwen ↘ la.
+  const handle = box.querySelector('#live-float-resize');
+  handle.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const g = loadLiveFloatGeom();
+    const sx = e.clientX, sy = e.clientY, ow = g.w, oh = g.h;
+    handle.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      liveFloatGeom = { ...loadLiveFloatGeom(), size: 'custom',
+        w: ow + ev.clientX - sx, h: oh + ev.clientY - sy };
+      applyLiveFloatGeom(box);
+    };
+    const up = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  });
+  window.addEventListener('resize', () => {
+    if (liveMinimized) applyLiveFloatGeom(box);
+  });
   return box;
 }
 function renderLiveMiniPlayer() {
   const box = ensureLiveMiniPlayer();
   const show = !!(liveSession && liveMinimized);
   box.classList.toggle('hidden', !show);
+  box.classList.toggle('is-collapsed', liveFloatCollapsed);
   if (!show) return box;
+  applyLiveFloatGeom(box);
+  const isHost = liveSession.role === 'host';
+  const canPlaylist = isHost && liveSession.official;
   const main = box.querySelector('#live-mini-main');
-  main.textContent = '🔴 LIVE · 👁 ' +
+  main.textContent = '⠿ 🔴 LIVE · 👁 ' +
     (liveSession.viewerCount || 0) + ' · ' +
     (liveSession.title || 'Live');
-  main.setAttribute('aria-label', trText('Retounen nan live la'));
+  main.title = trText('Deplase fenèt la');
   const fin = box.querySelector('#live-mini-finish');
-  fin.textContent = liveSession.role === 'host' ? '⛔ FINI' : '⛔';
-  fin.setAttribute('aria-label', trText(liveSession.role === 'host'
+  fin.textContent = isHost ? '⛔ FINI' : '⛔ ' + trText('Kite live la');
+  fin.setAttribute('aria-label', trText(isHost
     ? 'Fini live la' : 'Kite live la'));
+  for (const action of ['add', 'prev', 'next']) {
+    const b = box.querySelector('[data-float-action="' + action + '"]');
+    if (b) b.classList.toggle('hidden', !canPlaylist);
+  }
+  const title = box.querySelector('.live-float-playlist-title');
+  if (title) title.classList.toggle('hidden', !canPlaylist);
+  const current = box.querySelector('#live-float-current');
+  if (current) current.textContent = canPlaylist
+    ? livePlaylistCurrentLabel()
+    : (liveSession.title || 'Live');
+  const list = box.querySelector('#live-float-playlist');
+  if (list) {
+    list.classList.toggle('hidden', !canPlaylist);
+    list.innerHTML = !canPlaylist ? '' : (!livePlaylist.length
+      ? '<li class="live-float-empty">' +
+        escapeHtml(trText('Pa gen videyo nan playlist la')) + '</li>'
+      : livePlaylist.map((item, i) =>
+        '<li class="live-float-row' +
+        (i === livePlaylistIndex ? ' active' : '') + '">' +
+        '<video class="live-float-thumb" preload="metadata" muted ' +
+        'playsinline src="' + escapeHtml(item.url) + '"></video>' +
+        '<button type="button" class="live-float-name" ' +
+        'data-float-action="play" data-float-index="' + i + '" ' +
+        'data-no-i18n>' + (i + 1) + '. ' + escapeHtml(item.name) +
+        (item.duration ? ' · ' + formatLiveTrimTime(item.duration)
+          : '') + '</button>' +
+        '<button type="button" class="live-float-play' +
+        (i === livePlaylistIndex ? ' is-playing' : '') + '" ' +
+        'data-float-action="play" data-float-index="' + i + '"' +
+        (i === livePlaylistIndex ? ' aria-current="true"' : '') + '>' +
+        escapeHtml(trText(i === livePlaylistIndex
+          ? '🔴 Ap jwe' : '▶ Jwe kounye a')) + '</button>' +
+        '<button type="button" class="live-float-remove" ' +
+        'data-float-action="remove" data-float-index="' + i + '"' +
+        (playlistCanRemove(i, livePlaylistIndex, true)
+          ? '' : ' disabled') + '>🗑️ ' +
+        escapeHtml(trText('Supp')) + '</button></li>').join(''));
+  }
+  syncLiveFloatVideo();
   return box;
 }
 function ensureLiveMinimizeButton() {
@@ -9214,8 +9432,7 @@ function minimizeLiveToHome() {
   renderLiveMiniPlayer();
   renderLiveMinimizeButton();
   switchTab('akey'); // live la kontinye, anyen pa koupe
-  toast('Live la ap kontinye. Tape ti banyè a pou w ' +
-    'retounen nan live la.');
+  toast(trText('Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.'));
   return true;
 }
 function restoreLiveOverlay() {
@@ -9514,6 +9731,8 @@ async function handleLiveSignal(msg) {
       pc.ontrack = (e) => {
         const v = $('live-video');
         v.srcObject = e.streams[0];
+        liveSession.stream = e.streams[0]; // 2.10.9
+        syncLiveFloatVideo();
         // 2.10.7 : apre replaceTrack tranzisyon playlist la,
         // fòse lekti a pou nouvo videyo a afiche.
         if (v.paused) v.play().catch(() => {});
@@ -9550,6 +9769,9 @@ function cleanupLiveLocal() {
   liveMinimized = false; // 2.10.7
   const mini = $('live-mini-player');
   if (mini) mini.classList.add('hidden');
+  liveFloatCollapsed = false;
+  const floatVideo = $('live-float-video');
+  if (floatVideo) floatVideo.srcObject = null;
   const minBtn = $('btn-live-minimize');
   if (minBtn) minBtn.classList.add('hidden');
   stopLiveBackgroundService(); // 2.10.6
@@ -10158,6 +10380,7 @@ function renderLivePlaylistPanels() {
     }
   }
   persistLivePlaylistMeta();
+  if (liveMinimized) renderLiveMiniPlayer(); // 2.10.9
   updateNeviatalkLiveStartButton(); // 2.10.3 min 1 max 100
 }
 function bindLivePlaylistPanel(prefix) {
@@ -10235,7 +10458,7 @@ function playLivePlaylistItemNow(index) {
     return true;
   }
   loadLivePlaylistItem(index);
-  if (liveMinimized) restoreLiveOverlay();
+  if (liveMinimized) renderLiveMiniPlayer(); // 2.10.9 rete nan fenèt la
   toast(trText(isLiveHostPlaying()
     ? '▶ Videyo a ap jwe kounye a nan live la : '
     : '▶ Gade preview a') + (isLiveHostPlaying() ? item.name : ''));
@@ -10696,6 +10919,7 @@ async function refreshLiveCaptureAfterPlaylistChange(seq) {
     return false;
   }
   session.stream = newStream;
+  syncLiveFloatVideo(); // 2.10.9 fenèt flotan = nouvo videyo a
   const video = $('live-video');
   if (video) {
     video.muted = true;
