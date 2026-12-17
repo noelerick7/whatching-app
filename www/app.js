@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.6';
+const APP_VERSION = '2.9.7';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.6';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.7';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -441,6 +441,19 @@ Object.assign(I18N_DICT.zh, {"🎞️ Playlist live la": "🎞️ 直播播放�
 Object.assign(I18N_DICT.ja, {"🎞️ Playlist live la": "🎞️ ライブのプレイリスト", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "最大100本の動画を選べます：ライブで順番に再生されます。", "⏮ Anvan": "⏮ 前へ", "⏭ Apre": "⏭ 次へ", "🔁 Repete playlist la": "🔁 プレイリストを繰り返す", "🔀 Melanje": "🔀 シャッフル", "🗑️ Efase playlist la": "🗑️ プレイリストを消去", "Dire total playlist la : ": "プレイリストの合計時間：", "Playlist la plen (100 videyo maksimòm).": "プレイリストがいっぱいです（最大100本）。", "Playlist la fini.": "プレイリストが終了しました。", "Retire videyo a": "動画を削除", "Monte videyo a": "動画を上へ", "Desann videyo a": "動画を下へ", "Kantite moun k ap gade live la": "ライブを見ている人数", "🎬 Chwazi videyo yo (jiska 100)": "🎬 動画を選ぶ（最大100本）"});
 Object.assign(I18N_DICT.ko, {"🎞️ Playlist live la": "🎞️ 라이브 재생목록", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "최대 100개의 동영상을 선택하세요: 라이브에서 차례로 재생됩니다.", "⏮ Anvan": "⏮ 이전", "⏭ Apre": "⏭ 다음", "🔁 Repete playlist la": "🔁 재생목록 반복", "🔀 Melanje": "🔀 셔플", "🗑️ Efase playlist la": "🗑️ 재생목록 지우기", "Dire total playlist la : ": "재생목록 총 길이: ", "Playlist la plen (100 videyo maksimòm).": "재생목록이 가득 찼습니다(최대 100개).", "Playlist la fini.": "재생목록이 끝났습니다.", "Retire videyo a": "동영상 제거", "Monte videyo a": "동영상 위로", "Desann videyo a": "동영상 아래로", "Kantite moun k ap gade live la": "라이브 시청자 수", "🎬 Chwazi videyo yo (jiska 100)": "🎬 동영상 선택(최대 100개)"});
 Object.assign(I18N_DICT.ru, {"🎞️ Playlist live la": "🎞️ Плейлист эфира", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Выберите до 100 видео: они будут воспроизводиться одно за другим в эфире.", "⏮ Anvan": "⏮ Назад", "⏭ Apre": "⏭ Далее", "🔁 Repete playlist la": "🔁 Повторять плейлист", "🔀 Melanje": "🔀 Вперемешку", "🗑️ Efase playlist la": "🗑️ Очистить плейлист", "Dire total playlist la : ": "Общая длительность плейлиста: ", "Playlist la plen (100 videyo maksimòm).": "Плейлист полон (максимум 100 видео).", "Playlist la fini.": "Плейлист закончился.", "Retire videyo a": "Убрать видео", "Monte videyo a": "Видео выше", "Desann videyo a": "Видео ниже", "Kantite moun k ap gade live la": "Число зрителей эфира", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Выбрать видео (до 100)"});
+/* 2.9.7 : donatè/pwen akimile + aktyalizasyon senp */
+Object.assign(I18N_DICT.fr, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nouvelle mise à jour disponible", "Peze pou w mete ajou": "Appuyez pour mettre à jour", "Mete ajou kounye a": "Mettre à jour maintenant", "Ap telechaje aktyalizasyon an…": "Téléchargement de la mise à jour…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Téléchargement terminé. Confirmez l’installation sur votre téléphone.", "🎁 Donatè yo": "🎁 Donateurs", "Pwen live sa a": "Points de ce live", "Total pwen akimile": "Total des points accumulés", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Plus grands donateurs (toujours)", "Poko gen donatè.": "Pas encore de donateur."});
+Object.assign(I18N_DICT.en, {"🔄 Nouvo aktyalizasyon disponib": "🔄 New update available", "Peze pou w mete ajou": "Tap to update", "Mete ajou kounye a": "Update now", "Ap telechaje aktyalizasyon an…": "Downloading the update…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download finished. Confirm the installation on your phone.", "🎁 Donatè yo": "🎁 Donors", "Pwen live sa a": "Points this live", "Total pwen akimile": "Total accumulated points", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Top donors (all time)", "Poko gen donatè.": "No donors yet."});
+Object.assign(I18N_DICT.es, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nueva actualización disponible", "Peze pou w mete ajou": "Toca para actualizar", "Mete ajou kounye a": "Actualizar ahora", "Ap telechaje aktyalizasyon an…": "Descargando la actualización…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Descarga terminada. Confirma la instalación en tu teléfono.", "🎁 Donatè yo": "🎁 Donantes", "Pwen live sa a": "Puntos de este directo", "Total pwen akimile": "Total de puntos acumulados", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Mayores donantes (siempre)", "Poko gen donatè.": "Aún no hay donantes."});
+Object.assign(I18N_DICT.pt, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nova atualização disponível", "Peze pou w mete ajou": "Toque para atualizar", "Mete ajou kounye a": "Atualizar agora", "Ap telechaje aktyalizasyon an…": "Baixando a atualização…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download concluído. Confirme a instalação no seu telefone.", "🎁 Donatè yo": "🎁 Doadores", "Pwen live sa a": "Pontos desta live", "Total pwen akimile": "Total de pontos acumulados", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Maiores doadores (sempre)", "Poko gen donatè.": "Ainda não há doadores."});
+Object.assign(I18N_DICT.de, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Neues Update verfügbar", "Peze pou w mete ajou": "Tippen zum Aktualisieren", "Mete ajou kounye a": "Jetzt aktualisieren", "Ap telechaje aktyalizasyon an…": "Update wird heruntergeladen…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download fertig. Bestätigen Sie die Installation auf Ihrem Telefon.", "🎁 Donatè yo": "🎁 Spender", "Pwen live sa a": "Punkte in diesem Live", "Total pwen akimile": "Gesammelte Punkte insgesamt", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Größte Spender (insgesamt)", "Poko gen donatè.": "Noch keine Spender."});
+Object.assign(I18N_DICT.it, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nuovo aggiornamento disponibile", "Peze pou w mete ajou": "Tocca per aggiornare", "Mete ajou kounye a": "Aggiorna ora", "Ap telechaje aktyalizasyon an…": "Download dell’aggiornamento…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download completato. Conferma l’installazione sul telefono.", "🎁 Donatè yo": "🎁 Donatori", "Pwen live sa a": "Punti di questa diretta", "Total pwen akimile": "Totale punti accumulati", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Maggiori donatori (sempre)", "Poko gen donatè.": "Nessun donatore ancora."});
+Object.assign(I18N_DICT.nl, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nieuwe update beschikbaar", "Peze pou w mete ajou": "Tik om bij te werken", "Mete ajou kounye a": "Nu bijwerken", "Ap telechaje aktyalizasyon an…": "Update downloaden…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download klaar. Bevestig de installatie op je telefoon.", "🎁 Donatè yo": "🎁 Donateurs", "Pwen live sa a": "Punten deze live", "Total pwen akimile": "Totaal verzamelde punten", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Grootste donateurs (altijd)", "Poko gen donatè.": "Nog geen donateurs."});
+Object.assign(I18N_DICT.ar, {"🔄 Nouvo aktyalizasyon disponib": "🔄 تحديث جديد متاح", "Peze pou w mete ajou": "اضغط للتحديث", "Mete ajou kounye a": "حدّث الآن", "Ap telechaje aktyalizasyon an…": "جارٍ تنزيل التحديث…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "انتهى التنزيل. أكّد التثبيت على هاتفك.", "🎁 Donatè yo": "🎁 المتبرعون", "Pwen live sa a": "نقاط هذا البث", "Total pwen akimile": "مجموع النقاط المتراكمة", "🏆 Pi gwo donatè yo (tout tan)": "🏆 أكبر المتبرعين (دائمًا)", "Poko gen donatè.": "لا يوجد متبرعون بعد."});
+Object.assign(I18N_DICT.zh, {"🔄 Nouvo aktyalizasyon disponib": "🔄 有新更新", "Peze pou w mete ajou": "点按更新", "Mete ajou kounye a": "立即更新", "Ap telechaje aktyalizasyon an…": "正在下载更新…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "下载完成。请在手机上确认安装。", "🎁 Donatè yo": "🎁 捐赠者", "Pwen live sa a": "本次直播积分", "Total pwen akimile": "累计总积分", "🏆 Pi gwo donatè yo (tout tan)": "🏆 历史最大捐赠者", "Poko gen donatè.": "暂无捐赠者。"});
+Object.assign(I18N_DICT.ja, {"🔄 Nouvo aktyalizasyon disponib": "🔄 新しいアップデートがあります", "Peze pou w mete ajou": "タップして更新", "Mete ajou kounye a": "今すぐ更新", "Ap telechaje aktyalizasyon an…": "アップデートをダウンロード中…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "ダウンロード完了。スマートフォンでインストールを確認してください。", "🎁 Donatè yo": "🎁 寄付者", "Pwen live sa a": "このライブのポイント", "Total pwen akimile": "累計ポイント合計", "🏆 Pi gwo donatè yo (tout tan)": "🏆 歴代トップ寄付者", "Poko gen donatè.": "寄付者はまだいません。"});
+Object.assign(I18N_DICT.ko, {"🔄 Nouvo aktyalizasyon disponib": "🔄 새 업데이트가 있습니다", "Peze pou w mete ajou": "탭하여 업데이트", "Mete ajou kounye a": "지금 업데이트", "Ap telechaje aktyalizasyon an…": "업데이트 다운로드 중…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "다운로드 완료. 휴대폰에서 설치를 확인하세요.", "🎁 Donatè yo": "🎁 후원자", "Pwen live sa a": "이번 라이브 포인트", "Total pwen akimile": "누적 총 포인트", "🏆 Pi gwo donatè yo (tout tan)": "🏆 역대 최고 후원자", "Poko gen donatè.": "아직 후원자가 없습니다."});
+Object.assign(I18N_DICT.ru, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Доступно новое обновление", "Peze pou w mete ajou": "Нажмите, чтобы обновить", "Mete ajou kounye a": "Обновить сейчас", "Ap telechaje aktyalizasyon an…": "Загрузка обновления…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Загрузка завершена. Подтвердите установку на телефоне.", "🎁 Donatè yo": "🎁 Донатеры", "Pwen live sa a": "Очки этого эфира", "Total pwen akimile": "Всего накоплено очков", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Лучшие донатеры (за всё время)", "Poko gen donatè.": "Донатеров пока нет."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -4203,6 +4216,72 @@ function openUpdateDownload() {
   const win = window.open(url, '_system');
   if (!win) location.href = url;
 }
+/* 2.9.7 : aktyalizasyon otomatik — itilizatè a peze yon sèl
+   bouton nan Anviwònman, APK dènye vèsyon an telechaje ak
+   pwogrè a parèt, epi enstalasyon an louvri. Android mande
+   konfimasyon enstalasyon an toujou (sekirite telefòn nan) ;
+   si telechajman anndan app la bloke, nou louvri lyen an
+   dirèkteman nan navigatè a. Pa gen opsyon, pa gen lis
+   chanjman ki parèt. */
+async function downloadUpdateAutomatic() {
+  const url = validGithubUrl(latestApkUrl)
+    ? latestApkUrl : apkDownloadUrl(latestVersion || APP_VERSION);
+  const btn = $('btn-settings-update');
+  const note = $('settings-update-note');
+  const setProgress = (pct) => {
+    const label = '⬇️ ' + trText('Ap telechaje aktyalizasyon an…') +
+      (pct != null ? ' ' + pct + '%' : '');
+    if (btn) btn.textContent = label;
+    if (note) note.textContent = label;
+  };
+  setProgress(null);
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok || !res.body) throw new Error('download');
+    const total = Number(res.headers.get('content-length')) || 0;
+    const reader = res.body.getReader();
+    const chunks = [];
+    let received = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      received += value.length;
+      if (total) setProgress(Math.min(100,
+        Math.round(received * 100 / total)));
+    }
+    const blob = new Blob(chunks,
+      { type: 'application/vnd.android.package-archive' });
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = 'NEVIATALK.apk';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    toast(trText(
+      'Telechajman an fini. Konfime enstalasyon an sou telefòn ou.'));
+    if (note) note.textContent = trText(
+      'Telechajman an fini. Konfime enstalasyon an sou telefòn ou.');
+    return true;
+  } catch (e) {
+    openUpdateDownload(); // sekou : navigatè telefòn nan
+    return false;
+  }
+}
+function openSettingsUpdate() {
+  openSettings('home');
+  organizeSettings261();
+  if (typeof setSettingsCategoryOpen261 === 'function') {
+    for (const other of document.querySelectorAll('.settings-cat')) {
+      setSettingsCategoryOpen261(
+        other.id.replace('settings-cat-', ''),
+        other.id === 'settings-cat-update', false);
+    }
+  }
+  checkUpdate(true);
+}
 /* 2.8.1 : lekti fre sou sèvè a — cache-bust + no-store, timeout,
    epi yon dezyèm tantativ si sèvè gratis la t ap reveye. */
 async function fetchUpdateJson(path) {
@@ -4402,18 +4481,7 @@ function ensureHomeUpdateCard() {
   card.type = 'button';
   card.id = 'home-update-card';
   card.className = 'home-update-card hidden';
-  card.addEventListener('click', () => {
-    openSettings('home');
-    organizeSettings261();
-    if (typeof setSettingsCategoryOpen261 === 'function') {
-      for (const other of document.querySelectorAll('.settings-cat')) {
-        setSettingsCategoryOpen261(
-          other.id.replace('settings-cat-', ''),
-          other.id === 'settings-cat-update', false);
-      }
-    }
-    checkUpdate(true);
-  });
+  card.addEventListener('click', openSettingsUpdate); // 2.9.7
   const liveCard = body.querySelector('.home-live-card');
   if (liveCard) body.insertBefore(card, liveCard);
   else body.appendChild(card);
@@ -4436,7 +4504,14 @@ function renderUpdateUI() {
   /* 2.8.1 : gwo bouton an toujou mennen nan DÈNYE vèsyon an —
      li verifye sèvè a fre anvan l aji (gade handler a). */
   btn.classList.remove('hidden');
-  $('settings-update-help').classList.remove('hidden');
+  // 2.9.7 : pa gen lis chanjman ni opsyon ki parèt — sèlman
+  // vèsyon an + yon sèl bouton aktyalizasyon otomatik.
+  const helpEl = $('settings-update-help');
+  if (helpEl) helpEl.classList.add('hidden');
+  const changelogEl = $('update-changelog');
+  if (changelogEl) { changelogEl.innerHTML = ''; changelogEl.classList.add('hidden'); }
+  const checkBtn = $('btn-check-update');
+  if (checkBtn) checkBtn.classList.add('hidden');
   const note = $('settings-update-note');
   note.classList.remove('hidden');
   $('overflow-update-dot').classList.toggle('hidden', !show);
@@ -4446,9 +4521,9 @@ function renderUpdateUI() {
   if (card) {
     card.classList.toggle('hidden', !show);
     if (show) {
-      card.textContent = '🆕 ' + trText('Nouvo vèsyon disponib') +
-        ' : ' + latestVersion + ' — ' +
-        trText('Peze pou w mete ajou nan dènye vèsyon an');
+      // 2.9.7 : mesaj senp sèlman, san lis opsyon ajoute yo
+      card.textContent = trText('🔄 Nouvo aktyalizasyon disponib') +
+        ' — ' + trText('Peze pou w mete ajou');
     }
   }
   btn.disabled = otaBusy;
@@ -4459,17 +4534,9 @@ function renderUpdateUI() {
       '🆕 Nouvo vèsyon ' + otaPendingVersion +
       ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.';
     btn.textContent = '✅ Aplike kounye a (vèsyon ' + otaPendingVersion + ')';
-  } else if (show && otaApkNeeded) {
-    note.textContent =
-      'Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.';
-    btn.textContent = '⬇️ ' + trText('Telechaje dènye vèsyon an') +
-      ' (' + latestVersion + ')';
   } else if (show) {
-    note.textContent = '🆕 ' + trText('Nouvo vèsyon disponib') +
-      ' : ' + latestVersion;
-    btn.textContent = '⬇️ ' +
-      trText('Mete ajou kounye a nan dènye vèsyon an') +
-      ' (' + latestVersion + ')';
+    note.textContent = trText('🔄 Nouvo aktyalizasyon disponib');
+    btn.textContent = '🔄 ' + trText('Mete ajou kounye a');
   } else if (updateCheckState === 'current') {
     note.textContent = '✅ ' + trText('Ou sou dènye vèsyon an') +
       ' (' + APP_VERSION + ')';
@@ -4515,10 +4582,13 @@ $('btn-settings-update').addEventListener('click', async () => {
     return;
   }
   if (otaApkNeeded) {
+    // 2.9.7 : tout bagay otomatik apre yon sèl peze
+    otaBusyText = trText('Ap telechaje aktyalizasyon an…');
+    renderUpdateUI();
+    await downloadUpdateAutomatic();
     otaBusy = false;
     otaBusyText = '';
     renderUpdateUI();
-    openUpdateDownload(); // apkUrl dènye vèsyon an, depi sèvè a
     return;
   }
   otaBusy = false;
@@ -4540,9 +4610,9 @@ async function checkUpdate(manual) {
   lastUpdateCheckAt = Date.now();
   const info = $('update-info');
   const list = $('update-changelog');
+  if (list) { list.innerHTML = ''; list.classList.add('hidden'); }
   if (manual) {
     info.textContent = trText('Ap verifye dènye vèsyon an sou sèvè a…');
-    list.innerHTML = '';
   }
   try {
     const data = await fetchUpdateJson('/app-info');
@@ -4566,29 +4636,26 @@ async function checkUpdate(manual) {
     otaApkNeeded = action === 'apk';
     updateAvailable = newer || !!otaPendingVersion;
     renderUpdateUI();
-    const lastUpd = lastUpdateDateTimeText();
-    const releaseDate = data.updatedAtIso || data.updatedAt;
-    info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION + '</strong>' +
-      '<br>Dènye vèsyon an : <strong>' + escapeHtml(latest) + '</strong>' +
-      (releaseDate
-        ? '<br>Dat dènye vèsyon an : ' + escapeHtml(fmtDateTime(releaseDate))
-        : '') +
-      (lastUpd ? '<br>Dènye aktyalizasyon : ' + escapeHtml(lastUpd) : '') +
-      (otaPendingVersion
-        ? '<br>🆕 Nouvo vèsyon ' + escapeHtml(otaPendingVersion) +
-          ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.'
-        : newer
-          ? '<br>🆕 ' + escapeHtml(trText('Nouvo vèsyon disponib')) + ' : ' +
-            escapeHtml(latest)
-          : '<br>✅ ' + escapeHtml(trText('Ou sou dènye vèsyon an')));
-    list.innerHTML = '';
-    for (const line of data.changelog || []) {
-      const li = document.createElement('li');
-      li.textContent = line;
-      list.appendChild(li);
+    // 2.9.7 : sèlman vèsyon yo parèt — pa gen lis opsyon ajoute
+    info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION +
+      '</strong><br>Dènye vèsyon an : <strong>' +
+      escapeHtml(latest) + '</strong>';
+    if (list) list.innerHTML = '';
+    // Notifikasyon lokal yon sèl fwa pa vèsyon (push sèvè a se
+    // prensipal la lè app la fèmen).
+    if (newer && store.get('update_notified_version', null) !== latest) {
+      store.set('update_notified_version', latest);
+      toast(trText('🔄 Nouvo aktyalizasyon disponib'));
+      try {
+        if (window.Notification &&
+            Notification.permission === 'granted') {
+          new Notification('NEVIATALK', {
+            body: trText('🔄 Nouvo aktyalizasyon disponib'),
+          });
+        }
+      } catch {}
     }
     if (manual && otaPendingVersion) toast('Nouvo vèsyon ' + otaPendingVersion + ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.');
-    else if (manual && newer) toast(trText('Nouvo vèsyon disponib') + ' : ' + latest);
     else if (manual && !newer) toast('✅ ' + trText('Ou sou dènye vèsyon an'));
     return data;
   } catch (e) {
@@ -7977,7 +8044,41 @@ function liveStatsSummary(live) {
     commentCount: comments,
     giftTotal: Number(src.giftTotal) || 0,
     giftCount: Number(src.giftCount) || 0,
+    // 2.9.7 : total akimile tout tan + donatè yo
+    hostGiftTotalLifetime: Number(
+      src.hostGiftTotalLifetime != null
+        ? src.hostGiftTotalLifetime : src.giftTotalLifetime) || 0,
+    donors: Array.isArray(src.donors) ? src.donors
+      : (Array.isArray(src.topGifters) ? src.topGifters : []),
+    topDonatorsLifetime: Array.isArray(src.topDonatorsLifetime)
+      ? src.topDonatorsLifetime : [],
+    donorsLifetime: Array.isArray(src.donorsLifetime)
+      ? src.donorsLifetime : [],
   };
+}
+/* 2.9.7 : lis donatè yo — non/foto, kado yo voye yo, pwen yo */
+function liveDonorsHtml(donors) {
+  const list = Array.isArray(donors) ? donors : [];
+  if (!list.length) {
+    return '<span class="live-stats-none">' +
+      escapeHtml(trText('Poko gen donatè.')) + '</span>';
+  }
+  return list.map((d) => {
+    const details = Array.isArray(d.giftDetails) ? d.giftDetails : [];
+    const detailText = details.map((g) =>
+      (g.emoji || '🎁') + '×' + (Number(g.count) || 0)).join(' ');
+    return '<div class="live-donor-row">' +
+      '<span class="avatar live-stats-viewer-avatar">' +
+      avatarInner(d) + '</span>' +
+      '<span class="live-donor-name" data-no-i18n>' +
+      escapeHtml(personName(d)) + '</span>' +
+      (detailText
+        ? '<span class="live-donor-gifts" data-no-i18n>' +
+          escapeHtml(detailText) + '</span>' : '') +
+      '<span class="live-donor-points">🎁 ' +
+      (Number(d.points) || 0) + escapeHtml(trText(' pwen')) +
+      '</span></div>';
+  }).join('');
 }
 function liveStatsGridHtml(stats) {
   const cell = (icon, label, value) =>
@@ -7988,7 +8089,8 @@ function liveStatsGridHtml(stats) {
   return cell('👁', 'Pi gwo kantite espektatè', stats.peakViewers) +
     cell('❤️', 'Kè yo', stats.likeCount) +
     cell('💬', 'Kòmantè yo', stats.commentCount) +
-    cell('🎁', 'Kado yo', stats.giftTotal) +
+    cell('🎁', 'Pwen live sa a', stats.giftTotal) +
+    cell('🏆', 'Total pwen akimile', stats.hostGiftTotalLifetime) +
     cell('⏱️', 'Dire a', formatLiveDuration(stats.durationSec * 1000));
 }
 function ensureLiveEndedOverlay() {
@@ -8049,6 +8151,12 @@ function ensureLiveStatsPanel() {
     '<p id="live-stats-started" class="live-stats-started"></p>' +
     '<div class="live-stats-viewers-title">👁 Moun k ap gade yo</div>' +
     '<div id="live-stats-viewers" class="live-stats-viewers"></div>' +
+    '<div class="live-stats-viewers-title">🎁 Donatè yo</div>' +
+    '<div id="live-stats-donors" class="live-stats-donors"></div>' +
+    '<div class="live-stats-viewers-title">' +
+    '🏆 Pi gwo donatè yo (tout tan)</div>' +
+    '<div id="live-stats-donors-lifetime" ' +
+    'class="live-stats-donors"></div>' +
     '<button id="btn-live-finish" type="button" ' +
     'class="btn-live-finish">⛔ FINI LIVE</button></div>';
   screen.appendChild(panel);
@@ -8132,6 +8240,14 @@ function renderLiveStats() {
           escapeHtml(trText('Poko gen moun k ap gade live la.')) +
           '</span>';
     }
+  }
+  const donorsEl = $('live-stats-donors');
+  if (donorsEl) donorsEl.innerHTML = liveDonorsHtml(stats.donors);
+  const donorsLifeEl = $('live-stats-donors-lifetime');
+  if (donorsLifeEl) {
+    donorsLifeEl.innerHTML = liveDonorsHtml(
+      stats.donorsLifetime.length
+        ? stats.donorsLifetime : stats.topDonatorsLifetime);
   }
 }
 /* Rafrechi estatistik yo depi sèvè a detanzantan (anplis WS la) :
@@ -9307,7 +9423,10 @@ function mergeLiveMeta(target, src) {
     target.source = liveSourceFromServer(src.source); // 2.9.1
   }
   for (const k of ['official', 'likeCount', 'giftTotal',
-      'topGifters', 'maxViewers', 'startedAt', 'peakViewers',
+      'topGifters', 'donors', 'hostGiftTotalLifetime',
+      'giftTotalLifetime', 'hostGiftCountLifetime',
+      'topDonatorsLifetime', 'donorsLifetime',
+      'maxViewers', 'startedAt', 'peakViewers',
       'commentCount', 'giftCount', 'endedAt', 'durationSec', 'status',
       'title', 'name', 'hostName', 'avatar', 'hostPhone']) {
     if (src[k] != null && src[k] !== '') target[k] = src[k];
@@ -9691,7 +9810,10 @@ function renderLiveInteractMeta() {
   if (total) {
     total.textContent = trText('🎁 Total kado : ') +
       (liveSession ? (liveSession.giftTotal || 0) : 0) +
-      trText(' pwen');
+      trText(' pwen') +
+      (liveSession && liveSession.hostGiftTotalLifetime
+        ? ' · 🏆 ' + liveSession.hostGiftTotalLifetime +
+          trText(' pwen') : '');
   }
   const top = $('live-top-gifters');
   if (top) {
@@ -10171,6 +10293,38 @@ injectLive270UI();
    kat la ni ekran an (isAdminUser, sèvè a deside).
    ============================================================ */
 let adminLiveHistory = null; // null = poko chaje
+let hostGiftLifetime = null; // 2.9.7 : total akimile + donatè yo
+function renderHostDonorsPanel() {
+  const panel = $('nvlive-donors-panel');
+  const d = hostGiftLifetime;
+  if (panel) {
+    panel.innerHTML = d
+      ? '<h3 class="nvlive-active-title">🎁 Donatè yo</h3>' +
+        '<p class="settings-note">🏆 ' +
+        escapeHtml(trText('Total pwen akimile')) + ' : <strong>' +
+        (Number(d.hostGiftTotalLifetime) || 0) + '</strong>' +
+        escapeHtml(trText(' pwen')) + '</p>' +
+        '<div class="live-stats-donors">' +
+        liveDonorsHtml(d.donorsLifetime && d.donorsLifetime.length
+          ? d.donorsLifetime : d.topDonatorsLifetime) + '</div>'
+      : '';
+  }
+  // Kat Akèy yo montre total akimile a tou
+  const sub = d && d.hostGiftTotalLifetime
+    ? ' · 🏆 ' + d.hostGiftTotalLifetime + trText(' pwen') : '';
+  const nvSub = document.querySelector(
+    '#home-nvlive-card .home-profile-sub');
+  if (nvSub) {
+    nvSub.textContent =
+      trText('Peze pou w kòmanse live ofisyèl la (admin sèlman)') + sub;
+  }
+  const adminSub = document.querySelector(
+    '#home-admin-card .home-profile-sub');
+  if (adminSub) {
+    adminSub.textContent =
+      trText('Peze pou w jere NEVIATALK la (admin sèlman)') + sub;
+  }
+}
 let adminLiveHistoryError = false;
 function canOpenNeviatalkLive(isAdmin, hasToken) {
   return !!(isAdmin && hasToken);
@@ -10242,6 +10396,7 @@ function injectNeviatalkLiveUI() {
     '<p class="settings-note nvlive-notify-note">Lè w peze ' +
     'KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon ' +
     'notifikasyon : « NEVIATALK LIVE KOUNYE A ! »</p>' +
+    '<div id="nvlive-donors-panel" class="nvlive-donors-panel"></div>' +
     '<div class="admin-section-head">' +
     '<h2 class="reviews-section-title">🗂️ Istorik live ofisyèl yo</h2>' +
     '<button type="button" id="btn-nvlive-history-refresh" ' +
@@ -10380,6 +10535,10 @@ async function loadAdminLiveHistory() {
   if (loading) loading.classList.remove('hidden');
   try {
     const data = await api('/admin/lives?scope=all');
+    if (data && data.hostGiftTotalLifetime != null) {
+      hostGiftLifetime = data; // 2.9.7
+      renderHostDonorsPanel();
+    }
     const all = (data && (data.lives || data.list || data.history)) || [];
     const explicitActive = data && (data.active || data.activeLives);
     if (Array.isArray(explicitActive)) {
@@ -10509,6 +10668,7 @@ async function stopAdminLive(live, btn) {
 }
 function renderAdminLiveHistory() {
   renderAdminActiveLives(); // 2.9.3
+  renderHostDonorsPanel(); // 2.9.7
   const list = $('nvlive-history-list');
   if (!list) return;
   const lives = Array.isArray(adminLiveHistory) ? adminLiveHistory : [];
@@ -11524,6 +11684,10 @@ async function loadAdminMe() {
     const data = await api('/admin/me');
     if (state.token !== token) return; // kont la chanje antretan
     isAdminUser = !!(data && data.isAdmin);
+    if (data && data.hostGiftTotalLifetime != null) {
+      hostGiftLifetime = data; // 2.9.7
+      renderHostDonorsPanel();
+    }
   } catch (e) {
     // Ansyen sèvè san /admin/me (404) oswa erè rezo : pa admin.
     // 401 / kont sispann deja jere pa api() + sessionExpired().
@@ -13962,6 +14126,13 @@ async function unregisterPushToken() {
 
 function handlePushData(data, tapped, notification) {
   if (!data) return;
+  // 2.9.7 : notifikasyon aktyalizasyon — tape l louvri
+  // Anviwònman → Aktalizasyon, kote yon sèl bouton fè tout bagay.
+  if (data.type === 'update') {
+    if (tapped) openSettingsUpdate();
+    else checkUpdate(false);
+    return;
+  }
   // 2.8.0 : push NEVIATALK LIVE (type live / deepLink
   // neviatalk://live/<id>) — peze l louvri live la dirèkteman,
   // an devan plan li montre banyè a sèlman.
@@ -14227,6 +14398,8 @@ function handleDeepLink(url) {
     const liveId = parseLiveDeepLink(url);
     if (liveId != null) openLiveById(liveId);
     else openLiveScreen();
+  } else if (host === 'settings') {
+    openSettingsUpdate(); // neviatalk://settings/update (2.9.7)
   } else if (host === 'announcement' || host === 'status') {
     switchTab('estati');
   }

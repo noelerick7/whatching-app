@@ -1468,3 +1468,11 @@ select.shop-input { appearance: auto; }
   overflow-y: auto; color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   #live-viewer-badge:active { transform: none; } }
+
+/* 2.9.7 : lis donatè yo (live + NEVIATALK LIVE) */
+.live-stats-donors{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.live-donor-row{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:12px;padding:6px 10px}
+.live-donor-name{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-donor-gifts{opacity:.85;font-size:.9em}
+.live-donor-points{font-weight:800;color:#ffd54f;white-space:nowrap}
+.nvlive-donors-panel{margin:14px 0}
