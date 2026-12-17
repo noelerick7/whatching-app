@@ -10,8 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.8.0';
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.8.0';
+const APP_VERSION = '2.8.1';
+/* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
+   repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
+   aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.8.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -365,6 +368,19 @@ Object.assign(I18N_DICT.ko, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live
 Object.assign(I18N_DICT.ru, {"🔴 NEVIATALK LIVE": "🔴 NEVIATALK LIVE", "Live ofisyèl NEVIATALK la pou tout moun (admin sèlman)": "Официальный эфир NEVIATALK для всех (только админ)", "Peze pou w kòmanse live ofisyèl la (admin sèlman)": "Нажмите, чтобы начать официальный эфир (только админ)", "Tit emisyon an": "Название эфира", "Ekri tit live ofisyèl la…": "Введите название официального эфира…", "Mòd 1 🎬 Videyo nan galri": "Режим 1 🎬 Видео из галереи", "Mòd 2 📷 Kamera an dirèk": "Режим 2 📷 Камера в прямом эфире", "Mòd 3 🖥️ Pataje ekran": "Режим 3 🖥️ Демонстрация экрана", "Chwazi yon videyo nan galri a, gade l anvan, epi peze KÒMANSE LIVE. Ou ka mete poz, avanse, rekile oswa repete l an bouk pandan live la.": "Выберите видео из галереи, посмотрите его заранее и нажмите НАЧАТЬ ЭФИР. Во время эфира можно ставить паузу, перематывать и повторять по кругу.", "Kamera telefòn ou a ap pase an dirèk pou tout moun.": "Камера телефона будет транслироваться всем в прямом эфире.", "🔴 KÒMANSE LIVE": "🔴 НАЧАТЬ ЭФИР", "Lè w peze KÒMANSE LIVE, tout itilizatè NEVIATALK yo ap resevwa yon notifikasyon : « NEVIATALK LIVE KOUNYE A ! »": "Когда вы нажмёте НАЧАТЬ ЭФИР, все пользователи NEVIATALK получат уведомление: «NEVIATALK LIVE СЕЙЧАС!»", "NEVIATALK LIVE KOUNYE A !": "NEVIATALK LIVE СЕЙЧАС!", "Estatistik live la": "Статистика эфира", "Gade / kache estatistik yo": "Показать / скрыть статистику", "Espektatè kounye a": "Зрители сейчас", "Pi gwo kantite espektatè": "Пик зрителей", "Kè yo": "Лайки", "Kòmantè yo": "Комментарии", "Kado yo": "Подарки", "Kòmanse a": "Начало в", "Dire a": "Длительность", "⛔ FINI LIVE": "⛔ ЗАВЕРШИТЬ ЭФИР", "Emisyon an fini": "Эфир завершён", "Mèsi paske w te gade live la !": "Спасибо за просмотр эфира!", "Retounen Akèy": "Вернуться на главную", "Istorik live ofisyèl yo": "История официальных эфиров", "Poko gen live ofisyèl ki fini.": "Завершённых официальных эфиров пока нет.", "Pa ka chaje istorik live yo kounye a.": "Не удалось загрузить историю эфиров.", "Ap chaje istorik la…": "Загрузка истории…", "Live la pa disponib ankò.": "Этот эфир больше недоступен.", "Ap louvri live la…": "Открытие эфира…", "Ou deja nan live sa a.": "Вы уже в этом эфире.", "Repete an bouk": "Повтор по кругу", "Moun k ap gade yo": "Кто смотрит", "🎬 Chwazi videyo nan galri a": "🎬 Выбрать видео из галереи"});
 let currentLang = store.get('lang', 'ht');
 if (!SUPPORTED_LANGS.includes(currentLang)) currentLang = 'ht';
+/* 2.8.1 : aktyalizasyon toujou nan dènye vèsyon an */
+Object.assign(I18N_DICT.fr, {"✅ Ou sou dènye vèsyon an": "✅ Vous êtes sur la dernière version", "🔄 Verifye dènye vèsyon an": "🔄 Vérifier la dernière version", "Telechaje dènye vèsyon an": "Télécharger la dernière version", "Mete ajou kounye a nan dènye vèsyon an": "Mettre à jour maintenant vers la dernière version", "Nouvo vèsyon disponib": "Nouvelle version disponible", "Peze pou w mete ajou nan dènye vèsyon an": "Appuyez pour mettre à jour vers la dernière version", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "Le serveur se réveille ou la connexion est faible. Attendez un instant puis appuyez à nouveau pour réessayer.", "Ap verifye dènye vèsyon an sou sèvè a…": "Vérification de la dernière version sur le serveur…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "La nouvelle version est téléchargée. L’application va redémarrer pour l’appliquer."});
+Object.assign(I18N_DICT.en, {"✅ Ou sou dènye vèsyon an": "✅ You are on the latest version", "🔄 Verifye dènye vèsyon an": "🔄 Check the latest version", "Telechaje dènye vèsyon an": "Download the latest version", "Mete ajou kounye a nan dènye vèsyon an": "Update now to the latest version", "Nouvo vèsyon disponib": "New version available", "Peze pou w mete ajou nan dènye vèsyon an": "Tap to update to the latest version", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "The server is waking up or the connection is weak. Wait a moment, then tap again to retry.", "Ap verifye dènye vèsyon an sou sèvè a…": "Checking the latest version on the server…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "The new version has downloaded. The app will reopen to apply it."});
+Object.assign(I18N_DICT.es, {"✅ Ou sou dènye vèsyon an": "✅ Estás en la última versión", "🔄 Verifye dènye vèsyon an": "🔄 Comprobar la última versión", "Telechaje dènye vèsyon an": "Descargar la última versión", "Mete ajou kounye a nan dènye vèsyon an": "Actualizar ahora a la última versión", "Nouvo vèsyon disponib": "Nueva versión disponible", "Peze pou w mete ajou nan dènye vèsyon an": "Toca para actualizar a la última versión", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "El servidor se está despertando o la conexión es débil. Espera un momento y toca de nuevo para reintentar.", "Ap verifye dènye vèsyon an sou sèvè a…": "Comprobando la última versión en el servidor…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "La nueva versión se descargó. La app se reabrirá para aplicarla."});
+Object.assign(I18N_DICT.pt, {"✅ Ou sou dènye vèsyon an": "✅ Você está na versão mais recente", "🔄 Verifye dènye vèsyon an": "🔄 Verificar a versão mais recente", "Telechaje dènye vèsyon an": "Baixar a versão mais recente", "Mete ajou kounye a nan dènye vèsyon an": "Atualizar agora para a versão mais recente", "Nouvo vèsyon disponib": "Nova versão disponível", "Peze pou w mete ajou nan dènye vèsyon an": "Toque para atualizar para a versão mais recente", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "O servidor está acordando ou a conexão está fraca. Aguarde um momento e toque novamente para tentar de novo.", "Ap verifye dènye vèsyon an sou sèvè a…": "Verificando a versão mais recente no servidor…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "A nova versão foi baixada. O app vai reabrir para aplicá-la."});
+Object.assign(I18N_DICT.de, {"✅ Ou sou dènye vèsyon an": "✅ Du bist auf der neuesten Version", "🔄 Verifye dènye vèsyon an": "🔄 Neueste Version prüfen", "Telechaje dènye vèsyon an": "Neueste Version herunterladen", "Mete ajou kounye a nan dènye vèsyon an": "Jetzt auf die neueste Version aktualisieren", "Nouvo vèsyon disponib": "Neue Version verfügbar", "Peze pou w mete ajou nan dènye vèsyon an": "Tippen, um auf die neueste Version zu aktualisieren", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "Der Server wacht auf oder die Verbindung ist schwach. Warte einen Moment und tippe erneut, um es noch einmal zu versuchen.", "Ap verifye dènye vèsyon an sou sèvè a…": "Neueste Version auf dem Server wird geprüft…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "Die neue Version wurde heruntergeladen. Die App wird neu geöffnet, um sie anzuwenden."});
+Object.assign(I18N_DICT.it, {"✅ Ou sou dènye vèsyon an": "✅ Sei sull’ultima versione", "🔄 Verifye dènye vèsyon an": "🔄 Controlla l’ultima versione", "Telechaje dènye vèsyon an": "Scarica l’ultima versione", "Mete ajou kounye a nan dènye vèsyon an": "Aggiorna ora all’ultima versione", "Nouvo vèsyon disponib": "Nuova versione disponibile", "Peze pou w mete ajou nan dènye vèsyon an": "Tocca per aggiornare all’ultima versione", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "Il server si sta riattivando o la connessione è debole. Aspetta un momento e tocca di nuovo per riprovare.", "Ap verifye dènye vèsyon an sou sèvè a…": "Controllo dell’ultima versione sul server…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "La nuova versione è stata scaricata. L’app si riaprirà per applicarla."});
+Object.assign(I18N_DICT.nl, {"✅ Ou sou dènye vèsyon an": "✅ Je hebt de nieuwste versie", "🔄 Verifye dènye vèsyon an": "🔄 Nieuwste versie controleren", "Telechaje dènye vèsyon an": "Nieuwste versie downloaden", "Mete ajou kounye a nan dènye vèsyon an": "Nu bijwerken naar de nieuwste versie", "Nouvo vèsyon disponib": "Nieuwe versie beschikbaar", "Peze pou w mete ajou nan dènye vèsyon an": "Tik om bij te werken naar de nieuwste versie", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "De server wordt wakker of de verbinding is zwak. Wacht even en tik opnieuw om het nogmaals te proberen.", "Ap verifye dènye vèsyon an sou sèvè a…": "Nieuwste versie op de server controleren…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "De nieuwe versie is gedownload. De app wordt opnieuw geopend om haar toe te passen."});
+Object.assign(I18N_DICT.ar, {"✅ Ou sou dènye vèsyon an": "✅ أنت على أحدث إصدار", "🔄 Verifye dènye vèsyon an": "🔄 التحقق من أحدث إصدار", "Telechaje dènye vèsyon an": "تنزيل أحدث إصدار", "Mete ajou kounye a nan dènye vèsyon an": "التحديث الآن إلى أحدث إصدار", "Nouvo vèsyon disponib": "يتوفر إصدار جديد", "Peze pou w mete ajou nan dènye vèsyon an": "اضغط للتحديث إلى أحدث إصدار", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "الخادم يستيقظ أو الاتصال ضعيف. انتظر قليلًا ثم اضغط مرة أخرى للمحاولة مجددًا.", "Ap verifye dènye vèsyon an sou sèvè a…": "جارٍ التحقق من أحدث إصدار على الخادم…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "تم تنزيل الإصدار الجديد. سيُعاد فتح التطبيق لتطبيقه."});
+Object.assign(I18N_DICT.zh, {"✅ Ou sou dènye vèsyon an": "✅ 您已是最新版本", "🔄 Verifye dènye vèsyon an": "🔄 检查最新版本", "Telechaje dènye vèsyon an": "下载最新版本", "Mete ajou kounye a nan dènye vèsyon an": "立即更新到最新版本", "Nouvo vèsyon disponib": "有新版本可用", "Peze pou w mete ajou nan dènye vèsyon an": "点按更新到最新版本", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "服务器正在唤醒或连接较弱。请稍等片刻，然后再次点按重试。", "Ap verifye dènye vèsyon an sou sèvè a…": "正在服务器上检查最新版本…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "新版本已下载。应用将重新打开以应用它。"});
+Object.assign(I18N_DICT.ja, {"✅ Ou sou dènye vèsyon an": "✅ 最新バージョンです", "🔄 Verifye dènye vèsyon an": "🔄 最新バージョンを確認", "Telechaje dènye vèsyon an": "最新バージョンをダウンロード", "Mete ajou kounye a nan dènye vèsyon an": "今すぐ最新バージョンに更新", "Nouvo vèsyon disponib": "新しいバージョンがあります", "Peze pou w mete ajou nan dènye vèsyon an": "タップして最新バージョンに更新", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "サーバーが起動中か、接続が弱い状態です。少し待ってから、もう一度タップして再試行してください。", "Ap verifye dènye vèsyon an sou sèvè a…": "サーバーで最新バージョンを確認中…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "新しいバージョンをダウンロードしました。適用するためにアプリが再起動します。"});
+Object.assign(I18N_DICT.ko, {"✅ Ou sou dènye vèsyon an": "✅ 최신 버전을 사용 중입니다", "🔄 Verifye dènye vèsyon an": "🔄 최신 버전 확인", "Telechaje dènye vèsyon an": "최신 버전 다운로드", "Mete ajou kounye a nan dènye vèsyon an": "지금 최신 버전으로 업데이트", "Nouvo vèsyon disponib": "새 버전을 사용할 수 있습니다", "Peze pou w mete ajou nan dènye vèsyon an": "눌러서 최신 버전으로 업데이트", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "서버가 깨어나는 중이거나 연결이 약합니다. 잠시 기다린 후 다시 눌러 재시도하세요.", "Ap verifye dènye vèsyon an sou sèvè a…": "서버에서 최신 버전을 확인 중…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "새 버전을 다운로드했습니다. 적용하기 위해 앱이 다시 열립니다."});
+Object.assign(I18N_DICT.ru, {"✅ Ou sou dènye vèsyon an": "✅ У вас последняя версия", "🔄 Verifye dènye vèsyon an": "🔄 Проверить последнюю версию", "Telechaje dènye vèsyon an": "Скачать последнюю версию", "Mete ajou kounye a nan dènye vèsyon an": "Обновить сейчас до последней версии", "Nouvo vèsyon disponib": "Доступна новая версия", "Peze pou w mete ajou nan dènye vèsyon an": "Нажмите, чтобы обновиться до последней версии", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "Сервер просыпается или соединение слабое. Подождите немного и нажмите ещё раз, чтобы повторить.", "Ap verifye dènye vèsyon an sou sèvè a…": "Проверка последней версии на сервере…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "Новая версия загружена. Приложение откроется заново, чтобы применить её."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -1534,7 +1550,7 @@ $('btn-add-contact').addEventListener('click', async () => {
   const account = findAccountByPhone(phone);
   if (!account) {
     msg.textContent = name + ' poko gen kont NEVIATALK ak nimewo sa a. ' +
-      'Voye lyen telechajman an ba li pou l enstale app la epi enskri : ' + DOWNLOAD_LINK;
+      'Voye lyen telechajman an ba li pou l enstale app la epi enskri : ' + dynamicDownloadLink();
     msg.classList.remove('hidden');
     $('btn-share-app').classList.remove('hidden');
     return;
@@ -1551,16 +1567,16 @@ $('btn-add-contact').addEventListener('click', async () => {
   openChat({ ...account, name });
 });
 $('btn-share-app').addEventListener('click', async () => {
-  const text = 'Enstale NEVIATALK pou nou ka pale an tan reyèl : ' + DOWNLOAD_LINK;
+  const text = 'Enstale NEVIATALK pou nou ka pale an tan reyèl : ' + dynamicDownloadLink();
   if (navigator.share) {
-    try { await navigator.share({ title: 'NEVIATALK', text, url: DOWNLOAD_LINK }); return; }
+    try { await navigator.share({ title: 'NEVIATALK', text, url: dynamicDownloadLink() }); return; }
     catch {}
   }
   try {
     await navigator.clipboard.writeText(text);
     toast('Lyen an kopye — kole l nan yon mesaj pou voye l.');
   } catch {
-    toast('Lyen telechajman an : ' + DOWNLOAD_LINK);
+    toast('Lyen telechajman an : ' + dynamicDownloadLink());
   }
 });
 
@@ -1659,16 +1675,16 @@ function maybeSyncContactsOnForeground271() {
   syncPhoneContacts({ silent: true });
 }
 async function shareNeviatalkInvite() {
-  const text = 'Enstale NEVIATALK pou nou ka pale an tan reyèl : ' + DOWNLOAD_LINK;
+  const text = 'Enstale NEVIATALK pou nou ka pale an tan reyèl : ' + dynamicDownloadLink();
   if (navigator.share) {
-    try { await navigator.share({ title: 'NEVIATALK', text, url: DOWNLOAD_LINK }); return; }
+    try { await navigator.share({ title: 'NEVIATALK', text, url: dynamicDownloadLink() }); return; }
     catch {}
   }
   try {
     await navigator.clipboard.writeText(text);
     toast('Lyen an kopye — kole l nan yon mesaj pou voye l.');
   } catch {
-    toast('Lyen telechajman an : ' + DOWNLOAD_LINK);
+    toast('Lyen telechajman an : ' + dynamicDownloadLink());
   }
 }
 /* Kat byen vizib anlè ekran Kontak la (2.7.1). */
@@ -3973,7 +3989,7 @@ function openSettings(returnTo) {
       })
       .catch(() => {});
   }
-  checkUpdate(false);   // an silans : ranpli seksyon Aktalizasyon an sèlman
+  checkUpdate(true);   // 2.8.1 : paramèt yo toujou verifye dènye vèsyon an fre sou sèvè a
 }
 $('btn-back-settings').addEventListener('click', () => showScreen(settingsReturnTo));
 
@@ -4078,14 +4094,79 @@ function apkDownloadUrl(version) {
     version + '/Whatching.apk';
 }
 let latestVersion = null;
+let latestApkUrl = null;      // 2.8.1 : soti nan repons sèvè a
+let latestReleaseUrl = null;  // 2.8.1 : soti nan repons sèvè a
+let latestMinNative = null;
 let updateAvailable = false;
 let lastUpdateCheckAt = 0;
+let updateCheckState = 'unknown'; // unknown|checking|current|ota|apk|pending|offline
+function validGithubUrl(url) {
+  return typeof url === 'string' &&
+    url.startsWith('https://github.com/noelerick7/whatching-app/');
+}
+function rememberLatestInfo(info) {
+  if (!info) return;
+  const v = info.latestVersion || info.version;
+  if (typeof v === 'string' && v) latestVersion = v;
+  if (validGithubUrl(info.apkUrl)) latestApkUrl = info.apkUrl;
+  if (validGithubUrl(info.releaseUrl)) latestReleaseUrl = info.releaseUrl;
+  if (typeof info.minNativeVersion === 'string') {
+    latestMinNative = info.minNativeVersion;
+  }
+}
+function dynamicDownloadLink() {
+  return latestReleaseUrl || latestApkUrl ||
+    (latestVersion
+      ? 'https://github.com/noelerick7/whatching-app/releases/tag/v' + latestVersion
+      : DOWNLOAD_LINK);
+}
+/* Desizyon aktyalizasyon pi (testab) 2.8.1 :
+   offline = pa ka jwenn sèvè a ; pending = deja telechaje ;
+   apk = chanjman natif egzije enstalasyon ; ota = telechaje an
+   background ; current = deja sou dènye vèsyon an. */
+function decideUpdateAction(info, currentVersion, nativeVersion, pendingVersion) {
+  if (!info || !(info.latestVersion || info.version)) return 'offline';
+  const latest = info.latestVersion || info.version;
+  if (pendingVersion && compareVersions(pendingVersion, currentVersion) > 0 &&
+      compareVersions(pendingVersion, latest) >= 0) return 'pending';
+  if (compareVersions(latest, currentVersion) <= 0) return 'current';
+  const minNative = info.minNativeVersion || null;
+  if (minNative && compareVersions(minNative, nativeVersion) > 0) return 'apk';
+  return 'ota';
+}
 function openUpdateDownload() {
-  const url = apkDownloadUrl(latestVersion || APP_VERSION);
+  const url = validGithubUrl(latestApkUrl)
+    ? latestApkUrl : apkDownloadUrl(latestVersion || APP_VERSION);
   toast('Telechajman nouvo vèsyon an ap kòmanse…');
   // _system : louvri nan navigatè telefòn nan pou telechajman an fèt
   const win = window.open(url, '_system');
   if (!win) location.href = url;
+}
+/* 2.8.1 : lekti fre sou sèvè a — cache-bust + no-store, timeout,
+   epi yon dezyèm tantativ si sèvè gratis la t ap reveye. */
+async function fetchUpdateJson(path) {
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const sep = path.includes('?') ? '&' : '?';
+      const ctrl = typeof AbortController !== 'undefined'
+        ? new AbortController() : null;
+      const timer = ctrl
+        ? setTimeout(() => ctrl.abort(), 45000) : null;
+      const res = await fetch(
+        serverUrl() + path + sep + 't=' + Date.now(),
+        { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('Erè sèvè (' + res.status + ')');
+      return await res.json();
+    } catch (e) {
+      lastError = e;
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 3000));
+      }
+    }
+  }
+  throw lastError || new Error('Pa ka jwenn sèvè a');
 }
 /* Aktalizasyon MANYÈL (1.6.1) : pa gen dyalòg ni banyè ki parèt pandan
    moun nan ap chat. Verifikasyon an fèt an silans, epi sèl siy la se
@@ -4176,11 +4257,11 @@ function otaDecision(manifest, runningVersion, nativeVersion, badVersions, pendi
 }
 async function otaCheckAndDownload(manual, onProgress) {
   if (!manual && Date.now() - lastOtaCheckAt < 30 * 60 * 1000) return 'throttled';
+  // manual = toujou fre (paramèt / bouton an) : pa gen limit tan
   lastOtaCheckAt = Date.now();
   try {
-    const res = await fetch(serverUrl() + '/ota/manifest.json', { cache: 'no-store' });
-    if (!res.ok) return 'error';
-    const manifest = await res.json();
+    const manifest = await fetchUpdateJson('/ota/manifest.json');
+    rememberLatestInfo(manifest);
     if (manifest && manifest.version) {
       store.set('ota_last_manifest', {
         version: manifest.version,
@@ -4193,16 +4274,23 @@ async function otaCheckAndDownload(manual, onProgress) {
       latestVersion = manifest.version;
       otaApkNeeded = false;
       updateAvailable = false;
+      updateCheckState = 'current';
       renderUpdateUI();
     }
     if (decision === 'apk') {
       otaApkNeeded = true;
       latestVersion = manifest.version;
       updateAvailable = true;
+      updateCheckState = 'apk';
       renderUpdateUI();
       return 'apk';
     }
-    if (decision === 'pending') { updateAvailable = true; renderUpdateUI(); }
+    if (decision === 'pending') {
+      updateAvailable = true;
+      updateCheckState = 'pending';
+      renderUpdateUI();
+    }
+    if (decision === 'download') updateCheckState = 'ota';
     if (decision !== 'download') return decision;
     if (onProgress) onProgress('download');
     const texts = {};
@@ -4224,6 +4312,7 @@ async function otaCheckAndDownload(manual, onProgress) {
       downloadedAt: Date.now(),
     });
     otaPendingVersion = manifest.version;
+    updateCheckState = 'pending';
     store.set('ota_pending_version', manifest.version);
     store.set('ota_downloaded_at', Date.now());
     latestVersion = manifest.version;
@@ -4231,6 +4320,8 @@ async function otaCheckAndDownload(manual, onProgress) {
     renderUpdateUI();
     return 'downloaded'; // an silans : pa gen toast, pa gen dyalòg
   } catch (e) {
+    if (!otaPendingVersion) updateCheckState = 'offline';
+    renderUpdateUI();
     return 'error';
   }
 }
@@ -4241,36 +4332,94 @@ function lastUpdateDateTimeText() {
   const ts = info && (info.updatedAtIso || info.updatedAt || info.updatedDate);
   return ts ? fmtDateTime(ts) : '';
 }
+function ensureHomeUpdateCard() {
+  let card = $('home-update-card');
+  if (card) return card;
+  const body = document.querySelector('.home-body');
+  if (!body) return null;
+  card = document.createElement('button');
+  card.type = 'button';
+  card.id = 'home-update-card';
+  card.className = 'home-update-card hidden';
+  card.addEventListener('click', () => {
+    openSettings('home');
+    organizeSettings261();
+    if (typeof setSettingsCategoryOpen261 === 'function') {
+      for (const other of document.querySelectorAll('.settings-cat')) {
+        setSettingsCategoryOpen261(
+          other.id.replace('settings-cat-', ''),
+          other.id === 'settings-cat-update', false);
+      }
+    }
+    checkUpdate(true);
+  });
+  const liveCard = body.querySelector('.home-live-card');
+  if (liveCard) body.insertBefore(card, liveCard);
+  else body.appendChild(card);
+  return card;
+}
 function renderUpdateUI() {
-  if (otaPendingVersion) { updateAvailable = true; latestVersion = otaPendingVersion; }
-  const show = updateAvailable && !!latestVersion;
+  if (otaPendingVersion) {
+    updateAvailable = true;
+    if (!latestVersion ||
+        compareVersions(otaPendingVersion, latestVersion) > 0) {
+      latestVersion = otaPendingVersion;
+    }
+    updateCheckState = 'pending';
+  }
+  const behind = !!latestVersion &&
+    compareVersions(latestVersion, APP_VERSION) > 0;
+  const show = updateAvailable && behind;
   const btn = $('btn-settings-update');
-  /* 2.1.2 : gwo bouton vèt la toujou la, epi aksyon prensipal li
-     se aktyalizasyon OTA an background — san re-telechaje, san
-     re-enstale. Bouton APK a parèt sèlman si yon gwo chanjman
-     Android (minNativeVersion) egzije yon nouvo enstalasyon. */
+  if (!btn) return;
+  /* 2.8.1 : gwo bouton an toujou mennen nan DÈNYE vèsyon an —
+     li verifye sèvè a fre anvan l aji (gade handler a). */
   btn.classList.remove('hidden');
   $('settings-update-help').classList.remove('hidden');
-  $('settings-update-note').classList.toggle('hidden', !(show && (otaPendingVersion || otaApkNeeded)));
+  const note = $('settings-update-note');
+  note.classList.remove('hidden');
   $('overflow-update-dot').classList.toggle('hidden', !show);
   $('overflow-update-dot-chat').classList.toggle('hidden', !show);
   $('menu-settings-update-dot').classList.toggle('hidden', !show);
+  const card = ensureHomeUpdateCard();
+  if (card) {
+    card.classList.toggle('hidden', !show);
+    if (show) {
+      card.textContent = '🆕 ' + trText('Nouvo vèsyon disponib') +
+        ' : ' + latestVersion + ' — ' +
+        trText('Peze pou w mete ajou nan dènye vèsyon an');
+    }
+  }
   btn.disabled = otaBusy;
   if (otaBusy) {
     btn.textContent = otaBusyText;
   } else if (otaPendingVersion) {
-    $('settings-update-note').textContent =
+    note.textContent =
       '🆕 Nouvo vèsyon ' + otaPendingVersion +
       ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.';
     btn.textContent = '✅ Aplike kounye a (vèsyon ' + otaPendingVersion + ')';
   } else if (show && otaApkNeeded) {
-    $('settings-update-note').textContent =
+    note.textContent =
       'Gwo chanjman Android : vèsyon sa a bezwen yon nouvo enstalasyon yon sèl fwa. Apre sa, aktyalizasyon yo ap kontinye an background.';
-    btn.textContent = '⬇️ Telechaje nouvo vèsyon an (enstalasyon obligatwa)';
+    btn.textContent = '⬇️ ' + trText('Telechaje dènye vèsyon an') +
+      ' (' + latestVersion + ')';
   } else if (show) {
-    btn.textContent = '⬇️ Mete ajou an background (vèsyon ' + latestVersion + ')';
+    note.textContent = '🆕 ' + trText('Nouvo vèsyon disponib') +
+      ' : ' + latestVersion;
+    btn.textContent = '⬇️ ' +
+      trText('Mete ajou kounye a nan dènye vèsyon an') +
+      ' (' + latestVersion + ')';
+  } else if (updateCheckState === 'current') {
+    note.textContent = '✅ ' + trText('Ou sou dènye vèsyon an') +
+      ' (' + APP_VERSION + ')';
+    btn.textContent = '✅ ' + trText('Ou sou dènye vèsyon an');
+  } else if (updateCheckState === 'offline') {
+    note.textContent = trText(
+      'Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.');
+    btn.textContent = '🔄 ' + trText('Verifye dènye vèsyon an');
   } else {
-    btn.textContent = '⬇️ Mete ajou an background';
+    note.textContent = trText('Ap verifye dènye vèsyon an sou sèvè a…');
+    btn.textContent = '🔄 ' + trText('Verifye dènye vèsyon an');
   }
 }
 $('btn-settings-update').addEventListener('click', async () => {
@@ -4282,59 +4431,95 @@ $('btn-settings-update').addEventListener('click', async () => {
     setTimeout(() => location.reload(), 300);
     return;
   }
-  if (otaApkNeeded) { openUpdateDownload(); return; }
-  /* Tout travay la fèt an background nan app la : verifye,
-     telechaje, verifye hash la, epi aplike — san APK. */
+  /* 2.8.1 : bouton an TOUJOU verifye sèvè a fre anvan l aji, pou
+     l mennen itilizatè a nan dènye vèsyon an tout bon — OTA an
+     background si posib, APK dènye vèsyon an si natif obligatwa. */
   otaBusy = true;
-  otaBusyText = trText('Ap verifye aktyalizasyon an an background…');
+  otaBusyText = trText('Ap verifye dènye vèsyon an sou sèvè a…');
   renderUpdateUI();
-  const result = await otaCheckAndDownload(true, () => {
-    otaBusyText = trText('Ap telechaje nouvo vèsyon an an background…');
+  const info = await checkUpdate(true);
+  if (!info) {
+    otaBusy = false;
+    otaBusyText = '';
+    toast(trText(
+      'Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.'));
     renderUpdateUI();
-  });
-  if (result === 'downloaded' || result === 'pending') {
-    otaBusyText = trText('Ap aplike nouvo vèsyon an…');
+    return;
+  }
+  if (otaPendingVersion) {
+    otaBusyText = trText('Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.');
     renderUpdateUI();
-    setTimeout(() => location.reload(), 400);
+    toast(trText('Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.'));
+    setTimeout(() => location.reload(), 600);
+    return;
+  }
+  if (otaApkNeeded) {
+    otaBusy = false;
+    otaBusyText = '';
+    renderUpdateUI();
+    openUpdateDownload(); // apkUrl dènye vèsyon an, depi sèvè a
     return;
   }
   otaBusy = false;
   otaBusyText = '';
-  if (result === 'current') toast(trText('Ou deja sou dènye vèsyon an.'));
-  else if (result !== 'apk') {
-    toast(trText('Pa ka mete ajou an background kounye a. Verifye koneksyon entènèt ou epi reeseye.'));
+  if (updateCheckState === 'current') {
+    toast('✅ ' + trText('Ou sou dènye vèsyon an'));
   }
   renderUpdateUI();
 });
 async function checkUpdate(manual) {
-  // Limit rezo a : maksimòm 1 verifikasyon chak 5 minit (sof manyèl).
-  // Verifikasyon an silans : li pa janm montre dyalòg ni banyè.
+  // Otomatik : maksimòm 1 verifikasyon chak 5 minit. Manyèl /
+  // ouvèti paramèt yo : TOUJOU fre sou sèvè a (cache-bust).
+  // Verifikasyon an silans : li pa janm montre dyalòg ni banyè
+  // pandan moun nan ap chat — sèlman pwen wouj + kat Akèy la.
   if (!manual && Date.now() - lastUpdateCheckAt < 5 * 60 * 1000) {
     renderUpdateUI();
-    return null;
+    return lastUpdateInfo;
   }
   lastUpdateCheckAt = Date.now();
   const info = $('update-info');
   const list = $('update-changelog');
-  if (manual) { info.textContent = 'Ap verifye…'; list.innerHTML = ''; }
+  if (manual) {
+    info.textContent = trText('Ap verifye dènye vèsyon an sou sèvè a…');
+    list.innerHTML = '';
+  }
   try {
-    const data = await api('/app-info');
+    const data = await fetchUpdateJson('/app-info');
+    if (!data || !(data.latestVersion || data.version)) {
+      throw new Error('Repons sèvè a pa valab');
+    }
     lastUpdateInfo = data;
-    const newer = compareVersions(APP_VERSION, data.version) < 0;
-    if (newer) latestVersion = data.version;
-    await otaCheckAndDownload(manual);
-    updateAvailable = !!otaPendingVersion || otaApkNeeded || newer;
+    rememberLatestInfo(data);
+    const latest = data.latestVersion || data.version;
+    const newer = compareVersions(APP_VERSION, latest) < 0;
+    const otaResult = await otaCheckAndDownload(manual);
+    const action = decideUpdateAction(
+      { ...data, minNativeVersion: data.minNativeVersion || latestMinNative },
+      APP_VERSION, NATIVE_VERSION, otaPendingVersion);
+    if (otaResult === 'error' && newer && !otaPendingVersion) {
+      updateCheckState = 'offline';
+    } else if (action === 'pending') updateCheckState = 'pending';
+    else if (action === 'apk') updateCheckState = 'apk';
+    else if (action === 'ota') updateCheckState = 'ota';
+    else updateCheckState = 'current';
+    otaApkNeeded = action === 'apk';
+    updateAvailable = newer || !!otaPendingVersion;
     renderUpdateUI();
     const lastUpd = lastUpdateDateTimeText();
+    const releaseDate = data.updatedAtIso || data.updatedAt;
     info.innerHTML = 'Vèsyon ou genyen an : <strong>' + APP_VERSION + '</strong>' +
-      '<br>Dènye vèsyon an : <strong>' + escapeHtml(data.version) + '</strong>' +
+      '<br>Dènye vèsyon an : <strong>' + escapeHtml(latest) + '</strong>' +
+      (releaseDate
+        ? '<br>Dat dènye vèsyon an : ' + escapeHtml(fmtDateTime(releaseDate))
+        : '') +
       (lastUpd ? '<br>Dènye aktyalizasyon : ' + escapeHtml(lastUpd) : '') +
       (otaPendingVersion
         ? '<br>🆕 Nouvo vèsyon ' + escapeHtml(otaPendingVersion) +
           ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.'
         : newer
-          ? '<br>🆕 Gen yon nouvo vèsyon ! Li ap telechaje an silans epi aplike lè w rouvri app la.'
-          : '<br>Ou gen dènye vèsyon an ✅');
+          ? '<br>🆕 ' + escapeHtml(trText('Nouvo vèsyon disponib')) + ' : ' +
+            escapeHtml(latest)
+          : '<br>✅ ' + escapeHtml(trText('Ou sou dènye vèsyon an')));
     list.innerHTML = '';
     for (const line of data.changelog || []) {
       const li = document.createElement('li');
@@ -4342,13 +4527,15 @@ async function checkUpdate(manual) {
       list.appendChild(li);
     }
     if (manual && otaPendingVersion) toast('Nouvo vèsyon ' + otaPendingVersion + ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.');
-    else if (manual && newer) toast('Nouvo vèsyon ' + data.version + ' disponib.');
-    else if (manual && !newer) toast(trText('Ou deja sou dènye vèsyon an.'));
+    else if (manual && newer) toast(trText('Nouvo vèsyon disponib') + ' : ' + latest);
+    else if (manual && !newer) toast('✅ ' + trText('Ou sou dènye vèsyon an'));
     return data;
   } catch (e) {
+    if (!otaPendingVersion) updateCheckState = 'offline';
+    renderUpdateUI();
     if (manual) {
-      info.textContent = 'Pa ka verifye aktyalizasyon an : ' + e.message;
-      toast('Pa ka verifye aktyalizasyon an : ' + e.message);
+      info.textContent = trText(
+        'Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.');
     }
     return null;
   }
@@ -4357,7 +4544,6 @@ $('btn-check-update').addEventListener('click', () => checkUpdate(true));
 /* Verifye ankò lè app la retounen devan (limite 5 minit nan checkUpdate) */
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state.token) checkUpdate(false);
-  if (!document.hidden) otaCheckAndDownload(false);
 });
 /* OTA : premye verifikasyon an silans kèk segonn apre demaraj la,
    epi pwen wouj la si yon vèsyon deja telechaje an atant. */
