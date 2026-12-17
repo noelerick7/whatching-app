@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.5';
+const APP_VERSION = '2.11.6';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.5';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.6';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -974,6 +974,10 @@ function showScreen(name) {
     }
   }
   $('overflow-menu').classList.add('hidden');
+  if (name !== 'settings' &&
+      typeof closeSettingsCategoryPage2115 === 'function') {
+    closeSettingsCategoryPage2115();
+  }
 }
 function switchTab(tab) {
   if (!TAB_SCREENS[tab]) tab = 'akey';
@@ -4889,7 +4893,9 @@ function openSettings(returnTo) {
   ensureAppLockSettings2111(); // 2.11.1 : verouye app la
   if (state.token) loadDevices2100().catch(() => {});
   update250SettingsUI(); // 2.5.0 : son mesaj, tchèk, vi prive
-  organizeSettings261(); // 2.11.5 : lis kategori + paj apa (idempotent)
+  organizeSettings261(); // 2.11.6 : lis kategori + overlay apa (idempotent)
+  const settingsVersion = $('settings-version');
+  if (settingsVersion) settingsVersion.textContent = 'v' + APP_VERSION;
   closeSettingsCategoryPage2115(); // lis la an premye, rechèch la rete
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
   showScreen('settings');
@@ -16746,7 +16752,14 @@ function openSettingsCategoryPage2115(catId) {
   }
   const title = $('settings-category-page-title');
   if (title) title.textContent = settingsCategoryTitle2115(cat);
+  // 2.11.6 : overlay a viv sou document.body, pa anndan ekran
+  // Paramèt la — konsa okenn ekran/paran pa ka kache l oswa
+  // fè l parèt anba lis la. Li kouvri tout ekran an.
+  if (page.parentNode !== document.body) document.body.appendChild(page);
+  page.classList.add('settings-category-overlay');
+  page.classList.add('settings-category-page-open');
   page.classList.remove('hidden');
+  document.body.classList.add('settings-overlay-open');
   const pageBody = $('settings-category-page-body');
   if (pageBody) pageBody.scrollTop = 0;
   return true;
@@ -16755,7 +16768,11 @@ function closeSettingsCategoryPage2115() {
   const page = $('settings-category-page');
   const wasOpen = !!settingsPageCategory2115;
   settingsPageCategory2115 = null;
-  if (page) page.classList.add('hidden');
+  if (page) {
+    page.classList.remove('settings-category-page-open');
+    page.classList.add('hidden');
+  }
+  document.body.classList.remove('settings-overlay-open');
   // Dènye kategori a rete make nan lis la (eta a pa pèdi), men
   // enfòmasyon li yo pa louvri anba lis la ankò.
   rememberSettingsCategory2115(settingsOpenCategory261);
@@ -16862,6 +16879,13 @@ function sweepStraySettingsSections2115() {
   const screen = $('screen-settings');
   const body = screen && screen.querySelector('.settings-body');
   if (!body || !$('settings-category-page')) return;
+  // 2.11.6 : okenn panèl pa janm rete nan lis prensipal la.
+  const pageBody2116 = $('settings-category-page-body');
+  if (pageBody2116) {
+    for (const panel of body.querySelectorAll('.settings-cat-panel')) {
+      pageBody2116.appendChild(panel);
+    }
+  }
   const stray = [...body.children].filter((node) =>
     !node.classList.contains('settings-search-wrap') &&
     !node.classList.contains('settings-cat'));
@@ -16881,10 +16905,46 @@ function sweepStraySettingsSections2115() {
   const search = $('settings-search');
   if (search) filterSettings261(search.value);
 }
+let settingsDelegated2116 = false;
+function ensureSettingsDelegatedHandlers2116() {
+  if (settingsDelegated2116) return;
+  settingsDelegated2116 = true;
+  // 2.11.6 : handler delege sou document — li siviv re-rann,
+  // chanjman lang ak nenpòt ranplasman bouton kategori yo.
+  document.addEventListener('click', (event) => {
+    const back = event.target.closest &&
+      event.target.closest('#btn-back-settings-category');
+    if (back) { closeSettingsCategoryPage2115(); return; }
+    const head = event.target.closest &&
+      event.target.closest('.settings-cat-head');
+    if (!head) return;
+    const wrap = head.closest('.settings-cat');
+    const catId = head.dataset.settingsCat ||
+      (wrap && wrap.id.replace('settings-cat-', ''));
+    if (catId) openSettingsCategoryPage2115(catId);
+  });
+}
 function organizeSettings261() {
   const screen = $('screen-settings');
   if (!screen) return;
+  ensureSettingsDelegatedHandlers2116();
+  const versionEl = $('settings-version');
+  if (versionEl) versionEl.textContent = 'v' + APP_VERSION;
   if ($('settings-search')) {
+    const existingPage = $('settings-category-page');
+    if (existingPage && existingPage.parentNode !== document.body) {
+      document.body.appendChild(existingPage);
+    }
+    if (existingPage) {
+      existingPage.classList.add('settings-category-overlay');
+    }
+    for (const wrap of document.querySelectorAll('.settings-cat')) {
+      const head = wrap.querySelector('.settings-cat-head');
+      if (head) {
+        head.dataset.settingsCat =
+          wrap.id.replace('settings-cat-', '');
+      }
+    }
     sweepStraySettingsSections2115();
     return;
   }
@@ -16917,7 +16977,7 @@ function organizeSettings261() {
   //    yon kò ki defile ki gen panèl kategori yo (youn vizib).
   const page = document.createElement('section');
   page.id = 'settings-category-page';
-  page.className = 'settings-category-page hidden';
+  page.className = 'settings-category-page settings-category-overlay hidden';
   page.setAttribute('aria-label', 'Anviwònman');
   const pageHead = document.createElement('header');
   pageHead.className = 'topbar settings-category-page-head';
@@ -16931,14 +16991,19 @@ function organizeSettings261() {
   const pageTitle = document.createElement('div');
   pageTitle.id = 'settings-category-page-title';
   pageTitle.className = 'topbar-title settings-category-page-title';
+  const pageVersion = document.createElement('span');
+  pageVersion.className = 'settings-version';
+  pageVersion.setAttribute('data-no-i18n', '');
+  pageVersion.textContent = 'v' + APP_VERSION;
   pageHead.appendChild(pageBack);
   pageHead.appendChild(pageTitle);
+  pageHead.appendChild(pageVersion);
   const pageBody = document.createElement('div');
   pageBody.id = 'settings-category-page-body';
   pageBody.className = 'settings-category-page-body';
   page.appendChild(pageHead);
   page.appendChild(pageBody);
-  screen.appendChild(page);
+  document.body.appendChild(page); // 2.11.6 overlay sou body
 
   const panels = {};
   for (const cat of SETTINGS_CATEGORIES_261) {
@@ -16948,6 +17013,7 @@ function organizeSettings261() {
     const head = document.createElement('button');
     head.type = 'button';
     head.className = 'settings-cat-head';
+    head.dataset.settingsCat = cat.id;
     head.setAttribute('aria-expanded', 'false');
     head.setAttribute('aria-controls', 'settings-cat-panel-' + cat.id);
     const title = document.createElement('span');
