@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.4';
+const APP_VERSION = '2.9.5';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.5';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -7468,6 +7468,10 @@ let liveDisplayCssFullscreen = false;
 let liveDisplayControlsTimer = null;
 let liveDisplayLastTapAt = 0;
 let liveDisplayLastPokeAt = 0;
+/* 2.9.5 : ekran live pwòp — sèlman bouton kite/fini anlè a
+   rete vizib ; tout lòt enfòmasyon parèt lè w touche ekran an. */
+let liveInfoVisible = false;
+let liveInfoSingleTapTimer = null;
 function liveActualOrientation() {
   const type = window.screen && window.screen.orientation &&
     window.screen.orientation.type;
@@ -7516,20 +7520,42 @@ function ensureLiveDisplayControls() {
       const pokeNow = Date.now();
       if (pokeNow - liveDisplayLastPokeAt < 80) return;
       liveDisplayLastPokeAt = pokeNow;
-      pokeLiveDisplayControls();
-      // Doub tape sou videyo a = chanje ajuste/ranpli. Nou inyore
-      // bouton, chan tèks, kòmantè ak panèl yo.
+      // Bouton/chan/panèl yo : yo kenbe enfòmasyon an vizib,
+      // yo pa toggle l (FINI LIVE la rete toujou vizib apa).
       if (e.target && e.target.closest &&
           e.target.closest('button, input, textarea, a, ' +
             '#live-interact, #live-stats-panel, #live-host-source')) {
         liveDisplayLastTapAt = 0;
+        if (liveInfoSingleTapTimer) {
+          clearTimeout(liveInfoSingleTapTimer);
+          liveInfoSingleTapTimer = null;
+        }
+        pokeLiveDisplayControls();
         return;
       }
+      // Tape sou videyo a : yon tape = montre/kache enfòmasyon
+      // an (apre yon ti delè pou doub tape a) ; doub tape =
+      // chanje ajuste/ranpli epi montre enfòmasyon an.
       const now = Date.now();
       if (now - liveDisplayLastTapAt < 350) {
         liveDisplayLastTapAt = 0;
+        if (liveInfoSingleTapTimer) {
+          clearTimeout(liveInfoSingleTapTimer);
+          liveInfoSingleTapTimer = null;
+        }
         setLiveDisplayFit(nextLiveFit(liveDisplayFit));
-      } else liveDisplayLastTapAt = now;
+        setLiveInfoVisible(true);
+      } else {
+        liveDisplayLastTapAt = now;
+        if (liveInfoSingleTapTimer) {
+          clearTimeout(liveInfoSingleTapTimer);
+        }
+        liveInfoSingleTapTimer = setTimeout(() => {
+          liveInfoSingleTapTimer = null;
+          liveDisplayLastTapAt = 0;
+          if (liveSession) setLiveInfoVisible(!liveInfoVisible);
+        }, 320);
+      }
     };
     screen.addEventListener('pointerdown', poke);
     screen.addEventListener('touchstart', poke, { passive: true });
@@ -7541,16 +7567,46 @@ function ensureLiveDisplayControls() {
   }
   return controls;
 }
-function pokeLiveDisplayControls() {
+function setLiveInfoVisible(visible) {
+  liveInfoVisible = !!visible && !!liveSession;
   const screen = $('live-screen');
-  if (screen) screen.classList.remove('live-controls-hidden');
+  if (screen) {
+    screen.classList.toggle('live-info-hidden', !liveInfoVisible);
+    // Ansyen klas 2.9.4 la rete senkronize pou CSS ki egziste.
+    screen.classList.toggle('live-controls-hidden', !liveInfoVisible);
+    screen.dataset.liveInfo = liveInfoVisible ? 'visible' : 'hidden';
+  }
   if (liveDisplayControlsTimer) {
     clearTimeout(liveDisplayControlsTimer);
+    liveDisplayControlsTimer = null;
   }
-  liveDisplayControlsTimer = setTimeout(() => {
-    const el = $('live-screen');
-    if (el && liveSession) el.classList.add('live-controls-hidden');
-  }, 3500);
+  if (liveInfoVisible) {
+    // Enfòmasyon an kache otomatikman apre 3,5s — sof si moun
+    // nan ap ekri yon kòmantè (chan an rete vizib pandan l ap tape).
+    liveDisplayControlsTimer = setTimeout(() => {
+      liveDisplayControlsTimer = null;
+      const input = $('live-comment-input');
+      if (liveSession && input && document.activeElement === input) {
+        setLiveInfoVisible(true);
+        return;
+      }
+      if (liveSession) setLiveInfoVisible(false);
+    }, 3500);
+  }
+  return liveInfoVisible;
+}
+function hideLiveInfo() {
+  if (liveInfoSingleTapTimer) {
+    clearTimeout(liveInfoSingleTapTimer);
+    liveInfoSingleTapTimer = null;
+  }
+  liveDisplayLastTapAt = 0;
+  return setLiveInfoVisible(false);
+}
+function pokeLiveDisplayControls() {
+  // Kontwòl yo itilize l apre yon aksyon : montre enfòmasyon an
+  // epi rekòmanse delè auto-hide la.
+  if (liveSession) setLiveInfoVisible(true);
 }
 function setLiveDisplayFit(fit) {
   liveDisplayFit = fit === 'cover' ? 'cover' : 'contain';
@@ -7651,12 +7707,19 @@ function resetLiveDisplayControls() {
     clearTimeout(liveDisplayControlsTimer);
     liveDisplayControlsTimer = null;
   }
+  if (liveInfoSingleTapTimer) {
+    clearTimeout(liveInfoSingleTapTimer);
+    liveInfoSingleTapTimer = null;
+  }
+  liveInfoVisible = false;
+  liveDisplayLastTapAt = 0;
   liveDisplayOrientation = null;
   liveDisplayCssFullscreen = false;
   const screen = $('live-screen');
   if (screen) {
     screen.classList.remove('live-css-fullscreen', 'live-css-rotated',
-      'live-controls-hidden');
+      'live-controls-hidden', 'live-info-hidden');
+    screen.dataset.liveInfo = 'hidden';
     screen.dataset.liveOrientation = '';
   }
   const controls = $('live-display-controls');
@@ -8222,7 +8285,7 @@ function showLiveOverlay(title, status, actionLabel) {
   ensureLiveDisplayControls();
   applyLiveDisplayOrientation();
   renderLiveDisplayControls();
-  pokeLiveDisplayControls(); // 2.9.4 : kontwòl yo kache apre 3,5s
+  hideLiveInfo(); // 2.9.5 : videyo pwòp, sèlman bouton anlè a
   renderLiveFinishTopButton(); // 2.9.3 : ⛔ toujou vizib
   startLiveStatsPolling(); // 2.8.0
   $('live-screen').classList.remove('hidden');

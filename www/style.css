@@ -1394,3 +1394,36 @@ select.shop-input { appearance: auto; }
   #live-screen .call-status, .live-host-header {
     transition: none; }
   #live-display-controls button:active { transform: none; } }
+
+/* ---------- 2.9.5 : ekran live pwòp ----------
+   Sèlman bouton kite/fini anlè a (#btn-live-finish-top) rete
+   vizib sou videyo a. Tout lòt enfòmasyon (tit, HUD, kontè,
+   kontwòl afichaj, kòmantè/like/kado, estatistik, ba sous/trim,
+   ansyen bouton anba a) parèt sèlman lè w touche ekran an,
+   epi yo kache otomatikman apre 3,5s. */
+#live-screen.live-info-hidden #live-display-controls,
+#live-screen.live-info-hidden #live-hud,
+#live-screen.live-info-hidden .call-name,
+#live-screen.live-info-hidden .call-status,
+#live-screen.live-info-hidden .live-host-header,
+#live-screen.live-info-hidden #live-interact,
+#live-screen.live-info-hidden #live-stats-panel,
+#live-screen.live-info-hidden #live-host-source,
+#live-screen.live-info-hidden .call-actions,
+#live-screen.live-info-hidden .live-action-label,
+#live-screen.live-info-hidden #live-gift-picker,
+#live-screen.live-info-hidden #live-hearts,
+#live-screen.live-info-hidden #live-gift-animation {
+  opacity: 0 !important; visibility: hidden;
+  pointer-events: none !important; }
+#live-display-controls, #live-hud, #live-screen .call-name,
+#live-screen .call-status, .live-host-header, #live-interact,
+.live-stats-panel, #live-host-source, #live-screen .call-actions,
+.live-action-label {
+  transition: opacity .35s ease, visibility .35s ease; }
+#btn-live-finish-top { opacity: 1 !important; visibility: visible;
+  pointer-events: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  #live-interact, .live-stats-panel, #live-host-source,
+  #live-screen .call-actions, .live-action-label {
+    transition: none; } }
