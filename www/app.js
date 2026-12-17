@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.9.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -381,6 +381,18 @@ Object.assign(I18N_DICT.zh, {"✅ Ou sou dènye vèsyon an": "✅ 您已是最�
 Object.assign(I18N_DICT.ja, {"✅ Ou sou dènye vèsyon an": "✅ 最新バージョンです", "🔄 Verifye dènye vèsyon an": "🔄 最新バージョンを確認", "Telechaje dènye vèsyon an": "最新バージョンをダウンロード", "Mete ajou kounye a nan dènye vèsyon an": "今すぐ最新バージョンに更新", "Nouvo vèsyon disponib": "新しいバージョンがあります", "Peze pou w mete ajou nan dènye vèsyon an": "タップして最新バージョンに更新", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "サーバーが起動中か、接続が弱い状態です。少し待ってから、もう一度タップして再試行してください。", "Ap verifye dènye vèsyon an sou sèvè a…": "サーバーで最新バージョンを確認中…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "新しいバージョンをダウンロードしました。適用するためにアプリが再起動します。"});
 Object.assign(I18N_DICT.ko, {"✅ Ou sou dènye vèsyon an": "✅ 최신 버전을 사용 중입니다", "🔄 Verifye dènye vèsyon an": "🔄 최신 버전 확인", "Telechaje dènye vèsyon an": "최신 버전 다운로드", "Mete ajou kounye a nan dènye vèsyon an": "지금 최신 버전으로 업데이트", "Nouvo vèsyon disponib": "새 버전을 사용할 수 있습니다", "Peze pou w mete ajou nan dènye vèsyon an": "눌러서 최신 버전으로 업데이트", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "서버가 깨어나는 중이거나 연결이 약합니다. 잠시 기다린 후 다시 눌러 재시도하세요.", "Ap verifye dènye vèsyon an sou sèvè a…": "서버에서 최신 버전을 확인 중…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "새 버전을 다운로드했습니다. 적용하기 위해 앱이 다시 열립니다."});
 Object.assign(I18N_DICT.ru, {"✅ Ou sou dènye vèsyon an": "✅ У вас последняя версия", "🔄 Verifye dènye vèsyon an": "🔄 Проверить последнюю версию", "Telechaje dènye vèsyon an": "Скачать последнюю версию", "Mete ajou kounye a nan dènye vèsyon an": "Обновить сейчас до последней версии", "Nouvo vèsyon disponib": "Доступна новая версия", "Peze pou w mete ajou nan dènye vèsyon an": "Нажмите, чтобы обновиться до последней версии", "Sèvè a ap reveye oswa koneksyon an fèb. Tann yon ti moman epi peze ankò pou w reeseye.": "Сервер просыпается или соединение слабое. Подождите немного и нажмите ещё раз, чтобы повторить.", "Ap verifye dènye vèsyon an sou sèvè a…": "Проверка последней версии на сервере…", "Nouvo vèsyon an telechaje. App la ap rouvri pou l aplike l.": "Новая версия загружена. Приложение откроется заново, чтобы применить её."});
+Object.assign(I18N_DICT.fr, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Choisissez une source pour le live : caméra, vidéo de la galerie ou partage d'écran."});
+Object.assign(I18N_DICT.en, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Choose a live source: camera, gallery video, or screen sharing."});
+Object.assign(I18N_DICT.es, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Elige una fuente para el live: cámara, video de la galería o compartir pantalla."});
+Object.assign(I18N_DICT.pt, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Escolha uma fonte para a live: câmera, vídeo da galeria ou compartilhamento de tela."});
+Object.assign(I18N_DICT.de, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Wähle eine Live-Quelle: Kamera, Galerievideo oder Bildschirm teilen."});
+Object.assign(I18N_DICT.it, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Scegli una sorgente per la live: fotocamera, video dalla galleria o condivisione schermo."});
+Object.assign(I18N_DICT.nl, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Kies een livebron: camera, galerijvideo of scherm delen."});
+Object.assign(I18N_DICT.ar, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "اختر مصدر البث: الكاميرا أو فيديو من المعرض أو مشاركة الشاشة."});
+Object.assign(I18N_DICT.zh, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "请选择直播来源：摄像头、相册视频或屏幕分享。"});
+Object.assign(I18N_DICT.ja, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "ライブのソースを選んでください：カメラ、ギャラリーの動画、画面共有。"});
+Object.assign(I18N_DICT.ko, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "라이브 소스를 선택하세요: 카메라, 갤러리 동영상 또는 화면 공유."});
+Object.assign(I18N_DICT.ru, {"Chwazi yon sous pou live la : kamera, videyo nan galri, oswa pataje ekran.": "Выберите источник эфира: камера, видео из галереи или демонстрация экрана."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -7812,7 +7824,8 @@ async function startLive() {
   try {
     const data = await api('/live/start', {
       method: 'POST',
-      body: { title, platform: 'neviatalk', official, source },
+      body: { title, platform: 'neviatalk', official,
+        source: liveSourceForServer(source) }, // 2.9.1
     });
     const live = data.live || data;
     liveSession = {
@@ -7821,7 +7834,7 @@ async function startLive() {
       iceQueue: [], viewerCount: liveViewerCount(live),
       viewers: live.viewers || [], connected: true,
       official: !!live.official || official,
-      source: live.source || source,
+      source: liveSourceFromServer(live.source || source),
       likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
       topGifters: live.topGifters || [],
       maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
@@ -7848,7 +7861,10 @@ async function startLive() {
   } catch (e) {
     stopLiveStream(stream);
     moveLiveFileVideo(false);
-    toast(e.message);
+    toast(e.errorCode === 'invalid_live_source'
+      ? trText('Chwazi yon sous pou live la : kamera, videyo ' +
+          'nan galri, oswa pataje ekran.')
+      : e.message);
   }
   btn.disabled = !(liveEligibility && liveEligibility.eligible);
   renderLiveEligibility();
@@ -7867,7 +7883,8 @@ async function joinLive(live) {
     stream: null, peers: new Map(), pc: null, hostPhone, iceQueue: [],
     viewerCount: liveViewerCount(live), viewers: live.viewers || [],
     connected: false,
-    official: !!live.official, source: live.source || 'camera',
+    official: !!live.official,
+    source: liveSourceFromServer(live.source),
     likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
     topGifters: live.topGifters || [],
     maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
@@ -8145,8 +8162,26 @@ function liveGiftById(id) {
   return LIVE_GIFTS.find((g) => g.id === id) || null;
 }
 function liveSourceLabel(source) {
-  return source === 'video' ? 'Videyo'
-    : source === 'screen' ? 'Ekran' : 'Kamera';
+  return source === 'video' || source === 'file' ||
+      source === 'gallery' ? 'Videyo'
+    : source === 'screen' || source === 'partage' ? 'Ekran'
+    : 'Kamera';
+}
+/* 2.9.1 : non sous la pa t menm toude bò — kliyan an di
+   'video' (Mòd 1 galri), sèvè a sere 'file'. Mapping la fèt
+   isit la anvan POST /live/start, epi repons sèvè a
+   retradui an 'video' pou entèfas la. */
+function liveSourceForServer(source) {
+  return source === 'video' || source === 'gallery' ||
+      source === 'file' ? 'file'
+    : source === 'screen' || source === 'partage' ? 'screen'
+    : 'camera';
+}
+function liveSourceFromServer(source) {
+  return source === 'file' || source === 'gallery' ||
+      source === 'video' ? 'video'
+    : source === 'screen' || source === 'partage' ? 'screen'
+    : 'camera';
 }
 function liveOfficialBadgeHtml(live) {
   return live && live.official
@@ -8156,7 +8191,10 @@ function liveOfficialBadgeHtml(live) {
 }
 function mergeLiveMeta(target, src) {
   if (!target || !src) return target;
-  for (const k of ['official', 'source', 'likeCount', 'giftTotal',
+  if (src.source != null && src.source !== '') {
+    target.source = liveSourceFromServer(src.source); // 2.9.1
+  }
+  for (const k of ['official', 'likeCount', 'giftTotal',
       'topGifters', 'maxViewers', 'startedAt', 'peakViewers',
       'commentCount', 'giftCount', 'endedAt', 'durationSec', 'status',
       'title', 'name', 'hostName', 'avatar', 'hostPhone']) {
