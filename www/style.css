@@ -1561,3 +1561,24 @@ select.shop-input { appearance: auto; }
 #live-mini-finish { min-height: 48px; border: none;
   border-radius: 12px; background: #c81e3a; color: #fff;
   font-size: 14px; font-weight: 800; padding: 6px 12px; }
+
+/* 2.10.8 : chwazi videyo playlist la jwe kounye a nan live la */
+.live-playlist-row { flex-wrap: wrap; }
+.live-playlist-play-now { flex: 1 1 100%; order: 5; padding: 12px 10px;
+  border: 0; border-radius: 10px; background: #00a884; color: #fff;
+  font-size: 1rem; font-weight: 900; cursor: pointer; }
+.live-playlist-play-now.is-playing { background: #ea0038; }
+.live-playlist-play-now:active { transform: scale(.98); }
+.live-playlist-row.active { outline: 2px solid #ea0038;
+  border-radius: 12px; padding: 6px; }
+.live-host-playlist-open { width: 100%; padding: 12px 10px; margin: 0 0 6px;
+  border: 0; border-radius: 12px; background: #00a884; color: #fff;
+  font-size: 1rem; font-weight: 900; cursor: pointer; }
+.live-waiting-playlist { margin-top: 16px; text-align: left; }
+.live-waiting-playlist-title { font-weight: 900; text-align: center; }
+.live-waiting-playlist-list { max-height: 32dvh; overflow-y: auto;
+  margin: 8px 0; padding: 0; list-style: none; }
+.live-waiting-play-btn { width: 100%; padding: 12px 10px; margin: 4px 0;
+  border: 0; border-radius: 10px; background: #00a884; color: #fff;
+  font-weight: 900; cursor: pointer; text-align: left;
+  overflow-wrap: anywhere; }

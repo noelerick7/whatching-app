@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.7';
+const APP_VERSION = '2.10.8';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.6';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.8';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -467,6 +467,19 @@ Object.assign(I18N_DICT.zh, {"⌂ Akèy": "⌂ 首页", "Retounen nan live la": 
 Object.assign(I18N_DICT.ja, {"⌂ Akèy": "⌂ ホーム", "Retounen nan live la": "ライブに戻る", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "ライブは続いています。小さなバナーをタップして戻ってください。"});
 Object.assign(I18N_DICT.ko, {"⌂ Akèy": "⌂ 홈", "Retounen nan live la": "라이브로 돌아가기", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "라이브가 계속됩니다. 작은 배너를 눌러 돌아가세요."});
 Object.assign(I18N_DICT.ru, {"⌂ Akèy": "⌂ Главная", "Retounen nan live la": "Вернуться к эфиру", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "Эфир продолжается. Нажмите на маленький баннер, чтобы вернуться."});
+/* 2.10.8 : chwazi videyo playlist la pou l jwe kounye a nan live la */
+Object.assign(I18N_DICT.fr, {"▶ Jwe kounye a": "▶ Jouer maintenant", "🔴 Ap jwe": "🔴 En lecture", "▶ Gade preview a": "▶ Aperçu", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Touchez ▶ Jouer maintenant sur une vidéo pour la jouer tout de suite dans la fenêtre du live.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ La vidéo joue maintenant dans le live : ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Choisir une vidéo de la playlist"});
+Object.assign(I18N_DICT.en, {"▶ Jwe kounye a": "▶ Play now", "🔴 Ap jwe": "🔴 Now playing", "▶ Gade preview a": "▶ Preview", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Tap ▶ Play now on a video to play it right away in the live window.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ Now playing in the live: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Choose a playlist video"});
+Object.assign(I18N_DICT.es, {"▶ Jwe kounye a": "▶ Reproducir ahora", "🔴 Ap jwe": "🔴 Reproduciendo", "▶ Gade preview a": "▶ Vista previa", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Toca ▶ Reproducir ahora en un video para reproducirlo enseguida en la ventana del directo.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ Reproduciendo ahora en el directo: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Elegir un video de la lista"});
+Object.assign(I18N_DICT.pt, {"▶ Jwe kounye a": "▶ Tocar agora", "🔴 Ap jwe": "🔴 Tocando", "▶ Gade preview a": "▶ Prévia", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Toque em ▶ Tocar agora num vídeo para tocá-lo já na janela da live.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ Tocando agora na live: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Escolher um vídeo da playlist"});
+Object.assign(I18N_DICT.de, {"▶ Jwe kounye a": "▶ Jetzt abspielen", "🔴 Ap jwe": "🔴 Läuft", "▶ Gade preview a": "▶ Vorschau", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Tippe bei einem Video auf ▶ Jetzt abspielen, damit es sofort im Live-Fenster läuft.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ Läuft jetzt im Live: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Video aus der Playlist wählen"});
+Object.assign(I18N_DICT.it, {"▶ Jwe kounye a": "▶ Riproduci ora", "🔴 Ap jwe": "🔴 In riproduzione", "▶ Gade preview a": "▶ Anteprima", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Tocca ▶ Riproduci ora su un video per riprodurlo subito nella finestra della diretta.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ In riproduzione nella diretta: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Scegli un video della playlist"});
+Object.assign(I18N_DICT.nl, {"▶ Jwe kounye a": "▶ Nu afspelen", "🔴 Ap jwe": "🔴 Speelt nu", "▶ Gade preview a": "▶ Voorbeeld", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Tik op ▶ Nu afspelen bij een video om die meteen in het live-venster af te spelen.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ Speelt nu in de live: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Kies een playlistvideo"});
+Object.assign(I18N_DICT.ar, {"▶ Jwe kounye a": "▶ تشغيل الآن", "🔴 Ap jwe": "🔴 يُعرض الآن", "▶ Gade preview a": "▶ معاينة", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "اضغط ▶ تشغيل الآن على فيديو لتشغيله فورًا في نافذة البث.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ يُعرض الآن في البث: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ اختيار فيديو من القائمة"});
+Object.assign(I18N_DICT.zh, {"▶ Jwe kounye a": "▶ 立即播放", "🔴 Ap jwe": "🔴 正在播放", "▶ Gade preview a": "▶ 预览", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "点按视频上的 ▶ 立即播放，即可在直播窗口中马上播放。", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ 正在直播中播放：", "🎞️ Chwazi videyo nan playlist la": "🎞️ 选择播放列表视频"});
+Object.assign(I18N_DICT.ja, {"▶ Jwe kounye a": "▶ 今すぐ再生", "🔴 Ap jwe": "🔴 再生中", "▶ Gade preview a": "▶ プレビュー", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "動画の ▶ 今すぐ再生 をタップすると、ライブ画面ですぐに再生されます。", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ ライブで再生中：", "🎞️ Chwazi videyo nan playlist la": "🎞️ プレイリストの動画を選ぶ"});
+Object.assign(I18N_DICT.ko, {"▶ Jwe kounye a": "▶ 지금 재생", "🔴 Ap jwe": "🔴 재생 중", "▶ Gade preview a": "▶ 미리보기", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "동영상의 ▶ 지금 재생을 누르면 라이브 창에서 바로 재생됩니다.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ 라이브에서 재생 중: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ 재생목록 동영상 선택"});
+Object.assign(I18N_DICT.ru, {"▶ Jwe kounye a": "▶ Играть сейчас", "🔴 Ap jwe": "🔴 Играет", "▶ Gade preview a": "▶ Предпросмотр", "Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit nan fenèt live la.": "Нажмите ▶ Играть сейчас на видео, чтобы сразу показать его в окне эфира.", "▶ Videyo a ap jwe kounye a nan live la : ": "▶ Сейчас играет в эфире: ", "🎞️ Chwazi videyo nan playlist la": "🎞️ Выбрать видео из плейлиста"});
 /* 2.9.7 : donatè/pwen akimile + aktyalizasyon senp */
 Object.assign(I18N_DICT.fr, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nouvelle mise à jour disponible", "Peze pou w mete ajou": "Appuyez pour mettre à jour", "Mete ajou kounye a": "Mettre à jour maintenant", "Ap telechaje aktyalizasyon an…": "Téléchargement de la mise à jour…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Téléchargement terminé. Confirmez l’installation sur votre téléphone.", "🎁 Donatè yo": "🎁 Donateurs", "Pwen live sa a": "Points de ce live", "Total pwen akimile": "Total des points accumulés", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Plus grands donateurs (toujours)", "Poko gen donatè.": "Pas encore de donateur."});
 Object.assign(I18N_DICT.en, {"🔄 Nouvo aktyalizasyon disponib": "🔄 New update available", "Peze pou w mete ajou": "Tap to update", "Mete ajou kounye a": "Update now", "Ap telechaje aktyalizasyon an…": "Downloading the update…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download finished. Confirm the installation on your phone.", "🎁 Donatè yo": "🎁 Donors", "Pwen live sa a": "Points this live", "Total pwen akimile": "Total accumulated points", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Top donors (all time)", "Poko gen donatè.": "No donors yet."});
@@ -9034,8 +9047,20 @@ function ensureLiveWaitingOverlay() {
     '<button type="button" id="btn-live-waiting-add" ' +
     'class="live-waiting-add hidden">' +
     '➕ Ajoute videyo nan playlist la</button>' +
+    // 2.10.8 : chwazi yon videyo playlist la depi ekran atant la
+    '<div class="live-waiting-playlist hidden">' +
+    '<p class="live-waiting-playlist-title">' +
+    '🎞️ Chwazi videyo nan playlist la</p>' +
+    '<ol class="live-waiting-playlist-list"></ol></div>' +
     '</div>';
   screen.appendChild(overlay);
+  overlay.addEventListener('click', (e) => {
+    const btn = e.target.closest &&
+      e.target.closest('[data-waiting-play-index]');
+    if (!btn) return;
+    e.stopPropagation();
+    playLivePlaylistItemNow(Number(btn.dataset.waitingPlayIndex));
+  });
   const addBtn = overlay.querySelector('#btn-live-waiting-add');
   if (addBtn) addBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -9056,6 +9081,19 @@ function renderLiveWaiting() {
   if (note) note.classList.toggle('hidden', !isHost);
   const addBtn = overlay.querySelector('#btn-live-waiting-add');
   if (addBtn) addBtn.classList.toggle('hidden', !isHost);
+  const plBox = overlay.querySelector('.live-waiting-playlist');
+  if (plBox) {
+    plBox.classList.toggle('hidden', !isHost || !livePlaylist.length);
+    const plList = plBox.querySelector('.live-waiting-playlist-list');
+    if (plList && isHost) {
+      plList.innerHTML = livePlaylist.map((item, i) =>
+        '<li><button type="button" class="live-waiting-play-btn" ' +
+        'data-waiting-play-index="' + i + '">' +
+        escapeHtml(trText('▶ Jwe kounye a')) + ' · ' +
+        '<span data-no-i18n>' + (i + 1) + '. ' +
+        escapeHtml(item.name) + '</span></button></li>').join('');
+    }
+  }
   if (typeof applyI18n === 'function') applyI18n(overlay);
 }
 function setLiveWaitingLocal(waiting, reason, notifyServer) {
@@ -9191,6 +9229,7 @@ function restoreLiveOverlay() {
   renderLiveMinimizeButton();
   renderLiveWaiting();
   renderLiveStats();
+  renderLivePlaylistPanels(); // 2.10.8 🔴 Ap jwe ajou
   const video = $('live-video');
   if (video && video.paused) video.play().catch(() => {});
   return true;
@@ -10026,6 +10065,9 @@ function livePlaylistHtml(prefix) {
     '<p class="settings-note">Ou ka kòmanse ak yon sèl videyo ' +
     'epi ajoute lòt videyo nan playlist la pandan ' +
     'live la.</p>' +
+    '<p class="settings-note live-playlist-play-note">' +
+    'Tape ▶ Jwe kounye a sou yon videyo pou l jwe touswit ' +
+    'nan fenèt live la.</p>' +
     '<button type="button" class="live-playlist-add" ' +
     'data-pl-action="add">➕ Ajoute videyo nan playlist la</button>' +
     '<button type="button" class="live-playlist-replace" ' +
@@ -10077,6 +10119,7 @@ function renderLivePlaylistPanels() {
     }
     const list = box.querySelector('.live-playlist-list');
     if (list) {
+      const hostLive = isLiveHostPlaying();
       list.innerHTML = livePlaylist.map((item, i) =>
         '<li class="live-playlist-row' +
         (i === livePlaylistIndex ? ' active' : '') + '">' +
@@ -10085,6 +10128,16 @@ function renderLivePlaylistPanels() {
         'data-no-i18n>' + (i + 1) + '. ' + escapeHtml(item.name) +
         (item.duration ? ' · ' + formatLiveTrimTime(item.duration)
           : '') + '</button>' +
+        // 2.10.8 : bouton pwominan pou chwazi videyo a jwe
+        // kounye a nan fenèt live la (oswa preview anvan live).
+        '<button type="button" class="live-playlist-play-now' +
+        (i === livePlaylistIndex ? ' is-playing' : '') + '" ' +
+        'data-pl-action="select" data-pl-index="' + i + '"' +
+        (i === livePlaylistIndex ? ' aria-current="true"' : '') +
+        '>' + escapeHtml(trText(i === livePlaylistIndex
+          ? '🔴 Ap jwe'
+          : hostLive ? '▶ Jwe kounye a' : '▶ Gade preview a')) +
+        '</button>' +
         '<button type="button" data-pl-action="up" data-pl-index="' +
         i + '"' + (playlistCanMove(livePlaylist.length, i, -1,
           livePlaylistIndex, isLiveHostPlaying()) ? '' : ' disabled') +
@@ -10133,7 +10186,7 @@ function bindLivePlaylistPanel(prefix) {
       livePlaylistShuffle = !livePlaylistShuffle;
       renderLivePlaylistPanels();
     } else if (action === 'clear') clearLivePlaylist();
-    else if (action === 'select') loadLivePlaylistItem(index);
+    else if (action === 'select') playLivePlaylistItemNow(index);
     else if (action === 'remove') removeLivePlaylistItem(index);
     else if (action === 'up') moveLivePlaylistItem(index, -1);
     else if (action === 'down') moveLivePlaylistItem(index, 1);
@@ -10167,6 +10220,26 @@ function probeLivePlaylistDuration(item) {
     probe.onerror = () => probe.removeAttribute('src');
     probe.src = item.url;
   } catch {}
+}
+/* 2.10.8 : tape yon videyo nan playlist la = li jwe kounye a
+   nan fenèt live la. loadLivePlaylistItem fè rekaptire +
+   replaceTrack (2.10.7) pou preview animatè a ak espektatè yo
+   chanje imedyatman ; soti nan ekran atant la tou, epi si
+   live la te minimize, nou retounen nan fenèt live la. */
+function playLivePlaylistItemNow(index) {
+  if (index < 0 || index >= livePlaylist.length) return false;
+  const item = livePlaylist[index];
+  if (index === livePlaylistIndex && isLiveHostPlaying() &&
+      !(liveSession && liveSession.waiting)) {
+    toast(trText('🔴 Ap jwe') + ' : ' + item.name);
+    return true;
+  }
+  loadLivePlaylistItem(index);
+  if (liveMinimized) restoreLiveOverlay();
+  toast(trText(isLiveHostPlaying()
+    ? '▶ Videyo a ap jwe kounye a nan live la : '
+    : '▶ Gade preview a') + (isLiveHostPlaying() ? item.name : ''));
+  return true;
 }
 async function loadLivePlaylistItem(index) {
   if (!livePlaylist.length) return false;
@@ -11248,6 +11321,9 @@ function ensureLiveInteractUI() {
     'aria-expanded="false" data-no-i18n>\u25BC</button></div>' +
     '<button type="button" id="btn-live-host-playlist-add" ' +
     'class="live-playlist-add">➕ Ajoute videyo nan playlist la</button>' +
+    '<button type="button" id="btn-live-host-playlist-open" ' +
+    'class="live-host-playlist-open">' +
+    '🎞️ Chwazi videyo nan playlist la</button>' +
     '<div id="live-host-source-body" class="hidden">' +
     liveSourceButtonsHtml() +
     '<div id="live-host-file-slot"></div>' +
@@ -11329,6 +11405,20 @@ function ensureLiveInteractUI() {
   const fileEl = () => $('live-file-video');
   bindLiveTrimControls('live-host', fileEl); // 2.9.2
   bindLivePlaylistPanel('live-host'); // 2.9.6
+  $('btn-live-host-playlist-open').addEventListener('click', () => {
+    // 2.10.8 : ouvri panèl sous la epi montre playlist la pou
+    // animatè a chwazi videyo ki pou jwe kounye a nan live la.
+    const body = $('live-host-source-body');
+    body.classList.remove('hidden');
+    const toggle = $('btn-live-host-source-toggle');
+    toggle.textContent = '\u25B2';
+    toggle.setAttribute('aria-expanded', 'true');
+    renderLivePlaylistPanels();
+    const pl = $('live-host-playlist');
+    if (pl && pl.scrollIntoView) {
+      pl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
   $('btn-live-host-playlist-add').addEventListener('click', () => {
     const input = document.querySelector(
       '#live-host-playlist .live-playlist-file');
