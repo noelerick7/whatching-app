@@ -7,6 +7,24 @@
 <title>NEVIATALK</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
+<script>
+/* 2.11.0 : si yon sesyon aktif egziste sou telefòn sa a, Akèy la
+   parèt depi premye penti a — ekran enskripsyon an pa janm flache.
+   Apre 30 jou san aktivite, ekran koneksyon an rete pou rekonekte. */
+try {
+  var _t = localStorage.getItem('whatching_token');
+  var _m = localStorage.getItem('whatching_me');
+  var _la = JSON.parse(localStorage.getItem('whatching_lastActiveAt') || 'null');
+  if (_t && _m && _t !== 'null' && _m !== 'null' &&
+      (!_la || Date.now() - _la <= 30 * 24 * 60 * 60 * 1000)) {
+    document.documentElement.classList.add('session-home');
+  }
+} catch (e) {}
+</script>
+<style>
+html.session-home #screen-auth { display: none !important; }
+html.session-home #screen-home { display: flex !important; }
+</style>
 </head>
 <body>
 

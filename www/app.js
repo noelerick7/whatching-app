@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.9';
+const APP_VERSION = '2.11.0';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.9';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -77,6 +77,8 @@ const I18N_DICT = { fr: {"Pataje ekran an mache nan app la : Android ap mande w 
 
 Object.assign(I18N_DICT.fr, {") ✅ Kòmanse live la nan app ": ") ✅ Commencez le live dans l’app ", "Telechaje dokiman an": "Télécharger le document", "Telechaje foto a": "Télécharger la photo", "Telechaje vwa a": "Télécharger le vocal", "Efase piblikasyon an": "Supprimer la publication", "🔒 Gwoup verouye": "🔒 Groupe verrouillé", "Li": "Lu", "Rive": "Reçu"});
 Object.assign(I18N_DICT.en, {") ✅ Kòmanse live la nan app ": ") ✅ Start the live in the app ", "Telechaje dokiman an": "Download document", "Telechaje foto a": "Download photo", "Telechaje vwa a": "Download voice", "Efase piblikasyon an": "Delete post", "🔒 Gwoup verouye": "🔒 Locked group", "Li": "Read", "Rive": "Delivered"});
+Object.assign(I18N_DICT.fr, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Vous n'avez pas utilisé NEVIATALK depuis 30 jours. Reconnectez-vous pour continuer.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Votre session a expiré. Reconnectez-vous pour continuer."});
+Object.assign(I18N_DICT.en, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "You have not used NEVIATALK for 30 days. Log in again to continue.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Your session has expired. Log in again to continue."});
 /* 1.8.0 : nouvo tèks (lis nwa, vi prive, mansyon, modifye, polis, koulè) */
 Object.assign(I18N_DICT.fr, {"NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.": "NEVIATALK version 1.8.0 — discutez en temps réel avec les personnes qui ont la même application. Nouveau dans 1.8.0 : blocage de contacts et liste noire, confidentialité des statuts, repartage et mentions dans les statuts, modification des messages pendant 15 minutes, police du texte et couleur de l’app. Avant : logo NEVIATALK, paramètres de langue, seuls les noms s’affichent, sonnerie par contact, appels de groupe, conversations verrouillées, abonnés et live.", "🚫 Bloke kontak la": "🚫 Bloquer le contact", "✅ Debloke kontak la": "✅ Débloquer le contact", "🚫 Lis nwa": "🚫 Liste noire", "Debloke": "Débloquer", "🚫 Mesaj kache": "🚫 Message masqué", "Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.": "Les personnes que vous bloquez ne peuvent plus vous envoyer de messages ni vous appeler, et elles n’apparaissent plus dans vos contacts ni vos discussions.", "Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.": "Dans les groupes, les messages des personnes bloquées sont masqués uniquement sur votre écran ; les autres membres continueront de les voir.", "Poko gen moun ou bloke.": "Vous n’avez encore bloqué personne.", "Wè epi debloke moun ou te bloke yo.": "Voir et débloquer les personnes que vous avez bloquées.", " moun bloke": " personne(s) bloquée(s)", "Bloke ": "Bloquer ", " ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.": " ? Cette personne ne pourra plus vous envoyer de messages ni vous appeler, et elle n’apparaîtra plus dans vos contacts ni vos discussions. Dans les groupes, ses messages seront masqués sur votre écran. Vous pouvez la débloquer à tout moment dans Paramètres → 🚫 Liste noire.", "Debloke ": "Débloquer ", " ? Moun sa a ap ka voye w mesaj epi rele w ankò.": " ? Cette personne pourra de nouveau vous envoyer des messages et vous appeler.", "Ou bloke ": "Vous avez bloqué ", "Ou debloke ": "Vous avez débloqué ", ". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.": ". Débloquez cette personne dans Paramètres → 🚫 Liste noire pour lui reparler.", "👁 Vi prive estati": "👁 Confidentialité du statut", "👁 Vi prive estati : ": "👁 Confidentialité du statut : ", "👁 Odyans : ": "👁 Audience : ", "Chwazi odyans estati a": "Choisir l’audience du statut", "Tout moun": "Tout le monde", "Eksepte...": "Sauf...", "Sèlman...": "Seulement...", "Tout moun ki gen NEVIATALK ka wè estati w yo.": "Toutes les personnes qui ont NEVIATALK peuvent voir vos statuts.", "Sèlman kontak ou yo ka wè estati w yo.": "Seuls vos contacts peuvent voir vos statuts.", "Tout moun eksepte moun ou chwazi yo.": "Tout le monde sauf les personnes que vous choisissez.", "Sèlman moun ou chwazi yo ka wè estati w yo.": "Seules les personnes que vous choisissez peuvent voir vos statuts.", "Chwazi ki moun ki ka wè estati w yo.": "Choisissez qui peut voir vos statuts.", "Eksepte ": "Sauf ", "Sèlman ": "Seulement ", " kontak": " contact(s)", "Eksepte moun sa yo": "Sauf ces personnes", "Sèlman moun sa yo": "Seulement ces personnes", "Moun ou chwazi yo pa ap wè estati w yo.": "Les personnes choisies ne verront pas vos statuts.", "Sèlman moun ou chwazi yo ap wè estati w yo.": "Seules les personnes choisies verront vos statuts.", "Chwazi omwen yon kontak pou « Sèlman... ».": "Choisissez au moins un contact pour « Seulement... ».", "Vi prive estati a anrejistre ✅": "Confidentialité du statut enregistrée ✅", "Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.": "Publiez un statut texte, photo, audio ou vidéo (photo et vidéo depuis la galerie). Choisissez qui peut le voir avec le bouton Confidentialité, et il disparaîtra automatiquement après 24 heures.", "@ Mansyone": "@ Mentionner", "Mansyone nan estati a": "Mentionner dans le statut", "Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.": "Choisissez les contacts et groupes à mentionner. Ils recevront une notification.", "Retire mansyon an": "Retirer la mention", " mansyone w nan estati li 📣": " vous a mentionné dans son statut 📣", " mansyone gwoup ": " a mentionné le groupe ", " nan estati li 📣": " dans son statut 📣", "Gwoup sa a pa disponib.": "Ce groupe n’est pas disponible.", "↪️ Repataje": "↪️ Repartager", "↪️ Repataje depi": "↪️ Repartagé depuis", "Estati a repataje ✅ Li parèt nan estati pa w kounye a.": "Statut repartagé ✅ Il apparaît maintenant dans vos statuts.", "Ap repataje…": "Repartage…", "✏️ Modifye": "✏️ Modifier", "✏️ Modifye mesaj la": "✏️ Modifier le message", "Ou ka modifye yon mesaj pandan 15 minit apre w voye l.": "Vous pouvez modifier un message pendant 15 minutes après l’envoi.", "15 minit yo pase : ou pa ka modifye mesaj sa a ankò.": "Les 15 minutes sont passées : vous ne pouvez plus modifier ce message.", "Anrejistre": "Enregistrer", "Ap anrejistre…": "Enregistrement…", "Mesaj la pa ka vid.": "Le message ne peut pas être vide.", "Mesaj la modifye ✅": "Message modifié ✅", "modifye": "modifié", "🔤 Polis": "🔤 Police", "Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.": "Choisissez votre police et votre taille de texte préférées. Elles s’appliquent à toute l’app.", "Defò": "Par défaut", "Serif": "Serif", "Monospace": "Monospace", "Awondi": "Arrondie", "Elegan": "Élégante", "Gwosè tèks": "Taille du texte", "Gwosè tèks : Ti": "Taille du texte : Petit", "Gwosè tèks : Nòmal": "Taille du texte : Normal", "Gwosè tèks : Gwo": "Taille du texte : Grand", "Bonjou ! Sa a se yon egzanp tèks NEVIATALK.": "Bonjour ! Voici un exemple de texte NEVIATALK.", "🎨 Koulè app la": "🎨 Couleur de l’app", "Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.": "La couleur du clavier du téléphone dépend des paramètres de votre téléphone ; ici, vous changez la couleur de NEVIATALK, y compris la barre où vous écrivez vos messages.", "Mov": "Violet", "Vèt": "Vert", "Ble": "Bleu", "Woz": "Rose", "Oranj": "Orange", "Wouj": "Rouge", "Fini": "Terminé", " chwazi": " sélectionné(s)"});
 Object.assign(I18N_DICT.en, {"NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.": "NEVIATALK version 1.8.0 — talk in real time with people who have the same app. New in 1.8.0: blocking contacts and blacklist, status privacy, resharing and mentions in statuses, editing messages for 15 minutes, text font and app color. Before: NEVIATALK logo, language settings, only names shown, per-contact ringtone, group calls, locked conversations, followers and live.", "🚫 Bloke kontak la": "🚫 Block contact", "✅ Debloke kontak la": "✅ Unblock contact", "🚫 Lis nwa": "🚫 Blacklist", "Debloke": "Unblock", "🚫 Mesaj kache": "🚫 Hidden message", "Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.": "People you block can no longer message or call you, and they no longer appear in your contacts or chats.", "Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.": "In groups, messages from people you blocked are hidden on your screen only; other members will still see them.", "Poko gen moun ou bloke.": "You have not blocked anyone yet.", "Wè epi debloke moun ou te bloke yo.": "See and unblock the people you blocked.", " moun bloke": " blocked people", "Bloke ": "Block ", " ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.": "? This person will no longer be able to message or call you, and will no longer appear in your contacts or chats. In groups, their messages will be hidden on your screen. You can unblock them anytime in Settings → 🚫 Blacklist.", "Debloke ": "Unblock ", " ? Moun sa a ap ka voye w mesaj epi rele w ankò.": "? This person will be able to message and call you again.", "Ou bloke ": "You blocked ", "Ou debloke ": "You unblocked ", ". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.": ". Unblock them in Settings → 🚫 Blacklist to talk to them again.", "👁 Vi prive estati": "👁 Status privacy", "👁 Vi prive estati : ": "👁 Status privacy: ", "👁 Odyans : ": "👁 Audience: ", "Chwazi odyans estati a": "Choose status audience", "Tout moun": "Everyone", "Eksepte...": "Except...", "Sèlman...": "Only...", "Tout moun ki gen NEVIATALK ka wè estati w yo.": "Everyone with NEVIATALK can see your statuses.", "Sèlman kontak ou yo ka wè estati w yo.": "Only your contacts can see your statuses.", "Tout moun eksepte moun ou chwazi yo.": "Everyone except the people you choose.", "Sèlman moun ou chwazi yo ka wè estati w yo.": "Only the people you choose can see your statuses.", "Chwazi ki moun ki ka wè estati w yo.": "Choose who can see your statuses.", "Eksepte ": "Except ", "Sèlman ": "Only ", " kontak": " contact(s)", "Eksepte moun sa yo": "Except these people", "Sèlman moun sa yo": "Only these people", "Moun ou chwazi yo pa ap wè estati w yo.": "The people you choose will not see your statuses.", "Sèlman moun ou chwazi yo ap wè estati w yo.": "Only the people you choose will see your statuses.", "Chwazi omwen yon kontak pou « Sèlman... ».": "Choose at least one contact for “Only...”.", "Vi prive estati a anrejistre ✅": "Status privacy saved ✅", "Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.": "Post a text, photo, audio or video status (photo and video from the gallery). Choose who can see it with the Privacy button, and it will disappear automatically after 24 hours.", "@ Mansyone": "@ Mention", "Mansyone nan estati a": "Mention in status", "Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.": "Choose the contacts and groups you want to mention. They will get a notification.", "Retire mansyon an": "Remove mention", " mansyone w nan estati li 📣": " mentioned you in their status 📣", " mansyone gwoup ": " mentioned the group ", " nan estati li 📣": " in their status 📣", "Gwoup sa a pa disponib.": "This group is not available.", "↪️ Repataje": "↪️ Reshare", "↪️ Repataje depi": "↪️ Reshared from", "Estati a repataje ✅ Li parèt nan estati pa w kounye a.": "Status reshared ✅ It now appears in your statuses.", "Ap repataje…": "Resharing…", "✏️ Modifye": "✏️ Edit", "✏️ Modifye mesaj la": "✏️ Edit message", "Ou ka modifye yon mesaj pandan 15 minit apre w voye l.": "You can edit a message for 15 minutes after sending it.", "15 minit yo pase : ou pa ka modifye mesaj sa a ankò.": "The 15 minutes are over: you can no longer edit this message.", "Anrejistre": "Save", "Ap anrejistre…": "Saving…", "Mesaj la pa ka vid.": "The message cannot be empty.", "Mesaj la modifye ✅": "Message edited ✅", "modifye": "edited", "🔤 Polis": "🔤 Font", "Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.": "Choose your favorite font and text size. It applies across the whole app.", "Defò": "Default", "Serif": "Serif", "Monospace": "Monospace", "Awondi": "Rounded", "Elegan": "Elegant", "Gwosè tèks": "Text size", "Gwosè tèks : Ti": "Text size: Small", "Gwosè tèks : Nòmal": "Text size: Normal", "Gwosè tèks : Gwo": "Text size: Large", "Bonjou ! Sa a se yon egzanp tèks NEVIATALK.": "Hello! This is a sample of NEVIATALK text.", "🎨 Koulè app la": "🎨 App color", "Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.": "The phone keyboard color itself depends on your phone settings; here you change NEVIATALK's color, including the bar where you write messages.", "Mov": "Purple", "Vèt": "Green", "Ble": "Blue", "Woz": "Pink", "Oranj": "Orange", "Wouj": "Red", "Fini": "Done", " chwazi": " selected"});
@@ -556,6 +558,16 @@ Object.assign(I18N_DICT.zh, {"Fenèt live la": "直播窗口", "Deplase fenèt l
 Object.assign(I18N_DICT.ja, {"Fenèt live la": "ライブウィンドウ", "Deplase fenèt la": "ウィンドウを移動", "Agrandi fenèt la": "ウィンドウを拡大", "Redwi fenèt la": "ウィンドウを縮小", "Louvri live la an plen ekran": "ライブを全画面で開く", "Fèmen fenèt la (live la kontinye)": "ウィンドウを閉じる（ライブ継続）", "Ajoute videyo": "動画を追加", "Supp": "削除", "Videyo playlist yo": "プレイリストの動画", "Pa gen videyo nan playlist la": "プレイリストに動画がありません", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "ライブはウィンドウで続きます。タップして開きます。"});
 Object.assign(I18N_DICT.ko, {"Fenèt live la": "라이브 창", "Deplase fenèt la": "창 이동", "Agrandi fenèt la": "창 확대", "Redwi fenèt la": "창 축소", "Louvri live la an plen ekran": "라이브 전체 화면 열기", "Fèmen fenèt la (live la kontinye)": "창 닫기 (라이브 계속)", "Ajoute videyo": "동영상 추가", "Supp": "삭제", "Videyo playlist yo": "재생목록 동영상", "Pa gen videyo nan playlist la": "재생목록에 동영상이 없습니다", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "라이브가 창에서 계속됩니다. 눌러서 다시 여세요."});
 Object.assign(I18N_DICT.ru, {"Fenèt live la": "Окно эфира", "Deplase fenèt la": "Переместить окно", "Agrandi fenèt la": "Увеличить окно", "Redwi fenèt la": "Уменьшить окно", "Louvri live la an plen ekran": "Открыть эфир на весь экран", "Fèmen fenèt la (live la kontinye)": "Закрыть окно (эфир продолжается)", "Ajoute videyo": "Добавить видео", "Supp": "Удалить", "Videyo playlist yo": "Видео плейлиста", "Pa gen videyo nan playlist la": "В плейлисте нет видео", "Live la ap kontinye nan fenèt la. Tape l pou w relouvri l.": "Эфир продолжается в окне. Нажмите, чтобы открыть."});
+Object.assign(I18N_DICT.es, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "No has usado NEVIATALK desde hace 30 días. Vuelve a iniciar sesión para continuar.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Tu sesión ha expirado. Vuelve a iniciar sesión para continuar."});
+Object.assign(I18N_DICT.pt, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Você não usa o NEVIATALK há 30 dias. Entre novamente para continuar.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Sua sessão expirou. Entre novamente para continuar."});
+Object.assign(I18N_DICT.de, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Du hast NEVIATALK seit 30 Tagen nicht genutzt. Melde dich erneut an, um fortzufahren.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Deine Sitzung ist abgelaufen. Melde dich erneut an, um fortzufahren."});
+Object.assign(I18N_DICT.it, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Non usi NEVIATALK da 30 giorni. Accedi di nuovo per continuare.", "Sesyon w ekspire. Rekonekte pou kontinye.": "La tua sessione è scaduta. Accedi di nuovo per continuare."});
+Object.assign(I18N_DICT.nl, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Je hebt NEVIATALK al 30 dagen niet gebruikt. Log opnieuw in om door te gaan.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Je sessie is verlopen. Log opnieuw in om door te gaan."});
+Object.assign(I18N_DICT.ar, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "لم تستخدم NEVIATALK منذ 30 يومًا. سجّل الدخول مرة أخرى للمتابعة.", "Sesyon w ekspire. Rekonekte pou kontinye.": "انتهت جلستك. سجّل الدخول مرة أخرى للمتابعة."});
+Object.assign(I18N_DICT.zh, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "您已经 30 天没有使用 NEVIATALK 了。请重新登录以继续。", "Sesyon w ekspire. Rekonekte pou kontinye.": "您的会话已过期。请重新登录以继续。"});
+Object.assign(I18N_DICT.ja, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "30日間NEVIATALKを使用していません。続けるには再度ログインしてください。", "Sesyon w ekspire. Rekonekte pou kontinye.": "セッションの有効期限が切れました。再度ログインしてください。"});
+Object.assign(I18N_DICT.ko, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "30일 동안 NEVIATALK를 사용하지 않았습니다. 계속하려면 다시 로그인하세요.", "Sesyon w ekspire. Rekonekte pou kontinye.": "세션이 만료되었습니다. 계속하려면 다시 로그인하세요."});
+Object.assign(I18N_DICT.ru, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Вы не использовали NEVIATALK 30 дней. Войдите снова, чтобы продолжить.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Ваша сессия истекла. Войдите снова, чтобы продолжить."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -810,6 +822,26 @@ function touchActivity() {
 document.addEventListener('pointerdown', touchActivity);
 document.addEventListener('keydown', touchActivity);
 
+/* 2.11.0 : dènye kont ki te konekte sou telefòn sa a (non, nimewo,
+   email) — li rete menm apre sesyon an ekspire/dekonekte, pou ekran
+   rekoneksyon an parèt deja ranpli. Li pa janm efase ak token an. */
+function rememberKnownAccount(info) {
+  if (!info || !info.phone) return;
+  const prev = store.get('known_account', null) || {};
+  store.set('known_account', {
+    name: info.name || prev.name || '',
+    phone: info.phone,
+    email: info.email || prev.email || '',
+  });
+}
+function prefillKnownAccount() {
+  const known = store.get('known_account', null);
+  if (!known) return;
+  if (known.name && $('auth-name')) $('auth-name').value = known.name;
+  if (known.phone && $('auth-phone')) $('auth-phone').value = known.phone;
+  if (known.email && $('auth-email')) $('auth-email').value = known.email;
+}
+
 function serverUrl() {
   const saved = store.get('serverUrl', '');
   return (saved || DEFAULT_SERVER_URL).replace(/\/+$/, '');
@@ -1045,12 +1077,18 @@ async function api(path, options = {}) {
     }
     // Sesyon an ekspire (egzanp sèvè a redemare epi kont la efase) :
     // retounen nan ekran enskripsyon an otomatikman, yon sèl fwa.
+    // 2.11.0 : sèlman yon ekspirasyon KONFIME pa sèvè a (30 jou san
+    // aktivite, oswa sesyon revoke/pa valab) voye moun nan rekonekte.
+    // Yon 401 san kòd konfime, yon erè rezo oswa sèvè k ap reveye pa
+    // janm efase sesyon an — Akèy la rete louvri.
     if (res.status === 401 && state.token &&
+        (err.errorCode === 'session_expired_inactive' ||
+         err.errorCode === 'session_invalid') &&
         path !== '/register' && path !== '/verify' &&
         path !== '/login' && path !== '/login/verify' &&
         path !== '/auth/google' &&
         !path.startsWith('/login/pending/')) {
-      sessionExpired(data.error && data.error.includes('30 jou')
+      sessionExpired(err.errorCode === 'session_expired_inactive'
         ? data.error : undefined);
     }
     throw err;
@@ -1077,10 +1115,15 @@ function sessionExpired(message) {
   state.conversations = []; state.statuses = []; state.currentPeer = null;
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   store.del('token'); store.del('me'); store.del('lastActiveAt');
+  store.del('session_id');
   $('auth-step-code').classList.add('hidden');
   $('auth-step-register').classList.remove('hidden');
+  // 2.11.0 : rekoneksyon, pa enskripsyon — mòd koneksyon an ak
+  // nimewo/email kont la deja ranpli.
+  setAuthMode('login');
+  prefillKnownAccount();
   showScreen('auth');
-  const text = message || 'Sesyon w ekspire. Enskri ankò pou kontinye.';
+  const text = message || 'Sesyon w ekspire. Rekonekte pou kontinye.';
   authError(text);
   toast(text);
 }
@@ -1379,6 +1422,8 @@ async function handleAuthResult2100(data, login) {
   };
   store.set('token', state.token);
   store.set('me', state.me);
+  rememberKnownAccount({ name: data.name, phone: data.phone,
+    email: data.email || pendingEmail });
   if (data.sessionId) store.set('session_id', data.sessionId);
   pendingGoogleIdToken = null;
   lastActivityWrite = 0; touchActivity();
@@ -4707,6 +4752,8 @@ $('btn-logout').addEventListener('click', async () => {
   sessionExpiryHandled = false;
   store.del('token'); store.del('me'); store.del('lastActiveAt');
   store.del('session_id');
+  setAuthMode('login');
+  prefillKnownAccount();
   showScreen('auth');
   toast('Ou dekonekte sou telefòn sa a.');
 });
@@ -5273,30 +5320,35 @@ async function enterApp() {
   checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
 }
 (async function boot() {
+  // 2.11.0 : depi kont la kreye epi sesyon an aktif, app la louvri
+  // DIRÈK sou Akèy la — ekran enskripsyon an pa parèt ditou (pa menm
+  // yon flach : index.html kache l anvan premye penti a). Verifikasyon
+  // sèvè a fèt an background nan enterApp() ; si sèvè a ap reveye oswa
+  // pa gen entènèt, Akèy la rete louvri ak done lokal yo.
   if (state.token && state.me) {
+    rememberKnownAccount(state.me);
     const lastActiveAt = store.get('lastActiveAt', null);
     if (lastActiveAt && Date.now() - lastActiveAt > INACTIVITY_MS) {
+      // Plis pase 30 jou san ouvri app la sou telefòn SA A : rekonekte
+      // (mòd koneksyon, nimewo/email deja ranpli — pa enskripsyon).
       state.token = null; state.me = null;
       store.del('token'); store.del('me'); store.del('lastActiveAt');
+      store.del('session_id');
+      setAuthMode('login');
+      prefillKnownAccount();
       showScreen('auth');
-      const text = 'Ou pa t itilize NEVIATALK depi 30 jou. Enskri ankò pou kontinye.';
+      const text = 'Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.';
       authError(text); toast(text);
       return;
     }
-    if (!lastActiveAt) touchActivity(); // ansyen vèsyon : kontè a kòmanse kounye a
-    // Verifye token an toujou valab anvan n antre
-    try {
-      await api('/contacts');
-      await enterApp();
-      return;
-    } catch (e) {
-      // 401 : sessionExpired() deja montre mesaj la epi retounen enskri
-      if (e.status !== 401) {
-        state.token = null; state.me = null;
-        store.del('token'); store.del('me');
-      }
-      return;
-    }
+    await enterApp();
+    return;
+  }
+  // Pa gen sesyon : si yon kont te deja konekte sou telefòn sa a,
+  // montre koneksyon an deja ranpli ; sinon enskripsyon an.
+  if (store.get('known_account', null)) {
+    setAuthMode('login');
+    prefillKnownAccount();
   }
   showScreen('auth');
 })();
