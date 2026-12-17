@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.0';
+const APP_VERSION = '2.11.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -265,6 +265,20 @@ Object.assign(I18N_DICT.zh, {"Profil & kont": "个人资料与账号", "Notifika
 Object.assign(I18N_DICT.ja, {"Profil & kont": "プロフィールとアカウント", "Notifikasyon & son": "通知とサウンド", "Vi prive & sekirite": "プライバシーとセキュリティ", "Chat & aparans": "チャットと外観", "Aktalizasyon & sèvè": "アップデートとサーバー", "Chèche nan paramèt yo…": "設定を検索…", "Pa gen paramèt ki koresponn ak rechèch la.": "検索に一致する設定はありません。", "Lòt paramèt": "その他の設定"});
 Object.assign(I18N_DICT.ko, {"Profil & kont": "프로필 및 계정", "Notifikasyon & son": "알림 및 소리", "Vi prive & sekirite": "개인정보 및 보안", "Chat & aparans": "채팅 및 모양", "Aktalizasyon & sèvè": "업데이트 및 서버", "Chèche nan paramèt yo…": "설정 검색…", "Pa gen paramèt ki koresponn ak rechèch la.": "검색과 일치하는 설정이 없습니다.", "Lòt paramèt": "기타 설정"});
 Object.assign(I18N_DICT.ru, {"Profil & kont": "Профиль и аккаунт", "Notifikasyon & son": "Уведомления и звуки", "Vi prive & sekirite": "Конфиденциальность и безопасность", "Chat & aparans": "Чат и внешний вид", "Aktalizasyon & sèvè": "Обновления и сервер", "Chèche nan paramèt yo…": "Поиск в настройках…", "Pa gen paramèt ki koresponn ak rechèch la.": "Нет настроек, соответствующих поиску.", "Lòt paramèt": "Другие настройки"});
+
+/* 2.11.1 : verouye app la (PIN + figi/anprent) */
+Object.assign(I18N_DICT.fr, {"🔒 Verouye app la": "🔒 Verrouiller l’application", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Verrouillez NEVIATALK avec un PIN, la reconnaissance faciale ou votre empreinte. Le PIN reste sur ce téléphone uniquement.", "Aktive verouyaj app la": "Activer le verrouillage de l’app", "Kilè pou l verouye": "Quand verrouiller", "Touswit": "Immédiatement", "Apre 1 minit": "Après 1 minute", "Apre 5 minit": "Après 5 minutes", "Lè app la fèmen": "À la fermeture de l’app", "😊 Rekonesans facial / anprent": "😊 Reconnaissance faciale / empreinte", "Kòd telefòn nan kòm sekou": "Code du téléphone en secours", "🔒 Mete PIN app la": "🔒 Définir le PIN de l’app", "🔒 Chanje PIN app la": "🔒 Changer le PIN de l’app", "🔒 Verouye kounye a": "🔒 Verrouiller maintenant", "Antre PIN app la (4 a 6 chif).": "Entrez le PIN de l’app (4 à 6 chiffres).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Choisissez un PIN de 4 à 6 chiffres pour l’app.", "PIN app la pa bon. Eseye ankò.": "PIN de l’app incorrect. Réessayez.", "M bliye PIN lan": "J’ai oublié le PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Reconnectez-vous avec le code par e-mail pour retirer le verrouillage et définir un nouveau PIN. Votre compte ne sera pas perdu.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "Verrouillage de l’app retiré. Définissez un nouveau PIN dans les Paramètres si vous voulez.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "La reconnaissance faciale / l’empreinte n’est pas disponible sur ce téléphone, ou vous n’avez pas encore enregistré votre visage/empreinte dans les paramètres du téléphone. Le PIN fonctionnera toujours.", "Deverouye ak figi / anprent": "Déverrouiller avec le visage / l’empreinte", "Verouyaj app la aktive 🔒": "Verrouillage de l’app activé 🔒", "Verouyaj app la dezaktive.": "Verrouillage de l’app désactivé."});
+Object.assign(I18N_DICT.en, {"🔒 Verouye app la": "🔒 Lock the app", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Lock NEVIATALK with a PIN, face recognition or your fingerprint. The PIN stays on this phone only.", "Aktive verouyaj app la": "Enable app lock", "Kilè pou l verouye": "When to lock", "Touswit": "Immediately", "Apre 1 minit": "After 1 minute", "Apre 5 minit": "After 5 minutes", "Lè app la fèmen": "When the app closes", "😊 Rekonesans facial / anprent": "😊 Face recognition / fingerprint", "Kòd telefòn nan kòm sekou": "Phone code as fallback", "🔒 Mete PIN app la": "🔒 Set app PIN", "🔒 Chanje PIN app la": "🔒 Change app PIN", "🔒 Verouye kounye a": "🔒 Lock now", "Antre PIN app la (4 a 6 chif).": "Enter the app PIN (4 to 6 digits).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Choose a 4 to 6 digit PIN for the app.", "PIN app la pa bon. Eseye ankò.": "Wrong app PIN. Try again.", "M bliye PIN lan": "I forgot the PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Log in again with the email code to remove the lock and set a new PIN. Your account will not be lost.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "App lock removed. Set a new PIN in Settings if you want.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "Face recognition / fingerprint is not available on this phone, or you have not enrolled your face/fingerprint in the phone settings yet. The PIN will always work.", "Deverouye ak figi / anprent": "Unlock with face / fingerprint", "Verouyaj app la aktive 🔒": "App lock enabled 🔒", "Verouyaj app la dezaktive.": "App lock disabled."});
+Object.assign(I18N_DICT.es, {"🔒 Verouye app la": "🔒 Bloquear la aplicación", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Bloquea NEVIATALK con un PIN, reconocimiento facial o tu huella. El PIN se guarda solo en este teléfono.", "Aktive verouyaj app la": "Activar el bloqueo de la aplicación", "Kilè pou l verouye": "Cuándo bloquear", "Touswit": "Inmediatamente", "Apre 1 minit": "Después de 1 minuto", "Apre 5 minit": "Después de 5 minutos", "Lè app la fèmen": "Al cerrar la aplicación", "😊 Rekonesans facial / anprent": "😊 Reconocimiento facial / huella", "Kòd telefòn nan kòm sekou": "Código del teléfono como respaldo", "🔒 Mete PIN app la": "🔒 Crear el PIN de la aplicación", "🔒 Chanje PIN app la": "🔒 Cambiar el PIN de la aplicación", "🔒 Verouye kounye a": "🔒 Bloquear ahora", "Antre PIN app la (4 a 6 chif).": "Introduce el PIN de la aplicación (4 a 6 dígitos).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Elige un PIN de 4 a 6 dígitos para la aplicación.", "PIN app la pa bon. Eseye ankò.": "PIN de la aplicación incorrecto. Inténtalo de nuevo.", "M bliye PIN lan": "Olvidé el PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Vuelve a iniciar sesión con el código por correo para quitar el bloqueo y crear un PIN nuevo. Tu cuenta no se perderá.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "Bloqueo de la aplicación eliminado. Crea un PIN nuevo en Ajustes si quieres.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "El reconocimiento facial / la huella no está disponible en este teléfono, o aún no registraste tu rostro/huella en los ajustes del teléfono. El PIN siempre funcionará.", "Deverouye ak figi / anprent": "Desbloquear con rostro / huella", "Verouyaj app la aktive 🔒": "Bloqueo de la aplicación activado 🔒", "Verouyaj app la dezaktive.": "Bloqueo de la aplicación desactivado."});
+Object.assign(I18N_DICT.pt, {"🔒 Verouye app la": "🔒 Bloquear o aplicativo", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Bloqueie o NEVIATALK com PIN, reconhecimento facial ou sua digital. O PIN fica só neste telefone.", "Aktive verouyaj app la": "Ativar o bloqueio do aplicativo", "Kilè pou l verouye": "Quando bloquear", "Touswit": "Imediatamente", "Apre 1 minit": "Após 1 minuto", "Apre 5 minit": "Após 5 minutos", "Lè app la fèmen": "Ao fechar o aplicativo", "😊 Rekonesans facial / anprent": "😊 Reconhecimento facial / digital", "Kòd telefòn nan kòm sekou": "Código do telefone como alternativa", "🔒 Mete PIN app la": "🔒 Definir o PIN do aplicativo", "🔒 Chanje PIN app la": "🔒 Alterar o PIN do aplicativo", "🔒 Verouye kounye a": "🔒 Bloquear agora", "Antre PIN app la (4 a 6 chif).": "Digite o PIN do aplicativo (4 a 6 dígitos).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Escolha um PIN de 4 a 6 dígitos para o aplicativo.", "PIN app la pa bon. Eseye ankò.": "PIN do aplicativo incorreto. Tente novamente.", "M bliye PIN lan": "Esqueci o PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Entre novamente com o código por e-mail para remover o bloqueio e definir um novo PIN. Sua conta não será perdida.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "Bloqueio do aplicativo removido. Defina um novo PIN nas Configurações se quiser.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "O reconhecimento facial / a digital não está disponível neste telefone, ou você ainda não cadastrou seu rosto/digital nas configurações do telefone. O PIN sempre funcionará.", "Deverouye ak figi / anprent": "Desbloquear com rosto / digital", "Verouyaj app la aktive 🔒": "Bloqueio do aplicativo ativado 🔒", "Verouyaj app la dezaktive.": "Bloqueio do aplicativo desativado."});
+Object.assign(I18N_DICT.de, {"🔒 Verouye app la": "🔒 App sperren", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Sperren Sie NEVIATALK mit PIN, Gesichtserkennung oder Fingerabdruck. Die PIN bleibt nur auf diesem Telefon.", "Aktive verouyaj app la": "App-Sperre aktivieren", "Kilè pou l verouye": "Wann sperren", "Touswit": "Sofort", "Apre 1 minit": "Nach 1 Minute", "Apre 5 minit": "Nach 5 Minuten", "Lè app la fèmen": "Beim Schließen der App", "😊 Rekonesans facial / anprent": "😊 Gesichtserkennung / Fingerabdruck", "Kòd telefòn nan kòm sekou": "Telefoncode als Alternative", "🔒 Mete PIN app la": "🔒 App-PIN festlegen", "🔒 Chanje PIN app la": "🔒 App-PIN ändern", "🔒 Verouye kounye a": "🔒 Jetzt sperren", "Antre PIN app la (4 a 6 chif).": "Geben Sie die App-PIN ein (4 bis 6 Ziffern).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Wählen Sie eine App-PIN mit 4 bis 6 Ziffern.", "PIN app la pa bon. Eseye ankò.": "Falsche App-PIN. Versuchen Sie es erneut.", "M bliye PIN lan": "PIN vergessen", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Melden Sie sich mit dem E-Mail-Code erneut an, um die Sperre zu entfernen und eine neue PIN festzulegen. Ihr Konto geht nicht verloren.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "App-Sperre entfernt. Legen Sie in den Einstellungen eine neue PIN fest, wenn Sie möchten.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "Gesichtserkennung / Fingerabdruck ist auf diesem Telefon nicht verfügbar, oder Sie haben Gesicht/Fingerabdruck noch nicht in den Telefoneinstellungen registriert. Die PIN funktioniert immer.", "Deverouye ak figi / anprent": "Mit Gesicht / Fingerabdruck entsperren", "Verouyaj app la aktive 🔒": "App-Sperre aktiviert 🔒", "Verouyaj app la dezaktive.": "App-Sperre deaktiviert."});
+Object.assign(I18N_DICT.it, {"🔒 Verouye app la": "🔒 Blocca l’app", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Blocca NEVIATALK con PIN, riconoscimento facciale o impronta. Il PIN resta solo su questo telefono.", "Aktive verouyaj app la": "Attiva il blocco dell’app", "Kilè pou l verouye": "Quando bloccare", "Touswit": "Immediatamente", "Apre 1 minit": "Dopo 1 minuto", "Apre 5 minit": "Dopo 5 minuti", "Lè app la fèmen": "Alla chiusura dell’app", "😊 Rekonesans facial / anprent": "😊 Riconoscimento facciale / impronta", "Kòd telefòn nan kòm sekou": "Codice del telefono come alternativa", "🔒 Mete PIN app la": "🔒 Imposta il PIN dell’app", "🔒 Chanje PIN app la": "🔒 Cambia il PIN dell’app", "🔒 Verouye kounye a": "🔒 Blocca ora", "Antre PIN app la (4 a 6 chif).": "Inserisci il PIN dell’app (da 4 a 6 cifre).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Scegli un PIN da 4 a 6 cifre per l’app.", "PIN app la pa bon. Eseye ankò.": "PIN dell’app errato. Riprova.", "M bliye PIN lan": "Ho dimenticato il PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Accedi di nuovo con il codice e-mail per rimuovere il blocco e impostare un nuovo PIN. Il tuo account non andrà perso.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "Blocco dell’app rimosso. Imposta un nuovo PIN nelle Impostazioni se vuoi.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "Il riconoscimento facciale / l’impronta non è disponibile su questo telefono, oppure non hai ancora registrato volto/impronta nelle impostazioni del telefono. Il PIN funzionerà sempre.", "Deverouye ak figi / anprent": "Sblocca con volto / impronta", "Verouyaj app la aktive 🔒": "Blocco dell’app attivato 🔒", "Verouyaj app la dezaktive.": "Blocco dell’app disattivato."});
+Object.assign(I18N_DICT.nl, {"🔒 Verouye app la": "🔒 App vergrendelen", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Vergrendel NEVIATALK met een pincode, gezichtsherkenning of vingerafdruk. De pincode blijft alleen op deze telefoon.", "Aktive verouyaj app la": "App-vergrendeling inschakelen", "Kilè pou l verouye": "Wanneer vergrendelen", "Touswit": "Onmiddellijk", "Apre 1 minit": "Na 1 minuut", "Apre 5 minit": "Na 5 minuten", "Lè app la fèmen": "Bij het sluiten van de app", "😊 Rekonesans facial / anprent": "😊 Gezichtsherkenning / vingerafdruk", "Kòd telefòn nan kòm sekou": "Telefooncode als alternatief", "🔒 Mete PIN app la": "🔒 App-pincode instellen", "🔒 Chanje PIN app la": "🔒 App-pincode wijzigen", "🔒 Verouye kounye a": "🔒 Nu vergrendelen", "Antre PIN app la (4 a 6 chif).": "Voer de app-pincode in (4 tot 6 cijfers).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Kies een app-pincode van 4 tot 6 cijfers.", "PIN app la pa bon. Eseye ankò.": "Onjuiste app-pincode. Probeer opnieuw.", "M bliye PIN lan": "Pincode vergeten", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Log opnieuw in met de e-mailcode om de vergrendeling te verwijderen en een nieuwe pincode in te stellen. Je account gaat niet verloren.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "App-vergrendeling verwijderd. Stel in Instellingen een nieuwe pincode in als je wilt.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "Gezichtsherkenning / vingerafdruk is niet beschikbaar op deze telefoon, of je hebt je gezicht/vingerafdruk nog niet ingesteld in de telefooninstellingen. De pincode werkt altijd.", "Deverouye ak figi / anprent": "Ontgrendelen met gezicht / vingerafdruk", "Verouyaj app la aktive 🔒": "App-vergrendeling ingeschakeld 🔒", "Verouyaj app la dezaktive.": "App-vergrendeling uitgeschakeld."});
+Object.assign(I18N_DICT.ar, {"🔒 Verouye app la": "🔒 قفل التطبيق", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "اقفل NEVIATALK برقم PIN أو التعرف على الوجه أو بصمتك. يبقى الرقم على هذا الهاتف فقط.", "Aktive verouyaj app la": "تفعيل قفل التطبيق", "Kilè pou l verouye": "متى يتم القفل", "Touswit": "فورًا", "Apre 1 minit": "بعد دقيقة واحدة", "Apre 5 minit": "بعد 5 دقائق", "Lè app la fèmen": "عند إغلاق التطبيق", "😊 Rekonesans facial / anprent": "😊 التعرف على الوجه / البصمة", "Kòd telefòn nan kòm sekou": "رمز الهاتف كبديل", "🔒 Mete PIN app la": "🔒 تعيين رقم PIN للتطبيق", "🔒 Chanje PIN app la": "🔒 تغيير رقم PIN للتطبيق", "🔒 Verouye kounye a": "🔒 اقفل الآن", "Antre PIN app la (4 a 6 chif).": "أدخل رقم PIN للتطبيق (من 4 إلى 6 أرقام).", "Chwazi yon PIN 4 a 6 chif pou app la.": "اختر رقم PIN من 4 إلى 6 أرقام للتطبيق.", "PIN app la pa bon. Eseye ankò.": "رقم PIN للتطبيق غير صحيح. حاول مرة أخرى.", "M bliye PIN lan": "نسيت رقم PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "سجّل الدخول مجددًا برمز البريد الإلكتروني لإزالة القفل وتعيين رقم PIN جديد. لن تفقد حسابك.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "تمت إزالة قفل التطبيق. عيّن رقم PIN جديدًا في الإعدادات إذا أردت.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "التعرف على الوجه / البصمة غير متاح على هذا الهاتف، أو لم تسجّل وجهك/بصمتك بعد في إعدادات الهاتف. سيعمل رقم PIN دائمًا.", "Deverouye ak figi / anprent": "إلغاء القفل بالوجه / البصمة", "Verouyaj app la aktive 🔒": "تم تفعيل قفل التطبيق 🔒", "Verouyaj app la dezaktive.": "تم إيقاف قفل التطبيق."});
+Object.assign(I18N_DICT.zh, {"🔒 Verouye app la": "🔒 锁定应用", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "用 PIN、人脸识别或指纹锁定 NEVIATALK。PIN 仅保存在此手机上。", "Aktive verouyaj app la": "启用应用锁定", "Kilè pou l verouye": "何时锁定", "Touswit": "立即", "Apre 1 minit": "1 分钟后", "Apre 5 minit": "5 分钟后", "Lè app la fèmen": "应用关闭时", "😊 Rekonesans facial / anprent": "😊 人脸识别 / 指纹", "Kòd telefòn nan kòm sekou": "使用手机密码作为备用", "🔒 Mete PIN app la": "🔒 设置应用 PIN", "🔒 Chanje PIN app la": "🔒 更改应用 PIN", "🔒 Verouye kounye a": "🔒 立即锁定", "Antre PIN app la (4 a 6 chif).": "输入应用 PIN（4 到 6 位数字）。", "Chwazi yon PIN 4 a 6 chif pou app la.": "为应用选择一个 4 到 6 位的 PIN。", "PIN app la pa bon. Eseye ankò.": "应用 PIN 不正确。请重试。", "M bliye PIN lan": "我忘记了 PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "使用电子邮件验证码重新登录，以解除锁定并设置新 PIN。您的帐户不会丢失。", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "应用锁定已移除。如需，可在设置中设置新 PIN。", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "此手机不支持人脸识别/指纹，或您尚未在手机设置中录入人脸/指纹。PIN 始终可用。", "Deverouye ak figi / anprent": "用人脸 / 指纹解锁", "Verouyaj app la aktive 🔒": "应用锁定已启用 🔒", "Verouyaj app la dezaktive.": "应用锁定已停用。"});
+Object.assign(I18N_DICT.ja, {"🔒 Verouye app la": "🔒 アプリをロック", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "PIN、顔認証、または指紋で NEVIATALK をロックします。PIN はこの電話にのみ保存されます。", "Aktive verouyaj app la": "アプリロックを有効にする", "Kilè pou l verouye": "ロックするタイミング", "Touswit": "すぐに", "Apre 1 minit": "1分後", "Apre 5 minit": "5分後", "Lè app la fèmen": "アプリを閉じたとき", "😊 Rekonesans facial / anprent": "😊 顔認証 / 指紋", "Kòd telefòn nan kòm sekou": "電話のコードを予備に使う", "🔒 Mete PIN app la": "🔒 アプリのPINを設定", "🔒 Chanje PIN app la": "🔒 アプリのPINを変更", "🔒 Verouye kounye a": "🔒 今すぐロック", "Antre PIN app la (4 a 6 chif).": "アプリのPINを入力してください（4〜6桁）。", "Chwazi yon PIN 4 a 6 chif pou app la.": "アプリ用に4〜6桁のPINを選んでください。", "PIN app la pa bon. Eseye ankò.": "アプリのPINが違います。もう一度お試しください。", "M bliye PIN lan": "PINを忘れた", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "メールコードで再度ログインしてロックを解除し、新しいPINを設定してください。アカウントは失われません。", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "アプリロックを解除しました。必要なら設定で新しいPINを設定してください。", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "この電話では顔認証／指紋が利用できないか、電話の設定で顔／指紋がまだ登録されていません。PINは常に使えます。", "Deverouye ak figi / anprent": "顔／指紋でロック解除", "Verouyaj app la aktive 🔒": "アプリロックを有効にしました 🔒", "Verouyaj app la dezaktive.": "アプリロックを無効にしました。"});
+Object.assign(I18N_DICT.ko, {"🔒 Verouye app la": "🔒 앱 잠금", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "PIN, 얼굴 인식 또는 지문으로 NEVIATALK를 잠급니다. PIN은 이 휴대전화에만 저장됩니다.", "Aktive verouyaj app la": "앱 잠금 활성화", "Kilè pou l verouye": "잠금 시점", "Touswit": "즉시", "Apre 1 minit": "1분 후", "Apre 5 minit": "5분 후", "Lè app la fèmen": "앱을 닫을 때", "😊 Rekonesans facial / anprent": "😊 얼굴 인식 / 지문", "Kòd telefòn nan kòm sekou": "휴대전화 코드를 대체 수단으로 사용", "🔒 Mete PIN app la": "🔒 앱 PIN 설정", "🔒 Chanje PIN app la": "🔒 앱 PIN 변경", "🔒 Verouye kounye a": "🔒 지금 잠금", "Antre PIN app la (4 a 6 chif).": "앱 PIN을 입력하세요(4~6자리).", "Chwazi yon PIN 4 a 6 chif pou app la.": "앱용으로 4~6자리 PIN을 선택하세요.", "PIN app la pa bon. Eseye ankò.": "앱 PIN이 틀렸습니다. 다시 시도하세요.", "M bliye PIN lan": "PIN을 잊었습니다", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "이메일 코드로 다시 로그인하여 잠금을 해제하고 새 PIN을 설정하세요. 계정은 사라지지 않습니다.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "앱 잠금이 해제되었습니다. 원하면 설정에서 새 PIN을 설정하세요.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "이 휴대전화에서는 얼굴 인식/지문을 사용할 수 없거나, 휴대전화 설정에 얼굴/지문이 아직 등록되지 않았습니다. PIN은 항상 사용할 수 있습니다.", "Deverouye ak figi / anprent": "얼굴/지문으로 잠금 해제", "Verouyaj app la aktive 🔒": "앱 잠금이 활성화되었습니다 🔒", "Verouyaj app la dezaktive.": "앱 잠금이 비활성화되었습니다."});
+Object.assign(I18N_DICT.ru, {"🔒 Verouye app la": "🔒 Блокировка приложения", "Verouye NEVIATALK ak yon PIN, rekonesans facial oswa anprent ou. PIN lan sere sou telefòn sa a sèlman.": "Блокируйте NEVIATALK с помощью PIN, распознавания лица или отпечатка пальца. PIN хранится только на этом телефоне.", "Aktive verouyaj app la": "Включить блокировку приложения", "Kilè pou l verouye": "Когда блокировать", "Touswit": "Сразу", "Apre 1 minit": "Через 1 минуту", "Apre 5 minit": "Через 5 минут", "Lè app la fèmen": "При закрытии приложения", "😊 Rekonesans facial / anprent": "😊 Распознавание лица / отпечаток", "Kòd telefòn nan kòm sekou": "Код телефона как запасной вариант", "🔒 Mete PIN app la": "🔒 Установить PIN приложения", "🔒 Chanje PIN app la": "🔒 Изменить PIN приложения", "🔒 Verouye kounye a": "🔒 Заблокировать сейчас", "Antre PIN app la (4 a 6 chif).": "Введите PIN приложения (от 4 до 6 цифр).", "Chwazi yon PIN 4 a 6 chif pou app la.": "Выберите PIN приложения из 4–6 цифр.", "PIN app la pa bon. Eseye ankò.": "Неверный PIN приложения. Попробуйте ещё раз.", "M bliye PIN lan": "Я забыл PIN", "Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.": "Войдите снова с кодом из электронной почты, чтобы снять блокировку и установить новый PIN. Ваш аккаунт не потеряется.", "Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.": "Блокировка приложения снята. При желании установите новый PIN в настройках.", "Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.": "Распознавание лица / отпечаток недоступны на этом телефоне, или вы ещё не зарегистрировали лицо/отпечаток в настройках телефона. PIN будет работать всегда.", "Deverouye ak figi / anprent": "Разблокировать лицом / отпечатком", "Verouyaj app la aktive 🔒": "Блокировка приложения включена 🔒", "Verouyaj app la dezaktive.": "Блокировка приложения выключена."});
 const SUPPORTED_LANGS = ['ht','fr','en','es','pt','de','it','nl','ar','zh','ja','ko','ru'];
 /* 2.4.3 : dyagnostik notifikasyon push */
 Object.assign(I18N_DICT.fr, {"Moun sa a poko aktive notifikasyon yo — apèl la ka pa monte si app la fèmen. Mande l enstale dènye vèsyon an epi aksepte notifikasyon yo.": "Cette personne n’a pas encore activé les notifications — l’appel risque de ne pas s’afficher si l’application est fermée. Demande-lui d’installer la dernière version et d’accepter les notifications.", "Teste notifikasyon an": "Tester la notification", "Tès notifikasyon an voye ✅ Gade si l parèt sou telefòn ou.": "Notification de test envoyée ✅ Vérifie si elle apparaît sur ton téléphone.", "Telefòn ou poko anrejistre pou notifikasyon. Aktive notifikasyon yo anvan.": "Ton téléphone n’est pas encore enregistré pour les notifications. Active d’abord les notifications.", "Tès la echwe. Verifye koneksyon entènèt ou epi reeseye.": "Le test a échoué. Vérifie ta connexion Internet et réessaie.", "Eta : pèmisyon bay, token anrejistre sou sèvè a ✅": "État : autorisation accordée, jeton enregistré sur le serveur ✅", "Eta : pèmisyon bay, men token an poko anrejistre sou sèvè a ⚠️": "État : autorisation accordée, mais le jeton n’est pas encore enregistré sur le serveur ⚠️", "Eta : pèmisyon poko bay ⚠️": "État : autorisation pas encore accordée ⚠️", "Sou Android 14+, pou apèl la monte sou ekran verouye a : Paramètres → Applications → NEVIATALK → Notifications → aktive « Notifications plein écran ».": "Sur Android 14+, pour que l’appel s’affiche sur l’écran verrouillé : Paramètres → Applications → NEVIATALK → Notifications → active « Notifications plein écran »."});
@@ -4642,6 +4656,7 @@ function openSettings(returnTo) {
   updateBlockedSettingsLabel();
   updatePushSettingsUI(); // 2.3.0 : eta notifikasyon push yo
   ensureDevicesSettings2100(); // 2.10.0 : aparèy + Google
+  ensureAppLockSettings2111(); // 2.11.1 : verouye app la
   if (state.token) loadDevices2100().catch(() => {});
   update250SettingsUI(); // 2.5.0 : son mesaj, tchèk, vi prive
   organizeSettings261(); // 2.6.1 : kategori akòdeyon (idempotent)
@@ -5288,6 +5303,15 @@ setTimeout(() => { otaCheckAndDownload(false); }, 6000);
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {
   sessionExpiryHandled = false;
+  if (store.get('app_lock_reset_pending', false)) {
+    // 2.11.1 : rekoneksyon pa email apre PIN bliye — retire
+    // verouyaj la, kont la ak mesaj yo rete.
+    store.del('app_lock_reset_pending');
+    store.del('app_lock_pin_hash');
+    store.set('app_lock_enabled', false);
+    setTimeout(() => toast(
+      'Verouyaj app la retire. Mete yon nouvo PIN nan Anviwònman si w vle.'), 600);
+  }
   touchActivity();
   $('me-label').textContent = personName(state.me);
   switchTab('akey'); // 2.1.0 : premye ekran an se Akèy, pa konvèsasyon yo
@@ -7128,6 +7152,407 @@ $('btn-lock-set-pin').addEventListener('click', () =>
 $('btn-lock-remove-pin').addEventListener('click', () => {
   if (hasLockPin()) openPinFlow('remove');
 });
+
+
+/* ============================================================
+   2.11.1 : VEROUYE APP LA (PIN 4-6 chif + figi/anprent)
+   ------------------------------------------------------------
+   PIN lan hashe (SHA-256, sèl diferan) epi sere sou telefòn
+   sa a sèlman. Figi/anprent la pase pa BiometricPrompt natif
+   Android la (plugin NeviatalkBiometric) : li depann de sa
+   telefòn nan genyen epi sa itilizatè a anrejistre nan
+   paramèt telefòn li. Overlay a anba ekran apèl la (z 45 <
+   50) : yon apèl k ap antre ka reponn san deverouye, epi
+   verouyaj la rete apre apèl la.
+   ============================================================ */
+let appLockShowing = false;
+let appLockMode = 'unlock'; // unlock|set-new|set-confirm|verify
+let appLockAfter = null;
+let appLockFirst = '';
+let appLockEntered = '';
+let appLockBusy = false;
+let appLockBackgroundAt = 0;
+let appLockBioTried = false;
+function appLockEnabled() {
+  return !!store.get('app_lock_enabled', false) &&
+    !!store.get('app_lock_pin_hash', null);
+}
+function appLockTiming() {
+  const t = store.get('app_lock_timing', 'immediate');
+  return ['immediate', '60', '300', 'close'].includes(t) ? t : 'immediate';
+}
+function appLockPinLen() {
+  const n = Number(store.get('app_lock_pin_len', 4));
+  return n >= 4 && n <= 6 ? n : 4;
+}
+async function hashAppLockPin(pin) { return hashPin('app-lock:' + pin); }
+function appLockPlugin() {
+  const plugins = (window.Capacitor && window.Capacitor.Plugins) || {};
+  return plugins.NeviatalkBiometric || null;
+}
+async function appLockBiometricAvailable() {
+  const plugin = appLockPlugin();
+  if (!plugin || !plugin.check) return false;
+  try {
+    const r = await plugin.check();
+    return !!(r && r.available);
+  } catch (e) { return false; }
+}
+function ensureAppLockOverlay2111() {
+  if ($('app-lock-overlay')) return;
+  const ov = document.createElement('div');
+  ov.id = 'app-lock-overlay';
+  ov.className = 'app-lock-overlay hidden';
+  ov.innerHTML =
+    '<img src="logo.png" alt="" class="call-logo">' +
+    '<div class="call-name">NEVIATALK</div>' +
+    '<p id="app-lock-subtitle" class="settings-note pin-subtitle"></p>' +
+    '<div id="app-lock-dots" class="pin-dots"></div>' +
+    '<p id="app-lock-error" class="error pin-error hidden"></p>' +
+    '<div class="pin-pad app-lock-pad">' +
+    [1,2,3,4,5,6,7,8,9].map((n) =>
+      '<button data-app-lock-key="' + n + '">' + n + '</button>').join('') +
+    '<button data-app-lock-key="bio" aria-label="Figi / anprent">😊</button>' +
+    '<button data-app-lock-key="0">0</button>' +
+    '<button data-app-lock-key="back" aria-label="Efase">⌫</button></div>' +
+    '<button id="app-lock-ok" class="btn-primary btn-block hidden">OK</button>' +
+    '<button id="app-lock-bio" class="btn-secondary btn-block hidden"></button>' +
+    '<button id="app-lock-forgot" class="btn-secondary btn-block hidden"></button>' +
+    '<button id="app-lock-cancel" class="btn-secondary btn-block hidden"></button>';
+  document.body.appendChild(ov);
+  for (const btn of ov.querySelectorAll('[data-app-lock-key]')) {
+    btn.addEventListener('click', () => appLockKey(btn.dataset.appLockKey));
+  }
+  $('app-lock-ok').addEventListener('click', () => {
+    if (appLockEntered.length >= 4) submitAppLockPin(appLockEntered);
+  });
+  $('app-lock-bio').addEventListener('click', () =>
+    tryAppLockBiometric(true));
+  $('app-lock-forgot').addEventListener('click', appLockForgotPin);
+  $('app-lock-cancel').addEventListener('click', () => {
+    if (appLockMode !== 'unlock') hideAppLockOverlay();
+  });
+}
+function renderAppLock() {
+  ensureAppLockOverlay2111();
+  const unlock = appLockMode === 'unlock';
+  $('app-lock-subtitle').textContent = trText(
+    appLockMode === 'set-new'
+      ? 'Chwazi yon PIN 4 a 6 chif pou app la.'
+      : appLockMode === 'set-confirm'
+        ? 'Antre menm PIN lan ankò pou w konfime.'
+        : 'Antre PIN app la (4 a 6 chif).');
+  const dots = $('app-lock-dots');
+  const total = unlock || appLockMode === 'verify'
+    ? appLockPinLen() : Math.max(4, appLockEntered.length);
+  dots.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('span');
+    if (i < appLockEntered.length) d.className = 'filled';
+    dots.appendChild(d);
+  }
+  const bioOn = unlock && !!store.get('app_lock_biometric', true);
+  $('app-lock-bio').classList.toggle('hidden', !bioOn);
+  $('app-lock-bio').textContent =
+    '😊 ' + trText('Deverouye ak figi / anprent');
+  $('app-lock-forgot').classList.toggle('hidden', !unlock);
+  $('app-lock-forgot').textContent = trText('M bliye PIN lan');
+  $('app-lock-cancel').classList.toggle('hidden', unlock);
+  $('app-lock-cancel').textContent = trText('Anile');
+  $('app-lock-ok').classList.toggle('hidden',
+    unlock || appLockMode === 'verify' || appLockEntered.length < 4);
+  updateAppLockLockoutUI();
+}
+function showAppLock(mode, after) {
+  ensureAppLockOverlay2111();
+  appLockMode = mode || 'unlock';
+  appLockAfter = after || null;
+  appLockFirst = '';
+  appLockEntered = '';
+  appLockBioTried = false;
+  appLockShowing = true;
+  $('app-lock-error').classList.add('hidden');
+  $('app-lock-overlay').classList.remove('hidden');
+  renderAppLock();
+  if (appLockMode === 'unlock' &&
+      store.get('app_lock_biometric', true)) {
+    setTimeout(() => tryAppLockBiometric(false), 350);
+  }
+}
+function hideAppLockOverlay() {
+  appLockShowing = false;
+  appLockEntered = '';
+  const ov = $('app-lock-overlay');
+  if (ov) ov.classList.add('hidden');
+}
+function lockAppNow2111() {
+  if (appLockEnabled() && state.token) showAppLock('unlock');
+}
+function appLockError(text) {
+  const el = $('app-lock-error');
+  el.textContent = trText(text);
+  el.classList.remove('hidden');
+  const dots = $('app-lock-dots');
+  dots.classList.remove('shake');
+  void dots.offsetWidth;
+  dots.classList.add('shake');
+  if (navigator.vibrate) navigator.vibrate(120);
+}
+function appLockRemainingMs() {
+  return Math.max(0, (store.get('app_lock_until', 0) || 0) - Date.now());
+}
+function updateAppLockLockoutUI() {
+  const ov = $('app-lock-overlay');
+  if (!ov) return;
+  const locked = appLockRemainingMs() > 0 &&
+    (appLockMode === 'unlock' || appLockMode === 'verify');
+  for (const btn of ov.querySelectorAll('[data-app-lock-key]')) {
+    if (btn.dataset.appLockKey !== 'bio') btn.disabled = locked;
+  }
+  if (locked) {
+    const secs = Math.ceil(appLockRemainingMs() / 1000);
+    const el = $('app-lock-error');
+    el.textContent = trText('Twòp PIN ki pa bon. Rete tann ') +
+      secs + trText(' segonn.');
+    el.classList.remove('hidden');
+    setTimeout(() => { if (appLockShowing) renderAppLock(); }, 600);
+  }
+}
+function appLockKey(key) {
+  if (!appLockShowing || appLockBusy) return;
+  if (key === 'bio') { tryAppLockBiometric(true); return; }
+  if (appLockRemainingMs() > 0 &&
+      (appLockMode === 'unlock' || appLockMode === 'verify')) {
+    updateAppLockLockoutUI();
+    return;
+  }
+  if (key === 'back') appLockEntered = appLockEntered.slice(0, -1);
+  else if (appLockEntered.length < 6) appLockEntered += key;
+  renderAppLock();
+  const target = (appLockMode === 'unlock' || appLockMode === 'verify')
+    ? appLockPinLen() : 6;
+  if (appLockEntered.length >= target) {
+    const pin = appLockEntered;
+    setTimeout(() => submitAppLockPin(pin), 120);
+  }
+}
+async function submitAppLockPin(pin) {
+  if (!appLockShowing || appLockBusy || pin.length < 4) return;
+  appLockBusy = true;
+  try {
+    if (appLockMode === 'set-new') {
+      appLockFirst = pin;
+      appLockMode = 'set-confirm';
+      appLockEntered = '';
+      $('app-lock-error').classList.add('hidden');
+      renderAppLock();
+      return;
+    }
+    if (appLockMode === 'set-confirm') {
+      if (pin !== appLockFirst) {
+        appLockMode = 'set-new'; appLockFirst = ''; appLockEntered = '';
+        renderAppLock();
+        appLockError('De PIN yo pa menm. Rekòmanse.');
+        return;
+      }
+      store.set('app_lock_pin_hash', await hashAppLockPin(pin));
+      store.set('app_lock_pin_len', pin.length);
+      store.set('app_lock_fail_count', 0);
+      store.set('app_lock_until', 0);
+      const after = appLockAfter;
+      hideAppLockOverlay();
+      updateAppLockSettingsUI();
+      toast('PIN lan mete 🔒');
+      if (after) after();
+      return;
+    }
+    // unlock / verify
+    if (appLockRemainingMs() > 0) { updateAppLockLockoutUI(); return; }
+    const hash = await hashAppLockPin(pin);
+    if (hash !== store.get('app_lock_pin_hash', null)) {
+      const fails = (store.get('app_lock_fail_count', 0) || 0) + 1;
+      store.set('app_lock_fail_count', fails);
+      appLockEntered = '';
+      renderAppLock();
+      if (fails >= 5) {
+        const delaySec = Math.min(300, 30 * Math.pow(2, fails - 5));
+        store.set('app_lock_until', Date.now() + delaySec * 1000);
+        appLockError('PIN lan pa bon. Rete tann ' + delaySec + ' segonn.');
+        updateAppLockLockoutUI();
+      } else {
+        appLockError('PIN app la pa bon. Eseye ankò.');
+      }
+      return;
+    }
+    store.set('app_lock_fail_count', 0);
+    store.set('app_lock_until', 0);
+    const after = appLockAfter;
+    hideAppLockOverlay();
+    if (after) after();
+  } catch (e) {
+    appLockEntered = '';
+    renderAppLock();
+    appLockError(e.message);
+  } finally {
+    appLockBusy = false;
+  }
+}
+async function tryAppLockBiometric(manual) {
+  if (!appLockShowing || appLockMode !== 'unlock') return;
+  if (!manual && appLockBioTried) return;
+  appLockBioTried = true;
+  const plugin = appLockPlugin();
+  if (!plugin || !plugin.authenticate) {
+    if (manual) {
+      toast('Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.');
+    }
+    return;
+  }
+  try {
+    const r = await plugin.authenticate({
+      title: 'NEVIATALK',
+      subtitle: trText('Deverouye ak figi / anprent'),
+      cancel: trText('Anile'),
+      allowDeviceCredential: !!store.get('app_lock_device_cred', false),
+    });
+    if (r && r.success) {
+      store.set('app_lock_fail_count', 0);
+      store.set('app_lock_until', 0);
+      hideAppLockOverlay();
+    }
+  } catch (e) {
+    if (manual) {
+      toast('Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.');
+    }
+  }
+}
+function appLockForgotPin() {
+  if (!confirm(trText(
+      'Rekonekte ak kòd email la pou w retire verouyaj la epi mete yon nouvo PIN. Kont ou pap pèdi.'))) {
+    return;
+  }
+  // Rekoneksyon pa email : apre koneksyon an reyisi, enterApp()
+  // retire verouyaj la (drapo a nan store, kont la pa pèdi).
+  store.set('app_lock_reset_pending', true);
+  hideAppLockOverlay();
+  setAuthMode('login');
+  prefillKnownAccount();
+  showScreen('auth');
+}
+function ensureAppLockSettings2111() {
+  if ($('set-app-lock')) { updateAppLockSettingsUI(); return; }
+  const body = document.querySelector('#screen-settings .settings-body');
+  if (!body) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'app-lock-settings';
+  wrap.innerHTML =
+    '<h2>🔒 Verouye app la</h2>' +
+    '<p class="settings-note">Verouye NEVIATALK ak yon PIN, ' +
+    'rekonesans facial oswa anprent ou. PIN lan sere sou telefòn ' +
+    'sa a sèlman.</p>' +
+    '<label class="switch-row"><span>Aktive verouyaj app la</span>' +
+    '<input type="checkbox" id="set-app-lock" class="switch"></label>' +
+    '<label>Kilè pou l verouye' +
+    '<select id="set-app-lock-timing">' +
+    '<option value="immediate">Touswit</option>' +
+    '<option value="60">Apre 1 minit</option>' +
+    '<option value="300">Apre 5 minit</option>' +
+    '<option value="close">Lè app la fèmen</option>' +
+    '</select></label>' +
+    '<label class="switch-row"><span>😊 Rekonesans facial / anprent</span>' +
+    '<input type="checkbox" id="set-app-lock-bio" class="switch"></label>' +
+    '<p id="app-lock-bio-note" class="settings-note hidden"></p>' +
+    '<label class="switch-row"><span>Kòd telefòn nan kòm sekou</span>' +
+    '<input type="checkbox" id="set-app-lock-device" class="switch"></label>' +
+    '<button id="btn-app-lock-pin" class="btn-secondary btn-block"></button>' +
+    '<button id="btn-app-lock-now" class="btn-secondary btn-block hidden">' +
+    '🔒 Verouye kounye a</button>';
+  body.appendChild(wrap);
+  $('set-app-lock').addEventListener('change', (e) => {
+    if (e.target.checked) {
+      if (!store.get('app_lock_pin_hash', null)) {
+        showAppLock('set-new', () => {
+          store.set('app_lock_enabled', true);
+          updateAppLockSettingsUI();
+          toast('Verouyaj app la aktive 🔒');
+        });
+        e.target.checked = false;
+      } else {
+        store.set('app_lock_enabled', true);
+        updateAppLockSettingsUI();
+        toast('Verouyaj app la aktive 🔒');
+      }
+    } else {
+      e.target.checked = true; // rete aktive jiskaske PIN lan konfime
+      showAppLock('verify', () => {
+        store.set('app_lock_enabled', false);
+        updateAppLockSettingsUI();
+        toast('Verouyaj app la dezaktive.');
+      });
+    }
+  });
+  $('set-app-lock-timing').addEventListener('change', (e) => {
+    store.set('app_lock_timing', e.target.value);
+  });
+  $('set-app-lock-bio').addEventListener('change', async (e) => {
+    store.set('app_lock_biometric', e.target.checked);
+    if (e.target.checked && !(await appLockBiometricAvailable())) {
+      const note = $('app-lock-bio-note');
+      note.textContent = trText('Rekonesans facial / anprent pa disponib sou telefòn sa a, oswa ou poko anrejistre figi/anprent ou nan paramèt telefòn nan. PIN lan ap toujou mache.');
+      note.classList.remove('hidden');
+    } else {
+      $('app-lock-bio-note').classList.add('hidden');
+    }
+  });
+  $('set-app-lock-device').addEventListener('change', (e) => {
+    store.set('app_lock_device_cred', e.target.checked);
+  });
+  $('btn-app-lock-pin').addEventListener('click', () => {
+    if (!store.get('app_lock_pin_hash', null)) {
+      showAppLock('set-new', () => updateAppLockSettingsUI());
+    } else {
+      showAppLock('verify', () =>
+        showAppLock('set-new', () => updateAppLockSettingsUI()));
+    }
+  });
+  $('btn-app-lock-now').addEventListener('click', lockAppNow2111);
+  updateAppLockSettingsUI();
+}
+function updateAppLockSettingsUI() {
+  if (!$('set-app-lock')) return;
+  $('set-app-lock').checked = appLockEnabled();
+  $('set-app-lock-timing').value = appLockTiming();
+  $('set-app-lock-bio').checked =
+    !!store.get('app_lock_biometric', true);
+  $('set-app-lock-device').checked =
+    !!store.get('app_lock_device_cred', false);
+  $('btn-app-lock-pin').textContent = trText(
+    store.get('app_lock_pin_hash', null)
+      ? '🔒 Chanje PIN app la' : '🔒 Mete PIN app la');
+  $('btn-app-lock-now').classList.toggle('hidden', !appLockEnabled());
+}
+/* Verouye lè app la pase an aryèplan, selon delè chwazi a.
+   'close' : background plis pase 30 segonn = app la te fèmen. */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    appLockBackgroundAt = Date.now();
+    return;
+  }
+  if (!appLockEnabled() || !state.token || appLockShowing) return;
+  const away = appLockBackgroundAt
+    ? Date.now() - appLockBackgroundAt : 0;
+  const timing = appLockTiming();
+  const shouldLock = timing === 'immediate' ||
+    (timing === '60' && away >= 60000) ||
+    (timing === '300' && away >= 300000) ||
+    (timing === 'close' && away >= 30000);
+  if (shouldLock) lockAppNow2111();
+});
+/* Demaraj : si verouyaj la aktive epi sesyon an la, ekran
+   verouyaj la kouvri Akèy la touswit. */
+if (appLockEnabled() && store.get('token', null)) {
+  showAppLock('unlock');
+}
 
 /* ---------------- Profil itilizatè + abòne ---------------- */
 let currentProfile = null;
@@ -16005,7 +16430,7 @@ const SETTINGS_CATEGORIES_261 = [
     ids: ['set-ringtone', 'set-push-notifications',
       'set-msg-sound-sent'] },
   { id: 'prive', icon: '🔒', title: 'Vi prive & sekirite',
-    ids: ['set-autodelete', 'set-hide-online', 'btn-lock-set-pin',
+    ids: ['set-autodelete', 'set-hide-online', 'btn-lock-set-pin', 'set-app-lock',
       'btn-open-blocked'] },
   { id: 'chat', icon: '💬', title: 'Chat & aparans',
     ids: ['btn-wallpaper-settings', 'tick-color-swatches',

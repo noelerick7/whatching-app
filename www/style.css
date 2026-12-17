@@ -1642,3 +1642,13 @@ select.shop-input { appearance: auto; }
 #live-mini-player.is-collapsed { height: 54px !important; }
 #live-mini-player.is-collapsed #live-float-body,
 #live-mini-player.is-collapsed #live-float-resize { display: none; }
+
+/* 2.11.1 : verouye app la — anba ekran apèl la (z 50) pou yon
+   apèl k ap antre ka reponn san deverouye. */
+.app-lock-overlay { position: fixed; inset: 0; z-index: 45;
+  background: var(--bg, #0f0a1e); color: #fff; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; gap: 10px; overflow-y: auto; }
+.app-lock-overlay.hidden { display: none; }
+.app-lock-overlay .btn-block { max-width: 340px; width: 100%; }
+.app-lock-pad { margin: 8px 0; }
