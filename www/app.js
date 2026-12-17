@@ -10,7 +10,7 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.6';
+const APP_VERSION = '2.10.7';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
@@ -454,6 +454,19 @@ Object.assign(I18N_DICT.zh, {"⏳ Tann yon ti moman…": "⏳ 请稍等…", "Em
 Object.assign(I18N_DICT.ja, {"⏳ Tann yon ti moman…": "⏳ 少々お待ちください…", "Emisyon an ap reprann talè.": "まもなく配信を再開します。", "Videyo a fini. Ajoute lòt videyo pou live la kontinye.": "動画が終了しました。ライブを続けるには動画を追加してください。", "🔴 Live la ap kontinye an background": "🔴 ライブはバックグラウンドで続いています"});
 Object.assign(I18N_DICT.ko, {"⏳ Tann yon ti moman…": "⏳ 잠시만 기다려 주세요…", "Emisyon an ap reprann talè.": "방송이 곧 재개됩니다.", "Videyo a fini. Ajoute lòt videyo pou live la kontinye.": "동영상이 끝났습니다. 라이브가 계속되도록 동영상을 더 추가하세요.", "🔴 Live la ap kontinye an background": "🔴 라이브가 백그라운드에서 계속됩니다"});
 Object.assign(I18N_DICT.ru, {"⏳ Tann yon ti moman…": "⏳ Подождите немного…", "Emisyon an ap reprann talè.": "Эфир скоро продолжится.", "Videyo a fini. Ajoute lòt videyo pou live la kontinye.": "Видео закончилось. Добавьте ещё видео, чтобы эфир продолжился.", "🔴 Live la ap kontinye an background": "🔴 Эфир продолжается в фоне"});
+/* 2.10.7 : minimize live la, ale sou Akèy san live la koupe */
+Object.assign(I18N_DICT.fr, {"⌂ Akèy": "⌂ Accueil", "Retounen nan live la": "Retourner au live", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "Le live continue. Touchez la petite bannière pour revenir au live."});
+Object.assign(I18N_DICT.en, {"⌂ Akèy": "⌂ Home", "Retounen nan live la": "Return to the live", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "The live keeps going. Tap the small banner to return to the live."});
+Object.assign(I18N_DICT.es, {"⌂ Akèy": "⌂ Inicio", "Retounen nan live la": "Volver al directo", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "El directo continúa. Toca la pequeña pancarta para volver."});
+Object.assign(I18N_DICT.pt, {"⌂ Akèy": "⌂ Início", "Retounen nan live la": "Voltar à live", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "A live continua. Toque no pequeno banner para voltar."});
+Object.assign(I18N_DICT.de, {"⌂ Akèy": "⌂ Start", "Retounen nan live la": "Zurück zum Live", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "Der Live läuft weiter. Tippe auf das kleine Banner, um zurückzukehren."});
+Object.assign(I18N_DICT.it, {"⌂ Akèy": "⌂ Home", "Retounen nan live la": "Torna alla diretta", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "La diretta continua. Tocca il piccolo banner per tornare."});
+Object.assign(I18N_DICT.nl, {"⌂ Akèy": "⌂ Home", "Retounen nan live la": "Terug naar de live", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "De live gaat door. Tik op de kleine banner om terug te keren."});
+Object.assign(I18N_DICT.ar, {"⌂ Akèy": "⌂ الرئيسية", "Retounen nan live la": "العودة إلى البث", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "البث مستمر. اضغط على الشريط الصغير للعودة."});
+Object.assign(I18N_DICT.zh, {"⌂ Akèy": "⌂ 首页", "Retounen nan live la": "返回直播", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "直播继续进行。点按小横幅返回直播。"});
+Object.assign(I18N_DICT.ja, {"⌂ Akèy": "⌂ ホーム", "Retounen nan live la": "ライブに戻る", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "ライブは続いています。小さなバナーをタップして戻ってください。"});
+Object.assign(I18N_DICT.ko, {"⌂ Akèy": "⌂ 홈", "Retounen nan live la": "라이브로 돌아가기", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "라이브가 계속됩니다. 작은 배너를 눌러 돌아가세요."});
+Object.assign(I18N_DICT.ru, {"⌂ Akèy": "⌂ Главная", "Retounen nan live la": "Вернуться к эфиру", "Live la ap kontinye. Tape ti banyè a pou w retounen nan live la.": "Эфир продолжается. Нажмите на маленький баннер, чтобы вернуться."});
 /* 2.9.7 : donatè/pwen akimile + aktyalizasyon senp */
 Object.assign(I18N_DICT.fr, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Nouvelle mise à jour disponible", "Peze pou w mete ajou": "Appuyez pour mettre à jour", "Mete ajou kounye a": "Mettre à jour maintenant", "Ap telechaje aktyalizasyon an…": "Téléchargement de la mise à jour…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Téléchargement terminé. Confirmez l’installation sur votre téléphone.", "🎁 Donatè yo": "🎁 Donateurs", "Pwen live sa a": "Points de ce live", "Total pwen akimile": "Total des points accumulés", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Plus grands donateurs (toujours)", "Poko gen donatè.": "Pas encore de donateur."});
 Object.assign(I18N_DICT.en, {"🔄 Nouvo aktyalizasyon disponib": "🔄 New update available", "Peze pou w mete ajou": "Tap to update", "Mete ajou kounye a": "Update now", "Ap telechaje aktyalizasyon an…": "Downloading the update…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Download finished. Confirm the installation on your phone.", "🎁 Donatè yo": "🎁 Donors", "Pwen live sa a": "Points this live", "Total pwen akimile": "Total accumulated points", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Top donors (all time)", "Poko gen donatè.": "No donors yet."});
@@ -8478,6 +8491,7 @@ function updateLiveSessionViewers(count, viewers) {
   }
   renderLiveStats(); // 2.8.0
   renderLiveViewerBadge(); // 2.9.6
+  renderLiveMiniPlayer(); // 2.10.7 kontè banyè a
   // Si modèl lis la louvri sou live sa a, rafrechi l an dirèk.
   if (liveViewersModalLive &&
       String(liveViewersModalLive.id) === String(liveSession.id)) {
@@ -9087,6 +9101,100 @@ function handleLiveWaiting(msg) {
   renderLiveStats();
 }
 
+
+/* ============================================================
+   2.10.7 : MINIMIZE LIVE LA — ale sou Akèy san live la koupe
+   Animatè a (ak espektatè a) ka peze ⌂ Akèy oswa bouton
+   retour telefòn nan : overlay live la kache, ti banyè
+   🔴 LIVE 👁 X la rete anlè nav la, live la kontinye
+   (sesyon, peer yo ak sèvis background la pa touche).
+   Tape banyè a = retounen nan ekran live plen an.
+   Sèlman ⛔ FINI LIVE / Kite live la ki fini live la.
+   ============================================================ */
+let liveMinimized = false;
+function ensureLiveMiniPlayer() {
+  let box = $('live-mini-player');
+  if (box) return box;
+  box = document.createElement('div');
+  box.id = 'live-mini-player';
+  box.className = 'hidden';
+  box.innerHTML =
+    '<button type="button" id="live-mini-main"></button>' +
+    '<button type="button" id="live-mini-finish">⛔</button>';
+  document.body.appendChild(box);
+  box.querySelector('#live-mini-main')
+    .addEventListener('click', restoreLiveOverlay);
+  box.querySelector('#live-mini-finish')
+    .addEventListener('click', finishLiveFromUi);
+  return box;
+}
+function renderLiveMiniPlayer() {
+  const box = ensureLiveMiniPlayer();
+  const show = !!(liveSession && liveMinimized);
+  box.classList.toggle('hidden', !show);
+  if (!show) return box;
+  const main = box.querySelector('#live-mini-main');
+  main.textContent = '🔴 LIVE · 👁 ' +
+    (liveSession.viewerCount || 0) + ' · ' +
+    (liveSession.title || 'Live');
+  main.setAttribute('aria-label', trText('Retounen nan live la'));
+  const fin = box.querySelector('#live-mini-finish');
+  fin.textContent = liveSession.role === 'host' ? '⛔ FINI' : '⛔';
+  fin.setAttribute('aria-label', trText(liveSession.role === 'host'
+    ? 'Fini live la' : 'Kite live la'));
+  return box;
+}
+function ensureLiveMinimizeButton() {
+  let btn = $('btn-live-minimize');
+  if (btn) return btn;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  btn = document.createElement('button');
+  btn.id = 'btn-live-minimize';
+  btn.type = 'button';
+  btn.className = 'hidden';
+  btn.textContent = '⌂ Akèy';
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    minimizeLiveToHome();
+  });
+  screen.appendChild(btn);
+  return btn;
+}
+function renderLiveMinimizeButton() {
+  const btn = ensureLiveMinimizeButton();
+  if (!btn) return null;
+  btn.classList.toggle('hidden', !liveSession || liveMinimized);
+  btn.textContent = trText('⌂ Akèy');
+  btn.setAttribute('aria-label', trText('Retounen nan live la'));
+  return btn;
+}
+function minimizeLiveToHome() {
+  if (!liveSession) return false;
+  liveMinimized = true;
+  $('live-screen').classList.add('hidden');
+  renderLiveMiniPlayer();
+  renderLiveMinimizeButton();
+  switchTab('akey'); // live la kontinye, anyen pa koupe
+  toast('Live la ap kontinye. Tape ti banyè a pou w ' +
+    'retounen nan live la.');
+  return true;
+}
+function restoreLiveOverlay() {
+  if (!liveSession) { liveMinimized = false; renderLiveMiniPlayer(); return false; }
+  liveMinimized = false;
+  renderLiveMiniPlayer();
+  $('live-screen').classList.remove('hidden');
+  hideLiveInfo();
+  renderLiveViewerBadge();
+  renderLiveFinishTopButton();
+  renderLiveMinimizeButton();
+  renderLiveWaiting();
+  renderLiveStats();
+  const video = $('live-video');
+  if (video && video.paused) video.play().catch(() => {});
+  return true;
+}
 function showLiveOverlay(title, status, actionLabel) {
   $('live-screen-title').textContent =
     (liveSession && liveSession.official ? '👑 ' : '') + '🔴 ' + title;
@@ -9117,6 +9225,9 @@ function showLiveOverlay(title, status, actionLabel) {
   renderLiveViewerBadge(); // 2.9.6 : 👁 anlè agoch toujou vizib
   renderLiveFinishTopButton(); // 2.9.3 : ⛔ toujou vizib
   renderLiveWaiting(); // 2.10.6 ekran atant si playlist fini
+  liveMinimized = false; // 2.10.7
+  renderLiveMiniPlayer();
+  renderLiveMinimizeButton();
   startLiveStatsPolling(); // 2.8.0
   $('live-screen').classList.remove('hidden');
 }
@@ -9362,7 +9473,11 @@ async function handleLiveSignal(msg) {
         }
       };
       pc.ontrack = (e) => {
-        $('live-video').srcObject = e.streams[0];
+        const v = $('live-video');
+        v.srcObject = e.streams[0];
+        // 2.10.7 : apre replaceTrack tranzisyon playlist la,
+        // fòse lekti a pou nouvo videyo a afiche.
+        if (v.paused) v.play().catch(() => {});
         liveSession.connected = true;
         $('live-screen-status').textContent =
           '🔴 An dirèk · ' + liveCountLabel(liveSession.viewerCount || 0);
@@ -9393,6 +9508,11 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
+  liveMinimized = false; // 2.10.7
+  const mini = $('live-mini-player');
+  if (mini) mini.classList.add('hidden');
+  const minBtn = $('btn-live-minimize');
+  if (minBtn) minBtn.classList.add('hidden');
   stopLiveBackgroundService(); // 2.10.6
   const waitingOverlay = $('live-waiting-overlay');
   if (waitingOverlay) waitingOverlay.classList.add('hidden');
@@ -10050,6 +10170,7 @@ function probeLivePlaylistDuration(item) {
 }
 async function loadLivePlaylistItem(index) {
   if (!livePlaylist.length) return false;
+  const loadSeq = ++livePlaylistLoadSeq; // 2.10.7
   exitLiveWaiting(); // 2.10.6 : nouvo videyo = emisyon an reprann
   index = Math.max(0, Math.min(livePlaylist.length - 1, index));
   livePlaylistIndex = index;
@@ -10085,6 +10206,11 @@ async function loadLivePlaylistItem(index) {
   if (liveSession && liveSession.role === 'host' &&
       liveSession.source !== 'video') {
     switchLiveSource('video');
+  } else if (liveSession && liveSession.role === 'host' &&
+      liveSession.source === 'video') {
+    // 2.10.7 : tranzisyon playlist (ended/trim/next/prev/select)
+    // — rekaptire + replaceTrack, sinon dènye imaj la rete kole.
+    refreshLiveCaptureAfterPlaylistChange(loadSeq).catch(() => {});
   }
   return true;
 }
@@ -10398,6 +10524,125 @@ async function startNativeScreenShareStream(plugin) {
   await addLiveMicIfNoAudio(stream);
   return stream;
 }
+
+/* ============================================================
+   2.10.7 : TRANZISYON PLAYLIST LA — nouvo videyo a dwe afiche
+   Kòz bug la : lè playlist la chanje el.src, tras
+   captureStream ansyen an rete kole sou dènye imaj premye
+   videyo a nan WebView Android la (son dezyèm videyo a jwe,
+   imaj la pa chanje). Koreksyon : tann loadeddata/canplay,
+   REKREYE captureStream la depi eleman videyo a, epi
+   replaceTrack (videyo + odiyo) sou tout peer espektatè yo,
+   renegosye si yon kalite tras nouvo parèt.
+   ============================================================ */
+let livePlaylistLoadSeq = 0;
+function waitLiveVideoReady(el, timeoutMs) {
+  return new Promise((resolve) => {
+    if (!el || el.readyState >= 2) return resolve(true);
+    let done = false;
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      for (const ev of ['loadeddata', 'canplay', 'playing', 'error']) {
+        try { el.removeEventListener(ev, onEvent); } catch {}
+      }
+      resolve(ok);
+    };
+    const onEvent = (e) => finish(e.type !== 'error');
+    for (const ev of ['loadeddata', 'canplay', 'playing', 'error']) {
+      el.addEventListener(ev, onEvent);
+    }
+    setTimeout(() => finish(el.readyState >= 2), timeoutMs || 4000);
+  });
+}
+async function captureLiveFileStream(el) {
+  const capture = el.captureStream || el.mozCaptureStream;
+  if (!capture) {
+    throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
+      '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
+  }
+  await waitLiveVideoReady(el, 4000);
+  try { await el.play(); } catch {}
+  let stream;
+  try { stream = capture.call(el); } catch {
+    throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
+      '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
+  }
+  if (!stream.getVideoTracks().length) {
+    throw new Error('Videyo a pa ka li sou aparèy sa a. ' +
+      'Chwazi yon lòt videyo.');
+  }
+  return stream;
+}
+function liveRenegotiate(session) {
+  return async (phone, peer) => {
+    const offer = await peer.pc.createOffer();
+    await peer.pc.setLocalDescription(offer);
+    sendWs({ kind: 'live-signal', liveId: session.id, to: phone,
+      signal: { type: 'offer', sdp: peer.pc.localDescription } });
+  };
+}
+/* Rekaptire videyo playlist aktyèl la epi ranplase tras yo sou
+   tout peer yo. seq pwoteje kont tranzisyon rapid (sèlman
+   dènye chajman an aplike). */
+async function refreshLiveCaptureAfterPlaylistChange(seq) {
+  const session = liveSession;
+  if (!session || session.role !== 'host' ||
+      session.source !== 'video') return false;
+  const el = $('live-file-video');
+  if (!el || !liveFileObjectUrl) return false;
+  let newStream;
+  try { newStream = await captureLiveFileStream(el); }
+  catch { return false; }
+  if (liveSession !== session || seq !== livePlaylistLoadSeq ||
+      session.source !== 'video') {
+    stopLiveStream(newStream);
+    return false;
+  }
+  const oldStream = session.stream;
+  // Si nouvo videyo a pa gen son, kenbe son ansyen an (mikwo a)
+  // olye nou mande mikwo a ankò nan chak tranzisyon.
+  if (!newStream.getAudioTracks().length && oldStream) {
+    for (const t of oldStream.getAudioTracks()) {
+      try { newStream.addTrack(t); } catch {}
+    }
+  }
+  if (!newStream.getAudioTracks().length) {
+    await addLiveMicIfNoAudio(newStream);
+  }
+  try {
+    await replaceLiveSenderTracks([...session.peers.entries()],
+      newStream, liveRenegotiate(session));
+  } catch {
+    // Kenbe ansyen stream la si ranplasman an echwe.
+    for (const t of newStream.getTracks()) {
+      if (!oldStream || !oldStream.getTracks().includes(t)) {
+        try { t.stop(); } catch {}
+      }
+    }
+    return false;
+  }
+  session.stream = newStream;
+  const video = $('live-video');
+  if (video) {
+    video.muted = true;
+    video.srcObject = newStream; // preview animatè a = nouvo videyo a
+    if (video.paused) video.play().catch(() => {});
+  }
+  if (oldStream && oldStream !== newStream) {
+    for (const t of oldStream.getTracks()) {
+      if (!newStream.getTracks().includes(t)) {
+        try { t.stop(); } catch {}
+      }
+    }
+    if (oldStream._liveExtraStream &&
+        oldStream._liveExtraStream.getTracks()
+          .some((t) => newStream.getTracks().includes(t))) {
+      newStream._liveExtraStream = oldStream._liveExtraStream;
+    }
+  }
+  return true;
+}
 async function getLiveSourceStream(source) {
   if (source === 'video') {
     const el = $('live-file-video');
@@ -10411,16 +10656,8 @@ async function getLiveSourceStream(source) {
     }
     el.loop = false; // 2.9.2 : trim la jere bouk/fen an
     try { el.currentTime = liveTrim.start; } catch {}
-    try { await el.play(); } catch {}
-    let stream;
-    try { stream = capture.call(el); } catch {
-      throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
-        '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
-    }
-    if (!stream.getVideoTracks().length) {
-      throw new Error('Videyo a pa ka li sou aparèy sa a. ' +
-        'Chwazi yon lòt videyo.');
-    }
+    // 2.10.7 : tann videyo a pare ANVAN captureStream la.
+    const stream = await captureLiveFileStream(el);
     await addLiveMicIfNoAudio(stream);
     return stream;
   }
@@ -14751,6 +14988,9 @@ initI18n();
    ============================================================ */
 function backDecision(ctx) {
   if (ctx.overlay) return 'close-overlay';
+  // 2.10.7 : retour pandan live = minimize sou Akèy, live la
+  // kontinye ; se sèlman ⛔ FINI LIVE ki fini l.
+  if (ctx.inLive) return 'live-minimize';
   if (ctx.inCall || ctx.incomingCall) return 'ignore';
   if (ctx.screen === 'auth') return ctx.authCodeStep ? 'auth-register' : 'exit';
   const backButtons = {
@@ -14827,8 +15067,8 @@ function handleHardwareBack() {
   const open = BACK_OVERLAYS.find(([id]) => isVisible(id));
   const action = backDecision({
     overlay: !!open,
-    inCall: isVisible('call-screen') || isVisible('group-call-screen') ||
-      isVisible('live-screen'),
+    inLive: isVisible('live-screen') && !!liveSession,
+    inCall: isVisible('call-screen') || isVisible('group-call-screen'),
     incomingCall: isVisible('incoming-call') || isVisible('incoming-group-call'),
     screen: currentScreenName(),
     authCodeStep: isVisible('auth-step-code'),
@@ -14837,6 +15077,8 @@ function handleHardwareBack() {
     const [id, closeBtn] = open;
     if (closeBtn && $(closeBtn)) $(closeBtn).click();
     else $(id).classList.add('hidden');
+  } else if (action === 'live-minimize') {
+    minimizeLiveToHome();
   } else if (action === 'auth-register') {
     $('btn-back-register').click();
   } else if (action.startsWith('click:')) {

@@ -1537,3 +1537,27 @@ select.shop-input { appearance: auto; }
 .live-waiting-add.hidden, .live-waiting-host-note.hidden { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .live-waiting-spinner { animation: none; } }
+
+/* 2.10.7 : minimize live la — ti banyè + bouton ⌂ Akèy */
+#btn-live-minimize { position: absolute; z-index: 30;
+  top: calc(64px + env(safe-area-inset-top)); left: 12px;
+  min-height: 44px; padding: 8px 14px; border: none;
+  border-radius: 999px; background: rgba(20,20,28,.82);
+  color: #fff; font-size: 15px; font-weight: 700;
+  opacity: 1 !important; visibility: visible !important;
+  pointer-events: auto !important; }
+#live-mini-player { position: fixed; z-index: 90; left: 10px;
+  right: 10px; bottom: calc(76px + env(safe-area-inset-bottom));
+  display: flex; gap: 8px; align-items: stretch;
+  background: rgba(24,10,16,.96); border: 1px solid #e0245e;
+  border-radius: 16px; padding: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+#live-mini-player.hidden { display: none !important; }
+#live-mini-main { flex: 1; min-height: 48px; border: none;
+  border-radius: 12px; background: transparent; color: #fff;
+  font-size: 15px; font-weight: 700; text-align: left;
+  padding: 6px 10px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+#live-mini-finish { min-height: 48px; border: none;
+  border-radius: 12px; background: #c81e3a; color: #fff;
+  font-size: 14px; font-weight: 800; padding: 6px 12px; }
