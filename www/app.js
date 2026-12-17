@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.4';
+const APP_VERSION = '2.11.5';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.5';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -928,6 +928,7 @@ const state = {
 
 /* 2.2.0 : panèl admin (sèlman si /admin/me di isAdmin) */
 let isAdminUser = false;
+let settingsPageCategory2115 = null; // 2.11.5 paj kategori Paramèt ki louvri a
 let adminReturnTo = 'home';
 let adminStats = null;
 let adminUsers = [];
@@ -4888,7 +4889,8 @@ function openSettings(returnTo) {
   ensureAppLockSettings2111(); // 2.11.1 : verouye app la
   if (state.token) loadDevices2100().catch(() => {});
   update250SettingsUI(); // 2.5.0 : son mesaj, tchèk, vi prive
-  organizeSettings261(); // 2.6.1 : kategori akòdeyon (idempotent)
+  organizeSettings261(); // 2.11.5 : lis kategori + paj apa (idempotent)
+  closeSettingsCategoryPage2115(); // lis la an premye, rechèch la rete
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
   showScreen('settings');
   if (state.token) {
@@ -5125,12 +5127,9 @@ async function downloadUpdateAutomatic() {
 function openSettingsUpdate() {
   openSettings('home');
   organizeSettings261();
-  if (typeof setSettingsCategoryOpen261 === 'function') {
-    for (const other of document.querySelectorAll('.settings-cat')) {
-      setSettingsCategoryOpen261(
-        other.id.replace('settings-cat-', ''),
-        other.id === 'settings-cat-update', false);
-    }
+  // 2.11.5 : ale dirèkteman nan paj Aktalizasyon an.
+  if (typeof openSettingsCategoryPage2115 === 'function') {
+    openSettingsCategoryPage2115('update');
   }
   checkUpdate(true);
 }
@@ -13853,8 +13852,14 @@ function updateAdminVisibility() {
   if (card) card.classList.toggle('hidden', !show);
   const entry = $('admin-settings-entry');
   if (entry) entry.classList.toggle('hidden', !show);
-  const cat = $('settings-cat-admin'); // 2.6.1 : kategori akòdeyon an
+  const cat = $('settings-cat-admin'); // 2.6.1 : kategori a
   if (cat) cat.classList.toggle('hidden', !show);
+  // 2.11.5 : si dwa admin nan disparèt pandan paj Admin nan
+  // louvri, fèmen l epi retounen sou lis kategori yo.
+  if (!show && typeof closeSettingsCategoryPage2115 === 'function' &&
+      settingsPageCategory2115 === 'admin') {
+    closeSettingsCategoryPage2115();
+  }
   // 2.7.0 : antre live ofisyèl la (admin sèlman)
   if (typeof updateLiveOfficialVisibility === 'function') {
     updateLiveOfficialVisibility();
@@ -16071,6 +16076,7 @@ const BACK_OVERLAYS = [
   ['status-text-overlay', 'btn-close-status-text'],
   ['add-contact-overlay', 'btn-close-add-contact'],
   ['picker-overlay', 'btn-close-picker'],
+  ['settings-category-page', 'btn-back-settings-category'], // 2.11.5
   ['chat-menu', null],
   ['overflow-menu', null],
 ];
@@ -16649,13 +16655,16 @@ document.addEventListener('visibilitychange', () => {
 ensurePushSettings();
 
 /* ============================================================
-   2.6.1 : ANVIWÒNMAN AN KATEGORI (akòdeyon)
+   2.11.5 : ANVIWÒNMAN AN PAJ KATEGORI
    ------------------------------------------------------------
-   Itilizatè a peze tit yon kategori pou l louvri/fèmen
-   sou-paramèt ki andedan l yo. Nou deplase seksyon ki deja
-   la yo (shell + enjekte) nan kategori yo san nou pa chanje
-   id yo ni handler yo. Klasifikasyon an fèt pa id kontwòl yo
-   (pa pa tit la), konsa li mache nan tout lang.
+   Lis Paramèt prensipal la montre rechèch la ak kategori yo
+   sèlman. Tape yon kategori louvri yon paj apa (tit + bouton
+   retou + kontwòl kategori sa a sèlman, ki defile nan paj la)
+   olye enfòmasyon yo louvri anba nan menm lis la epi fòse
+   itilizatè a desann pou l wè yo. Nou deplase seksyon ki deja
+   la yo (shell + enjekte) nan paj kategori yo san nou pa
+   chanje id yo ni handler yo. Klasifikasyon an fèt pa id
+   kontwòl yo (pa pa tit la), konsa li mache nan tout lang.
    ============================================================ */
 const SETTINGS_CATEGORIES_261 = [
   { id: 'profil', icon: '👤', title: 'Profil & kont',
@@ -16687,61 +16696,115 @@ const SETTINGS_CATEGORIES_261 = [
   { id: 'lot', icon: '⚙️', title: 'Lòt paramèt', ids: [] },
 ];
 let settingsOpenCategory261 = null;
+let settingsListScroll2115 = 0;
 try {
   settingsOpenCategory261 =
     sessionStorage.getItem('neviatalk_settings_open_cat');
 } catch (e) {}
-function setSettingsCategoryOpen261(catId, open, remember) {
-  const wrap = $('settings-cat-' + catId);
-  if (!wrap) return;
-  wrap.classList.toggle('open', !!open);
-  const head = wrap.querySelector('.settings-cat-head');
-  if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
-  if (remember !== false) {
-    settingsOpenCategory261 = open ? catId : null;
-    try {
-      if (open) {
-        sessionStorage.setItem('neviatalk_settings_open_cat', catId);
-      } else {
-        sessionStorage.removeItem('neviatalk_settings_open_cat');
-      }
-    } catch (e) {}
-  }
+function settingsCategoryTitle2115(cat) {
+  // Tit ki deja gen ikòn yo pa double ikòn nan.
+  return /^\p{Extended_Pictographic}/u.test(cat.title)
+    ? cat.title : cat.icon + ' ' + cat.title;
 }
-function toggleSettingsCategory261(catId) {
-  const wrap = $('settings-cat-' + catId);
-  if (!wrap) return;
-  const willOpen = !wrap.classList.contains('open');
-  // Yon sèl kategori louvri alafwa (sof pandan rechèch).
-  for (const other of document.querySelectorAll('.settings-cat')) {
-    if (other !== wrap) {
-      setSettingsCategoryOpen261(
-        other.id.replace('settings-cat-', ''), false, false);
+function rememberSettingsCategory2115(catId) {
+  settingsOpenCategory261 = catId || null;
+  try {
+    if (catId) sessionStorage.setItem('neviatalk_settings_open_cat', catId);
+    else sessionStorage.removeItem('neviatalk_settings_open_cat');
+  } catch (e) {}
+  for (const wrap of document.querySelectorAll('.settings-cat')) {
+    const selected = wrap.id === 'settings-cat-' + catId;
+    wrap.classList.toggle('settings-cat-selected', selected);
+    const head = wrap.querySelector('.settings-cat-head');
+    if (head) {
+      head.setAttribute('aria-expanded',
+        selected && settingsPageCategory2115 === catId ? 'true' : 'false');
+      if (selected) head.setAttribute('aria-current', 'page');
+      else head.removeAttribute('aria-current');
     }
   }
-  setSettingsCategoryOpen261(catId, willOpen, true);
+}
+function openSettingsCategoryPage2115(catId) {
+  const cat = SETTINGS_CATEGORIES_261.find((c) => c.id === catId);
+  const wrap = $('settings-cat-' + catId);
+  const panel = $('settings-cat-panel-' + catId);
+  const page = $('settings-category-page');
+  if (!cat || !wrap || !panel || !page) return false;
+  // Admin rete kache pou moun ki pa admin ; kategori vid pa louvri.
+  if (wrap.classList.contains('hidden') || !panel.children.length) {
+    return false;
+  }
+  const body = document.querySelector('#screen-settings .settings-body');
+  if (body && settingsPageCategory2115 !== catId) {
+    settingsListScroll2115 = body.scrollTop || 0;
+  }
+  settingsPageCategory2115 = catId;
+  rememberSettingsCategory2115(catId);
+  for (const other of document.querySelectorAll('.settings-cat-panel')) {
+    other.classList.toggle('hidden',
+      other.id !== 'settings-cat-panel-' + catId);
+  }
+  const title = $('settings-category-page-title');
+  if (title) title.textContent = settingsCategoryTitle2115(cat);
+  page.classList.remove('hidden');
+  const pageBody = $('settings-category-page-body');
+  if (pageBody) pageBody.scrollTop = 0;
+  return true;
+}
+function closeSettingsCategoryPage2115() {
+  const page = $('settings-category-page');
+  const wasOpen = !!settingsPageCategory2115;
+  settingsPageCategory2115 = null;
+  if (page) page.classList.add('hidden');
+  // Dènye kategori a rete make nan lis la (eta a pa pèdi), men
+  // enfòmasyon li yo pa louvri anba lis la ankò.
+  rememberSettingsCategory2115(settingsOpenCategory261);
+  const body = document.querySelector('#screen-settings .settings-body');
+  if (body && wasOpen) body.scrollTop = settingsListScroll2115 || 0;
+  return wasOpen;
+}
+/* Konpatibilite ak ansyen apèl akòdeyon yo : « louvri » kounye a
+   vle di louvri paj kategori a ; « fèmen » retounen sou lis la. */
+function setSettingsCategoryOpen261(catId, open, remember) {
+  if (open) {
+    const opened = openSettingsCategoryPage2115(catId);
+    if (remember === false && opened) {
+      // Apèl ki pa dwe chanje memwa a : paj la louvri kanmenm,
+      // se konpòtman deep-link Aktalizasyon an te bezwen an.
+    }
+    return opened;
+  }
+  if (settingsPageCategory2115 === catId) {
+    return closeSettingsCategoryPage2115();
+  }
+  return false;
+}
+function toggleSettingsCategory261(catId) {
+  // Tape kategori a louvri paj li a (pa yon akòdeyon anba lis la).
+  openSettingsCategoryPage2115(catId);
 }
 function filterSettings261(query) {
   const q = String(query || '').trim().toLowerCase();
   let visible = 0;
   for (const wrap of document.querySelectorAll('.settings-cat')) {
     const catId = wrap.id.replace('settings-cat-', '');
-    if (!q) {
-      wrap.classList.remove('settings-cat-filtered-out');
-      setSettingsCategoryOpen261(
-        catId, catId === settingsOpenCategory261, false);
-      visible++;
-      continue;
-    }
-    const match = wrap.textContent.toLowerCase().includes(q);
-    wrap.classList.toggle('settings-cat-filtered-out', !match);
-    if (match) {
-      visible++;
-      setSettingsCategoryOpen261(catId, true, false);
-    }
+    const panel = $('settings-cat-panel-' + catId);
+    const empty = !panel || !panel.children.length;
+    const adminHidden = catId === 'admin' &&
+      wrap.classList.contains('hidden');
+    // Rechèch la filtre lis kategori yo sèlman ; li pa louvri
+    // okenn paj ni enfòmasyon anba lis la. Tape rezilta a louvri
+    // paj kategori ki koresponn nan. Tèks kontwòl ki nan paj la
+    // konte nan rechèch la tou.
+    const match = !q ||
+      wrap.textContent.toLowerCase().includes(q) ||
+      (panel && panel.textContent.toLowerCase().includes(q));
+    const show = !empty && !adminHidden && match;
+    wrap.classList.toggle('settings-cat-filtered-out', !show);
+    if (show) visible++;
   }
-  const empty = $('settings-search-empty');
-  if (empty) empty.classList.toggle('hidden', visible > 0);
+  const emptyEl = $('settings-search-empty');
+  if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
 }
 function settingsCategoryForSection261(nodes, headingText, isLast) {
   const has = (id) => nodes.some((n) => n.id === id ||
@@ -16752,17 +16815,10 @@ function settingsCategoryForSection261(nodes, headingText, isLast) {
   if (headingText === 'Konsènan' || isLast) return 'about';
   return 'lot';
 }
-function organizeSettings261() {
-  const screen = $('screen-settings');
-  if (!screen || $('settings-search')) return;
-  const body = screen.querySelector('.settings-body');
-  if (!body) return;
-
-  // 1) Rasanble seksyon yo : chak <h2> kòmanse yon seksyon ;
-  //    div ki vlope yon <h2> (avi/admin/boutik) se yon seksyon.
+function collectSettingsSections2115(nodes) {
   const sections = [];
   let current = null;
-  for (const node of [...body.children]) {
+  for (const node of nodes) {
     const wrapHeading = node.tagName !== 'H2' && node.querySelector
       ? node.querySelector(':scope > h2') : null;
     if (node.tagName === 'H2') {
@@ -16778,9 +16834,68 @@ function organizeSettings261() {
       sections.push(current);
     }
   }
+  return sections;
+}
+function moveSettingsSections2115(sections, panels, lastIsAbout) {
+  sections.forEach((section, index) => {
+    const headingText = section.heading
+      ? section.heading.textContent.trim() : '';
+    const catId = settingsCategoryForSection261(
+      section.nodes, headingText,
+      lastIsAbout !== false && index === sections.length - 1);
+    const panel = panels[catId] || $('settings-cat-panel-' + catId);
+    if (!panel) return;
+    if (section.heading &&
+        !section.nodes.includes(section.heading)) {
+      section.heading.classList.add('settings-subsection-title');
+      panel.appendChild(section.heading);
+    }
+    for (const node of section.nodes) panel.appendChild(node);
+    const wrap = $('settings-cat-' + catId);
+    if (wrap && catId !== 'admin') wrap.classList.remove('hidden');
+  });
+}
+/* Kontwòl ki enjekte apre premye òganizasyon an (egzanp verouye
+   app la) pa dwe rete nan lis prensipal la : deplase yo nan paj
+   kategori yo chak fwa Paramèt yo louvri. */
+function sweepStraySettingsSections2115() {
+  const screen = $('screen-settings');
+  const body = screen && screen.querySelector('.settings-body');
+  if (!body || !$('settings-category-page')) return;
+  const stray = [...body.children].filter((node) =>
+    !node.classList.contains('settings-search-wrap') &&
+    !node.classList.contains('settings-cat'));
+  if (stray.length) {
+    moveSettingsSections2115(collectSettingsSections2115(stray), {}, false);
+  }
+  // Kategori ki vin gen kontni parèt ; sa ki vid rete kache.
+  for (const cat of SETTINGS_CATEGORIES_261) {
+    if (cat.id === 'admin') continue;
+    const wrap = $('settings-cat-' + cat.id);
+    const panel = $('settings-cat-panel-' + cat.id);
+    if (wrap && panel) {
+      wrap.classList.toggle('hidden', !panel.children.length);
+    }
+  }
+  updateAdminVisibility();
+  const search = $('settings-search');
+  if (search) filterSettings261(search.value);
+}
+function organizeSettings261() {
+  const screen = $('screen-settings');
+  if (!screen) return;
+  if ($('settings-search')) {
+    sweepStraySettingsSections2115();
+    return;
+  }
+  const body = screen.querySelector('.settings-body');
+  if (!body) return;
+
+  // 1) Rasanble seksyon yo anvan nou kreye lis la ak paj la.
+  const sections = collectSettingsSections2115([...body.children]);
   if (!sections.length) return;
 
-  // 2) Kreye kategori yo (ak rechèch anlè a).
+  // 2) Lis prensipal la : rechèch + kategori yo sèlman.
   const searchWrap = document.createElement('div');
   searchWrap.className = 'settings-search-wrap';
   const search = document.createElement('input');
@@ -16798,6 +16913,33 @@ function organizeSettings261() {
   searchWrap.appendChild(empty);
   body.appendChild(searchWrap);
 
+  // 3) Paj kategori apa a : header ak bouton retou + tit, epi
+  //    yon kò ki defile ki gen panèl kategori yo (youn vizib).
+  const page = document.createElement('section');
+  page.id = 'settings-category-page';
+  page.className = 'settings-category-page hidden';
+  page.setAttribute('aria-label', 'Anviwònman');
+  const pageHead = document.createElement('header');
+  pageHead.className = 'topbar settings-category-page-head';
+  const pageBack = document.createElement('button');
+  pageBack.type = 'button';
+  pageBack.id = 'btn-back-settings-category';
+  pageBack.className = 'icon-btn';
+  pageBack.setAttribute('aria-label', 'Retounen');
+  pageBack.textContent = '←';
+  pageBack.addEventListener('click', closeSettingsCategoryPage2115);
+  const pageTitle = document.createElement('div');
+  pageTitle.id = 'settings-category-page-title';
+  pageTitle.className = 'topbar-title settings-category-page-title';
+  pageHead.appendChild(pageBack);
+  pageHead.appendChild(pageTitle);
+  const pageBody = document.createElement('div');
+  pageBody.id = 'settings-category-page-body';
+  pageBody.className = 'settings-category-page-body';
+  page.appendChild(pageHead);
+  page.appendChild(pageBody);
+  screen.appendChild(page);
+
   const panels = {};
   for (const cat of SETTINGS_CATEGORIES_261) {
     const wrap = document.createElement('div');
@@ -16810,9 +16952,7 @@ function organizeSettings261() {
     head.setAttribute('aria-controls', 'settings-cat-panel-' + cat.id);
     const title = document.createElement('span');
     title.className = 'settings-cat-title';
-    // Tit ki deja gen ikòn yo pa double ikòn nan.
-    title.textContent = /^\p{Extended_Pictographic}/u.test(cat.title)
-      ? cat.title : cat.icon + ' ' + cat.title;
+    title.textContent = settingsCategoryTitle2115(cat);
     const chevron = document.createElement('span');
     chevron.className = 'settings-cat-chevron';
     chevron.setAttribute('aria-hidden', 'true');
@@ -16820,48 +16960,29 @@ function organizeSettings261() {
     head.appendChild(title);
     head.appendChild(chevron);
     head.addEventListener('click', () =>
-      toggleSettingsCategory261(cat.id));
-    const panelOuter = document.createElement('div');
-    panelOuter.className = 'settings-cat-panel-outer';
+      openSettingsCategoryPage2115(cat.id));
+    wrap.appendChild(head);
+    body.appendChild(wrap);
+
     const panel = document.createElement('div');
     panel.id = 'settings-cat-panel-' + cat.id;
-    panel.className = 'settings-cat-panel';
-    panelOuter.appendChild(panel);
-    wrap.appendChild(head);
-    wrap.appendChild(panelOuter);
-    body.appendChild(wrap);
+    panel.className = 'settings-cat-panel hidden';
+    pageBody.appendChild(panel);
     panels[cat.id] = panel;
   }
 
-  // 3) Deplase chak seksyon nan kategori li. Tit seksyon an
+  // 4) Deplase chak seksyon nan paj kategori li. Tit seksyon an
   //    rete menm eleman an (tradiksyon an rete), kòm sou-tit.
-  sections.forEach((section, index) => {
-    const headingText = section.heading
-      ? section.heading.textContent.trim() : '';
-    const catId = settingsCategoryForSection261(
-      section.nodes, headingText, index === sections.length - 1);
-    const panel = panels[catId];
-    if (section.heading) {
-      section.heading.classList.add('settings-subsection-title');
-      panel.appendChild(section.heading);
-    }
-    for (const node of section.nodes) panel.appendChild(node);
-  });
+  moveSettingsSections2115(sections, panels);
 
-  // 4) Retire kategori vid yo ; admin kache si pa admin.
-  for (const cat of SETTINGS_CATEGORIES_261) {
-    const wrap = $('settings-cat-' + cat.id);
-    if (!panels[cat.id].children.length) wrap.remove();
-  }
+  // 5) Kategori vid yo kache (yo ka resevwa kontwòl an reta) ;
+  //    admin kache si pa admin. Lis la rete lis la : okenn paj
+  //    pa louvri otomatikman, dènye kategori a jis make.
+  sweepStraySettingsSections2115();
   const adminEntry = $('admin-settings-entry');
   if (adminEntry) adminEntry.classList.remove('hidden');
   updateAdminVisibility();
-
-  // 5) Louvri kategori yo te sonje a (oswa Profil & kont).
-  const remembered = settingsOpenCategory261 &&
-    $('settings-cat-' + settingsOpenCategory261)
-    ? settingsOpenCategory261 : 'profil';
-  setSettingsCategoryOpen261(remembered, true, false);
+  rememberSettingsCategory2115(settingsOpenCategory261);
 }
 
 organizeSettings261();

@@ -976,7 +976,7 @@ select.shop-input { appearance: auto; }
   padding: 8px 13px; font-size: 13.5px; }
 .shop-profile-btn { margin-bottom: 12px; }
 
-/* ---------- 2.6.1 : Anviwònman an kategori (akòdeyon) ---------- */
+/* ---------- 2.11.5 : Anviwònman an paj kategori ---------- */
 .settings-search-wrap { margin: 6px 0 14px; }
 .settings-search { display: block; width: 100%; padding: 12px 14px;
   border: 1.5px solid var(--panel-3); border-radius: 12px;
@@ -984,6 +984,7 @@ select.shop-input { appearance: auto; }
 .settings-search:focus { outline: none; border-color: var(--accent); }
 .settings-cat { background: var(--panel-2); border: 1px solid var(--panel-3);
   border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+.settings-cat-selected { border-color: var(--accent); }
 .settings-cat-head { display: flex; align-items: center;
   justify-content: space-between; gap: 12px; width: 100%;
   padding: 16px; background: none; border: none; cursor: pointer;
@@ -992,21 +993,23 @@ select.shop-input { appearance: auto; }
 .settings-cat-head:active { background: var(--accent-soft); }
 .settings-cat-title { flex: 1; min-width: 0; }
 .settings-cat-chevron { flex: none; font-size: 24px; line-height: 1;
-  color: var(--muted); transition: transform .25s ease; }
-.settings-cat.open .settings-cat-chevron { transform: rotate(90deg); }
-.settings-cat-panel-outer { display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows .28s ease; }
-.settings-cat.open .settings-cat-panel-outer { grid-template-rows: 1fr; }
-.settings-cat-panel { overflow: hidden; min-height: 0;
-  padding: 0 16px; }
-.settings-cat.open .settings-cat-panel { padding-bottom: 16px; }
+  color: var(--muted); }
 .settings-cat-filtered-out { display: none; }
+/* Paj kategori apa a kouvri ekran Paramèt la nèt : tit + retou
+   anlè, kontwòl kategori a sèlman anba epi yo defile nan paj la. */
+.settings-category-page { position: fixed; inset: 0; z-index: 40;
+  display: flex; flex-direction: column; background: var(--bg);
+  color: var(--text); }
+.settings-category-page-head { flex: none; }
+.settings-category-page-title { flex: 1; min-width: 0; }
+.settings-category-page-body { flex: 1; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 8px 18px calc(34px + env(safe-area-inset-bottom)); }
+.settings-cat-panel { padding-bottom: 16px; }
+.settings-category-page-body .settings-subsection-title,
 .settings-body .settings-subsection-title { margin: 18px 0 10px; }
 .settings-cat-panel > .settings-subsection-title:first-child {
   margin-top: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .settings-cat-panel-outer, .settings-cat-chevron { transition: none; }
-}
 
 /* ---------- 2.7.0 : live ofisyèl, sous, kè/kòmantè/kado ---------- */
 .live-official-panel { margin: 14px 0; padding: 14px; border-radius: 16px;
