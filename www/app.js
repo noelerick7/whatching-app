@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.3';
+const APP_VERSION = '2.9.4';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -417,6 +417,18 @@ Object.assign(I18N_DICT.zh, {"Ou sèten ou vle fini live la ? Tout espektatè yo
 Object.assign(I18N_DICT.ja, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "ライブを終了してもよろしいですか？すべての視聴者が退出します。", "Ou sèten ou vle kite live la ?": "ライブを退出してもよろしいですか？", "Ap fini live la…": "ライブを終了しています…", "Ap kite live la…": "ライブを退出しています…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "ライブはあなたのスマートフォンでは終了しましたが、サーバーが確認できませんでした。アクティブなままの場合は、NEVIATALK LIVE または Admin で停止してください。", "Ou kite live la, men sèvè a pa konfime.": "ライブを退出しましたが、サーバーが確認できませんでした。", "🔴 Live aktif yo": "🔴 配信中のライブ", "Poko gen live aktif.": "配信中のライブはまだありません。", "Pa ka chaje live aktif yo kounye a.": "配信中のライブを今読み込めませんでした。", "⛔ Kanpe live": "⛔ ライブを停止", "Ap kanpe live la…": "ライブを停止しています…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "このライブを停止してもよろしいですか？すべての視聴者が退出します。", "Live la kanpe ✅": "ライブを停止しました ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "今ライブを停止できませんでした。もう一度お試しください。", "Live pa w": "あなたのライブ"}); // 2.9.3 stop live
 Object.assign(I18N_DICT.ko, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "라이브를 종료하시겠습니까? 모든 시청자가 나갑니다.", "Ou sèten ou vle kite live la ?": "라이브를 나가시겠습니까?", "Ap fini live la…": "라이브를 종료하는 중…", "Ap kite live la…": "라이브를 나가는 중…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "라이브가 휴대폰에서는 종료되었지만 서버가 확인하지 못했습니다. 계속 활성 상태이면 NEVIATALK LIVE 또는 Admin에서 중지하세요.", "Ou kite live la, men sèvè a pa konfime.": "라이브를 나갔지만 서버가 확인하지 못했습니다.", "🔴 Live aktif yo": "🔴 진행 중인 라이브", "Poko gen live aktif.": "진행 중인 라이브가 아직 없습니다.", "Pa ka chaje live aktif yo kounye a.": "지금 진행 중인 라이브를 불러올 수 없습니다.", "⛔ Kanpe live": "⛔ 라이브 중지", "Ap kanpe live la…": "라이브를 중지하는 중…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "이 라이브를 중지하시겠습니까? 모든 시청자가 나갑니다.", "Live la kanpe ✅": "라이브가 중지되었습니다 ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "지금 라이브를 중지할 수 없습니다. 다시 시도하세요.", "Live pa w": "내 라이브"}); // 2.9.3 stop live
 Object.assign(I18N_DICT.ru, {"Ou sèten ou vle fini live la ? Tout espektatè yo ap soti.": "Вы уверены, что хотите завершить эфир? Все зрители выйдут.", "Ou sèten ou vle kite live la ?": "Вы уверены, что хотите покинуть эфир?", "Ap fini live la…": "Завершение эфира…", "Ap kite live la…": "Выход из эфира…", "Live la fini sou telefòn ou, men sèvè a pa konfime. Si l rete aktif, kanpe l nan NEVIATALK LIVE oswa Admin.": "Эфир завершён на вашем телефоне, но сервер не подтвердил. Если он останется активным, остановите его в NEVIATALK LIVE или Admin.", "Ou kite live la, men sèvè a pa konfime.": "Вы покинули эфир, но сервер не подтвердил.", "🔴 Live aktif yo": "🔴 Активные эфиры", "Poko gen live aktif.": "Активных эфиров пока нет.", "Pa ka chaje live aktif yo kounye a.": "Не удалось загрузить активные эфиры сейчас.", "⛔ Kanpe live": "⛔ Остановить эфир", "Ap kanpe live la…": "Остановка эфира…", "Ou sèten ou vle kanpe live sa a ? Tout espektatè yo ap soti.": "Вы уверены, что хотите остановить этот эфир? Все зрители выйдут.", "Live la kanpe ✅": "Эфир остановлен ✅", "Pa ka kanpe live la kounye a. Eseye ankò.": "Не удалось остановить эфир сейчас. Попробуйте снова.", "Live pa w": "Ваш эфир"}); // 2.9.3 stop live
+Object.assign(I18N_DICT.fr, {"Ajuste videyo a": "Ajuster la vidéo", "Ranpli ekran an": "Remplir l'écran", "Ekran konplè": "Plein écran", "Soti nan ekran konplè a": "Quitter le plein écran", "Pivote ekran an": "Pivoter l'écran", "Potrè": "Portrait", "Peyizaj": "Paysage", "Minimize fenèt enfòmasyon an": "Réduire la fenêtre d'informations", "Maksimize fenèt enfòmasyon an": "Agrandir la fenêtre d'informations", "Enfòmasyon live la": "Informations du live"});
+Object.assign(I18N_DICT.en, {"Ajuste videyo a": "Fit video", "Ranpli ekran an": "Fill screen", "Ekran konplè": "Fullscreen", "Soti nan ekran konplè a": "Exit fullscreen", "Pivote ekran an": "Rotate screen", "Potrè": "Portrait", "Peyizaj": "Landscape", "Minimize fenèt enfòmasyon an": "Minimize info window", "Maksimize fenèt enfòmasyon an": "Maximize info window", "Enfòmasyon live la": "Live information"});
+Object.assign(I18N_DICT.es, {"Ajuste videyo a": "Ajustar el video", "Ranpli ekran an": "Rellenar la pantalla", "Ekran konplè": "Pantalla completa", "Soti nan ekran konplè a": "Salir de pantalla completa", "Pivote ekran an": "Girar la pantalla", "Potrè": "Vertical", "Peyizaj": "Horizontal", "Minimize fenèt enfòmasyon an": "Minimizar la ventana de información", "Maksimize fenèt enfòmasyon an": "Maximizar la ventana de información", "Enfòmasyon live la": "Información del directo"});
+Object.assign(I18N_DICT.pt, {"Ajuste videyo a": "Ajustar o vídeo", "Ranpli ekran an": "Preencher a tela", "Ekran konplè": "Tela cheia", "Soti nan ekran konplè a": "Sair da tela cheia", "Pivote ekran an": "Girar a tela", "Potrè": "Retrato", "Peyizaj": "Paisagem", "Minimize fenèt enfòmasyon an": "Minimizar a janela de informações", "Maksimize fenèt enfòmasyon an": "Maximizar a janela de informações", "Enfòmasyon live la": "Informações da live"});
+Object.assign(I18N_DICT.de, {"Ajuste videyo a": "Video anpassen", "Ranpli ekran an": "Bildschirm füllen", "Ekran konplè": "Vollbild", "Soti nan ekran konplè a": "Vollbild beenden", "Pivote ekran an": "Bildschirm drehen", "Potrè": "Hochformat", "Peyizaj": "Querformat", "Minimize fenèt enfòmasyon an": "Infofenster minimieren", "Maksimize fenèt enfòmasyon an": "Infofenster maximieren", "Enfòmasyon live la": "Live-Informationen"});
+Object.assign(I18N_DICT.it, {"Ajuste videyo a": "Adatta il video", "Ranpli ekran an": "Riempi lo schermo", "Ekran konplè": "Schermo intero", "Soti nan ekran konplè a": "Esci da schermo intero", "Pivote ekran an": "Ruota lo schermo", "Potrè": "Verticale", "Peyizaj": "Orizzontale", "Minimize fenèt enfòmasyon an": "Riduci la finestra informazioni", "Maksimize fenèt enfòmasyon an": "Ingrandisci la finestra informazioni", "Enfòmasyon live la": "Informazioni sulla live"});
+Object.assign(I18N_DICT.nl, {"Ajuste videyo a": "Video aanpassen", "Ranpli ekran an": "Scherm vullen", "Ekran konplè": "Volledig scherm", "Soti nan ekran konplè a": "Volledig scherm verlaten", "Pivote ekran an": "Scherm draaien", "Potrè": "Staand", "Peyizaj": "Liggend", "Minimize fenèt enfòmasyon an": "Informatievenster minimaliseren", "Maksimize fenèt enfòmasyon an": "Informatievenster maximaliseren", "Enfòmasyon live la": "Live-informatie"});
+Object.assign(I18N_DICT.ar, {"Ajuste videyo a": "ملاءمة الفيديو", "Ranpli ekran an": "ملء الشاشة", "Ekran konplè": "ملء الشاشة", "Soti nan ekran konplè a": "الخروج من ملء الشاشة", "Pivote ekran an": "تدوير الشاشة", "Potrè": "عمودي", "Peyizaj": "أفقي", "Minimize fenèt enfòmasyon an": "تصغير نافذة المعلومات", "Maksimize fenèt enfòmasyon an": "تكبير نافذة المعلومات", "Enfòmasyon live la": "معلومات البث"});
+Object.assign(I18N_DICT.zh, {"Ajuste videyo a": "适应视频", "Ranpli ekran an": "填满屏幕", "Ekran konplè": "全屏", "Soti nan ekran konplè a": "退出全屏", "Pivote ekran an": "旋转屏幕", "Potrè": "竖屏", "Peyizaj": "横屏", "Minimize fenèt enfòmasyon an": "最小化信息窗口", "Maksimize fenèt enfòmasyon an": "最大化信息窗口", "Enfòmasyon live la": "直播信息"});
+Object.assign(I18N_DICT.ja, {"Ajuste videyo a": "動画を合わせる", "Ranpli ekran an": "画面いっぱいに表示", "Ekran konplè": "全画面", "Soti nan ekran konplè a": "全画面を終了", "Pivote ekran an": "画面を回転", "Potrè": "縦向き", "Peyizaj": "横向き", "Minimize fenèt enfòmasyon an": "情報ウィンドウを最小化", "Maksimize fenèt enfòmasyon an": "情報ウィンドウを最大化", "Enfòmasyon live la": "ライブ情報"});
+Object.assign(I18N_DICT.ko, {"Ajuste videyo a": "동영상 맞추기", "Ranpli ekran an": "화면 채우기", "Ekran konplè": "전체 화면", "Soti nan ekran konplè a": "전체 화면 종료", "Pivote ekran an": "화면 회전", "Potrè": "세로", "Peyizaj": "가로", "Minimize fenèt enfòmasyon an": "정보 창 최소화", "Maksimize fenèt enfòmasyon an": "정보 창 최대화", "Enfòmasyon live la": "라이브 정보"});
+Object.assign(I18N_DICT.ru, {"Ajuste videyo a": "Подогнать видео", "Ranpli ekran an": "Заполнить экран", "Ekran konplè": "Полный экран", "Soti nan ekran konplè a": "Выйти из полного экрана", "Pivote ekran an": "Повернуть экран", "Potrè": "Книжная", "Peyizaj": "Альбомная", "Minimize fenèt enfòmasyon an": "Свернуть окно информации", "Maksimize fenèt enfòmasyon an": "Развернуть окно информации", "Enfòmasyon live la": "Информация о эфире"});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -7423,18 +7435,260 @@ function ensureLiveHud() {
   screen.insertBefore(hud, screen.querySelector('.call-actions'));
   return hud;
 }
+/* 2.9.4 : kontwòl afichaj live la (espektatè + animatè) —
+   ajuste videyo a ak ekran an (contain) oswa ranpli ekran an
+   (cover), ekran konplè, pivote potrè/peyizaj. Bouton
+   ⛔ FINI LIVE la rete toujou vizib (z-index 30, li pa janm
+   antre nan auto-hide kontwòl yo). */
+function nextLiveFit(fit) {
+  return fit === 'cover' ? 'contain' : 'cover';
+}
+function nextLiveOrientation(orientation) {
+  return orientation === 'landscape' ? 'portrait' : 'landscape';
+}
+function liveOrientationNeedsCssRotate(target, actual) {
+  return !!target && !!actual && target !== actual;
+}
+function liveStatsDefaultMinimized(source, savedChoice) {
+  if (savedChoice === 'minimized') return true;
+  if (savedChoice === 'maximized') return false;
+  return source === 'video';
+}
+function liveDisplaySessionGet(key) {
+  try { return sessionStorage.getItem('neviatalk_' + key); }
+  catch { return null; }
+}
+function liveDisplaySessionSet(key, value) {
+  try { sessionStorage.setItem('neviatalk_' + key, value); } catch {}
+}
+let liveDisplayFit =
+  liveDisplaySessionGet('live_fit') === 'cover' ? 'cover' : 'contain';
+let liveDisplayOrientation = null; // potrè | peyizaj (sib la)
+let liveDisplayCssFullscreen = false;
+let liveDisplayControlsTimer = null;
+let liveDisplayLastTapAt = 0;
+let liveDisplayLastPokeAt = 0;
+function liveActualOrientation() {
+  const type = window.screen && window.screen.orientation &&
+    window.screen.orientation.type;
+  if (type) return String(type).startsWith('landscape')
+    ? 'landscape' : 'portrait';
+  return window.innerWidth > window.innerHeight
+    ? 'landscape' : 'portrait';
+}
+function liveIsFullscreen() {
+  return !!document.fullscreenElement || liveDisplayCssFullscreen;
+}
+function ensureLiveDisplayControls() {
+  let controls = $('live-display-controls');
+  if (controls) return controls;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  controls = document.createElement('div');
+  controls.id = 'live-display-controls';
+  controls.className = 'hidden';
+  controls.innerHTML =
+    '<button id="btn-live-fit" type="button"></button>' +
+    '<button id="btn-live-fullscreen" type="button"></button>' +
+    '<button id="btn-live-rotate" type="button"></button>';
+  screen.appendChild(controls);
+  $('btn-live-fit').addEventListener('click', (e) => {
+    e.stopPropagation();
+    setLiveDisplayFit(nextLiveFit(liveDisplayFit));
+    pokeLiveDisplayControls();
+  });
+  $('btn-live-fullscreen').addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleLiveFullscreen();
+    pokeLiveDisplayControls();
+  });
+  $('btn-live-rotate').addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleLiveOrientation();
+    pokeLiveDisplayControls();
+  });
+  if (!screen.dataset.liveDisplayWired) {
+    screen.dataset.liveDisplayWired = '1';
+    const poke = (e) => {
+      if (!liveSession) return;
+      // pointerdown + touchstart ka tire pou menm touche a sou
+      // mobil : inyore dezyèm nan pou doub tape a pa deklanche fo.
+      const pokeNow = Date.now();
+      if (pokeNow - liveDisplayLastPokeAt < 80) return;
+      liveDisplayLastPokeAt = pokeNow;
+      pokeLiveDisplayControls();
+      // Doub tape sou videyo a = chanje ajuste/ranpli. Nou inyore
+      // bouton, chan tèks, kòmantè ak panèl yo.
+      if (e.target && e.target.closest &&
+          e.target.closest('button, input, textarea, a, ' +
+            '#live-interact, #live-stats-panel, #live-host-source')) {
+        liveDisplayLastTapAt = 0;
+        return;
+      }
+      const now = Date.now();
+      if (now - liveDisplayLastTapAt < 350) {
+        liveDisplayLastTapAt = 0;
+        setLiveDisplayFit(nextLiveFit(liveDisplayFit));
+      } else liveDisplayLastTapAt = now;
+    };
+    screen.addEventListener('pointerdown', poke);
+    screen.addEventListener('touchstart', poke, { passive: true });
+    document.addEventListener('fullscreenchange',
+      renderLiveDisplayControls);
+    window.addEventListener('resize', applyLiveDisplayOrientation);
+    window.addEventListener('orientationchange',
+      applyLiveDisplayOrientation);
+  }
+  return controls;
+}
+function pokeLiveDisplayControls() {
+  const screen = $('live-screen');
+  if (screen) screen.classList.remove('live-controls-hidden');
+  if (liveDisplayControlsTimer) {
+    clearTimeout(liveDisplayControlsTimer);
+  }
+  liveDisplayControlsTimer = setTimeout(() => {
+    const el = $('live-screen');
+    if (el && liveSession) el.classList.add('live-controls-hidden');
+  }, 3500);
+}
+function setLiveDisplayFit(fit) {
+  liveDisplayFit = fit === 'cover' ? 'cover' : 'contain';
+  liveDisplaySessionSet('live_fit', liveDisplayFit);
+  applyLivePreviewMode();
+  renderLiveDisplayControls();
+}
+function applyLiveDisplayOrientation() {
+  const screen = $('live-screen');
+  if (!screen) return;
+  const rotate = !!(liveSession && liveOrientationNeedsCssRotate(
+    liveDisplayOrientation, liveActualOrientation()));
+  screen.classList.toggle('live-css-rotated', rotate);
+  screen.dataset.liveOrientation = liveDisplayOrientation || '';
+  renderLiveDisplayControls();
+}
+async function toggleLiveOrientation() {
+  if (!liveDisplayOrientation) {
+    liveDisplayOrientation = liveActualOrientation();
+  }
+  liveDisplayOrientation =
+    nextLiveOrientation(liveDisplayOrientation);
+  // Eseye vrè lock oryantasyon an (souvan li mande ekran konplè) ;
+  // si WebView la refize, klas CSS la pivote ekran live la kanmenm.
+  try {
+    const orientation = window.screen && window.screen.orientation;
+    if (orientation && orientation.lock) {
+      await orientation.lock(liveDisplayOrientation);
+    }
+  } catch {}
+  applyLiveDisplayOrientation();
+}
+async function toggleLiveFullscreen() {
+  const screen = $('live-screen');
+  if (!screen) return;
+  if (document.fullscreenElement) {
+    try { await document.exitFullscreen(); } catch {}
+  } else if (liveDisplayCssFullscreen) {
+    liveDisplayCssFullscreen = false;
+    screen.classList.remove('live-css-fullscreen');
+  } else {
+    let native = false;
+    try {
+      if (screen.requestFullscreen) {
+        try {
+          await screen.requestFullscreen({ navigationUI: 'hide' });
+        } catch {
+          await screen.requestFullscreen();
+        }
+        native = !!document.fullscreenElement;
+      }
+    } catch {}
+    if (!native) {
+      // Fallback WebView Android : ekran live la pran tout ekran an
+      // an CSS (fixed, z-index wo), FINI LIVE rete anlè.
+      liveDisplayCssFullscreen = true;
+      screen.classList.add('live-css-fullscreen');
+    }
+  }
+  renderLiveDisplayControls();
+  pokeLiveDisplayControls();
+}
+function renderLiveDisplayControls() {
+  const controls = ensureLiveDisplayControls();
+  if (!controls) return null;
+  controls.classList.toggle('hidden', !liveSession);
+  if (!liveSession) return controls;
+  const fitBtn = $('btn-live-fit');
+  if (fitBtn) {
+    const cover = liveDisplayFit === 'cover';
+    fitBtn.textContent = cover
+      ? '🖼️ ' + trText('Ajuste videyo a')
+      : '↔️ ' + trText('Ranpli ekran an');
+    fitBtn.setAttribute('aria-pressed', cover ? 'true' : 'false');
+    fitBtn.setAttribute('aria-label', trText('Ajuste videyo a'));
+  }
+  const fullBtn = $('btn-live-fullscreen');
+  if (fullBtn) {
+    const full = liveIsFullscreen();
+    fullBtn.textContent = full
+      ? '⛶ ' + trText('Soti nan ekran konplè a')
+      : '⛶ ' + trText('Ekran konplè');
+    fullBtn.setAttribute('aria-pressed', full ? 'true' : 'false');
+    fullBtn.setAttribute('aria-label', trText('Ekran konplè'));
+  }
+  const rotateBtn = $('btn-live-rotate');
+  if (rotateBtn) {
+    const target = liveDisplayOrientation || liveActualOrientation();
+    rotateBtn.textContent = '🔄 ' + trText('Pivote ekran an') +
+      ' · ' + trText(target === 'landscape' ? 'Peyizaj' : 'Potrè');
+    rotateBtn.setAttribute('aria-label', trText('Pivote ekran an'));
+    rotateBtn.dataset.orientation = target;
+  }
+  return controls;
+}
+function resetLiveDisplayControls() {
+  if (liveDisplayControlsTimer) {
+    clearTimeout(liveDisplayControlsTimer);
+    liveDisplayControlsTimer = null;
+  }
+  liveDisplayOrientation = null;
+  liveDisplayCssFullscreen = false;
+  const screen = $('live-screen');
+  if (screen) {
+    screen.classList.remove('live-css-fullscreen', 'live-css-rotated',
+      'live-controls-hidden');
+    screen.dataset.liveOrientation = '';
+  }
+  const controls = $('live-display-controls');
+  if (controls) controls.classList.add('hidden');
+  try {
+    const orientation = window.screen && window.screen.orientation;
+    if (orientation && orientation.unlock) orientation.unlock();
+  } catch {}
+  if (document.fullscreenElement) {
+    try {
+      const p = document.exitFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } catch {}
+  }
+}
 function applyLivePreviewMode() {
   const video = $('live-video');
   if (!video) return;
   const host = !!(liveSession && liveSession.role === 'host');
   const source = liveSession ? (liveSession.source || 'camera') : 'camera';
-  // Plen ekran, san koupe imaj la : animatè a wè menm kadraj
-  // espektatè yo resevwa a (videyo/ekran an antye, pa zoome).
+  // Ajuste (contain, imaj antye) pa defo ; ranpli (cover) si
+  // itilizatè a chwazi l — animatè ak espektatè tou de.
   video.classList.add('live-preview-full');
+  video.classList.toggle('live-fit-contain',
+    liveDisplayFit !== 'cover');
+  video.classList.toggle('live-fit-cover',
+    liveDisplayFit === 'cover');
   video.classList.toggle('live-preview-mirrored',
     host && source === 'camera');
   video.dataset.liveSource = source;
   video.dataset.liveRole = host ? 'host' : 'viewer';
+  video.dataset.liveFit = liveDisplayFit;
 }
 function updateLiveHud() {
   const hud = ensureLiveHud();
@@ -7462,6 +7716,7 @@ function updateLiveHud() {
   }
   hud.classList.toggle('hidden', !liveSession);
   applyLivePreviewMode();
+  renderLiveDisplayControls(); // 2.9.4
   renderLiveStats(); // 2.8.0 : dire + estatistik animatè a
 }
 function startLiveHudTimer() {
@@ -7663,6 +7918,7 @@ function showLiveEndedScreen(live) {
 /* Panèl estatistik animatè ofisyèl la : anba HUD la, li ka
    pliye pou l pa kouvri preview a. */
 let liveStatsOpen = true;
+let liveStatsChoiceLoadedFor = null;
 let liveStatsViewersSig = '';
 function ensureLiveStatsPanel() {
   let panel = $('live-stats-panel');
@@ -7675,8 +7931,9 @@ function ensureLiveStatsPanel() {
   panel.innerHTML =
     '<button id="btn-live-stats-toggle" type="button" ' +
     'aria-expanded="true">' +
-    '<span>📊 Estatistik live la</span>' +
-    '<span id="live-stats-chevron" data-no-i18n>▲</span></button>' +
+    '<span id="live-stats-title">📊 Enfòmasyon live la</span>' +
+    '<span id="live-stats-summary" data-no-i18n></span>' +
+    '<span id="live-stats-chevron" data-no-i18n>—</span></button>' +
     '<div id="live-stats-body">' +
     '<div id="live-stats-grid" class="nvlive-stats-grid"></div>' +
     '<p id="live-stats-started" class="live-stats-started"></p>' +
@@ -7687,31 +7944,52 @@ function ensureLiveStatsPanel() {
   screen.appendChild(panel);
   $('btn-live-stats-toggle').addEventListener('click', () => {
     liveStatsOpen = !liveStatsOpen;
+    liveDisplaySessionSet('live_stats_panel',
+      liveStatsOpen ? 'maximized' : 'minimized');
     renderLiveStats();
+    pokeLiveDisplayControls();
   });
   $('btn-live-finish').addEventListener('click', finishLiveFromUi);
   return panel;
 }
 function renderLiveStats() {
   const panel = $('live-stats-panel');
-  const show = !!(liveSession && liveSession.role === 'host' &&
-    liveSession.official);
+  const show = !!(liveSession && liveSession.role === 'host');
   if (!panel) { if (show) ensureLiveStatsPanel(); else return; }
   const el = $('live-stats-panel');
   if (!el) return;
   el.classList.toggle('hidden', !show);
   if (!show) return;
+  // Defò : minimize pandan live videyo fichye a pou animatè a
+  // wè videyo k ap pase a ; chwa sesyon an sonje pou pwochen live.
+  if (liveStatsChoiceLoadedFor !== String(liveSession.id)) {
+    liveStatsChoiceLoadedFor = String(liveSession.id);
+    liveStatsOpen = !liveStatsDefaultMinimized(liveSession.source,
+      liveDisplaySessionGet('live_stats_panel'));
+  }
+  const stats = liveStatsSummary(liveSession);
+  el.classList.toggle('live-stats-minimized', !liveStatsOpen);
+  el.classList.toggle('live-stats-maximized', liveStatsOpen);
   const body = $('live-stats-body');
   if (body) body.classList.toggle('hidden', !liveStatsOpen);
   const toggle = $('btn-live-stats-toggle');
   if (toggle) {
     toggle.setAttribute('aria-expanded', liveStatsOpen ? 'true' : 'false');
-    toggle.setAttribute('aria-label', trText('Gade / kache estatistik yo'));
+    toggle.setAttribute('aria-label', trText(liveStatsOpen
+      ? 'Minimize fenèt enfòmasyon an'
+      : 'Maksimize fenèt enfòmasyon an'));
+    toggle.title = trText(liveStatsOpen
+      ? 'Minimize fenèt enfòmasyon an'
+      : 'Maksimize fenèt enfòmasyon an');
+  }
+  const summary = $('live-stats-summary');
+  if (summary) {
+    summary.textContent = '👁 ' + stats.viewerCount +
+      ' · ❤️ ' + stats.likeCount;
   }
   const chevron = $('live-stats-chevron');
-  if (chevron) chevron.textContent = liveStatsOpen ? '▲' : '▼';
+  if (chevron) chevron.textContent = liveStatsOpen ? '—' : '▢';
   if (!liveStatsOpen) return;
-  const stats = liveStatsSummary(liveSession);
   const grid = $('live-stats-grid');
   if (grid) {
     grid.innerHTML =
@@ -7938,6 +8216,13 @@ function showLiveOverlay(title, status, actionLabel) {
   }
   ensureLiveStatsPanel();
   renderLiveStats();
+  if (!liveDisplayOrientation) {
+    liveDisplayOrientation = liveActualOrientation();
+  }
+  ensureLiveDisplayControls();
+  applyLiveDisplayOrientation();
+  renderLiveDisplayControls();
+  pokeLiveDisplayControls(); // 2.9.4 : kontwòl yo kache apre 3,5s
   renderLiveFinishTopButton(); // 2.9.3 : ⛔ toujou vizib
   startLiveStatsPolling(); // 2.8.0
   $('live-screen').classList.remove('hidden');
@@ -8203,6 +8488,8 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
+  resetLiveDisplayControls(); // 2.9.4 : soti ekran konplè/pivote
+  liveStatsChoiceLoadedFor = null;
   const finishTop = $('btn-live-finish-top'); // 2.9.3
   if (finishTop) finishTop.classList.add('hidden');
   stopLiveHudTimer();

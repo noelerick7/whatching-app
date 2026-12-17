@@ -1335,3 +1335,62 @@ select.shop-input { appearance: auto; }
 .btn-admin-live-stop:active { transform: scale(.99); }
 .btn-admin-live-stop:disabled { opacity: .55; }
 #btn-admin-active-lives-refresh { margin-top: 4px; }
+
+/* ---------- 2.9.4 : afichaj live (ajuste/ranpli, ekran konplè,
+   pivote) + fenèt enfòmasyon minimize/maksimize ---------- */
+#live-video.live-fit-contain { object-fit: contain; }
+#live-video.live-fit-cover { object-fit: cover; }
+#live-screen.live-css-fullscreen { position: fixed; inset: 0;
+  z-index: 85; width: 100dvw; height: 100dvh; background: #000; }
+/* Fallback pivote CSS : ekran live la vire 90° lè lock
+   oryantasyon an pa disponib nan WebView la. Dimansyon yo
+   chanje plas (lajè = wotè ekran an, wotè = lajè a). */
+#live-screen.live-css-rotated { position: fixed; z-index: 85;
+  width: 100dvh; height: 100dvw;
+  left: calc((100dvw - 100dvh) / 2);
+  top: calc((100dvh - 100dvw) / 2);
+  transform: rotate(90deg); transform-origin: center;
+  background: #000; overflow: hidden; }
+#live-display-controls { position: absolute; z-index: 29;
+  top: 38%; right: 12px; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px;
+  align-items: stretch; transition: opacity .35s ease; }
+#live-display-controls button { min-height: 48px; padding: 10px 14px;
+  border-radius: 999px; background: rgba(8,8,14,.72); color: #fff;
+  border: 1px solid rgba(255,255,255,.35); font-size: 14px;
+  font-weight: 800; backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.4); cursor: pointer; }
+#live-display-controls button:active { transform: scale(.97); }
+#live-display-controls button[aria-pressed="true"] {
+  background: rgba(234,0,56,.88); }
+/* Auto-hide kontwòl yo apre 3,5s san touche — men ⛔ FINI LIVE
+   la (#btn-live-finish-top, z-index 30) pa janm kache. */
+#live-screen.live-controls-hidden #live-display-controls,
+#live-screen.live-controls-hidden #live-hud,
+#live-screen.live-controls-hidden .call-name,
+#live-screen.live-controls-hidden .call-status,
+#live-screen.live-controls-hidden .live-host-header {
+  opacity: 0; pointer-events: none; }
+#live-hud, #live-screen .call-name, #live-screen .call-status,
+.live-host-header { transition: opacity .35s ease; }
+#btn-live-finish-top { opacity: 1 !important;
+  pointer-events: auto !important; }
+/* Fenèt enfòmasyon animatè a : minimize = ti ba 👁/❤️ sèlman
+   pou w wè videyo a ; maksimize = tout estatistik yo. */
+.live-stats-panel.live-stats-minimized { right: auto;
+  max-width: calc(100% - 24px); max-height: none;
+  overflow: visible; padding: 6px 12px; border-radius: 999px; }
+.live-stats-panel.live-stats-minimized #btn-live-stats-toggle {
+  gap: 10px; width: auto; }
+#live-stats-summary { font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
+#live-stats-chevron { flex: none; width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: rgba(255,255,255,.18);
+  font-size: 17px; font-weight: 900; }
+@media (prefers-reduced-motion: reduce) {
+  #live-display-controls, #live-hud, #live-screen .call-name,
+  #live-screen .call-status, .live-host-header {
+    transition: none; }
+  #live-display-controls button:active { transform: none; } }
