@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.5';
+const APP_VERSION = '2.9.6';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.5';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.6';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -429,6 +429,18 @@ Object.assign(I18N_DICT.zh, {"Ajuste videyo a": "适应视频", "Ranpli ekran an
 Object.assign(I18N_DICT.ja, {"Ajuste videyo a": "動画を合わせる", "Ranpli ekran an": "画面いっぱいに表示", "Ekran konplè": "全画面", "Soti nan ekran konplè a": "全画面を終了", "Pivote ekran an": "画面を回転", "Potrè": "縦向き", "Peyizaj": "横向き", "Minimize fenèt enfòmasyon an": "情報ウィンドウを最小化", "Maksimize fenèt enfòmasyon an": "情報ウィンドウを最大化", "Enfòmasyon live la": "ライブ情報"});
 Object.assign(I18N_DICT.ko, {"Ajuste videyo a": "동영상 맞추기", "Ranpli ekran an": "화면 채우기", "Ekran konplè": "전체 화면", "Soti nan ekran konplè a": "전체 화면 종료", "Pivote ekran an": "화면 회전", "Potrè": "세로", "Peyizaj": "가로", "Minimize fenèt enfòmasyon an": "정보 창 최소화", "Maksimize fenèt enfòmasyon an": "정보 창 최대화", "Enfòmasyon live la": "라이브 정보"});
 Object.assign(I18N_DICT.ru, {"Ajuste videyo a": "Подогнать видео", "Ranpli ekran an": "Заполнить экран", "Ekran konplè": "Полный экран", "Soti nan ekran konplè a": "Выйти из полного экрана", "Pivote ekran an": "Повернуть экран", "Potrè": "Книжная", "Peyizaj": "Альбомная", "Minimize fenèt enfòmasyon an": "Свернуть окно информации", "Maksimize fenèt enfòmasyon an": "Развернуть окно информации", "Enfòmasyon live la": "Информация о эфире"});
+Object.assign(I18N_DICT.fr, {"🎞️ Playlist live la": "🎞️ Playlist du live", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Choisissez jusqu’à 100 vidéos : elles joueront l’une après l’autre dans le live.", "⏮ Anvan": "⏮ Précédent", "⏭ Apre": "⏭ Suivant", "🔁 Repete playlist la": "🔁 Répéter la playlist", "🔀 Melanje": "🔀 Aléatoire", "🗑️ Efase playlist la": "🗑️ Effacer la playlist", "Dire total playlist la : ": "Durée totale de la playlist : ", "Playlist la plen (100 videyo maksimòm).": "La playlist est pleine (100 vidéos maximum).", "Playlist la fini.": "La playlist est terminée.", "Retire videyo a": "Retirer la vidéo", "Monte videyo a": "Monter la vidéo", "Desann videyo a": "Descendre la vidéo", "Kantite moun k ap gade live la": "Nombre de personnes qui regardent le live", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Choisir les vidéos (jusqu’à 100)"});
+Object.assign(I18N_DICT.en, {"🎞️ Playlist live la": "🎞️ Live playlist", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Choose up to 100 videos: they will play one after another in the live.", "⏮ Anvan": "⏮ Previous", "⏭ Apre": "⏭ Next", "🔁 Repete playlist la": "🔁 Repeat playlist", "🔀 Melanje": "🔀 Shuffle", "🗑️ Efase playlist la": "🗑️ Clear playlist", "Dire total playlist la : ": "Total playlist duration: ", "Playlist la plen (100 videyo maksimòm).": "The playlist is full (100 videos maximum).", "Playlist la fini.": "The playlist has finished.", "Retire videyo a": "Remove the video", "Monte videyo a": "Move the video up", "Desann videyo a": "Move the video down", "Kantite moun k ap gade live la": "Number of people watching the live", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Choose videos (up to 100)"});
+Object.assign(I18N_DICT.es, {"🎞️ Playlist live la": "🎞️ Lista del directo", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Elige hasta 100 videos: se reproducirán uno tras otro en el directo.", "⏮ Anvan": "⏮ Anterior", "⏭ Apre": "⏭ Siguiente", "🔁 Repete playlist la": "🔁 Repetir la lista", "🔀 Melanje": "🔀 Aleatorio", "🗑️ Efase playlist la": "🗑️ Borrar la lista", "Dire total playlist la : ": "Duración total de la lista: ", "Playlist la plen (100 videyo maksimòm).": "La lista está llena (100 videos máximo).", "Playlist la fini.": "La lista ha terminado.", "Retire videyo a": "Quitar el video", "Monte videyo a": "Subir el video", "Desann videyo a": "Bajar el video", "Kantite moun k ap gade live la": "Número de personas viendo el directo", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Elegir videos (hasta 100)"});
+Object.assign(I18N_DICT.pt, {"🎞️ Playlist live la": "🎞️ Playlist da live", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Escolha até 100 vídeos: eles tocarão um após o outro na live.", "⏮ Anvan": "⏮ Anterior", "⏭ Apre": "⏭ Próximo", "🔁 Repete playlist la": "🔁 Repetir a playlist", "🔀 Melanje": "🔀 Aleatório", "🗑️ Efase playlist la": "🗑️ Apagar a playlist", "Dire total playlist la : ": "Duração total da playlist: ", "Playlist la plen (100 videyo maksimòm).": "A playlist está cheia (máximo de 100 vídeos).", "Playlist la fini.": "A playlist terminou.", "Retire videyo a": "Remover o vídeo", "Monte videyo a": "Mover o vídeo para cima", "Desann videyo a": "Mover o vídeo para baixo", "Kantite moun k ap gade live la": "Número de pessoas assistindo à live", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Escolher vídeos (até 100)"});
+Object.assign(I18N_DICT.de, {"🎞️ Playlist live la": "🎞️ Live-Playlist", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Wähle bis zu 100 Videos: Sie werden nacheinander im Live abgespielt.", "⏮ Anvan": "⏮ Zurück", "⏭ Apre": "⏭ Weiter", "🔁 Repete playlist la": "🔁 Playlist wiederholen", "🔀 Melanje": "🔀 Zufällig", "🗑️ Efase playlist la": "🗑️ Playlist löschen", "Dire total playlist la : ": "Gesamtdauer der Playlist: ", "Playlist la plen (100 videyo maksimòm).": "Die Playlist ist voll (maximal 100 Videos).", "Playlist la fini.": "Die Playlist ist zu Ende.", "Retire videyo a": "Video entfernen", "Monte videyo a": "Video nach oben", "Desann videyo a": "Video nach unten", "Kantite moun k ap gade live la": "Anzahl der Zuschauer im Live", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Videos wählen (bis zu 100)"});
+Object.assign(I18N_DICT.it, {"🎞️ Playlist live la": "🎞️ Playlist della diretta", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Scegli fino a 100 video: verranno riprodotti uno dopo l’altro nella diretta.", "⏮ Anvan": "⏮ Precedente", "⏭ Apre": "⏭ Successivo", "🔁 Repete playlist la": "🔁 Ripeti la playlist", "🔀 Melanje": "🔀 Casuale", "🗑️ Efase playlist la": "🗑️ Cancella la playlist", "Dire total playlist la : ": "Durata totale della playlist: ", "Playlist la plen (100 videyo maksimòm).": "La playlist è piena (massimo 100 video).", "Playlist la fini.": "La playlist è terminata.", "Retire videyo a": "Rimuovi il video", "Monte videyo a": "Sposta il video su", "Desann videyo a": "Sposta il video giù", "Kantite moun k ap gade live la": "Numero di persone che guardano la diretta", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Scegli i video (fino a 100)"});
+Object.assign(I18N_DICT.nl, {"🎞️ Playlist live la": "🎞️ Live-playlist", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Kies tot 100 video’s: ze spelen één voor één af in de live.", "⏮ Anvan": "⏮ Vorige", "⏭ Apre": "⏭ Volgende", "🔁 Repete playlist la": "🔁 Playlist herhalen", "🔀 Melanje": "🔀 Willekeurig", "🗑️ Efase playlist la": "🗑️ Playlist wissen", "Dire total playlist la : ": "Totale duur van de playlist: ", "Playlist la plen (100 videyo maksimòm).": "De playlist is vol (maximaal 100 video’s).", "Playlist la fini.": "De playlist is afgelopen.", "Retire videyo a": "Video verwijderen", "Monte videyo a": "Video omhoog", "Desann videyo a": "Video omlaag", "Kantite moun k ap gade live la": "Aantal mensen dat naar de live kijkt", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Video’s kiezen (tot 100)"});
+Object.assign(I18N_DICT.ar, {"🎞️ Playlist live la": "🎞️ قائمة تشغيل البث", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "اختر حتى 100 فيديو: ستعمل واحدًا تلو الآخر في البث.", "⏮ Anvan": "⏮ السابق", "⏭ Apre": "⏭ التالي", "🔁 Repete playlist la": "🔁 تكرار القائمة", "🔀 Melanje": "🔀 عشوائي", "🗑️ Efase playlist la": "🗑️ مسح القائمة", "Dire total playlist la : ": "المدة الإجمالية للقائمة: ", "Playlist la plen (100 videyo maksimòm).": "القائمة ممتلئة (100 فيديو كحد أقصى).", "Playlist la fini.": "انتهت القائمة.", "Retire videyo a": "إزالة الفيديو", "Monte videyo a": "نقل الفيديو لأعلى", "Desann videyo a": "نقل الفيديو لأسفل", "Kantite moun k ap gade live la": "عدد الأشخاص الذين يشاهدون البث", "🎬 Chwazi videyo yo (jiska 100)": "🎬 اختيار الفيديوهات (حتى 100)"});
+Object.assign(I18N_DICT.zh, {"🎞️ Playlist live la": "🎞️ 直播播放列表", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "最多选择 100 个视频：它们将在直播中依次播放。", "⏮ Anvan": "⏮ 上一个", "⏭ Apre": "⏭ 下一个", "🔁 Repete playlist la": "🔁 重复播放列表", "🔀 Melanje": "🔀 随机", "🗑️ Efase playlist la": "🗑️ 清空播放列表", "Dire total playlist la : ": "播放列表总时长：", "Playlist la plen (100 videyo maksimòm).": "播放列表已满（最多 100 个视频）。", "Playlist la fini.": "播放列表已结束。", "Retire videyo a": "移除视频", "Monte videyo a": "上移视频", "Desann videyo a": "下移视频", "Kantite moun k ap gade live la": "正在观看直播的人数", "🎬 Chwazi videyo yo (jiska 100)": "🎬 选择视频（最多 100 个）"});
+Object.assign(I18N_DICT.ja, {"🎞️ Playlist live la": "🎞️ ライブのプレイリスト", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "最大100本の動画を選べます：ライブで順番に再生されます。", "⏮ Anvan": "⏮ 前へ", "⏭ Apre": "⏭ 次へ", "🔁 Repete playlist la": "🔁 プレイリストを繰り返す", "🔀 Melanje": "🔀 シャッフル", "🗑️ Efase playlist la": "🗑️ プレイリストを消去", "Dire total playlist la : ": "プレイリストの合計時間：", "Playlist la plen (100 videyo maksimòm).": "プレイリストがいっぱいです（最大100本）。", "Playlist la fini.": "プレイリストが終了しました。", "Retire videyo a": "動画を削除", "Monte videyo a": "動画を上へ", "Desann videyo a": "動画を下へ", "Kantite moun k ap gade live la": "ライブを見ている人数", "🎬 Chwazi videyo yo (jiska 100)": "🎬 動画を選ぶ（最大100本）"});
+Object.assign(I18N_DICT.ko, {"🎞️ Playlist live la": "🎞️ 라이브 재생목록", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "최대 100개의 동영상을 선택하세요: 라이브에서 차례로 재생됩니다.", "⏮ Anvan": "⏮ 이전", "⏭ Apre": "⏭ 다음", "🔁 Repete playlist la": "🔁 재생목록 반복", "🔀 Melanje": "🔀 셔플", "🗑️ Efase playlist la": "🗑️ 재생목록 지우기", "Dire total playlist la : ": "재생목록 총 길이: ", "Playlist la plen (100 videyo maksimòm).": "재생목록이 가득 찼습니다(최대 100개).", "Playlist la fini.": "재생목록이 끝났습니다.", "Retire videyo a": "동영상 제거", "Monte videyo a": "동영상 위로", "Desann videyo a": "동영상 아래로", "Kantite moun k ap gade live la": "라이브 시청자 수", "🎬 Chwazi videyo yo (jiska 100)": "🎬 동영상 선택(최대 100개)"});
+Object.assign(I18N_DICT.ru, {"🎞️ Playlist live la": "🎞️ Плейлист эфира", "Chwazi jiska 100 videyo : yo ap jwe youn apre lòt nan live la.": "Выберите до 100 видео: они будут воспроизводиться одно за другим в эфире.", "⏮ Anvan": "⏮ Назад", "⏭ Apre": "⏭ Далее", "🔁 Repete playlist la": "🔁 Повторять плейлист", "🔀 Melanje": "🔀 Вперемешку", "🗑️ Efase playlist la": "🗑️ Очистить плейлист", "Dire total playlist la : ": "Общая длительность плейлиста: ", "Playlist la plen (100 videyo maksimòm).": "Плейлист полон (максимум 100 видео).", "Playlist la fini.": "Плейлист закончился.", "Retire videyo a": "Убрать видео", "Monte videyo a": "Видео выше", "Desann videyo a": "Видео ниже", "Kantite moun k ap gade live la": "Число зрителей эфира", "🎬 Chwazi videyo yo (jiska 100)": "🎬 Выбрать видео (до 100)"});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -7800,7 +7812,11 @@ function ensureLiveCountButton() {
   btn.type = 'button';
   btn.setAttribute('aria-live', 'polite');
   btn.textContent = liveCountLabel(0);
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', openLiveSessionViewers);
+  ensureLiveHud().appendChild(btn);
+  return btn;
+}
+function openLiveSessionViewers() {
     if (!liveSession) return;
     openLiveViewers({
       id: liveSession.id, title: liveSession.title,
@@ -7812,9 +7828,39 @@ function ensureLiveCountButton() {
       viewerCount: liveSession.viewerCount || 0,
       viewers: liveSession.viewers || [],
     }, { join: false });
+}
+/* 2.9.6 : ti badj 👁 anlè agoch, toujou vizib (menm nan
+   ekran live pwòp la) ; tape l = enfòmasyon + lis espektatè. */
+function ensureLiveViewerBadge() {
+  let badge = $('live-viewer-badge');
+  if (badge) return badge;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  badge = document.createElement('button');
+  badge.id = 'live-viewer-badge';
+  badge.type = 'button';
+  badge.className = 'hidden';
+  badge.setAttribute('aria-live', 'polite');
+  badge.setAttribute('aria-label',
+    trText('Kantite moun k ap gade live la'));
+  badge.textContent = '👁 0';
+  badge.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setLiveInfoVisible(true);
+    openLiveSessionViewers();
   });
-  ensureLiveHud().appendChild(btn);
-  return btn;
+  screen.appendChild(badge);
+  return badge;
+}
+function renderLiveViewerBadge() {
+  const badge = ensureLiveViewerBadge();
+  if (!badge) return null;
+  badge.classList.toggle('hidden', !liveSession);
+  if (liveSession) {
+    badge.textContent = '👁 ' + (liveSession.viewerCount || 0);
+    badge.dataset.count = String(liveSession.viewerCount || 0);
+  }
+  return badge;
 }
 function updateLiveSessionViewers(count, viewers) {
   if (!liveSession) return;
@@ -7842,6 +7888,7 @@ function updateLiveSessionViewers(count, viewers) {
       '🔴 An dirèk · ' + liveCountLabel(liveSession.viewerCount || 0);
   }
   renderLiveStats(); // 2.8.0
+  renderLiveViewerBadge(); // 2.9.6
   // Si modèl lis la louvri sou live sa a, rafrechi l an dirèk.
   if (liveViewersModalLive &&
       String(liveViewersModalLive.id) === String(liveSession.id)) {
@@ -8286,6 +8333,7 @@ function showLiveOverlay(title, status, actionLabel) {
   applyLiveDisplayOrientation();
   renderLiveDisplayControls();
   hideLiveInfo(); // 2.9.5 : videyo pwòp, sèlman bouton anlè a
+  renderLiveViewerBadge(); // 2.9.6 : 👁 anlè agoch toujou vizib
   renderLiveFinishTopButton(); // 2.9.3 : ⛔ toujou vizib
   startLiveStatsPolling(); // 2.8.0
   $('live-screen').classList.remove('hidden');
@@ -8872,6 +8920,22 @@ function enforceLiveTrim(el, isActual, force) {
   const isHostLive = !!(isActual && liveSession &&
     liveSession.role === 'host' && liveSession.source === 'video');
   const action = liveTrimActionAt(el.currentTime, liveTrim, isHostLive);
+  // 2.9.6 : playlist la pase anvan bouk/fen trim nan — lè
+  // videyo a (oswa pati koupe a) fini, pwochen videyo a jwe.
+  if (livePlaylist.length > 1 &&
+      (action === 'loop' || action === 'end-live' ||
+        action === 'pause-end')) {
+    if (el.id === 'nvlive-preview' && isHostLive === false &&
+        liveSession && liveSession.role === 'host') return;
+    if (advanceLivePlaylist(1, true)) return;
+    if (isHostLive) {
+      toast('Playlist la fini.');
+      endLiveSession(true);
+    } else {
+      el.pause();
+    }
+    return;
+  }
   if (action === 'seek-start' || action === 'loop' ||
       (force && (el.currentTime < liveTrim.start ||
         (liveTrimEnd() != null && el.currentTime >= liveTrimEnd())))) {
@@ -8912,6 +8976,293 @@ function attachLiveTrimVideo(el, isActual) {
     enforceLiveTrim(el, isActual, false));
   el.addEventListener('seeked', () =>
     enforceLiveTrim(el, isActual, false));
+}
+
+/* ============================================================
+   2.9.6 : 🎞️ PLAYLIST LIVE (jiska 100 videyo)
+   Animatè a prepare yon playlist videyo galri : yo jwe youn
+   apre lòt nan live la (oswa nan preview a). Trim nan rete
+   pou videyo k ap jwe a sèlman ; lè pati a/videyo a fini,
+   playlist la pase nan pwochen an (li pase anvan bouk trim
+   nan). Fichye yo rete sou telefòn nan (object URL, sesyon
+   sèlman) ; se sèlman metadone yo (non/dire/òd) ki sere nan
+   sessionStorage. Badj 👁 anlè agoch la toujou vizib.
+   ============================================================ */
+const LIVE_PLAYLIST_MAX = 100;
+let livePlaylist = []; // [{id,file,url,name,duration}]
+let livePlaylistIndex = -1;
+let livePlaylistLoop = false;
+let livePlaylistShuffle = false;
+let livePlaylistAdvanceAt = 0;
+function playlistAddCount(currentCount, incomingCount) {
+  return Math.max(0, Math.min(Number(incomingCount) || 0,
+    LIVE_PLAYLIST_MAX - (Number(currentCount) || 0)));
+}
+function playlistNextIndex(length, current, loop, shuffle, rand) {
+  if (!length) return -1;
+  if (length === 1) return loop ? 0 : -1;
+  if (shuffle) {
+    const r = typeof rand === 'function' ? rand() : Math.random();
+    let next = Math.floor(Math.min(0.999999, Math.max(0, r)) *
+      (length - 1));
+    if (next >= current) next += 1;
+    return next;
+  }
+  if (current + 1 < length) return current + 1;
+  return loop ? 0 : -1;
+}
+function playlistPrevIndex(length, current, loop) {
+  if (!length) return -1;
+  if (current > 0) return current - 1;
+  return loop ? length - 1 : -1;
+}
+function playlistTotalDuration(items) {
+  return (items || []).reduce((sum, item) =>
+    sum + (Number.isFinite(item && item.duration) &&
+      item.duration > 0 ? item.duration : 0), 0);
+}
+function livePlaylistCurrentLabel() {
+  if (livePlaylistIndex < 0 || !livePlaylist[livePlaylistIndex]) return '';
+  return 'Videyo ' + (livePlaylistIndex + 1) + '/' +
+    livePlaylist.length + ' · ' + livePlaylist[livePlaylistIndex].name;
+}
+function persistLivePlaylistMeta() {
+  try {
+    sessionStorage.setItem('neviatalk_live_playlist_meta', JSON.stringify({
+      names: livePlaylist.map((i) => i.name),
+      durations: livePlaylist.map((i) => i.duration || 0),
+      index: livePlaylistIndex, loop: livePlaylistLoop,
+      shuffle: livePlaylistShuffle,
+    }));
+  } catch {}
+}
+function livePlaylistHtml(prefix) {
+  return '<div id="' + prefix + '-playlist" class="live-playlist" ' +
+    'data-playlist-prefix="' + prefix + '">' +
+    '<div class="live-playlist-title">🎞️ Playlist live la ' +
+    '<span class="live-playlist-count" data-no-i18n></span></div>' +
+    '<p class="settings-note">Chwazi jiska 100 videyo : yo ap jwe ' +
+    'youn apre lòt nan live la.</p>' +
+    '<p class="live-playlist-current" data-no-i18n></p>' +
+    '<p class="live-playlist-total" data-no-i18n></p>' +
+    '<div class="live-playlist-btns">' +
+    '<button type="button" data-pl-action="prev">⏮ Anvan</button>' +
+    '<button type="button" data-pl-action="next">⏭ Apre</button>' +
+    '<button type="button" data-pl-action="loop">' +
+    '🔁 Repete playlist la</button>' +
+    '<button type="button" data-pl-action="shuffle">🔀 Melanje</button>' +
+    '</div><ol class="live-playlist-list"></ol>' +
+    '<button type="button" class="live-playlist-clear" ' +
+    'data-pl-action="clear">🗑️ Efase playlist la</button></div>';
+}
+function renderLivePlaylistPanels() {
+  const total = playlistTotalDuration(livePlaylist);
+  for (const box of document.querySelectorAll('.live-playlist')) {
+    const count = box.querySelector('.live-playlist-count');
+    if (count) {
+      count.textContent = '(' + livePlaylist.length + '/' +
+        LIVE_PLAYLIST_MAX + ')';
+    }
+    const current = box.querySelector('.live-playlist-current');
+    if (current) current.textContent = livePlaylistCurrentLabel();
+    const totalEl = box.querySelector('.live-playlist-total');
+    if (totalEl) {
+      totalEl.textContent = livePlaylist.length
+        ? trText('Dire total playlist la : ') +
+          formatLiveTrimTime(total) : '';
+    }
+    for (const btn of box.querySelectorAll('[data-pl-action]')) {
+      if (btn.dataset.plAction === 'loop') {
+        btn.classList.toggle('active', livePlaylistLoop);
+        btn.setAttribute('aria-pressed',
+          livePlaylistLoop ? 'true' : 'false');
+      }
+      if (btn.dataset.plAction === 'shuffle') {
+        btn.classList.toggle('active', livePlaylistShuffle);
+        btn.setAttribute('aria-pressed',
+          livePlaylistShuffle ? 'true' : 'false');
+      }
+    }
+    const list = box.querySelector('.live-playlist-list');
+    if (list) {
+      list.innerHTML = livePlaylist.map((item, i) =>
+        '<li class="live-playlist-row' +
+        (i === livePlaylistIndex ? ' active' : '') + '">' +
+        '<button type="button" class="live-playlist-name" ' +
+        'data-pl-action="select" data-pl-index="' + i + '" ' +
+        'data-no-i18n>' + (i + 1) + '. ' + escapeHtml(item.name) +
+        (item.duration ? ' · ' + formatLiveTrimTime(item.duration)
+          : '') + '</button>' +
+        '<button type="button" data-pl-action="up" data-pl-index="' +
+        i + '" aria-label="' + escapeHtml(trText('Monte videyo a')) +
+        '">↑</button>' +
+        '<button type="button" data-pl-action="down" data-pl-index="' +
+        i + '" aria-label="' + escapeHtml(trText('Desann videyo a')) +
+        '">↓</button>' +
+        '<button type="button" data-pl-action="remove" ' +
+        'data-pl-index="' + i + '" aria-label="' +
+        escapeHtml(trText('Retire videyo a')) + '">✕</button></li>'
+      ).join('');
+    }
+  }
+  persistLivePlaylistMeta();
+}
+function bindLivePlaylistPanel(prefix) {
+  const box = $(prefix + '-playlist');
+  if (!box || box.dataset.playlistBound) return;
+  box.dataset.playlistBound = '1';
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('[data-pl-action]');
+    if (!btn) return;
+    const action = btn.dataset.plAction;
+    const index = Number(btn.dataset.plIndex);
+    if (action === 'next') advanceLivePlaylist(1, false);
+    else if (action === 'prev') advanceLivePlaylist(-1, false);
+    else if (action === 'loop') {
+      livePlaylistLoop = !livePlaylistLoop;
+      renderLivePlaylistPanels();
+    } else if (action === 'shuffle') {
+      livePlaylistShuffle = !livePlaylistShuffle;
+      renderLivePlaylistPanels();
+    } else if (action === 'clear') clearLivePlaylist();
+    else if (action === 'select') loadLivePlaylistItem(index);
+    else if (action === 'remove') removeLivePlaylistItem(index);
+    else if (action === 'up') moveLivePlaylistItem(index, -1);
+    else if (action === 'down') moveLivePlaylistItem(index, 1);
+  });
+  renderLivePlaylistPanels();
+}
+function probeLivePlaylistDuration(item) {
+  try {
+    const probe = document.createElement('video');
+    probe.preload = 'metadata';
+    probe.muted = true;
+    probe.onloadedmetadata = () => {
+      if (Number.isFinite(probe.duration) && probe.duration > 0) {
+        item.duration = probe.duration;
+        renderLivePlaylistPanels();
+      }
+      probe.removeAttribute('src');
+    };
+    probe.src = item.url;
+  } catch {}
+}
+async function loadLivePlaylistItem(index) {
+  if (!livePlaylist.length) return false;
+  index = Math.max(0, Math.min(livePlaylist.length - 1, index));
+  livePlaylistIndex = index;
+  const item = livePlaylist[index];
+  liveFileObjectUrl = item.url;
+  const el = $('live-file-video');
+  if (el) {
+    el.src = item.url;
+    el.loop = false;
+    liveTrim = { start: 0, end: item.duration || null,
+      duration: item.duration || 0, endAction: liveTrim.endAction };
+    attachLiveTrimVideo(el, true);
+    el.classList.remove('hidden');
+    try { await el.play(); } catch {}
+  }
+  const label = livePlaylistCurrentLabel();
+  const nameEl = $('live-file-name');
+  if (nameEl) nameEl.textContent = label;
+  if (typeof syncNeviatalkLivePreview === 'function') {
+    syncNeviatalkLivePreview(label);
+  }
+  syncLiveTrimUI();
+  renderLivePlaylistPanels();
+  updateLiveSourceUI();
+  if (liveSession && liveSession.role === 'host' &&
+      liveSession.source !== 'video') {
+    switchLiveSource('video');
+  }
+  return true;
+}
+function advanceLivePlaylist(direction, automatic) {
+  if (livePlaylist.length < 1) return false;
+  const now = Date.now();
+  if (automatic && now - livePlaylistAdvanceAt < 900) return true;
+  let next;
+  if (direction < 0) {
+    next = playlistPrevIndex(livePlaylist.length, livePlaylistIndex,
+      automatic ? livePlaylistLoop : true);
+  } else {
+    next = playlistNextIndex(livePlaylist.length, livePlaylistIndex,
+      automatic ? livePlaylistLoop : true, livePlaylistShuffle);
+  }
+  if (next < 0) return false;
+  livePlaylistAdvanceAt = now;
+  loadLivePlaylistItem(next);
+  return true;
+}
+function moveLivePlaylistItem(index, delta) {
+  const target = index + delta;
+  if (index < 0 || target < 0 || target >= livePlaylist.length) return;
+  const tmp = livePlaylist[index];
+  livePlaylist[index] = livePlaylist[target];
+  livePlaylist[target] = tmp;
+  if (livePlaylistIndex === index) livePlaylistIndex = target;
+  else if (livePlaylistIndex === target) livePlaylistIndex = index;
+  renderLivePlaylistPanels();
+}
+function removeLivePlaylistItem(index) {
+  if (index < 0 || index >= livePlaylist.length) return;
+  const wasCurrent = index === livePlaylistIndex;
+  const removed = livePlaylist.splice(index, 1)[0];
+  if (removed) { try { URL.revokeObjectURL(removed.url); } catch {} }
+  if (!livePlaylist.length) { clearLivePlaylist(); return; }
+  if (index < livePlaylistIndex) livePlaylistIndex -= 1;
+  if (wasCurrent) {
+    loadLivePlaylistItem(Math.min(index, livePlaylist.length - 1));
+  } else renderLivePlaylistPanels();
+}
+function clearLivePlaylist() {
+  for (const item of livePlaylist) {
+    try { URL.revokeObjectURL(item.url); } catch {}
+  }
+  livePlaylist = [];
+  livePlaylistIndex = -1;
+  liveFileObjectUrl = null;
+  for (const id of ['live-file-video', 'nvlive-preview']) {
+    const el = $(id);
+    if (el) {
+      try { el.pause(); } catch {}
+      el.removeAttribute('src');
+      try { el.load(); } catch {}
+      el.classList.add('hidden');
+    }
+  }
+  for (const id of ['live-file-name', 'nvlive-file-name']) {
+    const el = $(id);
+    if (el) el.textContent = '';
+  }
+  syncLiveTrimUI();
+  renderLivePlaylistPanels();
+  updateLiveSourceUI();
+}
+function onLiveFilesChosen(fileList) {
+  livePendingSourceSwitch = false;
+  const files = [...(fileList || [])].filter((file) => file &&
+    (!file.type || file.type.startsWith('video/') ||
+      /\.(mp4|webm|mov|m4v|3gp|mkv)$/i.test(file.name || '')));
+  if (!files.length) return;
+  const room = playlistAddCount(livePlaylist.length, files.length);
+  if (room < files.length) toast('Playlist la plen (100 videyo maksimòm).');
+  const added = files.slice(0, room).map((file) => ({
+    id: Date.now() + '-' + Math.random().toString(36).slice(2),
+    file, url: URL.createObjectURL(file), name: file.name, duration: 0,
+  }));
+  if (!added.length) return;
+  livePlaylist.push(...added);
+  for (const item of added) probeLivePlaylistDuration(item);
+  if (livePlaylistIndex < 0) loadLivePlaylistItem(0);
+  else {
+    renderLivePlaylistPanels();
+    if (liveSession && liveSession.role === 'host' &&
+        liveSession.source !== 'video') {
+      loadLivePlaylistItem(livePlaylistIndex);
+    }
+  }
 }
 let livePendingSourceSwitch = false;
 let lastLocalLiveLikeAt = 0;
@@ -9238,29 +9589,7 @@ function selectLiveSource(source) {
   }
 }
 async function onLiveFileChosen(file) {
-  livePendingSourceSwitch = false;
-  if (!file) return;
-  const el = $('live-file-video');
-  if (!el) return;
-  if (liveFileObjectUrl) URL.revokeObjectURL(liveFileObjectUrl);
-  liveFileObjectUrl = URL.createObjectURL(file);
-  el.src = liveFileObjectUrl;
-  el.loop = false; // 2.9.2 trim
-  liveTrim = { start: 0, end: null, duration: 0, endAction: 'loop' };
-  attachLiveTrimVideo(el, true);
-  el.classList.remove('hidden');
-  const nameEl = $('live-file-name');
-  if (nameEl) { nameEl.textContent = file.name; }
-  try { await el.play(); } catch {}
-  if (typeof syncNeviatalkLivePreview === 'function') {
-    syncNeviatalkLivePreview(file.name); // 2.8.0
-  }
-  syncLiveTrimUI();
-  updateLiveSourceUI();
-  // Pandan live la : pase sou nouvo videyo a touswit.
-  if (liveSession && liveSession.role === 'host') {
-    switchLiveSource('video');
-  }
+  if (file) onLiveFilesChosen([file]);
 }
 function updateLiveSourceUI() {
   const current = liveSession && liveSession.role === 'host'
@@ -9667,7 +9996,8 @@ function ensureLiveInteractUI() {
     'aria-label="⏩ Avanse 10 segonn">⏩</button>' +
     '<button type="button" id="btn-live-video-loop" ' +
     'aria-label="Repete videyo a an bouk">🔁 Bouk</button></div>' +
-    liveTrimControlsHtml('live-host') + '</div>';
+    liveTrimControlsHtml('live-host') +
+    livePlaylistHtml('live-host') + '</div>';
   screen.appendChild(hostBar);
   const interact = document.createElement('div');
   interact.id = 'live-interact';
@@ -9734,6 +10064,7 @@ function ensureLiveInteractUI() {
   }
   const fileEl = () => $('live-file-video');
   bindLiveTrimControls('live-host', fileEl); // 2.9.2
+  bindLivePlaylistPanel('live-host'); // 2.9.6
   $('btn-live-video-back').addEventListener('click', () => {
     const el = fileEl();
     if (el) el.currentTime = Math.max(liveTrim.start, el.currentTime - 10);
@@ -9797,11 +10128,11 @@ function injectLive270UI() {
     'controls loop playsinline></video></div>' +
     '<p id="live-file-name" class="settings-note" data-no-i18n></p>' +
     '<button id="btn-live-choose-video" type="button" ' +
-    'class="btn-secondary btn-block">🎬 Chwazi videyo a</button>' +
-    liveTrimControlsHtml('live') +
+    'class="btn-secondary btn-block">🎬 Chwazi videyo yo (jiska 100)</button>' +
+    liveTrimControlsHtml('live') + livePlaylistHtml('live') +
     '</div>' +
     '<input id="live-file-input" type="file" class="hidden" ' +
-    'accept="video/*">';
+    'accept="video/*" multiple>';
   startBtn.parentNode.insertBefore(panel, startBtn);
   for (const btn of panel.querySelectorAll('[data-live-source]')) {
     btn.addEventListener('click', () =>
@@ -9813,11 +10144,12 @@ function injectLive270UI() {
   $('btn-live-choose-video').addEventListener('click', () =>
     $('live-file-input').click());
   $('live-file-input').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
+    const files = e.target.files;
     e.target.value = '';
-    onLiveFileChosen(file);
+    onLiveFilesChosen(files); // 2.9.6 playlist jiska 100
   });
   bindLiveTrimControls('live', () => $('live-file-video')); // 2.9.2
+  bindLivePlaylistPanel('live'); // 2.9.6
   attachLiveTrimVideo($('live-file-video'), true); // 2.9.2
   $('live-file-video').addEventListener('error', () => {
     if (liveFileObjectUrl) {
@@ -9890,13 +10222,13 @@ function injectNeviatalkLiveUI() {
     'controls playsinline muted></video>' +
     '<p id="nvlive-file-name" class="settings-note" data-no-i18n></p>' +
     '<button id="btn-nvlive-choose" type="button" ' +
-    'class="btn-secondary btn-block">🎬 Chwazi videyo nan galri a</button>' +
+    'class="btn-secondary btn-block">🎬 Chwazi videyo yo (jiska 100)</button>' +
     '<button id="btn-nvlive-loop" type="button" ' +
     'class="btn-secondary btn-block nvlive-loop-btn active">' +
     '🔁 Repete an bouk</button>' +
-    liveTrimControlsHtml('nvlive') +
+    liveTrimControlsHtml('nvlive') + livePlaylistHtml('nvlive') +
     '<input id="nvlive-file-input" type="file" class="hidden" ' +
-    'accept="video/*"></div>' +
+    'accept="video/*" multiple></div>' +
     '<div id="nvlive-camera-panel" class="nvlive-panel hidden">' +
     '<p class="settings-note">Kamera telefòn ou a ap pase an dirèk ' +
     'pou tout moun.</p></div>' +
@@ -9935,11 +10267,12 @@ function injectNeviatalkLiveUI() {
   $('btn-nvlive-choose').addEventListener('click', () =>
     $('nvlive-file-input').click());
   $('nvlive-file-input').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
+    const files = e.target.files;
     e.target.value = '';
-    if (file) onLiveFileChosen(file);
+    onLiveFilesChosen(files); // 2.9.6 playlist jiska 100
   });
   bindLiveTrimControls('nvlive', () => $('nvlive-preview')); // 2.9.2
+  bindLivePlaylistPanel('nvlive'); // 2.9.6
   attachLiveTrimVideo($('nvlive-preview'), false); // 2.9.2
   $('btn-nvlive-loop').addEventListener('click', () => {
     setLiveTrim(liveTrim.start, liveTrimEnd(), { seek: false,
