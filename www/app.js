@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.1';
+const APP_VERSION = '2.11.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -848,8 +848,25 @@ function rememberKnownAccount(info) {
     email: info.email || prev.email || '',
   });
 }
+/* 2.11.2 : yon kont ki te deja konekte sou telefòn sa a pa janm
+   wè ekran enskripsyon an ankò. known_account te fèt an 2.11.0 ;
+   si sesyon an te deja kase anvan sa, li pa t egziste — nou
+   rekonstwi l depi whatching_me (oswa state.me) ki rete sou
+   telefòn nan, anvan nenpòt efasman token/me. */
+function knownAccount() {
+  let known = store.get('known_account', null);
+  if (known && known.phone) return known;
+  const me = (typeof state !== 'undefined' && state.me) ||
+    store.get('me', null);
+  if (me && me.phone) {
+    rememberKnownAccount(me);
+    known = store.get('known_account', null);
+    if (known && known.phone) return known;
+  }
+  return null;
+}
 function prefillKnownAccount() {
-  const known = store.get('known_account', null);
+  const known = knownAccount();
   if (!known) return;
   if (known.name && $('auth-name')) $('auth-name').value = known.name;
   if (known.phone && $('auth-phone')) $('auth-phone').value = known.phone;
@@ -926,6 +943,10 @@ const TAB_SCREENS = {
   akey: 'home', chat: 'contacts', estati: 'status', kontak: 'kontak', apel: 'apel',
 };
 function showScreen(name) {
+  // 2.11.2 : klas pre-penti a dwe swiv ekran reyèl la — sinon
+  // CSS la ka fòse Akèy/auth kontrè ak sa app la deside.
+  document.documentElement.classList.toggle(
+    'session-home', name !== 'auth' && !!(state.token && state.me));
   for (const s of ['auth', 'home', 'contacts', 'kontak', 'apel', 'chat', 'settings', 'status', 'group-info', 'channels', 'channel', 'user-profile', 'follow-list', 'live', 'neviatalk-live', 'locked', 'blocked', 'reviews', 'admin', 'discover', 'friends',
       'shops', 'shop', 'cart', 'orders', 'my-business']) {
     const el = $('screen-' + s); // reviews enjekte depi app.js (OTA, san shell)
@@ -1115,6 +1136,7 @@ let sessionExpiryHandled = false;
 function sessionExpired(message) {
   if (sessionExpiryHandled) return;
   sessionExpiryHandled = true;
+  rememberKnownAccount(state.me || store.get('me', null));
   endCall(false);
   endGroupCall(false);
   endLiveSession(false);
@@ -1186,6 +1208,8 @@ function authError(text) {
 })();
 
 function setAuthMode(mode) {
+  // 2.11.2 : kont deja konnen = koneksyon sèlman, pa enskripsyon.
+  if (mode !== 'login' && knownAccount()) mode = 'login';
   authMode = mode === 'login' ? 'login' : 'register';
   const login = authMode === 'login';
   const nameLabel = $('auth-name').closest('label');
@@ -1202,6 +1226,7 @@ function setAuthMode(mode) {
     ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
   const toggle = $('btn-auth-mode-toggle');
   if (toggle) {
+    toggle.classList.toggle('hidden', !!knownAccount());
     toggle.textContent = login
       ? 'Mwen poko gen kont — Kreye kont'
       : 'Mwen gen kont deja — Konekte';
@@ -4765,6 +4790,7 @@ $('btn-logout').addEventListener('click', async () => {
   state.statuses = []; state.conversations = [];
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   sessionExpiryHandled = false;
+  rememberKnownAccount(state.me || store.get('me', null));
   store.del('token'); store.del('me'); store.del('lastActiveAt');
   store.del('session_id');
   setAuthMode('login');
@@ -5344,17 +5370,19 @@ async function enterApp() {
   checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
 }
 (async function boot() {
-  // 2.11.0 : depi kont la kreye epi sesyon an aktif, app la louvri
-  // DIRÈK sou Akèy la — ekran enskripsyon an pa parèt ditou (pa menm
-  // yon flach : index.html kache l anvan premye penti a). Verifikasyon
-  // sèvè a fèt an background nan enterApp() ; si sèvè a ap reveye oswa
-  // pa gen entènèt, Akèy la rete louvri ak done lokal yo.
+  // 2.11.2 : sesyon valid -> Akèy dirèk. Kont deja konnen men
+  // sesyon kase/ekspire -> koneksyon deja ranpli, PA enskripsyon.
+  // Enskripsyon sèlman pou yon telefòn ki pa janm gen kont.
+  const known = knownAccount();
+  if (state.token && !state.me && known) {
+    state.me = { name: known.name || '', phone: known.phone,
+      avatar: null };
+  }
   if (state.token && state.me) {
     rememberKnownAccount(state.me);
     const lastActiveAt = store.get('lastActiveAt', null);
     if (lastActiveAt && Date.now() - lastActiveAt > INACTIVITY_MS) {
-      // Plis pase 30 jou san ouvri app la sou telefòn SA A : rekonekte
-      // (mòd koneksyon, nimewo/email deja ranpli — pa enskripsyon).
+      rememberKnownAccount(state.me);
       state.token = null; state.me = null;
       store.del('token'); store.del('me'); store.del('lastActiveAt');
       store.del('session_id');
@@ -5368,11 +5396,12 @@ async function enterApp() {
     await enterApp();
     return;
   }
-  // Pa gen sesyon : si yon kont te deja konekte sou telefòn sa a,
-  // montre koneksyon an deja ranpli ; sinon enskripsyon an.
-  if (store.get('known_account', null)) {
+  if (known || state.me) {
+    rememberKnownAccount(state.me || known);
     setAuthMode('login');
     prefillKnownAccount();
+  } else {
+    setAuthMode('register');
   }
   showScreen('auth');
 })();
