@@ -50,6 +50,8 @@ GOOGLE_SERVICES_CLASSPATH = "classpath 'com.google.gms:google-services:4.4.2'"
 FIREBASE_BOM = "implementation platform('com.google.firebase:firebase-bom:33.7.0')"
 FIREBASE_MESSAGING = "implementation 'com.google.firebase:firebase-messaging'"
 # 2.10.0 : Google Sign-In (Credential Manager + Google ID).
+# 2.11.1 : verouye app la ak figi/anprent (BiometricPrompt).
+BIOMETRIC_DEP = "implementation 'androidx.biometric:biometric:1.1.0'"
 CREDENTIALS_DEPS = [
     "implementation 'androidx.credentials:credentials:1.3.0'",
     "implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'",
@@ -99,6 +101,15 @@ def patch_gradle():
         print('android/app/build.gradle : firebase-bom + firebase-messaging ajoute')
     else:
         print('android/app/build.gradle : firebase-messaging deja la')
+
+    # 2.11.1 : depandans BiometricPrompt (figi/anprent).
+    if 'androidx.biometric:biometric' not in s:
+        deps = re.search(r'(?m)^dependencies\s*\{\n', s)
+        if not deps:
+            fail('dependencies block pa jwenn nan android/app/build.gradle')
+        s = s[:deps.end()] + '    ' + BIOMETRIC_DEP + '\n' + s[deps.end():]
+        changed = True
+        print('android/app/build.gradle : ' + BIOMETRIC_DEP + ' ajoute')
 
     # 2.10.0 : depandans Credential Manager / Google ID.
     for dep in CREDENTIALS_DEPS:
@@ -163,7 +174,8 @@ def main():
                  'NeviatalkScreenService.java',
                  'NeviatalkGoogleSignInPlugin.java',
                  'NeviatalkLiveService.java',
-                 'NeviatalkLiveBackgroundPlugin.java'):
+                 'NeviatalkLiveBackgroundPlugin.java',
+                 'NeviatalkBiometricPlugin.java'):
         src = NATIVE_DIR / name
         if not src.exists():
             fail(f'{name} pa jwenn nan android-native/')
@@ -184,6 +196,7 @@ def main():
         'android.permission.FOREGROUND_SERVICE',
         'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
         'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK',
+        'android.permission.USE_BIOMETRIC',
     ]
     add = ''.join(f'    <uses-permission android:name="{p}" />\n'
                   for p in perms if p not in s)
@@ -289,6 +302,14 @@ def main():
                 '        super.onCreate(savedInstanceState);', 1)
             main_activity.write_text(java)
             java = main_activity.read_text()
+    if 'NeviatalkBiometricPlugin' not in java:
+        if 'super.onCreate(savedInstanceState);' in java:
+            java = java.replace(
+                'super.onCreate(savedInstanceState);',
+                'registerPlugin(NeviatalkBiometricPlugin.class);\n'
+                '        super.onCreate(savedInstanceState);', 1)
+            main_activity.write_text(java)
+            java = main_activity.read_text()
     if 'NeviatalkChannels' not in java:
         if 'import android.os.Bundle;' not in java:
             java = java.replace('import com.getcapacitor.BridgeActivity;',
@@ -305,6 +326,7 @@ def main():
             '        registerPlugin(NeviatalkScreenSharePlugin.class);\n'
             '        registerPlugin(NeviatalkGoogleSignInPlugin.class);\n'
             '        registerPlugin(NeviatalkLiveBackgroundPlugin.class);\n'
+            '        registerPlugin(NeviatalkBiometricPlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        NeviatalkChannels.create(this);\n'
             '        NeviatalkChannels.cancelActiveCallNotifications(this);\n'
