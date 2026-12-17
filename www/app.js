@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.0';
+const APP_VERSION = '2.10.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -467,6 +467,19 @@ Object.assign(I18N_DICT.zh, {"Kontinye ak Google": "使用 Google 继续", "Si k
 Object.assign(I18N_DICT.ja, {"Kontinye ak Google": "Google で続行", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "NEVIATALK アカウントが同じ Google メールで作成されていれば、自動的に連携されます。別のスマートフォンでアカウントを開くと、古いスマートフォンに NEVIATALK の確認アラートが届きます。", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "NEVIATALK では Google ログインがまだ設定されていません。今は番号とメールコードでログインしてください。", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google ログインには最新の NEVIATALK APK が必要です。インストールして再試行するか、メールコードでログインしてください。", "Koneksyon Google la echwe. Eseye ankò.": "Google ログインに失敗しました。再試行してください。", "Konfime sou ansyen telefòn ou a": "古いスマートフォンで確認", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "古いスマートフォンにアラートを送信しました：「NEVIATALK アカウントが別のスマートフォンで開かれています。あなたですか？」古いスマートフォンで「はい、私です」をタップするとこのスマートフォンでログインできます。アカウントは両方で開いたままになります。", "N ap tann konfimasyon an…": "確認を待っています…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "古いスマートフォンがありません — メールコードでログイン", "Koneksyon an anile.": "ログインをキャンセルしました。", "Nouvo telefòn": "新しいスマートフォン", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "NEVIATALK アカウントが別のスマートフォンで開かれています。あなたですか？", "Wi, se mwen": "はい、私です", "Non, se pa mwen": "いいえ、私ではありません", "Nouvo telefòn nan apwouve ✅": "新しいスマートフォンを承認しました ✅", "Koneksyon an refize ⛔": "ログインを拒否しました ⛔", "📱 Aparèy mwen yo": "📱 マイデバイス", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "同じアカウントを複数のスマートフォンで同時に開けます。メッセージは同期されます。心当たりのないスマートフォンはログアウトしてください。", "Dekonekte tout lòt telefòn yo": "他のすべてのスマートフォンをログアウト", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "他のすべてのスマートフォンをログアウトしますか？このスマートフォンはログインしたままです。", "Lye kont Google mwen an": "Google アカウントを連携", "Retire lyen Google la": "Google 連携を解除", "Retire lyen kont Google la ?": "Google アカウントの連携を解除しますか？", "Lyen Google la retire.": "Google 連携を解除しました。", "Kont Google poko lye.": "Google アカウントはまだ連携されていません。", "Kont Google lye : ": "連携済み Google アカウント：", " ap tann apwobasyon…": " 承認待ち…", "telefòn sa a": "このスマートフォン", "Dekonekte telefòn sa a ?": "このスマートフォンをログアウトしますか？", "Telefòn nan dekonekte.": "スマートフォンをログアウトしました。", "Ou dekonekte sou telefòn sa a.": "このスマートフォンでログアウトしました。"});
 Object.assign(I18N_DICT.ko, {"Kontinye ak Google": "Google로 계속하기", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "NEVIATALK 계정이 같은 Google 이메일로 만들어졌다면 자동으로 연결됩니다. 다른 휴대폰에서 계정을 열면 이전 휴대폰에 본인 확인을 위한 NEVIATALK 알림이 옵니다.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "NEVIATALK에 Google 로그인이 아직 설정되지 않았습니다. 지금은 번호와 이메일 코드로 로그인하세요.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google 로그인에는 최신 NEVIATALK APK가 필요합니다. 설치 후 다시 시도하거나 이메일 코드로 로그인하세요.", "Koneksyon Google la echwe. Eseye ankò.": "Google 로그인에 실패했습니다. 다시 시도하세요.", "Konfime sou ansyen telefòn ou a": "이전 휴대폰에서 확인", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "이전 휴대폰에 알림을 보냈습니다: “NEVIATALK 계정이 다른 휴대폰에서 열리고 있습니다. 본인이 맞습니까?” 이전 휴대폰에서 “네, 저입니다”를 누르면 이 휴대폰에서 로그인할 수 있습니다. 계정은 두 휴대폰 모두에서 열려 있습니다.", "N ap tann konfimasyon an…": "확인 대기 중…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "이전 휴대폰이 없습니다 — 이메일 코드로 로그인", "Koneksyon an anile.": "로그인이 취소되었습니다.", "Nouvo telefòn": "새 휴대폰", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "NEVIATALK 계정이 다른 휴대폰에서 열리고 있습니다. 본인이 맞습니까?", "Wi, se mwen": "네, 저입니다", "Non, se pa mwen": "아니요, 제가 아닙니다", "Nouvo telefòn nan apwouve ✅": "새 휴대폰이 승인되었습니다 ✅", "Koneksyon an refize ⛔": "로그인이 거부되었습니다 ⛔", "📱 Aparèy mwen yo": "📱 내 기기", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "같은 계정을 여러 휴대폰에서 동시에 열 수 있습니다. 메시지가 동기화됩니다. 모르는 휴대폰은 로그아웃하세요.", "Dekonekte tout lòt telefòn yo": "다른 모든 휴대폰 로그아웃", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "다른 모든 휴대폰에서 로그아웃하시겠습니까? 이 휴대폰은 로그인 상태로 유지됩니다.", "Lye kont Google mwen an": "내 Google 계정 연결", "Retire lyen Google la": "Google 연결 해제", "Retire lyen kont Google la ?": "Google 계정 연결을 해제하시겠습니까?", "Lyen Google la retire.": "Google 연결이 해제되었습니다.", "Kont Google poko lye.": "Google 계정이 아직 연결되지 않았습니다.", "Kont Google lye : ": "연결된 Google 계정: ", " ap tann apwobasyon…": " 승인 대기 중…", "telefòn sa a": "이 휴대폰", "Dekonekte telefòn sa a ?": "이 휴대폰에서 로그아웃하시겠습니까?", "Telefòn nan dekonekte.": "휴대폰이 로그아웃되었습니다.", "Ou dekonekte sou telefòn sa a.": "이 휴대폰에서 로그아웃했습니다."});
 Object.assign(I18N_DICT.ru, {"Kontinye ak Google": "Продолжить с Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Если аккаунт NEVIATALK создан с тем же адресом Google, он свяжется автоматически. Когда вы откроете аккаунт на другом телефоне, старый телефон получит предупреждение NEVIATALK для подтверждения, что это вы.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "Вход через Google ещё не настроен в NEVIATALK. Пока войдите по номеру и коду из письма.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Для входа через Google нужен последний APK NEVIATALK. Установите его и попробуйте снова или войдите по коду из письма.", "Koneksyon Google la echwe. Eseye ankò.": "Вход через Google не удался. Попробуйте снова.", "Konfime sou ansyen telefòn ou a": "Подтвердите на старом телефоне", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Мы отправили предупреждение на старый телефон: «Ваш аккаунт NEVIATALK открывается на другом телефоне. Это вы?» Нажмите «Да, это я» на старом телефоне, чтобы войти на этом. Аккаунт останется открытым на обоих телефонах.", "N ap tann konfimasyon an…": "Ожидание подтверждения…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "У меня нет старого телефона — войти по коду из письма", "Koneksyon an anile.": "Вход отменён.", "Nouvo telefòn": "Новый телефон", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Ваш аккаунт NEVIATALK открывается на другом телефоне. Это вы?", "Wi, se mwen": "Да, это я", "Non, se pa mwen": "Нет, это не я", "Nouvo telefòn nan apwouve ✅": "Новый телефон одобрен ✅", "Koneksyon an refize ⛔": "Вход отклонён ⛔", "📱 Aparèy mwen yo": "📱 Мои устройства", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "Один аккаунт может быть открыт на нескольких телефонах одновременно — сообщения синхронизируются. Выйдите на незнакомых телефонах.", "Dekonekte tout lòt telefòn yo": "Выйти на всех других телефонах", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Выйти на всех других телефонах? Этот телефон останется в системе.", "Lye kont Google mwen an": "Связать мой аккаунт Google", "Retire lyen Google la": "Удалить связь с Google", "Retire lyen kont Google la ?": "Удалить связь аккаунта Google?", "Lyen Google la retire.": "Связь с Google удалена.", "Kont Google poko lye.": "Аккаунт Google ещё не связан.", "Kont Google lye : ": "Связанный аккаунт Google: ", " ap tann apwobasyon…": " ожидает одобрения…", "telefòn sa a": "этот телефон", "Dekonekte telefòn sa a ?": "Выйти на этом телефоне?", "Telefòn nan dekonekte.": "Телефон вышел из аккаунта.", "Ou dekonekte sou telefòn sa a.": "Вы вышли на этом телефоне."});
+/* 2.10.1 : yon sèl videyo + ajoute pandan live la */
+Object.assign(I18N_DICT.fr, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Vous pouvez commencer avec une seule vidéo (1/100), puis ajouter d’autres vidéos à la playlist pendant le live.", "➕ Ajoute videyo nan playlist la": "➕ Ajouter des vidéos à la playlist", "🔄 Ranplase playlist la": "🔄 Remplacer la playlist", " videyo ajoute nan playlist la (": " vidéo(s) ajoutée(s) à la playlist (", " videyo nan playlist la (": " vidéo(s) dans la playlist (", "Videyo k ap jwe a rete jan li ye a.": "La vidéo en cours de lecture reste inchangée."});
+Object.assign(I18N_DICT.en, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "You can start with a single video (1/100), then add more videos to the playlist during the live.", "➕ Ajoute videyo nan playlist la": "➕ Add videos to the playlist", "🔄 Ranplase playlist la": "🔄 Replace the playlist", " videyo ajoute nan playlist la (": " video(s) added to the playlist (", " videyo nan playlist la (": " video(s) in the playlist (", "Videyo k ap jwe a rete jan li ye a.": "The video now playing stays unchanged."});
+Object.assign(I18N_DICT.es, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Puedes empezar con un solo video (1/100) y añadir más videos a la lista durante el directo.", "➕ Ajoute videyo nan playlist la": "➕ Añadir videos a la lista", "🔄 Ranplase playlist la": "🔄 Reemplazar la lista", " videyo ajoute nan playlist la (": " video(s) añadido(s) a la lista (", " videyo nan playlist la (": " video(s) en la lista (", "Videyo k ap jwe a rete jan li ye a.": "El video que se está reproduciendo no cambia."});
+Object.assign(I18N_DICT.pt, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Você pode começar com um único vídeo (1/100) e adicionar mais vídeos à playlist durante a live.", "➕ Ajoute videyo nan playlist la": "➕ Adicionar vídeos à playlist", "🔄 Ranplase playlist la": "🔄 Substituir a playlist", " videyo ajoute nan playlist la (": " vídeo(s) adicionado(s) à playlist (", " videyo nan playlist la (": " vídeo(s) na playlist (", "Videyo k ap jwe a rete jan li ye a.": "O vídeo em reprodução permanece inalterado."});
+Object.assign(I18N_DICT.de, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Du kannst mit einem einzigen Video starten (1/100) und während des Lives weitere Videos zur Playlist hinzufügen.", "➕ Ajoute videyo nan playlist la": "➕ Videos zur Playlist hinzufügen", "🔄 Ranplase playlist la": "🔄 Playlist ersetzen", " videyo ajoute nan playlist la (": " Video(s) zur Playlist hinzugefügt (", " videyo nan playlist la (": " Video(s) in der Playlist (", "Videyo k ap jwe a rete jan li ye a.": "Das gerade laufende Video bleibt unverändert."});
+Object.assign(I18N_DICT.it, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Puoi iniziare con un solo video (1/100) e aggiungere altri video alla playlist durante la diretta.", "➕ Ajoute videyo nan playlist la": "➕ Aggiungi video alla playlist", "🔄 Ranplase playlist la": "🔄 Sostituisci la playlist", " videyo ajoute nan playlist la (": " video aggiunto/i alla playlist (", " videyo nan playlist la (": " video nella playlist (", "Videyo k ap jwe a rete jan li ye a.": "Il video in riproduzione resta invariato."});
+Object.assign(I18N_DICT.nl, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Je kunt beginnen met één video (1/100) en tijdens de live meer video’s aan de playlist toevoegen.", "➕ Ajoute videyo nan playlist la": "➕ Video’s aan de playlist toevoegen", "🔄 Ranplase playlist la": "🔄 Playlist vervangen", " videyo ajoute nan playlist la (": " video(’s) aan de playlist toegevoegd (", " videyo nan playlist la (": " video(’s) in de playlist (", "Videyo k ap jwe a rete jan li ye a.": "De video die nu speelt blijft ongewijzigd."});
+Object.assign(I18N_DICT.ar, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "يمكنك البدء بفيديو واحد فقط (1/100)، ثم إضافة فيديوهات أخرى إلى القائمة أثناء البث.", "➕ Ajoute videyo nan playlist la": "➕ إضافة فيديوهات إلى القائمة", "🔄 Ranplase playlist la": "🔄 استبدال القائمة", " videyo ajoute nan playlist la (": " فيديو أُضيف إلى القائمة (", " videyo nan playlist la (": " فيديو في القائمة (", "Videyo k ap jwe a rete jan li ye a.": "يبقى الفيديو الجاري تشغيله كما هو."});
+Object.assign(I18N_DICT.zh, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "你可以只用一个视频开始（1/100），然后在直播期间向播放列表添加更多视频。", "➕ Ajoute videyo nan playlist la": "➕ 向播放列表添加视频", "🔄 Ranplase playlist la": "🔄 替换播放列表", " videyo ajoute nan playlist la (": " 个视频已添加到播放列表（", " videyo nan playlist la (": " 个视频在播放列表中（", "Videyo k ap jwe a rete jan li ye a.": "正在播放的视频保持不变。"});
+Object.assign(I18N_DICT.ja, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "動画1本（1/100）で開始し、ライブ中にプレイリストへ動画を追加できます。", "➕ Ajoute videyo nan playlist la": "➕ プレイリストに動画を追加", "🔄 Ranplase playlist la": "🔄 プレイリストを置き換える", " videyo ajoute nan playlist la (": " 本の動画をプレイリストに追加しました（", " videyo nan playlist la (": " 本の動画がプレイリストにあります（", "Videyo k ap jwe a rete jan li ye a.": "再生中の動画はそのままです。"});
+Object.assign(I18N_DICT.ko, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "동영상 1개(1/100)로 시작하고 라이브 중에 재생목록에 동영상을 더 추가할 수 있습니다.", "➕ Ajoute videyo nan playlist la": "➕ 재생목록에 동영상 추가", "🔄 Ranplase playlist la": "🔄 재생목록 교체", " videyo ajoute nan playlist la (": "개의 동영상이 재생목록에 추가되었습니다 (", " videyo nan playlist la (": "개의 동영상이 재생목록에 있습니다 (", "Videyo k ap jwe a rete jan li ye a.": "재생 중인 동영상은 그대로 유지됩니다."});
+Object.assign(I18N_DICT.ru, {"Ou ka kòmanse ak yon sèl videyo (1/100), epi ajoute lòt videyo nan playlist la pandan live la.": "Можно начать с одного видео (1/100), а затем добавлять видео в плейлист во время эфира.", "➕ Ajoute videyo nan playlist la": "➕ Добавить видео в плейлист", "🔄 Ranplase playlist la": "🔄 Заменить плейлист", " videyo ajoute nan playlist la (": " видео добавлено в плейлист (", " videyo nan playlist la (": " видео в плейлисте (", "Videyo k ap jwe a rete jan li ye a.": "Текущее видео остаётся без изменений."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -9584,6 +9597,35 @@ function playlistAddCount(currentCount, incomingCount) {
   return Math.max(0, Math.min(Number(incomingCount) || 0,
     LIVE_PLAYLIST_MAX - (Number(currentCount) || 0)));
 }
+function playlistAppendPlan(currentCount, incomingCount, mode,
+    currentIndex, isLiveHost) {
+  const current = Math.max(0, Number(currentCount) || 0);
+  const incoming = Math.max(0, Number(incomingCount) || 0);
+  const keepCurrent = !!(isLiveHost && currentIndex >= 0 &&
+    currentIndex < current);
+  // Ranplase anvan live = tout lis la ; pandan live, videyo
+  // k ap jwe a rete, se sa ki apre l yo sèlman ki ranplase.
+  const kept = mode === 'replace'
+    ? (keepCurrent ? currentIndex + 1 : 0) : current;
+  return { kept, keepCurrent,
+    take: Math.max(0, Math.min(incoming, LIVE_PLAYLIST_MAX - kept)) };
+}
+function playlistCanMove(length, index, delta, currentIndex,
+    isLiveHost) {
+  const target = index + delta;
+  if (index < 0 || target < 0 || target >= length) return false;
+  // Pandan live, pa janm travèse videyo k ap jwe a.
+  if (isLiveHost && currentIndex >= 0 &&
+      ((index <= currentIndex && target > currentIndex) ||
+       (index > currentIndex && target <= currentIndex))) return false;
+  return true;
+}
+function playlistCanRemove(index, currentIndex, isLiveHost) {
+  return !(isLiveHost && index === currentIndex);
+}
+function isLiveHostPlaying() {
+  return !!(liveSession && liveSession.role === 'host');
+}
 function playlistNextIndex(length, current, loop, shuffle, rand) {
   if (!length) return -1;
   if (length === 1) return loop ? 0 : -1;
@@ -9629,6 +9671,15 @@ function livePlaylistHtml(prefix) {
     '<span class="live-playlist-count" data-no-i18n></span></div>' +
     '<p class="settings-note">Chwazi jiska 100 videyo : yo ap jwe ' +
     'youn apre lòt nan live la.</p>' +
+    '<p class="settings-note">Ou ka kòmanse ak yon sèl videyo ' +
+    '(1/100), epi ajoute lòt videyo nan playlist la pandan ' +
+    'live la.</p>' +
+    '<button type="button" class="live-playlist-add" ' +
+    'data-pl-action="add">➕ Ajoute videyo nan playlist la</button>' +
+    '<button type="button" class="live-playlist-replace" ' +
+    'data-pl-action="replace">🔄 Ranplase playlist la</button>' +
+    '<input type="file" class="live-playlist-file hidden" ' +
+    'accept="video/*" multiple>' +
     '<p class="live-playlist-current" data-no-i18n></p>' +
     '<p class="live-playlist-total" data-no-i18n></p>' +
     '<div class="live-playlist-btns">' +
@@ -9669,6 +9720,10 @@ function renderLivePlaylistPanels() {
           livePlaylistShuffle ? 'true' : 'false');
       }
     }
+    const replaceBtn = box.querySelector('.live-playlist-replace');
+    if (replaceBtn) {
+      replaceBtn.classList.toggle('hidden', !livePlaylist.length);
+    }
     const list = box.querySelector('.live-playlist-list');
     if (list) {
       list.innerHTML = livePlaylist.map((item, i) =>
@@ -9680,14 +9735,21 @@ function renderLivePlaylistPanels() {
         (item.duration ? ' · ' + formatLiveTrimTime(item.duration)
           : '') + '</button>' +
         '<button type="button" data-pl-action="up" data-pl-index="' +
-        i + '" aria-label="' + escapeHtml(trText('Monte videyo a')) +
+        i + '"' + (playlistCanMove(livePlaylist.length, i, -1,
+          livePlaylistIndex, isLiveHostPlaying()) ? '' : ' disabled') +
+        ' aria-label="' + escapeHtml(trText('Monte videyo a')) +
         '">↑</button>' +
         '<button type="button" data-pl-action="down" data-pl-index="' +
-        i + '" aria-label="' + escapeHtml(trText('Desann videyo a')) +
+        i + '"' + (playlistCanMove(livePlaylist.length, i, 1,
+          livePlaylistIndex, isLiveHostPlaying()) ? '' : ' disabled') +
+        ' aria-label="' + escapeHtml(trText('Desann videyo a')) +
         '">↓</button>' +
         '<button type="button" data-pl-action="remove" ' +
-        'data-pl-index="' + i + '" aria-label="' +
-        escapeHtml(trText('Retire videyo a')) + '">✕</button></li>'
+        'data-pl-index="' + i + '"' +
+        (playlistCanRemove(i, livePlaylistIndex,
+          isLiveHostPlaying()) ? '' : ' disabled') +
+        ' aria-label="' + escapeHtml(trText('Retire videyo a')) +
+        '">✕</button></li>'
       ).join('');
     }
   }
@@ -9702,7 +9764,11 @@ function bindLivePlaylistPanel(prefix) {
     if (!btn) return;
     const action = btn.dataset.plAction;
     const index = Number(btn.dataset.plIndex);
-    if (action === 'next') advanceLivePlaylist(1, false);
+    if (action === 'add' || action === 'replace') {
+      const input = box.querySelector('.live-playlist-file');
+      if (input) { input.dataset.plMode = action; input.click(); }
+    }
+    else if (action === 'next') advanceLivePlaylist(1, false);
     else if (action === 'prev') advanceLivePlaylist(-1, false);
     else if (action === 'loop') {
       livePlaylistLoop = !livePlaylistLoop;
@@ -9716,6 +9782,15 @@ function bindLivePlaylistPanel(prefix) {
     else if (action === 'up') moveLivePlaylistItem(index, -1);
     else if (action === 'down') moveLivePlaylistItem(index, 1);
   });
+  const fileInput = box.querySelector('.live-playlist-file');
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      const files = e.target.files;
+      const mode = e.target.dataset.plMode || 'add';
+      e.target.value = '';
+      onLiveFilesChosen(files, { mode });
+    });
+  }
   renderLivePlaylistPanels();
 }
 function probeLivePlaylistDuration(item) {
@@ -9783,7 +9858,8 @@ function advanceLivePlaylist(direction, automatic) {
 }
 function moveLivePlaylistItem(index, delta) {
   const target = index + delta;
-  if (index < 0 || target < 0 || target >= livePlaylist.length) return;
+  if (!playlistCanMove(livePlaylist.length, index, delta,
+      livePlaylistIndex, isLiveHostPlaying())) return;
   const tmp = livePlaylist[index];
   livePlaylist[index] = livePlaylist[target];
   livePlaylist[target] = tmp;
@@ -9792,7 +9868,9 @@ function moveLivePlaylistItem(index, delta) {
   renderLivePlaylistPanels();
 }
 function removeLivePlaylistItem(index) {
-  if (index < 0 || index >= livePlaylist.length) return;
+  if (index < 0 || index >= livePlaylist.length ||
+      !playlistCanRemove(index, livePlaylistIndex,
+        isLiveHostPlaying())) return;
   const wasCurrent = index === livePlaylistIndex;
   const removed = livePlaylist.splice(index, 1)[0];
   if (removed) { try { URL.revokeObjectURL(removed.url); } catch {} }
@@ -9803,6 +9881,21 @@ function removeLivePlaylistItem(index) {
   } else renderLivePlaylistPanels();
 }
 function clearLivePlaylist() {
+  if (isLiveHostPlaying() && livePlaylist[livePlaylistIndex]) {
+    // Pandan live, efase a retire tout lòt videyo yo men
+    // videyo k ap jwe a rete jan li ye a.
+    const current = livePlaylist[livePlaylistIndex];
+    for (const item of livePlaylist) {
+      if (item !== current) {
+        try { URL.revokeObjectURL(item.url); } catch {}
+      }
+    }
+    livePlaylist = [current];
+    livePlaylistIndex = 0;
+    renderLivePlaylistPanels();
+    toast('Videyo k ap jwe a rete jan li ye a.');
+    return;
+  }
   for (const item of livePlaylist) {
     try { URL.revokeObjectURL(item.url); } catch {}
   }
@@ -9826,28 +9919,62 @@ function clearLivePlaylist() {
   renderLivePlaylistPanels();
   updateLiveSourceUI();
 }
-function onLiveFilesChosen(fileList) {
+function onLiveFilesChosen(fileList, options) {
   livePendingSourceSwitch = false;
+  const mode = options && options.mode === 'replace'
+    ? 'replace' : 'add';
   const files = [...(fileList || [])].filter((file) => file &&
     (!file.type || file.type.startsWith('video/') ||
       /\.(mp4|webm|mov|m4v|3gp|mkv)$/i.test(file.name || '')));
   if (!files.length) return;
-  const room = playlistAddCount(livePlaylist.length, files.length);
-  if (room < files.length) toast('Playlist la plen (100 videyo maksimòm).');
-  const added = files.slice(0, room).map((file) => ({
+  const wasLiveHost = isLiveHostPlaying();
+  const plan = playlistAppendPlan(livePlaylist.length, files.length,
+    mode, livePlaylistIndex, wasLiveHost);
+  if (plan.take < files.length) {
+    toast('Playlist la plen (100 videyo maksimòm).');
+  }
+  if (!plan.take) return;
+  const added = files.slice(0, plan.take).map((file) => ({
     id: Date.now() + '-' + Math.random().toString(36).slice(2),
     file, url: URL.createObjectURL(file), name: file.name, duration: 0,
   }));
-  if (!added.length) return;
-  livePlaylist.push(...added);
-  for (const item of added) probeLivePlaylistDuration(item);
-  if (livePlaylistIndex < 0) loadLivePlaylistItem(0);
-  else {
-    renderLivePlaylistPanels();
-    if (liveSession && liveSession.role === 'host' &&
-        liveSession.source !== 'video') {
-      loadLivePlaylistItem(livePlaylistIndex);
+  const previousIndex = livePlaylistIndex;
+  const previousLength = livePlaylist.length;
+  if (mode === 'replace') {
+    const removed = livePlaylist.slice(plan.kept);
+    for (const item of removed) {
+      try { URL.revokeObjectURL(item.url); } catch {}
     }
+    livePlaylist = livePlaylist.slice(0, plan.kept).concat(added);
+    if (!plan.keepCurrent) livePlaylistIndex = -1;
+  } else {
+    // Ajoute : nouvo videyo yo ale nan fen lis la, apre videyo
+    // k ap jwe a — yo ap jwe lè tou pa yo rive, san yo pa
+    // deranje videyo aktyèl la.
+    livePlaylist.push(...added);
+  }
+  for (const item of added) probeLivePlaylistDuration(item);
+  toast(added.length + trText(mode === 'replace'
+    ? ' videyo nan playlist la (' : ' videyo ajoute nan playlist la (') +
+    livePlaylist.length + '/' + LIVE_PLAYLIST_MAX + ').');
+  if (livePlaylistIndex < 0) {
+    loadLivePlaylistItem(0); // yon sèl videyo sifi : 1/100
+    return;
+  }
+  renderLivePlaylistPanels();
+  const el = $('live-file-video');
+  const currentEnded = !!(el && (el.ended ||
+    (Number.isFinite(el.duration) && el.duration > 0 &&
+      el.currentTime >= el.duration - 0.05)));
+  if (wasLiveHost && liveSession.source === 'video' &&
+      previousIndex === previousLength - 1 && currentEnded &&
+      livePlaylist.length > previousIndex + 1) {
+    // Videyo aktyèl la te dènye a epi li fini : nouvo videyo
+    // yo pran relè a touswit olye live la rete bloke.
+    loadLivePlaylistItem(previousIndex + 1);
+  } else if (liveSession && liveSession.role === 'host' &&
+      liveSession.source !== 'video') {
+    loadLivePlaylistItem(livePlaylistIndex);
   }
 }
 let livePendingSourceSwitch = false;
@@ -10576,6 +10703,8 @@ function ensureLiveInteractUI() {
     '<div class="live-host-source-label">Chanje sous la pandan live la</div>' +
     '<button type="button" id="btn-live-host-source-toggle" ' +
     'aria-expanded="false" data-no-i18n>\u25BC</button></div>' +
+    '<button type="button" id="btn-live-host-playlist-add" ' +
+    'class="live-playlist-add">➕ Ajoute videyo nan playlist la</button>' +
     '<div id="live-host-source-body" class="hidden">' +
     liveSourceButtonsHtml() +
     '<div id="live-host-file-slot"></div>' +
@@ -10657,6 +10786,11 @@ function ensureLiveInteractUI() {
   const fileEl = () => $('live-file-video');
   bindLiveTrimControls('live-host', fileEl); // 2.9.2
   bindLivePlaylistPanel('live-host'); // 2.9.6
+  $('btn-live-host-playlist-add').addEventListener('click', () => {
+    const input = document.querySelector(
+      '#live-host-playlist .live-playlist-file');
+    if (input) { input.dataset.plMode = 'add'; input.click(); }
+  }); // 2.10.1 ajoute pandan live la
   $('btn-live-video-back').addEventListener('click', () => {
     const el = fileEl();
     if (el) el.currentTime = Math.max(liveTrim.start, el.currentTime - 10);
@@ -10738,7 +10872,7 @@ function injectLive270UI() {
   $('live-file-input').addEventListener('change', (e) => {
     const files = e.target.files;
     e.target.value = '';
-    onLiveFilesChosen(files); // 2.9.6 playlist jiska 100
+    onLiveFilesChosen(files, { mode: 'add' }); // 2.10.1 ajoute
   });
   bindLiveTrimControls('live', () => $('live-file-video')); // 2.9.2
   bindLivePlaylistPanel('live'); // 2.9.6
@@ -10894,7 +11028,7 @@ function injectNeviatalkLiveUI() {
   $('nvlive-file-input').addEventListener('change', (e) => {
     const files = e.target.files;
     e.target.value = '';
-    onLiveFilesChosen(files); // 2.9.6 playlist jiska 100
+    onLiveFilesChosen(files, { mode: 'add' }); // 2.10.1 ajoute
   });
   bindLiveTrimControls('nvlive', () => $('nvlive-preview')); // 2.9.2
   bindLivePlaylistPanel('nvlive'); // 2.9.6

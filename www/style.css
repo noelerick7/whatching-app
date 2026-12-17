@@ -1445,6 +1445,15 @@ select.shop-input { appearance: auto; }
 .live-playlist-title { font-weight: 900; margin-bottom: 4px; }
 .live-playlist-current { font-weight: 800; overflow-wrap: anywhere; }
 .live-playlist-total { margin: 4px 0; font-weight: 700; }
+.live-playlist-add { width: 100%; padding: 14px 10px;
+  margin: 8px 0 6px; border: 0; border-radius: 12px;
+  background: #ea0038; color: #fff; font-size: 1rem;
+  font-weight: 900; cursor: pointer; }
+.live-playlist-replace { width: 100%; padding: 10px;
+  margin: 0 0 8px; border-radius: 10px; font-weight: 800;
+  cursor: pointer; }
+.live-playlist-row > button:disabled { opacity: .35;
+  cursor: not-allowed; }
 .live-playlist-btns { display: flex; flex-wrap: wrap; gap: 8px;
   margin: 8px 0; }
 .live-playlist-btns button, .live-playlist-clear {
