@@ -49,6 +49,12 @@ def fail(message):
 GOOGLE_SERVICES_CLASSPATH = "classpath 'com.google.gms:google-services:4.4.2'"
 FIREBASE_BOM = "implementation platform('com.google.firebase:firebase-bom:33.7.0')"
 FIREBASE_MESSAGING = "implementation 'com.google.firebase:firebase-messaging'"
+# 2.10.0 : Google Sign-In (Credential Manager + Google ID).
+CREDENTIALS_DEPS = [
+    "implementation 'androidx.credentials:credentials:1.3.0'",
+    "implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'",
+    "implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'",
+]
 
 
 def patch_gradle():
@@ -93,6 +99,17 @@ def patch_gradle():
         print('android/app/build.gradle : firebase-bom + firebase-messaging ajoute')
     else:
         print('android/app/build.gradle : firebase-messaging deja la')
+
+    # 2.10.0 : depandans Credential Manager / Google ID.
+    for dep in CREDENTIALS_DEPS:
+        artifact = dep.split("'")[1].rsplit(':', 1)[0]
+        if artifact not in s:
+            deps = re.search(r'(?m)^dependencies\s*\{\n', s)
+            if not deps:
+                fail('dependencies block pa jwenn nan android/app/build.gradle')
+            s = s[:deps.end()] + '    ' + dep + '\n' + s[deps.end():]
+            changed = True
+            print('android/app/build.gradle : ' + dep + ' ajoute')
 
     if 'com.google.gms.google-services' not in s:
         # Menm fòm kondisyonèl ak template Capacitor a : si
@@ -143,7 +160,8 @@ def main():
     for name in ('NeviatalkMessagingService.java', 'NeviatalkChannels.java',
                  'NeviatalkContactsPlugin.java',
                  'NeviatalkScreenSharePlugin.java',
-                 'NeviatalkScreenService.java'):
+                 'NeviatalkScreenService.java',
+                 'NeviatalkGoogleSignInPlugin.java'):
         src = NATIVE_DIR / name
         if not src.exists():
             fail(f'{name} pa jwenn nan android-native/')
@@ -238,6 +256,15 @@ def main():
             java = java.replace(
                 'super.onCreate(savedInstanceState);',
                 'registerPlugin(NeviatalkScreenSharePlugin.class);\n'
+                '        registerPlugin(NeviatalkGoogleSignInPlugin.class);\n'
+                '        super.onCreate(savedInstanceState);', 1)
+            main_activity.write_text(java)
+            java = main_activity.read_text()
+    if 'NeviatalkGoogleSignInPlugin' not in java:
+        if 'super.onCreate(savedInstanceState);' in java:
+            java = java.replace(
+                'super.onCreate(savedInstanceState);',
+                'registerPlugin(NeviatalkGoogleSignInPlugin.class);\n'
                 '        super.onCreate(savedInstanceState);', 1)
             main_activity.write_text(java)
             java = main_activity.read_text()
@@ -255,6 +282,7 @@ def main():
             '    protected void onCreate(Bundle savedInstanceState) {\n'
             '        registerPlugin(NeviatalkContactsPlugin.class);\n'
             '        registerPlugin(NeviatalkScreenSharePlugin.class);\n'
+            '        registerPlugin(NeviatalkGoogleSignInPlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        NeviatalkChannels.create(this);\n'
             '        NeviatalkChannels.cancelActiveCallNotifications(this);\n'
