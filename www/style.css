@@ -1515,3 +1515,25 @@ select.shop-input { appearance: auto; }
   gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(128,128,128,.25);
 }
 .device-row-pending { font-weight: 600; }
+
+/* 2.10.6 : ekran atant live « ⏳ Tann yon ti moman… » */
+.live-waiting-overlay { position: absolute; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  padding: 22px; box-sizing: border-box; text-align: center;
+  background: linear-gradient(180deg, rgba(20,2,8,.92), rgba(0,0,0,.95)); }
+.live-waiting-overlay.hidden { display: none; }
+.live-waiting-card { width: min(100%, 460px); color: #fff; }
+.live-waiting-spinner { width: 54px; height: 54px; margin: 0 auto 18px;
+  border-radius: 50%; border: 6px solid rgba(255,255,255,.2);
+  border-top-color: #ea0038; animation: live-waiting-spin 1s linear infinite; }
+@keyframes live-waiting-spin { to { transform: rotate(360deg); } }
+.live-waiting-title { margin: 0 0 8px; font-size: 30px; font-weight: 900; }
+.live-waiting-text { margin: 0; color: rgba(255,255,255,.85); font-size: 17px; }
+.live-waiting-host-note { margin: 14px 0 0; color: #ffc21c; font-weight: 700; }
+.live-waiting-add { display: block; width: 100%; padding: 15px;
+  margin-top: 18px; border: none; border-radius: 14px;
+  background: #ea0038; color: #fff; font-size: 17px; font-weight: 900;
+  box-shadow: 0 8px 24px rgba(234,0,56,.45); }
+.live-waiting-add.hidden, .live-waiting-host-note.hidden { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .live-waiting-spinner { animation: none; } }
