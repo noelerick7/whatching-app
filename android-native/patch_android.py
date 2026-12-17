@@ -161,7 +161,9 @@ def main():
                  'NeviatalkContactsPlugin.java',
                  'NeviatalkScreenSharePlugin.java',
                  'NeviatalkScreenService.java',
-                 'NeviatalkGoogleSignInPlugin.java'):
+                 'NeviatalkGoogleSignInPlugin.java',
+                 'NeviatalkLiveService.java',
+                 'NeviatalkLiveBackgroundPlugin.java'):
         src = NATIVE_DIR / name
         if not src.exists():
             fail(f'{name} pa jwenn nan android-native/')
@@ -181,6 +183,7 @@ def main():
         'android.permission.WAKE_LOCK',
         'android.permission.FOREGROUND_SERVICE',
         'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
+        'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK',
     ]
     add = ''.join(f'    <uses-permission android:name="{p}" />\n'
                   for p in perms if p not in s)
@@ -233,6 +236,16 @@ def main():
         assert '</application>' in s
         s = s.replace('</application>',
                       screen_service + '    </application>', 1)
+    # 2.10.6 : foreground service live ofisyèl an background
+    if 'NeviatalkLiveService' not in s:
+        live_service = (
+            '        <service\n'
+            '            android:name=".NeviatalkLiveService"\n'
+            '            android:exported="false"\n'
+            '            android:foregroundServiceType="mediaPlayback" />\n')
+        assert '</application>' in s
+        s = s.replace('</application>',
+                      live_service + '    </application>', 1)
     MANIFEST.write_text(s)
     print('AndroidManifest.xml patche :')
     print(s)
@@ -268,6 +281,14 @@ def main():
                 '        super.onCreate(savedInstanceState);', 1)
             main_activity.write_text(java)
             java = main_activity.read_text()
+    if 'NeviatalkLiveBackgroundPlugin' not in java:
+        if 'super.onCreate(savedInstanceState);' in java:
+            java = java.replace(
+                'super.onCreate(savedInstanceState);',
+                'registerPlugin(NeviatalkLiveBackgroundPlugin.class);\n'
+                '        super.onCreate(savedInstanceState);', 1)
+            main_activity.write_text(java)
+            java = main_activity.read_text()
     if 'NeviatalkChannels' not in java:
         if 'import android.os.Bundle;' not in java:
             java = java.replace('import com.getcapacitor.BridgeActivity;',
@@ -283,6 +304,7 @@ def main():
             '        registerPlugin(NeviatalkContactsPlugin.class);\n'
             '        registerPlugin(NeviatalkScreenSharePlugin.class);\n'
             '        registerPlugin(NeviatalkGoogleSignInPlugin.class);\n'
+            '        registerPlugin(NeviatalkLiveBackgroundPlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        NeviatalkChannels.create(this);\n'
             '        NeviatalkChannels.cancelActiveCallNotifications(this);\n'
