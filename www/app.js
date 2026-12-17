@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.3';
+const APP_VERSION = '2.11.4';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -582,6 +582,18 @@ Object.assign(I18N_DICT.zh, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte p
 Object.assign(I18N_DICT.ja, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "30日間NEVIATALKを使用していません。続けるには再度ログインしてください。", "Sesyon w ekspire. Rekonekte pou kontinye.": "セッションの有効期限が切れました。再度ログインしてください。"});
 Object.assign(I18N_DICT.ko, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "30일 동안 NEVIATALK를 사용하지 않았습니다. 계속하려면 다시 로그인하세요.", "Sesyon w ekspire. Rekonekte pou kontinye.": "세션이 만료되었습니다. 계속하려면 다시 로그인하세요."});
 Object.assign(I18N_DICT.ru, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Вы не использовали NEVIATALK 30 дней. Войдите снова, чтобы продолжить.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Ваша сессия истекла. Войдите снова, чтобы продолжить."});
+Object.assign(I18N_DICT.fr, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "Le code que vous avez reçu est toujours valable. Entrez-le ici — nous n'enverrons pas un autre code.", "Kòd la ap ekspire nan ": "Le code expire dans ", "Tann ": "Attendez ", " segonn anvan w mande yon lòt kòd.": " secondes avant de demander un autre code."});
+Object.assign(I18N_DICT.en, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "The code you received is still valid. Enter it here — we will not send another code.", "Kòd la ap ekspire nan ": "The code expires in ", "Tann ": "Wait ", " segonn anvan w mande yon lòt kòd.": " seconds before requesting another code."});
+Object.assign(I18N_DICT.es, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "El código que recibiste sigue siendo válido. Escríbelo aquí: no enviaremos otro código.", "Kòd la ap ekspire nan ": "El código caduca en ", "Tann ": "Espera ", " segonn anvan w mande yon lòt kòd.": " segundos antes de pedir otro código."});
+Object.assign(I18N_DICT.pt, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "O código que você recebeu ainda é válido. Digite-o aqui — não enviaremos outro código.", "Kòd la ap ekspire nan ": "O código expira em ", "Tann ": "Aguarde ", " segonn anvan w mande yon lòt kòd.": " segundos antes de pedir outro código."});
+Object.assign(I18N_DICT.de, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "Der erhaltene Code ist noch gültig. Gib ihn hier ein – wir senden keinen neuen Code.", "Kòd la ap ekspire nan ": "Der Code läuft ab in ", "Tann ": "Warte ", " segonn anvan w mande yon lòt kòd.": " Sekunden, bevor du einen neuen Code anforderst."});
+Object.assign(I18N_DICT.it, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "Il codice che hai ricevuto è ancora valido. Inseriscilo qui: non invieremo un altro codice.", "Kòd la ap ekspire nan ": "Il codice scade tra ", "Tann ": "Attendi ", " segonn anvan w mande yon lòt kòd.": " secondi prima di richiedere un altro codice."});
+Object.assign(I18N_DICT.nl, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "De code die je hebt ontvangen is nog geldig. Voer hem hier in — we sturen geen nieuwe code.", "Kòd la ap ekspire nan ": "De code verloopt over ", "Tann ": "Wacht ", " segonn anvan w mande yon lòt kòd.": " seconden voordat je een nieuwe code aanvraagt."});
+Object.assign(I18N_DICT.ar, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "ما زال الرمز الذي تلقيته صالحًا. أدخله هنا — لن نرسل رمزًا آخر.", "Kòd la ap ekspire nan ": "تنتهي صلاحية الرمز خلال ", "Tann ": "انتظر ", " segonn anvan w mande yon lòt kòd.": " ثانية قبل طلب رمز آخر."});
+Object.assign(I18N_DICT.zh, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "您收到的验证码仍然有效。请在此输入——我们不会再发送新的验证码。", "Kòd la ap ekspire nan ": "验证码将在 ", "Tann ": "请等待 ", " segonn anvan w mande yon lòt kòd.": " 秒后再请求新的验证码。"});
+Object.assign(I18N_DICT.ja, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "受信したコードはまだ有効です。ここに入力してください。新しいコードは送信しません。", "Kòd la ap ekspire nan ": "コードの有効期限はあと ", "Tann ": "新しいコードをリクエストする前に ", " segonn anvan w mande yon lòt kòd.": " 秒お待ちください。"});
+Object.assign(I18N_DICT.ko, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "받은 코드는 아직 유효합니다. 여기에 입력하세요. 새 코드는 보내지 않습니다.", "Kòd la ap ekspire nan ": "코드는 ", "Tann ": "새 코드를 요청하기 전에 ", " segonn anvan w mande yon lòt kòd.": "초 기다리세요."});
+Object.assign(I18N_DICT.ru, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "Полученный код всё ещё действителен. Введите его здесь — мы не будем отправлять другой код.", "Kòd la ap ekspire nan ": "Срок действия кода истекает через ", "Tann ": "Подождите ", " segonn anvan w mande yon lòt kòd.": " секунд, прежде чем запрашивать другой код."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -1175,6 +1187,126 @@ let pendingEmail = null;
 let pendingName = null;
 let authMode = 'login';           // 2.11.3 : koneksyon TOUJOU pa defo
 let pendingAuthMode = 'login';    // mòd kòd an atant la
+/* 2.11.4 : kòd an atant la SERE sou telefòn nan. Si itilizatè a
+   soti al pran kòd la nan email li (oswa app la fèmen / pwosesis
+   la mouri), lè l retounen ekran kòd la reparèt ak tout enfòmasyon
+   yo, SAN nou pa voye yon lòt kòd — kòd li te resevwa a rete
+   valab jiska ekspirasyon an. Se sèlman bouton « Voye kòd la
+   ankò » a (tape eksplisit) ki mande yon nouvo kòd. */
+let pendingRawPhone = '';
+let pendingCountry = '509';
+let pendingCountryCode = '';
+let pendingChannel = null;
+let pendingExpiresAt = 0;
+let pendingAttempts = 0;
+let resendCooldownUntil = 0;
+let pendingAuthTimer = null;
+function savePendingAuth() {
+  if (!pendingPhone || !pendingExpiresAt) return;
+  store.set('pending_auth', {
+    v: 1, mode: pendingAuthMode, name: pendingName || '',
+    phone: pendingPhone, rawPhone: pendingRawPhone || pendingPhone,
+    country: pendingCountry || '509',
+    countryCode: pendingCountryCode || '',
+    email: pendingEmail || '', channel: pendingChannel,
+    requestedAt: Date.now(), expiresAt: pendingExpiresAt,
+    attempts: pendingAttempts || 0,
+    resendCooldownUntil: resendCooldownUntil || 0,
+    step: 'code',
+  });
+}
+function clearPendingAuth() {
+  pendingPhone = null; pendingEmail = null; pendingName = null;
+  pendingRawPhone = ''; pendingChannel = null; pendingExpiresAt = 0;
+  pendingAttempts = 0; resendCooldownUntil = 0;
+  if (pendingAuthTimer) { clearInterval(pendingAuthTimer); pendingAuthTimer = null; }
+  store.del('pending_auth');
+}
+function loadPendingAuth() {
+  const p = store.get('pending_auth', null);
+  if (!p || p.step !== 'code' || !p.phone || !p.expiresAt) return null;
+  if (Date.now() >= p.expiresAt) { clearPendingAuth(); return null; }
+  return p;
+}
+function applyPendingAuth(p) {
+  pendingAuthMode = p.mode === 'register' ? 'register' : 'login';
+  pendingName = p.name || '';
+  pendingPhone = p.phone;
+  pendingRawPhone = p.rawPhone || p.phone;
+  pendingCountry = p.country || '509';
+  pendingCountryCode = p.countryCode || '';
+  pendingEmail = p.email || '';
+  pendingChannel = p.channel || null;
+  pendingExpiresAt = p.expiresAt;
+  pendingAttempts = p.attempts || 0;
+  resendCooldownUntil = p.resendCooldownUntil || 0;
+  setAuthMode(pendingAuthMode, pendingAuthMode === 'register');
+  if ($('auth-name')) $('auth-name').value = pendingName;
+  const country = $('auth-country');
+  if (country) {
+    country.value = pendingCountry;
+    if (country.value !== pendingCountry) country.value = '509';
+    const wrap = $('auth-country-code-wrap');
+    if (wrap) wrap.classList.toggle('hidden', country.value !== 'other');
+  }
+  if ($('auth-country-code')) $('auth-country-code').value = pendingCountryCode;
+  if ($('auth-phone')) $('auth-phone').value = pendingRawPhone;
+  if ($('auth-email')) $('auth-email').value = pendingEmail;
+}
+function updatePendingAuthUI() {
+  const btn = $('btn-resend-code');
+  const now = Date.now();
+  if (pendingExpiresAt && now >= pendingExpiresAt && pendingPhone) {
+    const mode = pendingAuthMode;
+    clearPendingAuth();
+    $('auth-step-code').classList.add('hidden');
+    $('auth-step-register').classList.remove('hidden');
+    setAuthMode(mode, mode === 'register');
+    authError('Kòd la ekspire. Mande yon nouvo kòd.');
+    return false;
+  }
+  if (btn) {
+    const wait = Math.ceil((resendCooldownUntil - now) / 1000);
+    btn.disabled = wait > 0;
+    btn.textContent = wait > 0
+      ? 'Tann ' + wait + ' segonn anvan w mande yon lòt kòd.'
+      : 'Voye kòd la ankò';
+  }
+  const note = $('auth-code-note');
+  if (note && pendingExpiresAt && !$('auth-step-code').classList.contains('hidden')) {
+    const mins = Math.max(1, Math.ceil((pendingExpiresAt - now) / 60000));
+    const base = pendingChannel === 'email'
+      ? 'Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.' +
+        ' (' + pendingEmail + ')'
+      : 'Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.';
+    note.textContent = base + ' Kòd la ap ekspire nan ' + mins + ' minit.';
+  }
+  return true;
+}
+function restorePendingAuth() {
+  if (state.token) return false;
+  const p = loadPendingAuth();
+  if (!p) return false;
+  applyPendingAuth(p);
+  showScreen('auth');
+  showAuthCodeStep({ channel: pendingChannel, reused: true }, pendingEmail, true);
+  return true;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (pendingPhone) savePendingAuth(); return; }
+  // Retou depi email la : ekran kòd la reparèt, san nouvo kòd.
+  if (!state.token && pendingPhone &&
+      $('auth-step-code').classList.contains('hidden')) {
+    restorePendingAuth();
+  } else if (!state.token && !pendingPhone) {
+    restorePendingAuth();
+  } else {
+    updatePendingAuthUI();
+  }
+});
+window.addEventListener('pageshow', () => {
+  if (!state.token) restorePendingAuth();
+});
 
 function authError(text) {
   const el = $('auth-error');
@@ -1207,6 +1339,20 @@ function authError(text) {
     resend.textContent = 'Voye kòd la ankò';
     codeStep.appendChild(resend);
     resend.addEventListener('click', resendAuthCode);
+    const cancel = document.createElement('button');
+    cancel.id = 'btn-cancel-auth-code';
+    cancel.type = 'button';
+    cancel.className = 'btn-link auth-mode-toggle';
+    cancel.textContent = 'Anile';
+    codeStep.appendChild(cancel);
+    cancel.addEventListener('click', () => {
+      const mode = pendingAuthMode;
+      clearPendingAuth();
+      $('auth-step-code').classList.add('hidden');
+      $('auth-step-register').classList.remove('hidden');
+      setAuthMode(mode, mode === 'register');
+      authError('');
+    });
   }
 })();
 
@@ -1239,22 +1385,34 @@ function setAuthMode(mode, explicitRegister) {
   authError('');
 }
 
-async function requestAuthCode(mode, name, phone, email) {
+async function requestAuthCode(mode, name, phone, email, explicitResend) {
+  // 2.11.4 : resendCode=true SÈLMAN sou tape eksplisit bouton
+  // « Voye kòd la ankò » a. Yon demann doub (retou nan app la,
+  // re-soumisyon menm enfòmasyon yo) pa anile kòd ki deja voye a.
+  const extra = { resendCode: !!explicitResend, ...devicePayload2100() };
   return mode === 'login'
-    ? api('/login', { method: 'POST',
-        body: { phone, email, ...devicePayload2100() } })
+    ? api('/login', { method: 'POST', body: { phone, email, ...extra } })
     : api('/register', { method: 'POST',
-        body: { name, phone, email, ...devicePayload2100() } });
+        body: { name, phone, email, ...extra } });
 }
 
-function showAuthCodeStep(data, email) {
+function showAuthCodeStep(data, email, restored) {
   $('auth-step-register').classList.add('hidden');
   $('auth-step-code').classList.remove('hidden');
   $('auth-code').value = '';
   $('auth-code').focus();
   $('btn-verify').textContent = pendingAuthMode === 'login'
     ? 'Konfime epi konekte' : 'Konfime epi kreye kont mwen';
-  if (data.channel === 'email') {
+  if (data && data.channel) pendingChannel = data.channel;
+  if (data && data.expiresAt) pendingExpiresAt = data.expiresAt;
+  if (data && typeof data.attemptsRemaining === 'number') {
+    pendingAttempts = Math.max(0, 5 - data.attemptsRemaining);
+  }
+  if (restored || (data && data.reused)) {
+    $('auth-code-note').textContent =
+      'Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.' +
+      (email ? ' (' + email + ')' : '');
+  } else if (data.channel === 'email') {
     $('auth-code-note').textContent =
       'Nou voye kòd la nan email ou a (' + email + '). ' +
       'Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :';
@@ -1264,9 +1422,12 @@ function showAuthCodeStep(data, email) {
       'Antre kòd 6 chif la isit la. Si w poko resevwa l, ' +
       'mande administratè a ba w kòd la.';
   }
+  savePendingAuth();
+  updatePendingAuthUI();
+  if (pendingAuthTimer) clearInterval(pendingAuthTimer);
+  pendingAuthTimer = setInterval(updatePendingAuthUI, 1000);
 }
 
-let resendCooldownUntil = 0;
 async function resendAuthCode() {
   if (!pendingPhone || Date.now() < resendCooldownUntil) return;
   const btn = $('btn-resend-code');
@@ -1274,17 +1435,16 @@ async function resendAuthCode() {
   if (btn) btn.disabled = true;
   try {
     const data = await requestAuthCode(
-      pendingAuthMode, pendingName, pendingPhone, pendingEmail);
+      pendingAuthMode, pendingName, pendingPhone, pendingEmail, true);
     resendCooldownUntil = Date.now() + 30000; // 30 segonn ant resend yo
+    pendingAttempts = 0;
     showAuthCodeStep(data, pendingEmail);
     toast(data.channel === 'email'
       ? 'Kòd la voye ankò nan email ou a 📧'
       : 'Kòd konfimasyon an voye.');
   } catch (e) { authError(e.message); }
-  if (btn) {
-    setTimeout(() => { btn.disabled = false; },
-      Math.max(0, resendCooldownUntil - Date.now()));
-  }
+  savePendingAuth();
+  updatePendingAuthUI();
 }
 
 $('btn-register').addEventListener('click', async () => {
@@ -1309,6 +1469,17 @@ $('btn-register').addEventListener('click', async () => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return authError('Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).');
   }
+  // 2.11.4 : menm enfòmasyon yo re-soumèt pandan kòd la toujou
+  // valab -> retounen sou ekran kòd la, SAN voye yon lòt kòd.
+  const savedPending = loadPendingAuth();
+  if (savedPending && savedPending.mode === authMode &&
+      savedPending.phone === phone &&
+      (savedPending.email || '') === email) {
+    applyPendingAuth(savedPending);
+    showAuthCodeStep({ channel: pendingChannel, reused: true }, email, true);
+    toast('Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.');
+    return;
+  }
   const btn = $('btn-register');
   btn.disabled = true; btn.textContent = 'Ap voye kòd la…';
   try {
@@ -1317,10 +1488,19 @@ $('btn-register').addEventListener('click', async () => {
     pendingEmail = email;
     pendingName = name;
     pendingAuthMode = authMode;
-    resendCooldownUntil = Date.now() + 30000;
+    pendingRawPhone = rawPhone;
+    pendingCountry = $('auth-country').value;
+    pendingCountryCode = $('auth-country-code').value.trim();
+    pendingChannel = data.channel || null;
+    pendingExpiresAt = data.expiresAt || (Date.now() + 10 * 60 * 1000);
+    pendingAttempts = typeof data.attemptsRemaining === 'number'
+      ? Math.max(0, 5 - data.attemptsRemaining) : 0;
+    if (!data.reused) resendCooldownUntil = Date.now() + 30000;
     showAuthCodeStep(data, email);
-    toast(data.channel === 'email'
-      ? 'Kòd la voye nan email ou a 📧' : 'Kòd konfimasyon an voye.');
+    toast(data.reused
+      ? 'Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.'
+      : data.channel === 'email'
+        ? 'Kòd la voye nan email ou a 📧' : 'Kòd konfimasyon an voye.');
     // 2.7.2 : nimewo a te deja gen kont — lonje dwèt sou koneksyon an
     if (!login && data.existingAccount) {
       authError('Si w gen kont deja, ou ka konekte tou ak bouton ' +
@@ -1333,6 +1513,7 @@ $('btn-register').addEventListener('click', async () => {
 });
 
 $('btn-back-register').addEventListener('click', () => {
+  if (pendingPhone) savePendingAuth(); // retou != anile : kòd la rete valab
   $('auth-step-code').classList.add('hidden');
   $('auth-step-register').classList.remove('hidden');
   setAuthMode(pendingAuthMode, pendingAuthMode === 'register'); // mòd itilizatè a te chwazi a
@@ -1352,7 +1533,21 @@ $('btn-verify').addEventListener('click', async () => {
         googleIdToken: pendingGoogleIdToken || undefined },
     });
     await handleAuthResult2100(data, login);
-  } catch (e) { authError(e.message); }
+  } catch (e) {
+    if (e.errorCode === 'code_expired' || e.errorCode === 'too_many_attempts') {
+      const mode = pendingAuthMode;
+      clearPendingAuth();
+      $('auth-step-code').classList.add('hidden');
+      $('auth-step-register').classList.remove('hidden');
+      setAuthMode(mode, mode === 'register');
+    } else {
+      pendingAttempts = e.data && typeof e.data.attemptsRemaining === 'number'
+        ? Math.max(0, 5 - e.data.attemptsRemaining)
+        : pendingAttempts + 1;
+      savePendingAuth();
+    }
+    authError(e.message);
+  }
   btn.disabled = false;
   btn.textContent = login
     ? 'Konfime epi konekte' : 'Konfime epi kreye kont mwen';
@@ -1455,6 +1650,7 @@ async function googleIdToken2100() {
 /* Apre yon prèv idantite (kòd email / Google) : antre touswit,
    oswa tann apwobasyon ansyen telefòn nan. */
 async function handleAuthResult2100(data, login) {
+  clearPendingAuth(); // kòd la fin itilize (siksè oswa apwobasyon)
   if (data && data.pendingApproval) {
     showPendingApproval2100(data, login);
     return false;
@@ -5387,6 +5583,7 @@ async function enterApp() {
       avatar: null };
   }
   if (state.token && state.me) {
+    clearPendingAuth();
     rememberKnownAccount(state.me);
     const lastActiveAt = store.get('lastActiveAt', null);
     if (lastActiveAt && Date.now() - lastActiveAt > INACTIVITY_MS) {
@@ -5407,6 +5604,9 @@ async function enterApp() {
   // 2.11.3 : demaraj la toujou sou koneksyon an (ranpli si kont
   // la konnen) — enskripsyon sèlman sou tape eksplisit itilizatè a.
   if (known || state.me) rememberKnownAccount(state.me || known);
+  // 2.11.4 : kòd an atant ki toujou valab -> ekran kòd la
+  // dirèkteman, san nouvo kòd (retou depi email / pwosesis mouri).
+  if (restorePendingAuth()) return;
   setAuthMode('login');
   prefillKnownAccount();
   showScreen('auth');

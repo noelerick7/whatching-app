@@ -29,7 +29,7 @@ try {
 html.session-home #screen-auth { display: none !important; }
 html.session-home #screen-home { display: flex !important; }
 html.known-account .auth-name-field { display: none !important; }
-/* 2.11.3 : chan non an kache pa defo (koneksyon) — li parèt
+/* 2.11.4 : chan non an kache pa defo (koneksyon) — li parèt
    sèlman lè itilizatè a tape eksplisitman « Kreye kont ». */
 .auth-name-field { display: none !important; }
 html.auth-register .auth-name-field { display: block !important; }
@@ -98,7 +98,7 @@ html.auth-register .auth-name-field { display: block !important; }
       </select>
     </label>
     <button id="btn-auth-settings" class="btn-link">Paramèt sèvè a</button>
-    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.3</p>
+    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.4</p>
   </div>
 </section>
 
@@ -1119,7 +1119,7 @@ html.auth-register .auth-name-field { display: block !important; }
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.11.3'; // 2.11.3 : ansyen bundle OTA pa janm kouvri nouvo APK a
+  var BUNDLED_VERSION = '2.11.4'; // 2.11.4 : ansyen bundle OTA pa janm kouvri nouvo APK a
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');
