@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.10.1';
+const APP_VERSION = '2.10.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -8953,7 +8953,8 @@ async function startLive() {
     return toast('Ou bezwen 500 abòne pou live NEVIATALK.');
   }
   const title = $('live-title').value.trim() || 'Live mwen';
-  const source = liveSource; // camera | video | screen (2.7.0)
+  const source = official ? liveSource : 'camera'; // 2.10.2 kamera sèlman
+  if (!official) liveSource = 'camera';
   let stream;
   try { stream = await getLiveSourceStream(source); }
   catch (e) { return toast(e.message); }
@@ -8999,7 +9000,9 @@ async function startLive() {
   } catch (e) {
     stopLiveStream(stream);
     moveLiveFileVideo(false);
-    toast(e.errorCode === 'invalid_live_source'
+    toast(e.errorCode === 'camera_only_live'
+      ? trText(LIVE_CAMERA_ONLY_MSG)
+      : e.errorCode === 'invalid_live_source'
       ? trText('Chwazi yon sous pou live la : kamera, videyo ' +
           'nan galri, oswa pataje ekran.')
       : e.message);
@@ -9894,6 +9897,18 @@ function clearLivePlaylist() {
     livePlaylistIndex = 0;
     renderLivePlaylistPanels();
     toast('Videyo k ap jwe a rete jan li ye a.');
+Object.assign(I18N_DICT.fr, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 Le live normal se fait avec la caméra uniquement : avec 500 abonnés vous pouvez faire un live avec votre caméra, mais la vidéo du téléphone et le partage d’écran ne sont pas disponibles pour le live normal.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 Avec 500 abonnés, le live NEVIATALK se fait avec la caméra uniquement. La vidéo du téléphone, la playlist et le partage d’écran ne sont pas disponibles pour le live normal."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.en, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 A regular live is camera only: with 500 followers you can go live with your camera, but phone video and screen sharing are not available for a regular live.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 With 500 followers, a NEVIATALK live is camera only. Phone video, playlist and screen sharing are not available for a regular live."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.es, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 El directo normal es solo con la cámara: con 500 seguidores puedes hacer un directo con tu cámara, pero el video del teléfono y compartir pantalla no están disponibles para el directo normal.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 Con 500 seguidores, el directo de NEVIATALK es solo con la cámara. El video del teléfono, la lista y compartir pantalla no están disponibles para el directo normal."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.pt, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 A live normal é só com a câmara: com 500 seguidores podes fazer live com a tua câmara, mas o vídeo do telefone e a partilha de ecrã não estão disponíveis para a live normal.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 Com 500 seguidores, a live NEVIATALK é só com a câmara. O vídeo do telefone, a playlist e a partilha de ecrã não estão disponíveis para a live normal."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.de, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 Ein normales Live geht nur mit der Kamera: Mit 500 Followern kannst du mit deiner Kamera live gehen, aber Handyvideo und Bildschirmfreigabe sind für ein normales Live nicht verfügbar.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 Mit 500 Followern ist ein NEVIATALK-Live nur mit der Kamera möglich. Handyvideo, Playlist und Bildschirmfreigabe sind für ein normales Live nicht verfügbar."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.it, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 La diretta normale è solo con la fotocamera: con 500 follower puoi andare in diretta con la fotocamera, ma il video del telefono e la condivisione schermo non sono disponibili per la diretta normale.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 Con 500 follower, la diretta NEVIATALK è solo con la fotocamera. Video del telefono, playlist e condivisione schermo non sono disponibili per la diretta normale."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.nl, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 Een gewone live kan alleen met de camera: met 500 volgers kun je live gaan met je camera, maar telefoonvideo en scherm delen zijn niet beschikbaar voor een gewone live.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 Met 500 volgers is een NEVIATALK-live alleen met de camera. Telefoonvideo, playlist en scherm delen zijn niet beschikbaar voor een gewone live."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.ar, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 البث العادي بالكاميرا فقط: مع 500 متابع يمكنك البث بكاميرتك، لكن فيديو الهاتف ومشاركة الشاشة غير متاحين للبث العادي.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 مع 500 متابع، بث NEVIATALK بالكاميرا فقط. فيديو الهاتف وقائمة التشغيل ومشاركة الشاشة غير متاحة للبث العادي."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.zh, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 普通直播只能用摄像头：拥有 500 名关注者后可以用摄像头直播，但普通直播不能用手机视频和屏幕共享。", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 拥有 500 名关注者后，NEVIATALK 直播只能用摄像头。普通直播不能用手机视频、播放列表和屏幕共享。"}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.ja, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 通常ライブはカメラのみです：フォロワー500人でカメラからライブできますが、通常ライブではスマホの動画や画面共有は使えません。", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 フォロワー500人で、NEVIATALKライブはカメラのみです。通常ライブではスマホの動画、プレイリスト、画面共有は使えません。"}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.ko, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 일반 라이브는 카메라만 가능합니다: 팔로워 500명이면 카메라로 라이브할 수 있지만, 일반 라이브에서는 휴대폰 동영상과 화면 공유를 사용할 수 없습니다.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 팔로워 500명이면 NEVIATALK 라이브는 카메라만 가능합니다. 일반 라이브에서는 휴대폰 동영상, 재생목록, 화면 공유를 사용할 수 없습니다."}); // 2.10.2 kamera sèlman
+Object.assign(I18N_DICT.ru, {"📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.": "📷 Обычный эфир — только с камерой: с 500 подписчиками можно выйти в эфир с камеры, но видео с телефона и демонстрация экрана для обычного эфира недоступны.", "📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.": "📷 С 500 подписчиками эфир NEVIATALK — только с камерой. Видео с телефона, плейлист и демонстрация экрана для обычного эфира недоступны."}); // 2.10.2 kamera sèlman
     return;
   }
   for (const item of livePlaylist) {
@@ -10249,6 +10264,11 @@ function moveLiveFileVideo(toOverlay) {
 }
 async function switchLiveSource(source) {
   if (!liveSession || liveSession.role !== 'host') return;
+  if (source !== 'camera' && !canUseAdvancedLiveSources()) {
+    toast(trText(LIVE_CAMERA_ONLY_MSG));
+    updateLiveSourceUI();
+    return;
+  }
   if (source === 'video' && !liveFileObjectUrl) {
     livePendingSourceSwitch = true;
     const input = $('live-file-input');
@@ -10292,7 +10312,22 @@ async function switchLiveSource(source) {
   toast(trText('Sous live la chanje : ') +
     trText(liveSourceLabel(source)));
 }
+/* 2.10.2 : itilizatè nòmal = kamera sèlman (500 abòne).
+   Videyo galri/playlist/trim/pataje ekran rete pou live
+   ofisyèl admin NEVIATALK LIVE la sèlman. */
+const LIVE_CAMERA_ONLY_MSG = '📷 Live nòmal la se ak kamera sèlman : ak 500 abòne ou ka fè live ak kamera w, men videyo sou telefòn nan ak pataje ekran pa disponib pou live nòmal la.';
+function canUseAdvancedLiveSources() {
+  return !!(isAdminUser && ((liveSession &&
+    liveSession.role === 'host' && liveSession.official) ||
+    liveOfficialNext));
+}
 function selectLiveSource(source) {
+  if (source !== 'camera' && !canUseAdvancedLiveSources()) {
+    liveSource = 'camera';
+    toast(trText(LIVE_CAMERA_ONLY_MSG));
+    updateLiveSourceUI();
+    return;
+  }
   if (liveSession && liveSession.role === 'host') {
     switchLiveSource(source);
     return;
@@ -10308,21 +10343,36 @@ async function onLiveFileChosen(file) {
   if (file) onLiveFilesChosen([file]);
 }
 function updateLiveSourceUI() {
+  const advanced = canUseAdvancedLiveSources(); // 2.10.2
+  if (!advanced && !(liveSession && liveSession.role === 'host')) {
+    liveSource = 'camera';
+  }
   const current = liveSession && liveSession.role === 'host'
     ? (liveSession.source || 'camera') : liveSource;
   for (const btn of document.querySelectorAll('[data-live-source]')) {
     btn.classList.toggle('active', btn.dataset.liveSource === current);
+    // 2.10.2 : videyo/ekran kache pou live nòmal la
+    btn.classList.toggle('hidden',
+      !advanced && btn.dataset.liveSource !== 'camera');
+  }
+  const camNote = $('live-camera-only-note');
+  if (camNote) camNote.classList.toggle('hidden', advanced);
+  for (const id of ['live-source-video-note', 'live-source-screen-note']) {
+    const n = $(id);
+    if (n) n.classList.toggle('hidden', !advanced);
   }
   const preview = $('live-file-preview-wrap');
   if (preview) {
     preview.classList.toggle('hidden',
-      !(liveSource === 'video' &&
+      !(advanced && liveSource === 'video' &&
         !(liveSession && liveSession.role === 'host')));
   }
   const hostBar = $('live-host-source');
   if (hostBar) {
+    // 2.10.2 : ba sous la (videyo/playlist/trim/ekran) parèt
+    // sèlman pou animatè live ofisyèl admin la.
     hostBar.classList.toggle('hidden',
-      !(liveSession && liveSession.role === 'host'));
+      !(advanced && liveSession && liveSession.role === 'host'));
   }
   if (liveSession) updateLiveHud();
   const loopBtn = $('btn-live-video-loop');
@@ -10334,6 +10384,7 @@ function updateLiveSourceUI() {
 function setLiveOfficialNext(on) {
   liveOfficialNext = !!on && !!isAdminUser;
   updateLiveOfficialVisibility();
+  updateLiveSourceUI(); // 2.10.2 : montre/kache sous avanse yo
   renderLiveEligibility();
 }
 function updateLiveOfficialVisibility() {
@@ -10840,10 +10891,11 @@ function injectLive270UI() {
   panel.innerHTML =
     '<h2>Sous live la</h2>' +
     liveSourceButtonsHtml() +
-    '<p class="settings-note">Chwazi yon videyo sou aparèy ou a, ' +
+    '<p id="live-camera-only-note" class="settings-note">📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.</p>' +
+    '<p id="live-source-video-note" class="settings-note">Chwazi yon videyo sou aparèy ou a, ' +
     'gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, ' +
     'avanse oswa rekile pandan live la.</p>' +
-    '<p class="settings-note">Pataje ekran an mache nan app la : ' +
+    '<p id="live-source-screen-note" class="settings-note">Pataje ekran an mache nan app la : ' +
     'Android ap mande w pèmisyon, epi ekran telefòn ou a ap ' +
     'pase an dirèk (apeprè 720p, 10 imaj pa segonn ; son ' +
     'anndan telefòn nan pa pase, men mikwo w la ka pase).</p>' +
@@ -12298,6 +12350,7 @@ async function loadAdminMe() {
     if (state.token === token) isAdminUser = false;
   }
   updateAdminVisibility();
+  if (typeof updateLiveSourceUI === 'function') updateLiveSourceUI();
 }
 function injectAdminUI() {
   if ($('screen-admin')) return;
