@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.9.7';
+const APP_VERSION = '2.10.0';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.9.7';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.10.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -454,6 +454,19 @@ Object.assign(I18N_DICT.zh, {"🔄 Nouvo aktyalizasyon disponib": "🔄 有新�
 Object.assign(I18N_DICT.ja, {"🔄 Nouvo aktyalizasyon disponib": "🔄 新しいアップデートがあります", "Peze pou w mete ajou": "タップして更新", "Mete ajou kounye a": "今すぐ更新", "Ap telechaje aktyalizasyon an…": "アップデートをダウンロード中…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "ダウンロード完了。スマートフォンでインストールを確認してください。", "🎁 Donatè yo": "🎁 寄付者", "Pwen live sa a": "このライブのポイント", "Total pwen akimile": "累計ポイント合計", "🏆 Pi gwo donatè yo (tout tan)": "🏆 歴代トップ寄付者", "Poko gen donatè.": "寄付者はまだいません。"});
 Object.assign(I18N_DICT.ko, {"🔄 Nouvo aktyalizasyon disponib": "🔄 새 업데이트가 있습니다", "Peze pou w mete ajou": "탭하여 업데이트", "Mete ajou kounye a": "지금 업데이트", "Ap telechaje aktyalizasyon an…": "업데이트 다운로드 중…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "다운로드 완료. 휴대폰에서 설치를 확인하세요.", "🎁 Donatè yo": "🎁 후원자", "Pwen live sa a": "이번 라이브 포인트", "Total pwen akimile": "누적 총 포인트", "🏆 Pi gwo donatè yo (tout tan)": "🏆 역대 최고 후원자", "Poko gen donatè.": "아직 후원자가 없습니다."});
 Object.assign(I18N_DICT.ru, {"🔄 Nouvo aktyalizasyon disponib": "🔄 Доступно новое обновление", "Peze pou w mete ajou": "Нажмите, чтобы обновить", "Mete ajou kounye a": "Обновить сейчас", "Ap telechaje aktyalizasyon an…": "Загрузка обновления…", "Telechajman an fini. Konfime enstalasyon an sou telefòn ou.": "Загрузка завершена. Подтвердите установку на телефоне.", "🎁 Donatè yo": "🎁 Донатеры", "Pwen live sa a": "Очки этого эфира", "Total pwen akimile": "Всего накоплено очков", "🏆 Pi gwo donatè yo (tout tan)": "🏆 Лучшие донатеры (за всё время)", "Poko gen donatè.": "Донатеров пока нет."});
+/* 2.10.0 : milti-aparèy + apwobasyon + Google */
+Object.assign(I18N_DICT.fr, {"Kontinye ak Google": "Continuer avec Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Si votre compte NEVIATALK a été créé avec le même e-mail Google, il sera lié automatiquement. Quand vous ouvrirez le compte sur un autre téléphone, l’ancien recevra une alerte NEVIATALK pour confirmer que c’est bien vous.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "La connexion Google n’est pas encore configurée sur NEVIATALK. Connectez-vous avec votre numéro et le code par e-mail pour le moment.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "La connexion Google nécessite le dernier APK NEVIATALK. Installez-le et réessayez, ou connectez-vous avec le code par e-mail.", "Koneksyon Google la echwe. Eseye ankò.": "La connexion Google a échoué. Réessayez.", "Konfime sou ansyen telefòn ou a": "Confirmez sur votre ancien téléphone", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Nous avons envoyé une alerte à votre ancien téléphone : « Votre compte NEVIATALK est en train de s’ouvrir sur un autre téléphone. Est-ce bien vous ? » Appuyez sur « Oui, c’est moi » sur l’ancien téléphone pour entrer sur celui-ci. Votre compte restera ouvert sur les deux téléphones.", "N ap tann konfimasyon an…": "En attente de confirmation…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "Je n’ai pas l’ancien téléphone — entrer avec le code par e-mail", "Koneksyon an anile.": "Connexion annulée.", "Nouvo telefòn": "Nouveau téléphone", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Votre compte NEVIATALK est en train de s’ouvrir sur un autre téléphone. Est-ce bien vous ?", "Wi, se mwen": "Oui, c’est moi", "Non, se pa mwen": "Non, ce n’est pas moi", "Nouvo telefòn nan apwouve ✅": "Nouveau téléphone approuvé ✅", "Koneksyon an refize ⛔": "Connexion refusée ⛔", "📱 Aparèy mwen yo": "📱 Mes appareils", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "Le même compte peut être ouvert sur plusieurs téléphones en même temps — les messages se synchronisent. Déconnectez un téléphone que vous ne reconnaissez pas.", "Dekonekte tout lòt telefòn yo": "Déconnecter tous les autres téléphones", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Déconnecter tous les autres téléphones ? Celui-ci restera connecté.", "Lye kont Google mwen an": "Lier mon compte Google", "Retire lyen Google la": "Retirer le lien Google", "Retire lyen kont Google la ?": "Retirer le lien du compte Google ?", "Lyen Google la retire.": "Lien Google retiré.", "Kont Google poko lye.": "Compte Google pas encore lié.", "Kont Google lye : ": "Compte Google lié : ", " ap tann apwobasyon…": " en attente d’approbation…", "telefòn sa a": "ce téléphone", "Dekonekte telefòn sa a ?": "Déconnecter ce téléphone ?", "Telefòn nan dekonekte.": "Téléphone déconnecté.", "Ou dekonekte sou telefòn sa a.": "Vous êtes déconnecté sur ce téléphone."});
+Object.assign(I18N_DICT.en, {"Kontinye ak Google": "Continue with Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "If your NEVIATALK account was created with the same Google email, it will link automatically. When you open the account on another phone, the old phone will get a NEVIATALK alert to confirm it is you.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "Google sign-in is not configured on NEVIATALK yet. Sign in with your number and the email code for now.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google sign-in needs the latest NEVIATALK APK. Install it and try again, or sign in with the email code.", "Koneksyon Google la echwe. Eseye ankò.": "Google sign-in failed. Try again.", "Konfime sou ansyen telefòn ou a": "Confirm on your old phone", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "We sent an alert to your old phone: “Your NEVIATALK account is being opened on another phone. Is it you?” Tap “Yes, it’s me” on the old phone to sign in on this one. Your account will stay open on both phones.", "N ap tann konfimasyon an…": "Waiting for confirmation…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "I don’t have the old phone — sign in with the email code", "Koneksyon an anile.": "Sign-in cancelled.", "Nouvo telefòn": "New phone", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Your NEVIATALK account is being opened on another phone. Is it you?", "Wi, se mwen": "Yes, it’s me", "Non, se pa mwen": "No, it’s not me", "Nouvo telefòn nan apwouve ✅": "New phone approved ✅", "Koneksyon an refize ⛔": "Sign-in refused ⛔", "📱 Aparèy mwen yo": "📱 My devices", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "The same account can be open on several phones at once — messages sync. Sign out any phone you don’t recognize.", "Dekonekte tout lòt telefòn yo": "Sign out all other phones", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Sign out all other phones? This phone will stay signed in.", "Lye kont Google mwen an": "Link my Google account", "Retire lyen Google la": "Remove Google link", "Retire lyen kont Google la ?": "Remove the Google account link?", "Lyen Google la retire.": "Google link removed.", "Kont Google poko lye.": "Google account not linked yet.", "Kont Google lye : ": "Google account linked: ", " ap tann apwobasyon…": " waiting for approval…", "telefòn sa a": "this phone", "Dekonekte telefòn sa a ?": "Sign out this phone?", "Telefòn nan dekonekte.": "Phone signed out.", "Ou dekonekte sou telefòn sa a.": "You signed out on this phone."});
+Object.assign(I18N_DICT.es, {"Kontinye ak Google": "Continuar con Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Si tu cuenta NEVIATALK se creó con el mismo correo de Google, se vinculará automáticamente. Al abrir la cuenta en otro teléfono, el anterior recibirá una alerta de NEVIATALK para confirmar que eres tú.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "El inicio de sesión con Google aún no está configurado en NEVIATALK. Inicia sesión con tu número y el código por correo por ahora.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "El inicio de sesión con Google necesita el APK más reciente de NEVIATALK. Instálalo e inténtalo de nuevo, o inicia sesión con el código por correo.", "Koneksyon Google la echwe. Eseye ankò.": "El inicio de sesión con Google falló. Inténtalo de nuevo.", "Konfime sou ansyen telefòn ou a": "Confirma en tu teléfono anterior", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Enviamos una alerta a tu teléfono anterior: «Tu cuenta NEVIATALK se está abriendo en otro teléfono. ¿Eres tú?» Toca «Sí, soy yo» en el teléfono anterior para entrar en este. Tu cuenta quedará abierta en ambos teléfonos.", "N ap tann konfimasyon an…": "Esperando confirmación…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "No tengo el teléfono anterior — entrar con el código por correo", "Koneksyon an anile.": "Inicio de sesión cancelado.", "Nouvo telefòn": "Teléfono nuevo", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Tu cuenta NEVIATALK se está abriendo en otro teléfono. ¿Eres tú?", "Wi, se mwen": "Sí, soy yo", "Non, se pa mwen": "No, no soy yo", "Nouvo telefòn nan apwouve ✅": "Teléfono nuevo aprobado ✅", "Koneksyon an refize ⛔": "Inicio de sesión rechazado ⛔", "📱 Aparèy mwen yo": "📱 Mis dispositivos", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "La misma cuenta puede estar abierta en varios teléfonos a la vez: los mensajes se sincronizan. Cierra sesión en cualquier teléfono que no reconozcas.", "Dekonekte tout lòt telefòn yo": "Cerrar sesión en todos los demás teléfonos", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "¿Cerrar sesión en todos los demás teléfonos? Este teléfono seguirá conectado.", "Lye kont Google mwen an": "Vincular mi cuenta de Google", "Retire lyen Google la": "Quitar el vínculo de Google", "Retire lyen kont Google la ?": "¿Quitar el vínculo de la cuenta de Google?", "Lyen Google la retire.": "Vínculo de Google eliminado.", "Kont Google poko lye.": "Cuenta de Google aún no vinculada.", "Kont Google lye : ": "Cuenta de Google vinculada: ", " ap tann apwobasyon…": " esperando aprobación…", "telefòn sa a": "este teléfono", "Dekonekte telefòn sa a ?": "¿Cerrar sesión en este teléfono?", "Telefòn nan dekonekte.": "Teléfono desconectado.", "Ou dekonekte sou telefòn sa a.": "Cerraste sesión en este teléfono."});
+Object.assign(I18N_DICT.pt, {"Kontinye ak Google": "Continuar com o Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Se a sua conta NEVIATALK foi criada com o mesmo e-mail do Google, ela será vinculada automaticamente. Ao abrir a conta em outro telefone, o antigo receberá um alerta do NEVIATALK para confirmar que é você.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "O login com o Google ainda não está configurado no NEVIATALK. Entre com seu número e o código por e-mail por enquanto.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "O login com o Google precisa do APK mais recente do NEVIATALK. Instale-o e tente de novo, ou entre com o código por e-mail.", "Koneksyon Google la echwe. Eseye ankò.": "O login com o Google falhou. Tente de novo.", "Konfime sou ansyen telefòn ou a": "Confirme no seu telefone antigo", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Enviamos um alerta ao seu telefone antigo: «Sua conta NEVIATALK está sendo aberta em outro telefone. É você?» Toque em «Sim, sou eu» no telefone antigo para entrar neste. Sua conta ficará aberta nos dois telefones.", "N ap tann konfimasyon an…": "Aguardando confirmação…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "Não tenho o telefone antigo — entrar com o código por e-mail", "Koneksyon an anile.": "Login cancelado.", "Nouvo telefòn": "Telefone novo", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Sua conta NEVIATALK está sendo aberta em outro telefone. É você?", "Wi, se mwen": "Sim, sou eu", "Non, se pa mwen": "Não, não sou eu", "Nouvo telefòn nan apwouve ✅": "Telefone novo aprovado ✅", "Koneksyon an refize ⛔": "Login recusado ⛔", "📱 Aparèy mwen yo": "📱 Meus dispositivos", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "A mesma conta pode ficar aberta em vários telefones ao mesmo tempo — as mensagens sincronizam. Desconecte qualquer telefone que você não reconheça.", "Dekonekte tout lòt telefòn yo": "Desconectar todos os outros telefones", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Desconectar todos os outros telefones? Este telefone continuará conectado.", "Lye kont Google mwen an": "Vincular minha conta do Google", "Retire lyen Google la": "Remover vínculo do Google", "Retire lyen kont Google la ?": "Remover o vínculo da conta do Google?", "Lyen Google la retire.": "Vínculo do Google removido.", "Kont Google poko lye.": "Conta do Google ainda não vinculada.", "Kont Google lye : ": "Conta do Google vinculada: ", " ap tann apwobasyon…": " aguardando aprovação…", "telefòn sa a": "este telefone", "Dekonekte telefòn sa a ?": "Desconectar este telefone?", "Telefòn nan dekonekte.": "Telefone desconectado.", "Ou dekonekte sou telefòn sa a.": "Você saiu neste telefone."});
+Object.assign(I18N_DICT.de, {"Kontinye ak Google": "Mit Google fortfahren", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Wenn Ihr NEVIATALK-Konto mit derselben Google-E-Mail erstellt wurde, wird es automatisch verknüpft. Wenn Sie das Konto auf einem anderen Telefon öffnen, erhält das alte Telefon eine NEVIATALK-Warnung zur Bestätigung.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "Google-Anmeldung ist auf NEVIATALK noch nicht eingerichtet. Melden Sie sich vorerst mit Ihrer Nummer und dem E-Mail-Code an.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google-Anmeldung erfordert die neueste NEVIATALK-APK. Installieren Sie sie und versuchen Sie es erneut, oder melden Sie sich mit dem E-Mail-Code an.", "Koneksyon Google la echwe. Eseye ankò.": "Google-Anmeldung fehlgeschlagen. Versuchen Sie es erneut.", "Konfime sou ansyen telefòn ou a": "Auf Ihrem alten Telefon bestätigen", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Wir haben eine Warnung an Ihr altes Telefon gesendet: „Ihr NEVIATALK-Konto wird auf einem anderen Telefon geöffnet. Sind Sie das?“ Tippen Sie auf dem alten Telefon auf „Ja, ich bin es“, um sich hier anzumelden. Ihr Konto bleibt auf beiden Telefonen geöffnet.", "N ap tann konfimasyon an…": "Warten auf Bestätigung…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "Ich habe das alte Telefon nicht — mit E-Mail-Code anmelden", "Koneksyon an anile.": "Anmeldung abgebrochen.", "Nouvo telefòn": "Neues Telefon", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Ihr NEVIATALK-Konto wird auf einem anderen Telefon geöffnet. Sind Sie das?", "Wi, se mwen": "Ja, ich bin es", "Non, se pa mwen": "Nein, ich bin es nicht", "Nouvo telefòn nan apwouve ✅": "Neues Telefon genehmigt ✅", "Koneksyon an refize ⛔": "Anmeldung abgelehnt ⛔", "📱 Aparèy mwen yo": "📱 Meine Geräte", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "Dasselbe Konto kann gleichzeitig auf mehreren Telefonen geöffnet sein — Nachrichten werden synchronisiert. Melden Sie unbekannte Telefone ab.", "Dekonekte tout lòt telefòn yo": "Alle anderen Telefone abmelden", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Alle anderen Telefone abmelden? Dieses Telefon bleibt angemeldet.", "Lye kont Google mwen an": "Mein Google-Konto verknüpfen", "Retire lyen Google la": "Google-Verknüpfung entfernen", "Retire lyen kont Google la ?": "Google-Kontoverknüpfung entfernen?", "Lyen Google la retire.": "Google-Verknüpfung entfernt.", "Kont Google poko lye.": "Google-Konto noch nicht verknüpft.", "Kont Google lye : ": "Google-Konto verknüpft: ", " ap tann apwobasyon…": " wartet auf Genehmigung…", "telefòn sa a": "dieses Telefon", "Dekonekte telefòn sa a ?": "Dieses Telefon abmelden?", "Telefòn nan dekonekte.": "Telefon abgemeldet.", "Ou dekonekte sou telefòn sa a.": "Sie sind auf diesem Telefon abgemeldet."});
+Object.assign(I18N_DICT.it, {"Kontinye ak Google": "Continua con Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Se il tuo account NEVIATALK è stato creato con la stessa e-mail Google, verrà collegato automaticamente. Quando aprirai l’account su un altro telefono, quello vecchio riceverà un avviso NEVIATALK per confermare che sei tu.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "L’accesso con Google non è ancora configurato su NEVIATALK. Accedi per ora con il tuo numero e il codice via e-mail.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "L’accesso con Google richiede l’ultimo APK NEVIATALK. Installalo e riprova, oppure accedi con il codice via e-mail.", "Koneksyon Google la echwe. Eseye ankò.": "Accesso con Google non riuscito. Riprova.", "Konfime sou ansyen telefòn ou a": "Conferma sul tuo vecchio telefono", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Abbiamo inviato un avviso al tuo vecchio telefono: «Il tuo account NEVIATALK si sta aprendo su un altro telefono. Sei tu?» Tocca «Sì, sono io» sul vecchio telefono per entrare su questo. L’account resterà aperto su entrambi i telefoni.", "N ap tann konfimasyon an…": "In attesa di conferma…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "Non ho il vecchio telefono — accedi con il codice via e-mail", "Koneksyon an anile.": "Accesso annullato.", "Nouvo telefòn": "Nuovo telefono", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Il tuo account NEVIATALK si sta aprendo su un altro telefono. Sei tu?", "Wi, se mwen": "Sì, sono io", "Non, se pa mwen": "No, non sono io", "Nouvo telefòn nan apwouve ✅": "Nuovo telefono approvato ✅", "Koneksyon an refize ⛔": "Accesso rifiutato ⛔", "📱 Aparèy mwen yo": "📱 I miei dispositivi", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "Lo stesso account può essere aperto su più telefoni contemporaneamente: i messaggi si sincronizzano. Disconnetti i telefoni che non riconosci.", "Dekonekte tout lòt telefòn yo": "Disconnetti tutti gli altri telefoni", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Disconnettere tutti gli altri telefoni? Questo telefono resterà connesso.", "Lye kont Google mwen an": "Collega il mio account Google", "Retire lyen Google la": "Rimuovi collegamento Google", "Retire lyen kont Google la ?": "Rimuovere il collegamento dell’account Google?", "Lyen Google la retire.": "Collegamento Google rimosso.", "Kont Google poko lye.": "Account Google non ancora collegato.", "Kont Google lye : ": "Account Google collegato: ", " ap tann apwobasyon…": " in attesa di approvazione…", "telefòn sa a": "questo telefono", "Dekonekte telefòn sa a ?": "Disconnettere questo telefono?", "Telefòn nan dekonekte.": "Telefono disconnesso.", "Ou dekonekte sou telefòn sa a.": "Hai effettuato la disconnessione su questo telefono."});
+Object.assign(I18N_DICT.nl, {"Kontinye ak Google": "Doorgaan met Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Als je NEVIATALK-account met hetzelfde Google-e-mailadres is gemaakt, wordt het automatisch gekoppeld. Als je het account op een andere telefoon opent, krijgt de oude telefoon een NEVIATALK-waarschuwing om te bevestigen dat jij het bent.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "Google-inloggen is nog niet ingesteld op NEVIATALK. Log voorlopig in met je nummer en de e-mailcode.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google-inloggen vereist de nieuwste NEVIATALK-APK. Installeer die en probeer opnieuw, of log in met de e-mailcode.", "Koneksyon Google la echwe. Eseye ankò.": "Google-inloggen mislukt. Probeer opnieuw.", "Konfime sou ansyen telefòn ou a": "Bevestig op je oude telefoon", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "We hebben een waarschuwing naar je oude telefoon gestuurd: ‘Je NEVIATALK-account wordt geopend op een andere telefoon. Ben jij dat?’ Tik op ‘Ja, ik ben het’ op de oude telefoon om hier in te loggen. Je account blijft op beide telefoons open.", "N ap tann konfimasyon an…": "Wachten op bevestiging…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "Ik heb de oude telefoon niet — inloggen met e-mailcode", "Koneksyon an anile.": "Inloggen geannuleerd.", "Nouvo telefòn": "Nieuwe telefoon", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Je NEVIATALK-account wordt geopend op een andere telefoon. Ben jij dat?", "Wi, se mwen": "Ja, ik ben het", "Non, se pa mwen": "Nee, ik ben het niet", "Nouvo telefòn nan apwouve ✅": "Nieuwe telefoon goedgekeurd ✅", "Koneksyon an refize ⛔": "Inloggen geweigerd ⛔", "📱 Aparèy mwen yo": "📱 Mijn apparaten", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "Hetzelfde account kan tegelijk op meerdere telefoons open zijn — berichten synchroniseren. Log uit op telefoons die je niet herkent.", "Dekonekte tout lòt telefòn yo": "Log uit op alle andere telefoons", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Uitloggen op alle andere telefoons? Deze telefoon blijft ingelogd.", "Lye kont Google mwen an": "Mijn Google-account koppelen", "Retire lyen Google la": "Google-koppeling verwijderen", "Retire lyen kont Google la ?": "Google-accountkoppeling verwijderen?", "Lyen Google la retire.": "Google-koppeling verwijderd.", "Kont Google poko lye.": "Google-account nog niet gekoppeld.", "Kont Google lye : ": "Google-account gekoppeld: ", " ap tann apwobasyon…": " wacht op goedkeuring…", "telefòn sa a": "deze telefoon", "Dekonekte telefòn sa a ?": "Deze telefoon uitloggen?", "Telefòn nan dekonekte.": "Telefoon uitgelogd.", "Ou dekonekte sou telefòn sa a.": "Je bent uitgelogd op deze telefoon."});
+Object.assign(I18N_DICT.ar, {"Kontinye ak Google": "المتابعة باستخدام Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "إذا أُنشئ حساب NEVIATALK بنفس بريد Google، فسيتم ربطه تلقائيًا. وعند فتح الحساب على هاتف آخر، سيتلقى الهاتف القديم تنبيهًا من NEVIATALK لتأكيد أنه أنت.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "تسجيل الدخول بـ Google غير مُعدّ بعد على NEVIATALK. سجّل الدخول برقمك ورمز البريد الإلكتروني في الوقت الحالي.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "يتطلب تسجيل الدخول بـ Google أحدث APK من NEVIATALK. ثبّته وحاول مجددًا، أو سجّل الدخول برمز البريد الإلكتروني.", "Koneksyon Google la echwe. Eseye ankò.": "فشل تسجيل الدخول بـ Google. حاول مجددًا.", "Konfime sou ansyen telefòn ou a": "أكّد على هاتفك القديم", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "أرسلنا تنبيهًا إلى هاتفك القديم: «يُفتح حساب NEVIATALK الخاص بك على هاتف آخر. هل هذا أنت؟» اضغط «نعم، هذا أنا» على الهاتف القديم للدخول على هذا الهاتف. سيبقى حسابك مفتوحًا على الهاتفين.", "N ap tann konfimasyon an…": "بانتظار التأكيد…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "ليس لدي الهاتف القديم — الدخول برمز البريد الإلكتروني", "Koneksyon an anile.": "أُلغي تسجيل الدخول.", "Nouvo telefòn": "هاتف جديد", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "يُفتح حساب NEVIATALK الخاص بك على هاتف آخر. هل هذا أنت؟", "Wi, se mwen": "نعم، هذا أنا", "Non, se pa mwen": "لا، لست أنا", "Nouvo telefòn nan apwouve ✅": "تمت الموافقة على الهاتف الجديد ✅", "Koneksyon an refize ⛔": "رُفض تسجيل الدخول ⛔", "📱 Aparèy mwen yo": "📱 أجهزتي", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "يمكن فتح الحساب نفسه على عدة هواتف في الوقت نفسه — تتزامن الرسائل. سجّل الخروج من أي هاتف لا تعرفه.", "Dekonekte tout lòt telefòn yo": "تسجيل الخروج من كل الهواتف الأخرى", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "تسجيل الخروج من كل الهواتف الأخرى؟ سيبقى هذا الهاتف مسجلًا.", "Lye kont Google mwen an": "ربط حساب Google الخاص بي", "Retire lyen Google la": "إزالة ربط Google", "Retire lyen kont Google la ?": "إزالة ربط حساب Google؟", "Lyen Google la retire.": "أُزيل ربط Google.", "Kont Google poko lye.": "حساب Google غير مرتبط بعد.", "Kont Google lye : ": "حساب Google مرتبط: ", " ap tann apwobasyon…": " بانتظار الموافقة…", "telefòn sa a": "هذا الهاتف", "Dekonekte telefòn sa a ?": "تسجيل الخروج من هذا الهاتف؟", "Telefòn nan dekonekte.": "سُجّل الخروج من الهاتف.", "Ou dekonekte sou telefòn sa a.": "سجّلت الخروج على هذا الهاتف."});
+Object.assign(I18N_DICT.zh, {"Kontinye ak Google": "使用 Google 继续", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "如果您的 NEVIATALK 帐户是用同一个 Google 邮箱创建的，它会自动关联。当您在另一部手机上打开帐户时，旧手机会收到 NEVIATALK 提醒，以确认是您本人。", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "NEVIATALK 尚未配置 Google 登录。请暂时使用您的号码和邮箱验证码登录。", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google 登录需要最新版 NEVIATALK APK。请安装后重试，或使用邮箱验证码登录。", "Koneksyon Google la echwe. Eseye ankò.": "Google 登录失败。请重试。", "Konfime sou ansyen telefòn ou a": "在旧手机上确认", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "我们已向旧手机发送提醒：“您的 NEVIATALK 帐户正在另一部手机上打开。是您本人吗？”在旧手机上点按“是的，是我”即可在此手机登录。帐户将在两部手机上保持打开。", "N ap tann konfimasyon an…": "正在等待确认…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "我没有旧手机 — 使用邮箱验证码登录", "Koneksyon an anile.": "登录已取消。", "Nouvo telefòn": "新手机", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "您的 NEVIATALK 帐户正在另一部手机上打开。是您本人吗？", "Wi, se mwen": "是的，是我", "Non, se pa mwen": "不，不是我", "Nouvo telefòn nan apwouve ✅": "新手机已批准 ✅", "Koneksyon an refize ⛔": "登录已拒绝 ⛔", "📱 Aparèy mwen yo": "📱 我的设备", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "同一帐户可同时在多部手机上打开 — 消息会同步。请退出您不认识的手机。", "Dekonekte tout lòt telefòn yo": "退出所有其他手机", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "退出所有其他手机？此手机将保持登录。", "Lye kont Google mwen an": "关联我的 Google 帐户", "Retire lyen Google la": "移除 Google 关联", "Retire lyen kont Google la ?": "移除 Google 帐户关联？", "Lyen Google la retire.": "Google 关联已移除。", "Kont Google poko lye.": "Google 帐户尚未关联。", "Kont Google lye : ": "已关联 Google 帐户：", " ap tann apwobasyon…": " 正在等待批准…", "telefòn sa a": "此手机", "Dekonekte telefòn sa a ?": "退出此手机？", "Telefòn nan dekonekte.": "手机已退出。", "Ou dekonekte sou telefòn sa a.": "您已在此手机上退出。"});
+Object.assign(I18N_DICT.ja, {"Kontinye ak Google": "Google で続行", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "NEVIATALK アカウントが同じ Google メールで作成されていれば、自動的に連携されます。別のスマートフォンでアカウントを開くと、古いスマートフォンに NEVIATALK の確認アラートが届きます。", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "NEVIATALK では Google ログインがまだ設定されていません。今は番号とメールコードでログインしてください。", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google ログインには最新の NEVIATALK APK が必要です。インストールして再試行するか、メールコードでログインしてください。", "Koneksyon Google la echwe. Eseye ankò.": "Google ログインに失敗しました。再試行してください。", "Konfime sou ansyen telefòn ou a": "古いスマートフォンで確認", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "古いスマートフォンにアラートを送信しました：「NEVIATALK アカウントが別のスマートフォンで開かれています。あなたですか？」古いスマートフォンで「はい、私です」をタップするとこのスマートフォンでログインできます。アカウントは両方で開いたままになります。", "N ap tann konfimasyon an…": "確認を待っています…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "古いスマートフォンがありません — メールコードでログイン", "Koneksyon an anile.": "ログインをキャンセルしました。", "Nouvo telefòn": "新しいスマートフォン", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "NEVIATALK アカウントが別のスマートフォンで開かれています。あなたですか？", "Wi, se mwen": "はい、私です", "Non, se pa mwen": "いいえ、私ではありません", "Nouvo telefòn nan apwouve ✅": "新しいスマートフォンを承認しました ✅", "Koneksyon an refize ⛔": "ログインを拒否しました ⛔", "📱 Aparèy mwen yo": "📱 マイデバイス", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "同じアカウントを複数のスマートフォンで同時に開けます。メッセージは同期されます。心当たりのないスマートフォンはログアウトしてください。", "Dekonekte tout lòt telefòn yo": "他のすべてのスマートフォンをログアウト", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "他のすべてのスマートフォンをログアウトしますか？このスマートフォンはログインしたままです。", "Lye kont Google mwen an": "Google アカウントを連携", "Retire lyen Google la": "Google 連携を解除", "Retire lyen kont Google la ?": "Google アカウントの連携を解除しますか？", "Lyen Google la retire.": "Google 連携を解除しました。", "Kont Google poko lye.": "Google アカウントはまだ連携されていません。", "Kont Google lye : ": "連携済み Google アカウント：", " ap tann apwobasyon…": " 承認待ち…", "telefòn sa a": "このスマートフォン", "Dekonekte telefòn sa a ?": "このスマートフォンをログアウトしますか？", "Telefòn nan dekonekte.": "スマートフォンをログアウトしました。", "Ou dekonekte sou telefòn sa a.": "このスマートフォンでログアウトしました。"});
+Object.assign(I18N_DICT.ko, {"Kontinye ak Google": "Google로 계속하기", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "NEVIATALK 계정이 같은 Google 이메일로 만들어졌다면 자동으로 연결됩니다. 다른 휴대폰에서 계정을 열면 이전 휴대폰에 본인 확인을 위한 NEVIATALK 알림이 옵니다.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "NEVIATALK에 Google 로그인이 아직 설정되지 않았습니다. 지금은 번호와 이메일 코드로 로그인하세요.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Google 로그인에는 최신 NEVIATALK APK가 필요합니다. 설치 후 다시 시도하거나 이메일 코드로 로그인하세요.", "Koneksyon Google la echwe. Eseye ankò.": "Google 로그인에 실패했습니다. 다시 시도하세요.", "Konfime sou ansyen telefòn ou a": "이전 휴대폰에서 확인", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "이전 휴대폰에 알림을 보냈습니다: “NEVIATALK 계정이 다른 휴대폰에서 열리고 있습니다. 본인이 맞습니까?” 이전 휴대폰에서 “네, 저입니다”를 누르면 이 휴대폰에서 로그인할 수 있습니다. 계정은 두 휴대폰 모두에서 열려 있습니다.", "N ap tann konfimasyon an…": "확인 대기 중…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "이전 휴대폰이 없습니다 — 이메일 코드로 로그인", "Koneksyon an anile.": "로그인이 취소되었습니다.", "Nouvo telefòn": "새 휴대폰", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "NEVIATALK 계정이 다른 휴대폰에서 열리고 있습니다. 본인이 맞습니까?", "Wi, se mwen": "네, 저입니다", "Non, se pa mwen": "아니요, 제가 아닙니다", "Nouvo telefòn nan apwouve ✅": "새 휴대폰이 승인되었습니다 ✅", "Koneksyon an refize ⛔": "로그인이 거부되었습니다 ⛔", "📱 Aparèy mwen yo": "📱 내 기기", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "같은 계정을 여러 휴대폰에서 동시에 열 수 있습니다. 메시지가 동기화됩니다. 모르는 휴대폰은 로그아웃하세요.", "Dekonekte tout lòt telefòn yo": "다른 모든 휴대폰 로그아웃", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "다른 모든 휴대폰에서 로그아웃하시겠습니까? 이 휴대폰은 로그인 상태로 유지됩니다.", "Lye kont Google mwen an": "내 Google 계정 연결", "Retire lyen Google la": "Google 연결 해제", "Retire lyen kont Google la ?": "Google 계정 연결을 해제하시겠습니까?", "Lyen Google la retire.": "Google 연결이 해제되었습니다.", "Kont Google poko lye.": "Google 계정이 아직 연결되지 않았습니다.", "Kont Google lye : ": "연결된 Google 계정: ", " ap tann apwobasyon…": " 승인 대기 중…", "telefòn sa a": "이 휴대폰", "Dekonekte telefòn sa a ?": "이 휴대폰에서 로그아웃하시겠습니까?", "Telefòn nan dekonekte.": "휴대폰이 로그아웃되었습니다.", "Ou dekonekte sou telefòn sa a.": "이 휴대폰에서 로그아웃했습니다."});
+Object.assign(I18N_DICT.ru, {"Kontinye ak Google": "Продолжить с Google", "Si kont NEVIATALK ou a te kreye ak menm email Google la, li ap lye otomatikman. Lè w ouvri kont la sou yon lòt telefòn, ansyen telefòn nan ap resevwa yon avètisman NEVIATALK pou w konfime se ou menm.": "Если аккаунт NEVIATALK создан с тем же адресом Google, он свяжется автоматически. Когда вы откроете аккаунт на другом телефоне, старый телефон получит предупреждение NEVIATALK для подтверждения, что это вы.", "Koneksyon Google la poko konfigire sou NEVIATALK. Konekte ak nimewo w ak kòd email la pou kounye a.": "Вход через Google ещё не настроен в NEVIATALK. Пока войдите по номеру и коду из письма.", "Koneksyon Google la bezwen dènye APK NEVIATALK la. Enstale l epi eseye ankò, oswa konekte ak kòd email la.": "Для входа через Google нужен последний APK NEVIATALK. Установите его и попробуйте снова или войдите по коду из письма.", "Koneksyon Google la echwe. Eseye ankò.": "Вход через Google не удался. Попробуйте снова.", "Konfime sou ansyen telefòn ou a": "Подтвердите на старом телефоне", "Nou voye yon avètisman sou ansyen telefòn ou a : « Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen telefòn nan pou w antre sou telefòn sa a. Kont ou a ap rete louvri sou toude telefòn yo.": "Мы отправили предупреждение на старый телефон: «Ваш аккаунт NEVIATALK открывается на другом телефоне. Это вы?» Нажмите «Да, это я» на старом телефоне, чтобы войти на этом. Аккаунт останется открытым на обоих телефонах.", "N ap tann konfimasyon an…": "Ожидание подтверждения…", "M pa gen ansyen telefòn nan — antre ak kòd email la": "У меня нет старого телефона — войти по коду из письма", "Koneksyon an anile.": "Вход отменён.", "Nouvo telefòn": "Новый телефон", "Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. Èske se ou menm ?": "Ваш аккаунт NEVIATALK открывается на другом телефоне. Это вы?", "Wi, se mwen": "Да, это я", "Non, se pa mwen": "Нет, это не я", "Nouvo telefòn nan apwouve ✅": "Новый телефон одобрен ✅", "Koneksyon an refize ⛔": "Вход отклонён ⛔", "📱 Aparèy mwen yo": "📱 Мои устройства", "Menm kont la ka louvri sou plizyè telefòn an menm tan — mesaj yo senkronize. Dekonekte yon telefòn ou pa rekonèt.": "Один аккаунт может быть открыт на нескольких телефонах одновременно — сообщения синхронизируются. Выйдите на незнакомых телефонах.", "Dekonekte tout lòt telefòn yo": "Выйти на всех других телефонах", "Dekonekte tout lòt telefòn yo ? Telefòn sa a ap rete konekte.": "Выйти на всех других телефонах? Этот телефон останется в системе.", "Lye kont Google mwen an": "Связать мой аккаунт Google", "Retire lyen Google la": "Удалить связь с Google", "Retire lyen kont Google la ?": "Удалить связь аккаунта Google?", "Lyen Google la retire.": "Связь с Google удалена.", "Kont Google poko lye.": "Аккаунт Google ещё не связан.", "Kont Google lye : ": "Связанный аккаунт Google: ", " ap tann apwobasyon…": " ожидает одобрения…", "telefòn sa a": "этот телефон", "Dekonekte telefòn sa a ?": "Выйти на этом телефоне?", "Telefòn nan dekonekte.": "Телефон вышел из аккаунта.", "Ou dekonekte sou telefòn sa a.": "Вы вышли на этом телефоне."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -935,7 +948,9 @@ async function api(path, options = {}) {
     // gad li ; san token, li pa ka re-deklanche an bouk).
     if (err.suspended && state.token &&
         path !== '/register' && path !== '/verify' &&
-        path !== '/login' && path !== '/login/verify') {
+        path !== '/login' && path !== '/login/verify' &&
+        path !== '/auth/google' &&
+        !path.startsWith('/login/pending/')) {
       sessionExpired(data.error ||
         'Kont ou a sispann. Kontakte administrasyon NEVIATALK la.');
     }
@@ -943,7 +958,9 @@ async function api(path, options = {}) {
     // retounen nan ekran enskripsyon an otomatikman, yon sèl fwa.
     if (res.status === 401 && state.token &&
         path !== '/register' && path !== '/verify' &&
-        path !== '/login' && path !== '/login/verify') {
+        path !== '/login' && path !== '/login/verify' &&
+        path !== '/auth/google' &&
+        !path.startsWith('/login/pending/')) {
       sessionExpired(data.error && data.error.includes('30 jou')
         ? data.error : undefined);
     }
@@ -1048,8 +1065,10 @@ function setAuthMode(mode) {
 
 async function requestAuthCode(mode, name, phone, email) {
   return mode === 'login'
-    ? api('/login', { method: 'POST', body: { phone, email } })
-    : api('/register', { method: 'POST', body: { name, phone, email } });
+    ? api('/login', { method: 'POST',
+        body: { phone, email, ...devicePayload2100() } })
+    : api('/register', { method: 'POST',
+        body: { name, phone, email, ...devicePayload2100() } });
 }
 
 function showAuthCodeStep(data, email) {
@@ -1152,18 +1171,11 @@ $('btn-verify').addEventListener('click', async () => {
   btn.disabled = true; btn.textContent = 'Ap konfime…';
   try {
     const data = await api(login ? '/login/verify' : '/verify', {
-      method: 'POST', body: { phone: pendingPhone, code },
+      method: 'POST',
+      body: { phone: pendingPhone, code, ...devicePayload2100(),
+        googleIdToken: pendingGoogleIdToken || undefined },
     });
-    sessionExpiryHandled = false;
-    state.token = data.token;
-    state.me = { name: data.name, phone: data.phone, avatar: data.avatar || null };
-    store.set('token', state.token);
-    store.set('me', state.me);
-    lastActivityWrite = 0; touchActivity();
-    toast(login
-      ? 'Byenveni ankò sou NEVIATALK, ' + data.name + ' !'
-      : 'Byenveni sou NEVIATALK, ' + data.name + ' !');
-    await enterApp();
+    await handleAuthResult2100(data, login);
   } catch (e) { authError(e.message); }
   btn.disabled = false;
   btn.textContent = login
@@ -1173,6 +1185,451 @@ $('btn-verify').addEventListener('click', async () => {
 $('btn-auth-settings').addEventListener('click', () => {
   openSettings('auth');
 });
+/* ============================================================
+   2.10.0 : MILTI-APARÈY + APWOBASYON NOUVO TELEFÒN + GOOGLE
+   ------------------------------------------------------------
+   Menm kont la ka louvri sou plizyè telefòn : chak telefòn
+   gen deviceId pa l (sere lokalman) epi pwòp sesyon pa l sou
+   sèvè a. Lè kont la ap ouvri sou yon nouvo telefòn, ansyen
+   telefòn nan resevwa avètisman an (push + WebSocket, depi
+   NEVIATALK menm — se pa Google ki voye l) epi moun nan
+   konfime « Wi, se mwen » anvan nouvo telefòn nan antre.
+   Kòd email la rete yon sekou si ansyen an pa reponn.
+   ============================================================ */
+function deviceId2100() {
+  let id = store.get('device_id', null);
+  if (!id || typeof id !== 'string' || id.length < 8) {
+    const bytes = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = Math.floor(Math.random() * 256);
+      }
+    }
+    id = 'dev-' + [...bytes].map((b) =>
+      b.toString(16).padStart(2, '0')).join('');
+    store.set('device_id', id);
+  }
+  return id;
+}
+function deviceName2100() {
+  const ua = navigator.userAgent || '';
+  const match = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/i);
+  const model = match ? match[1].trim() : '';
+  return model && model.length <= 60
+    ? model : 'Telefòn Android';
+}
+function devicePayload2100() {
+  return {
+    deviceId: deviceId2100(),
+    deviceName: deviceName2100(),
+    platform: 'android',
+  };
+}
+let pendingGoogleIdToken = null;
+let googleConfigCache = null;
+async function googleConfig2100() {
+  if (googleConfigCache) return googleConfigCache;
+  try {
+    const res = await fetch(serverUrl() + '/app-info', {
+      cache: 'no-store',
+    });
+    const data = await res.json().catch(() => ({}));
+    googleConfigCache = {
+      configured: !!data.googleSignInConfigured &&
+        !!data.googleWebClientId,
+      webClientId: data.googleWebClientId || null,
+    };
+  } catch {
+    googleConfigCache = { configured: false, webClientId: null };
+  }
+  return googleConfigCache;
+}
+function googlePlugin2100() {
+  const cap = window.Capacitor;
+  return (cap && cap.Plugins && cap.Plugins.NeviatalkGoogleSignIn) || null;
+}
+const GOOGLE_NOT_CONFIGURED_MSG =
+  'Koneksyon Google la poko konfigire sou NEVIATALK. ' +
+  'Konekte ak nimewo w ak kòd email la pou kounye a.';
+async function googleIdToken2100() {
+  const config = await googleConfig2100();
+  if (!config.configured) {
+    const err = new Error(GOOGLE_NOT_CONFIGURED_MSG);
+    err.errorCode = 'google_not_configured';
+    throw err;
+  }
+  const plugin = googlePlugin2100();
+  if (!plugin || !plugin.signIn) {
+    const err = new Error(
+      'Koneksyon Google la bezwen dènye APK NEVIATALK la. ' +
+      'Enstale l epi eseye ankò, oswa konekte ak kòd email la.');
+    err.errorCode = 'google_plugin_missing';
+    throw err;
+  }
+  const result = await plugin.signIn({
+    serverClientId: config.webClientId,
+  });
+  if (!result || !result.idToken) {
+    throw new Error('Koneksyon Google la echwe. Eseye ankò.');
+  }
+  return result;
+}
+/* Apre yon prèv idantite (kòd email / Google) : antre touswit,
+   oswa tann apwobasyon ansyen telefòn nan. */
+async function handleAuthResult2100(data, login) {
+  if (data && data.pendingApproval) {
+    showPendingApproval2100(data, login);
+    return false;
+  }
+  sessionExpiryHandled = false;
+  state.token = data.token;
+  state.me = {
+    name: data.name, phone: data.phone, avatar: data.avatar || null,
+  };
+  store.set('token', state.token);
+  store.set('me', state.me);
+  if (data.sessionId) store.set('session_id', data.sessionId);
+  pendingGoogleIdToken = null;
+  lastActivityWrite = 0; touchActivity();
+  toast(login
+    ? 'Byenveni ankò sou NEVIATALK, ' + data.name + ' !'
+    : 'Byenveni sou NEVIATALK, ' + data.name + ' !');
+  await enterApp();
+  return true;
+}
+let pendingApprovalPoll = null;
+function stopPendingApprovalPoll() {
+  if (pendingApprovalPoll) {
+    clearInterval(pendingApprovalPoll);
+    pendingApprovalPoll = null;
+  }
+}
+function showPendingApproval2100(data, login) {
+  stopPendingApprovalPoll();
+  let overlay = $('pending-approval-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'pending-approval-overlay';
+    overlay.className = 'device-overlay';
+    overlay.innerHTML =
+      '<div class="device-card">' +
+      '<div class="device-card-icon">⚠️</div>' +
+      '<h2>Konfime sou ansyen telefòn ou a</h2>' +
+      '<p id="pending-approval-text" class="settings-note"></p>' +
+      '<p id="pending-approval-status" class="settings-line"></p>' +
+      '<button id="btn-pending-email-fallback" ' +
+      'class="btn-secondary btn-block hidden">' +
+      'M pa gen ansyen telefòn nan — antre ak kòd email la</button>' +
+      '<button id="btn-pending-cancel" class="btn-link">Anile</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    $('btn-pending-cancel').addEventListener('click', () => {
+      stopPendingApprovalPoll();
+      overlay.classList.add('hidden');
+      authError('Koneksyon an anile.');
+    });
+  }
+  overlay.classList.remove('hidden');
+  $('pending-approval-text').textContent =
+    'Nou voye yon avètisman sou ansyen telefòn ou a : ' +
+    '« Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. ' +
+    'Èske se ou menm ? » Peze « Wi, se mwen » sou ansyen ' +
+    'telefòn nan pou w antre sou telefòn sa a. ' +
+    'Kont ou a ap rete louvri sou toude telefòn yo.';
+  $('pending-approval-status').textContent =
+    'N ap tann konfimasyon an…';
+  const fallbackBtn = $('btn-pending-email-fallback');
+  fallbackBtn.classList.toggle('hidden', !data.emailFallback);
+  fallbackBtn.onclick = async () => {
+    fallbackBtn.disabled = true;
+    try {
+      const result = await api('/login/pending/email-fallback', {
+        method: 'POST',
+        body: { pendingId: data.pendingId, pollSecret: data.pollSecret },
+      });
+      stopPendingApprovalPoll();
+      overlay.classList.add('hidden');
+      await handleAuthResult2100(result, true);
+    } catch (e) {
+      $('pending-approval-status').textContent = e.message;
+    }
+    fallbackBtn.disabled = false;
+  };
+  const poll = async () => {
+    try {
+      const result = await api('/login/pending/status', {
+        method: 'POST',
+        body: { pendingId: data.pendingId, pollSecret: data.pollSecret },
+      });
+      if (result.status === 'approved' && result.token) {
+        stopPendingApprovalPoll();
+        overlay.classList.add('hidden');
+        await handleAuthResult2100(result, true);
+      } else if (result.status === 'refused' ||
+                 result.status === 'expired') {
+        stopPendingApprovalPoll();
+        overlay.classList.add('hidden');
+        authError(result.message ||
+          'Koneksyon an refize sou ansyen telefòn nan.');
+      }
+    } catch { /* rezo a ka koupe : n ap reeseye */ }
+  };
+  pendingApprovalPoll = setInterval(poll, 2500);
+  poll();
+}
+/* Bouton « Kontinye ak Google » sou ekran enskripsyon an. */
+(function injectGoogleAuthUI() {
+  const step = $('auth-step-register');
+  if (!step || $('btn-google-auth')) return;
+  const btn = document.createElement('button');
+  btn.id = 'btn-google-auth';
+  btn.type = 'button';
+  btn.className = 'btn-google btn-block';
+  btn.textContent = 'Kontinye ak Google';
+  step.appendChild(btn);
+  const note = document.createElement('p');
+  note.id = 'google-auth-note';
+  note.className = 'auth-note';
+  note.textContent =
+    'Si kont NEVIATALK ou a te kreye ak menm email Google la, ' +
+    'li ap lye otomatikman. Lè w ouvri kont la sou yon lòt ' +
+    'telefòn, ansyen telefòn nan ap resevwa yon avètisman ' +
+    'NEVIATALK pou w konfime se ou menm.';
+  step.appendChild(note);
+  btn.addEventListener('click', async () => {
+    authError('');
+    btn.disabled = true;
+    try {
+      const google = await googleIdToken2100();
+      pendingGoogleIdToken = google.idToken;
+      const data = await api('/auth/google', {
+        method: 'POST',
+        body: { idToken: google.idToken, ...devicePayload2100() },
+      });
+      await handleAuthResult2100(data, true);
+    } catch (e) {
+      if (e.errorCode === 'google_no_account' ||
+          (e.data && e.data.errorCode === 'google_no_account')) {
+        const email = (e.data && e.data.googleEmail) || '';
+        const name = (e.data && e.data.googleName) || '';
+        setAuthMode('register');
+        if (email) $('auth-email').value = email;
+        if (name && !$('auth-name').value.trim()) {
+          $('auth-name').value = name;
+        }
+        authError(e.message);
+      } else {
+        authError(e.message);
+      }
+    }
+    btn.disabled = false;
+  });
+})();
+/* Dyalòg apwobasyon sou ansyen telefòn nan. */
+const approvalQueue2100 = [];
+let approvalShowing2100 = null;
+function showNewDeviceApproval2100(pending) {
+  if (!pending || !pending.id) return;
+  if (approvalShowing2100 &&
+      String(approvalShowing2100.id) === String(pending.id)) return;
+  if (approvalQueue2100.some(
+      (p) => String(p.id) === String(pending.id))) return;
+  approvalQueue2100.push(pending);
+  nextApproval2100();
+}
+function nextApproval2100() {
+  if (approvalShowing2100 || !approvalQueue2100.length) return;
+  const pending = approvalQueue2100.shift();
+  approvalShowing2100 = pending;
+  let overlay = $('new-device-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'new-device-overlay';
+    overlay.className = 'device-overlay';
+    overlay.innerHTML =
+      '<div class="device-card">' +
+      '<div class="device-card-icon">⚠️</div>' +
+      '<h2>Nouvo telefòn</h2>' +
+      '<p id="new-device-text" class="settings-line"></p>' +
+      '<p id="new-device-detail" class="settings-note"></p>' +
+      '<button id="btn-device-approve" ' +
+      'class="btn-primary btn-block">Wi, se mwen</button>' +
+      '<button id="btn-device-refuse" ' +
+      'class="btn-danger btn-block">Non, se pa mwen</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+  }
+  overlay.classList.remove('hidden');
+  $('new-device-text').textContent =
+    'Kont NEVIATALK ou a ap ouvri sou yon lòt telefòn. ' +
+    'Èske se ou menm ?';
+  $('new-device-detail').textContent =
+    (pending.deviceName || 'Telefòn') +
+    (pending.createdAt
+      ? ' · ' + fmtDateTime(pending.createdAt) : '') +
+    ' — si w di Wi, kont ou a ap rete louvri sou toude ' +
+    'telefòn yo epi mesaj yo ap senkronize.';
+  const decide = async (approve) => {
+    $('btn-device-approve').disabled = true;
+    $('btn-device-refuse').disabled = true;
+    try {
+      await api('/devices/pending/' +
+        encodeURIComponent(pending.id) + '/decision', {
+        method: 'POST', body: { approve },
+      });
+      toast(approve
+        ? 'Nouvo telefòn nan apwouve ✅'
+        : 'Koneksyon an refize ⛔');
+    } catch (e) { toast(e.message); }
+    $('btn-device-approve').disabled = false;
+    $('btn-device-refuse').disabled = false;
+    overlay.classList.add('hidden');
+    approvalShowing2100 = null;
+    loadDevices2100().catch(() => {});
+    nextApproval2100();
+  };
+  $('btn-device-approve').onclick = () => decide(true);
+  $('btn-device-refuse').onclick = () => decide(false);
+}
+async function checkPendingApprovals2100() {
+  if (!state.token) return;
+  try {
+    const data = await api('/devices/pending');
+    for (const pending of data.pending || []) {
+      showNewDeviceApproval2100(pending);
+    }
+  } catch { /* ansyen sèvè : pa gen apwobasyon */ }
+}
+/* Seksyon Anviwònman : aparèy mwen yo + kont Google lye. */
+function ensureDevicesSettings2100() {
+  if ($('devices-settings-entry')) return;
+  const body = document.querySelector('.settings-body');
+  if (!body) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'devices-settings-entry';
+  wrap.innerHTML =
+    '<h2>📱 Aparèy mwen yo</h2>' +
+    '<p class="settings-note">Menm kont la ka louvri sou ' +
+    'plizyè telefòn an menm tan — mesaj yo senkronize. ' +
+    'Dekonekte yon telefòn ou pa rekonèt.</p>' +
+    '<div id="devices-list"></div>' +
+    '<button id="btn-revoke-other-devices" ' +
+    'class="btn-danger btn-block">' +
+    'Dekonekte tout lòt telefòn yo</button>' +
+    '<p id="google-link-status" class="settings-line"></p>' +
+    '<button id="btn-google-link" class="btn-google btn-block">' +
+    'Lye kont Google mwen an</button>' +
+    '<button id="btn-google-unlink" ' +
+    'class="btn-secondary btn-block hidden">' +
+    'Retire lyen Google la</button>';
+  const headings = [...body.querySelectorAll('h2')];
+  const anchor = headings.find(
+    (x) => x.textContent.trim() === 'Konfidansyalite');
+  if (anchor) body.insertBefore(wrap, anchor);
+  else body.appendChild(wrap);
+  $('btn-revoke-other-devices').addEventListener('click', async () => {
+    if (!confirm('Dekonekte tout lòt telefòn yo ? ' +
+        'Telefòn sa a ap rete konekte.')) return;
+    try {
+      const data = await api('/devices/revoke-others', {
+        method: 'POST', body: {},
+      });
+      toast('Lòt telefòn yo dekonekte (' +
+        (data.revoked || 0) + ').');
+      await loadDevices2100();
+    } catch (e) { toast(e.message); }
+  });
+  $('btn-google-link').addEventListener('click', async () => {
+    const btn = $('btn-google-link');
+    btn.disabled = true;
+    try {
+      const google = await googleIdToken2100();
+      const data = await api('/auth/google/link', {
+        method: 'POST', body: { idToken: google.idToken },
+      });
+      toast('Kont Google la lye ✅ ' + (data.googleEmail || ''));
+      await loadDevices2100();
+    } catch (e) { toast(e.message); }
+    btn.disabled = false;
+  });
+  $('btn-google-unlink').addEventListener('click', async () => {
+    if (!confirm('Retire lyen kont Google la ?')) return;
+    try {
+      await api('/auth/google/unlink', { method: 'POST', body: {} });
+      toast('Lyen Google la retire.');
+      await loadDevices2100();
+    } catch (e) { toast(e.message); }
+  });
+}
+async function loadDevices2100() {
+  ensureDevicesSettings2100();
+  const list = $('devices-list');
+  if (!list || !state.token) return;
+  try {
+    const data = await api('/devices');
+    list.innerHTML = '';
+    for (const pending of data.pending || []) {
+      const row = document.createElement('div');
+      row.className = 'device-row device-row-pending';
+      const text = document.createElement('span');
+      text.textContent = '⚠️ ' + (pending.deviceName || 'Telefòn') +
+        ' ap tann apwobasyon…';
+      const approve = document.createElement('button');
+      approve.className = 'btn-primary btn-small';
+      approve.textContent = 'Wi, se mwen';
+      approve.addEventListener('click', () =>
+        showNewDeviceApproval2100(pending));
+      row.appendChild(text);
+      row.appendChild(approve);
+      list.appendChild(row);
+    }
+    for (const device of data.devices || []) {
+      const row = document.createElement('div');
+      row.className = 'device-row';
+      const text = document.createElement('span');
+      text.textContent = '📱 ' + (device.deviceName || 'Telefòn') +
+        (device.current ? ' (telefòn sa a)' : '') +
+        (device.lastActiveAt
+          ? ' · ' + fmtDateTime(device.lastActiveAt) : '');
+      row.appendChild(text);
+      if (!device.current) {
+        const revoke = document.createElement('button');
+        revoke.className = 'btn-danger btn-small';
+        revoke.textContent = 'Dekonekte';
+        revoke.addEventListener('click', async () => {
+          if (!confirm('Dekonekte telefòn sa a ?')) return;
+          try {
+            await api('/devices/' + encodeURIComponent(device.id), {
+              method: 'DELETE',
+            });
+            toast('Telefòn nan dekonekte.');
+            await loadDevices2100();
+          } catch (e) { toast(e.message); }
+        });
+        row.appendChild(revoke);
+      }
+      list.appendChild(row);
+    }
+    const status = $('google-link-status');
+    if (status) {
+      status.textContent = data.googleLinked
+        ? 'Kont Google lye : ' + (data.googleEmail || '✅')
+        : data.googleSignInConfigured
+          ? 'Kont Google poko lye.'
+          : 'Kont Google poko lye. ' + GOOGLE_NOT_CONFIGURED_MSG;
+    }
+    const linkBtn = $('btn-google-link');
+    const unlinkBtn = $('btn-google-unlink');
+    if (linkBtn) linkBtn.classList.toggle('hidden', !!data.googleLinked);
+    if (unlinkBtn) {
+      unlinkBtn.classList.toggle('hidden', !data.googleLinked);
+    }
+  } catch { /* ansyen sèvè */ }
+}
+ensureDevicesSettings2100();
+
 
 /* ---------------- Kontak ---------------- */
 async function loadContacts() {
@@ -2323,6 +2780,10 @@ function connectWs() {
       handleShopWs(msg); // 2.6.0 : kòmand boutik yo
     } else if (msg.kind === 'call-log') {
       handleCallLogWs(msg); // 2.5.0 : nouvo apèl nan fil la
+    } else if (msg.kind === 'new-device-login') {
+      showNewDeviceApproval2100(msg.pending); // 2.10.0
+    } else if (msg.kind === 'new-device-decided') {
+      loadDevices2100().catch(() => {});
     } else if (msg.kind === 'signal') {
       handleSignal(msg.from, msg.data);
     }
@@ -4044,6 +4505,8 @@ function openSettings(returnTo) {
   updateAppearanceUI();
   updateBlockedSettingsLabel();
   updatePushSettingsUI(); // 2.3.0 : eta notifikasyon push yo
+  ensureDevicesSettings2100(); // 2.10.0 : aparèy + Google
+  if (state.token) loadDevices2100().catch(() => {});
   update250SettingsUI(); // 2.5.0 : son mesaj, tchèk, vi prive
   organizeSettings261(); // 2.6.1 : kategori akòdeyon (idempotent)
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
@@ -4130,7 +4593,12 @@ $('btn-save-server').addEventListener('click', () => {
   toast('Adrès sèvè a anrejistre. App la ap rekòmanse…');
   setTimeout(() => location.reload(), 900);
 });
-$('btn-logout').addEventListener('click', () => {
+$('btn-logout').addEventListener('click', async () => {
+  // 2.10.0 : dekonekte telefòn SA A sèlman (lòt yo rete).
+  try {
+    await api('/logout', { method: 'POST',
+      body: { pushToken: store.get('push_token', null) || undefined } });
+  } catch {}
   unregisterPushToken().catch(() => {}); // 2.3.0 : retire token push la
   endCall(false);
   endGroupCall(false);
@@ -4147,8 +4615,9 @@ $('btn-logout').addEventListener('click', () => {
   state.groups = []; state.channels = []; state.currentGroup = null; state.currentChannel = null;
   sessionExpiryHandled = false;
   store.del('token'); store.del('me'); store.del('lastActiveAt');
+  store.del('session_id');
   showScreen('auth');
-  toast('Ou dekonekte.');
+  toast('Ou dekonekte sou telefòn sa a.');
 });
 
 /* Aktalizasyon : konpare vèsyon app la ak /app-info sou sèvè a.
@@ -4707,6 +5176,7 @@ async function enterApp() {
   loadAdminMe().catch(() => {}); // 2.2.0 : kat 👑 Admin si se admin
   initPushNotifications(); // 2.3.0 : push FCM + apèl an background
   checkPendingCalls().catch(() => {}); // apèl an atant depi notifikasyon
+  checkPendingApprovals2100().catch(() => {}); // 2.10.0 nouvo telefòn
   processPendingDeepLink(); // lyen notifikasyon (chat/apèl)
   if (state.settings.syncContacts) syncPhoneContacts({ silent: true });
   checkUpdate(false);   // verifye nouvo vèsyon an san bloke app la
@@ -14101,7 +14571,8 @@ async function savePushToken(token) {
   store.set('push_token', token);
   try {
     await api('/push-token', {
-      method: 'POST', body: { token, platform: 'android' },
+      method: 'POST',
+      body: { token, platform: 'android', deviceId: deviceId2100() },
     });
     // 2.4.3 : sèlman lè sèvè a konfime nou make token an
     // anrejistre — sinon nou reeseye nan pwochen ouvèti a.
@@ -14156,6 +14627,11 @@ function handlePushData(data, tapped, notification) {
       } });
       loadActiveLives().catch(() => {});
     }
+    return;
+  }
+  if (data.type === 'new-device-login') {
+    // 2.10.0 : avètisman nouvo telefòn (NEVIATALK, pa Google)
+    checkPendingApprovals2100().catch(() => {});
     return;
   }
   if (!data.type) return;
@@ -14398,6 +14874,8 @@ function handleDeepLink(url) {
     const liveId = parseLiveDeepLink(url);
     if (liveId != null) openLiveById(liveId);
     else openLiveScreen();
+  } else if (host === 'devices') {
+    checkPendingApprovals2100().catch(() => {}); // 2.10.0
   } else if (host === 'settings') {
     openSettingsUpdate(); // neviatalk://settings/update (2.9.7)
   } else if (host === 'announcement' || host === 'status') {
@@ -14429,6 +14907,7 @@ function processPendingDeepLink() {
   appPlugin.addListener('appStateChange', (stateChange) => {
     if (stateChange && stateChange.isActive && state.token) {
       checkPendingCalls().catch(() => {});
+      checkPendingApprovals2100().catch(() => {}); // 2.10.0
       initPushNotifications(); // 2.4.3 : re-anrejistre token an
       maybeSyncContactsOnForeground271(); // 2.7.1
     }
@@ -14438,6 +14917,7 @@ function processPendingDeepLink() {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state.token) {
     checkPendingCalls().catch(() => {});
+    checkPendingApprovals2100().catch(() => {}); // 2.10.0
     initPushNotifications(); // 2.4.3 : re-anrejistre token an
     maybeSyncContactsOnForeground271(); // 2.7.1
   }
@@ -14457,7 +14937,7 @@ ensurePushSettings();
 const SETTINGS_CATEGORIES_261 = [
   { id: 'profil', icon: '👤', title: 'Profil & kont',
     ids: ['profile-avatar', 'settings-me', 'set-sync-contacts',
-      'btn-my-followers'] },
+      'btn-my-followers', 'btn-revoke-other-devices'] },
   { id: 'notif', icon: '🔔', title: 'Notifikasyon & son',
     ids: ['set-ringtone', 'set-push-notifications',
       'set-msg-sound-sent'] },

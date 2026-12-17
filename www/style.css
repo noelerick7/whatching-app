@@ -1476,3 +1476,30 @@ select.shop-input { appearance: auto; }
 .live-donor-gifts{opacity:.85;font-size:.9em}
 .live-donor-points{font-weight:800;color:#ffd54f;white-space:nowrap}
 .nvlive-donors-panel{margin:14px 0}
+
+/* 2.10.0 : milti-aparèy, apwobasyon nouvo telefòn, Google */
+.btn-google {
+  background: #fff; color: #1f1f1f; border: 1px solid #dadce0;
+  border-radius: 24px; padding: 12px 16px; font-weight: 600;
+  margin-top: 12px; cursor: pointer; width: 100%;
+}
+.btn-google:disabled { opacity: .6; }
+.device-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(0,0,0,.72); display: flex;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.device-overlay.hidden { display: none; }
+.device-card {
+  background: var(--card-bg, #1c1c28); color: inherit;
+  border-radius: 20px; padding: 24px; max-width: 420px;
+  width: 100%; text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5);
+}
+.device-card-icon { font-size: 44px; }
+.device-card .btn-block { margin-top: 12px; }
+.device-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(128,128,128,.25);
+}
+.device-row-pending { font-weight: 600; }
