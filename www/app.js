@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.8';
+const APP_VERSION = '2.12.9';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.8';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.9';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9394,7 +9394,7 @@ function liveViewerWatchdog() {
   if (frames) {
     liveSession.viewerPlayingAt = Date.now();
     liveSession.viewerRenegotiations = 0;
-    requestLiveFrameFallback(); // 2.12.8 relè a rete aktif (WebRTC ka dekode imaj nwa)
+    requestLiveFrameFallback(); // 2.12.9 relè a rete aktif (WebRTC ka dekode imaj nwa)
     return;
   }
   requestLiveFrameFallback(); // 2.12.7 relè imaj sekou
@@ -9420,7 +9420,7 @@ function requestLiveRenegotiation(reason) {
   return true;
 }
 
-/* 2.12.7 : RELÈ IMAJ SEKOU pou live ofisyèl galri a.
+/* 2.12.7 : RELÈ IMAJ SEKOU pou live ofisyèl la (tout sous yo, 2.12.9).
    Si WebRTC espektatè a pa dekode okenn imaj (ekran nwa sou
    tablèt/telefòn), espektatè a mande relè a ; admin nan voye
    imaj JPEG canvas galri a via WebSocket/sèvè a (~10fps,
@@ -9428,7 +9428,7 @@ function requestLiveRenegotiation(reason) {
    espektatè a montre yo anba kontwòl yo. Son an rete via
    WebRTC si tras odiyo a la. Depi imaj WebRTC yo dekode,
    espektatè a kanpe demann nan epi imaj sekou a kache. */
-const LIVE_FRAME_MIN_VERSION = '2.12.8';
+const LIVE_FRAME_MIN_VERSION = '2.12.9';
 function livePeerVersionOld(v) {
   return !v || (typeof compareVersions === 'function' &&
     compareVersions(String(v), LIVE_FRAME_MIN_VERSION) < 0);
@@ -9461,7 +9461,7 @@ function ensureLiveFrameImg() {
 }
 function requestLiveFrameFallback() {
   if (!liveIsViewer() || !liveSession.hostPhone ||
-      !liveSession.official || liveSession.source !== 'video') {
+      !liveSession.official) { // 2.12.9 tout sous ofisyèl yo
     return false;
   }
   const now = Date.now();
@@ -9518,13 +9518,57 @@ function handleLiveFrame(msg) {
 }
 function hostAutoStartLiveRelay(reason) {
   if (!liveSession || liveSession.role !== 'host' ||
-      !liveSession.official || liveSession.source !== 'video') return false;
+      !liveSession.official) return false; // 2.12.9 tout sous yo
   if (!liveSession.frameRequesters) liveSession.frameRequesters = new Set();
   liveSession.frameRequesters.add('__server_relay__');
-  console.log('[live-frame] host auto-start ' + (reason || ''));
+  // 2.12.9 : son an demare tou, san tann demann espektatè a.
+  // PCM pa defò (li mache tout kote, san MSE) ; si yon
+  // espektatè te deja mande yon fòma, nou kenbe demann li a.
+  if (!liveSession.audioRequesters) liveSession.audioRequesters = new Map();
+  if (!liveSession.audioRequesters.size) {
+    liveSession.audioRequesters.set('__server_relay__', 'pcm');
+  }
+  console.log('[live-frame] host auto-start ' + (reason || '') +
+    ' source=' + liveSession.source);
+  ensureLiveHostPreview();
   const started = startLiveFrameRelay();
   sendLiveFrameRelayFrame(); // premye imaj touswit
+  startLiveAudioRelay(); // 2.12.9 son kamera/ekran/galri
   return started;
+}
+/* 2.12.9 : preview animatè a (#live-video) resevwa stream
+   tout 3 sous yo (kamera, ekran natif/getDisplayMedia,
+   canvas galri a). Nou asire tras yo aktive, preview a
+   muted+playsinline epi l ap jwe — se depi preview sa a
+   relè imaj la desine pou kamera/ekran. */
+function ensureLiveHostPreview() {
+  if (!liveSession || liveSession.role !== 'host') return null;
+  const stream = liveSession.stream;
+  if (stream && stream.getTracks) {
+    for (const t of stream.getTracks()) {
+      try { t.enabled = true; } catch {}
+      if (t.kind === 'video' && 'contentHint' in t) {
+        try { t.contentHint = 'motion'; } catch {}
+      }
+    }
+  }
+  const v = $('live-video');
+  if (!v) return null;
+  v.muted = true;
+  v.autoplay = true;
+  v.playsInline = true;
+  v.setAttribute('playsinline', '');
+  v.setAttribute('webkit-playsinline', '');
+  if (stream && v.srcObject !== stream) v.srcObject = stream;
+  if (v.paused) v.play().catch(() => {});
+  return v;
+}
+function liveHostTrackSummary() {
+  const stream = liveSession && liveSession.stream;
+  if (!stream || !stream.getTracks) return 'no-stream';
+  return stream.getTracks().map((t) => t.kind + ':' +
+    t.readyState + (t.enabled ? '' : ':disabled') +
+    (t.muted ? ':muted' : '')).join(',');
 }
 let liveFrameRelayTimer = null;
 let liveFrameRelayBusy = false;
@@ -9544,8 +9588,7 @@ function stopLiveFrameRelay() {
 }
 function startLiveFrameRelay() {
   if (!liveSession || liveSession.role !== 'host' ||
-      !liveSession.official || liveSession.source !== 'video' ||
-      liveFrameRelayTimer) return false;
+      !liveSession.official || liveFrameRelayTimer) return false;
   const tick = () => {
     liveFrameRelayTimer = null;
     if (!liveSession || liveSession.role !== 'host' ||
@@ -9563,31 +9606,61 @@ function startLiveFrameRelay() {
   liveFrameRelayTimer = setTimeout(tick, 30);
   return true;
 }
+/* 2.12.9 : sous imaj relè a pou TOUT sous ofisyèl yo.
+   Galri : canvas galri a (desine depi #live-file-video).
+   Kamera/ekran : preview animatè a #live-video, ki resevwa
+   stream kamera a / canvas ekran natif la / getDisplayMedia.
+   Sekou : preview a, apre eleman fichye a. */
+function liveRelayDrawable() {
+  if (!liveSession) return null;
+  if (liveSession.source === 'video') {
+    const el = $('live-file-video');
+    if (el && el.paused && !el.ended && !liveSession.waiting) {
+      el.play().catch(() => {});
+    }
+    if (el && el.readyState >= 2 && el.videoWidth) {
+      drawLiveGalleryFrame(el);
+      if (liveGalleryCanvas && liveGalleryCanvas.width) {
+        return liveGalleryCanvas;
+      }
+      return el;
+    }
+  }
+  const preview = ensureLiveHostPreview();
+  if (preview && preview.readyState >= 2 && preview.videoWidth) {
+    return preview;
+  }
+  const el = $('live-file-video');
+  if (el && el.readyState >= 2 && el.videoWidth) return el;
+  return null;
+}
 function sendLiveFrameRelayFrame() {
   if (liveFrameRelayBusy || !liveSession ||
-      liveSession.role !== 'host' || liveSession.waiting) return;
+      liveSession.role !== 'host' ||
+      (liveSession.waiting && liveSession.source === 'video')) return;
   const ws = state.ws;
   if (!ws || ws.readyState !== WebSocket.OPEN) return;
   if ((ws.bufferedAmount || 0) > 256 * 1024) return; // drop
-  const el = $('live-file-video');
-  if (el && el.paused && !el.ended && liveSession && !liveSession.waiting) {
-    el.play().catch(() => {});
-  }
-  if (!el || el.readyState < 2 || !el.videoWidth) {
-    if ((liveFrameRelaySeq % 50) === 0)
-      console.log('[live-frame] host no frame readyState=' +
-        (el ? el.readyState : 'no-el'));
+  const src = liveRelayDrawable();
+  const srcW = src && (src.videoWidth || src.width) || 0;
+  const srcH = src && (src.videoHeight || src.height) || 0;
+  if (!src || !srcW || !srcH) {
+    if ((liveFrameRelaySeq % 50) === 0) {
+      const preview = $('live-video');
+      console.log('[live-frame] host no frame source=' +
+        liveSession.source + ' previewReady=' +
+        (preview ? preview.readyState : 'no-el') +
+        ' previewW=' + (preview ? preview.videoWidth : 0) +
+        ' tracks=' + liveHostTrackSummary());
+    }
     return;
   }
-  drawLiveGalleryFrame(el);
-  const src = liveGalleryCanvas;
-  if (!src || !src.width) return;
   if (!liveFrameRelayCanvas) {
     liveFrameRelayCanvas = document.createElement('canvas');
   }
-  const scale = Math.min(1, 640 / src.width, 360 / src.height);
-  const w = Math.max(2, Math.round(src.width * scale));
-  const h = Math.max(2, Math.round(src.height * scale));
+  const scale = Math.min(1, 640 / srcW, 360 / srcH);
+  const w = Math.max(2, Math.round(srcW * scale));
+  const h = Math.max(2, Math.round(srcH * scale));
   if (liveFrameRelayCanvas.width !== w ||
       liveFrameRelayCanvas.height !== h) {
     liveFrameRelayCanvas.width = w;
@@ -9613,14 +9686,15 @@ function sendLiveFrameRelayFrame() {
           buf.subarray(i, i + 32768));
       }
       sendWs({ kind: 'live-frame', liveId,
+        source: liveSession.source,
         seq: ++liveFrameRelaySeq, ts: Date.now(), w, h,
         appVersion: APP_VERSION, data: btoa(bin) });
     } catch {}
   }, 'image/jpeg', 0.55);
 }
 
-/* 2.12.7 : RELÈ SON SEKOU live ofisyèl galri a. Admin nan
-   kaptire son videyo galri a : MediaRecorder opus/webm an
+/* 2.12.7 : RELÈ SON SEKOU live ofisyèl la (tout sous yo, 2.12.9).
+   Admin nan kaptire son sous aktyèl la : MediaRecorder opus/webm an
    moso ~500ms si espektatè a sipòte MSE, sinon PCM 16kHz
    mono (WebAudio) an moso 500ms. Sèvè a relè bay espektatè
    ki mande yo. Espektatè a jwe via MSE oswa WebAudio ;
@@ -9635,7 +9709,7 @@ function liveAudioRelaySupportedMime() {
 }
 function requestLiveAudioFallback(force) {
   if (!liveIsViewer() || !liveSession.hostPhone ||
-      !liveSession.official || liveSession.source !== 'video') return false;
+      !liveSession.official) return false; // 2.12.9 tout sous yo
   const now = Date.now();
   if (!force && liveSession.audioFallbackRequested &&
       now - (liveSession.audioFallbackAt || 0) < 5000) return false;
@@ -9806,12 +9880,17 @@ function playLiveOpusChunk(bytes, msg) {
 }
 /* Admin : kaptire + voye son galri a */
 let liveAudioRelay = null;
+/* 2.12.9 : son relè a pou tout sous yo — tras odiyo stream
+   aktyèl la : mikwo kamera a, mikwo/son ekran an, oswa son
+   videyo galri a (ki deja nan stream canvas galri a). */
 function liveGalleryAudioStream() {
   if (liveSession && liveSession.stream) {
     const tracks = liveSession.stream.getAudioTracks()
       .filter((t) => t.readyState === 'live');
+    for (const t of tracks) { try { t.enabled = true; } catch {} }
     if (tracks.length) return new MediaStream(tracks);
   }
+  if (!liveSession || liveSession.source !== 'video') return null;
   const el = $('live-file-video');
   const capture = el && (el.captureStream || el.mozCaptureStream);
   if (!capture) return null;
@@ -9845,11 +9924,14 @@ function stopLiveAudioRelay() {
   if (r.processor) { try { r.processor.disconnect(); } catch {} }
   if (r.source) { try { r.source.disconnect(); } catch {} }
   if (r.ctx) { try { r.ctx.close(); } catch {} }
-  if (liveSession) liveSession.audioRequesters = new Map();
+  // 2.12.9 : PA efase audioRequesters isit la — startLiveAudioRelay
+  // rele stop anvan l rekòmanse, epi efase demann yo te touye
+  // son an (sendLiveAudioChunk te wè 0 demann epi l drop tout).
+  // Demann yo efase nan cleanupLiveLocal / lè yo vin vid.
 }
 function startLiveAudioRelay() {
   if (!liveSession || liveSession.role !== 'host' ||
-      !liveSession.official || liveSession.source !== 'video' ||
+      !liveSession.official ||
       !liveSession.audioRequesters || !liveSession.audioRequesters.size)
     return false;
   const wantsPcm = [...liveSession.audioRequesters.values()]
@@ -11106,6 +11188,17 @@ function handleLiveViewers(msg) {
     renderLiveInteractMeta();
     if (liveSession.role === 'host' && (count || 0) > 0)
       hostAutoStartLiveRelay('viewer-joined');
+    if (liveSession.role === 'host' && count === 0) {
+      // 2.12.9 : pa gen espektatè ankò, relè sèvè a kanpe.
+      if (liveSession.frameRequesters) {
+        liveSession.frameRequesters.delete('__server_relay__');
+        if (!liveSession.frameRequesters.size) stopLiveFrameRelay();
+      }
+      if (liveSession.audioRequesters) {
+        liveSession.audioRequesters.delete('__server_relay__');
+        if (!liveSession.audioRequesters.size) stopLiveAudioRelay();
+      }
+    }
   } else if (liveViewersModalLive &&
       String(liveViewersModalLive.id) === String(liveId)) {
     if (count != null) liveViewersModalLive.viewerCount = count;
@@ -12132,6 +12225,7 @@ async function startLive() {
     const video = $('live-video');
     video.muted = true;
     video.srcObject = stream;
+    ensureLiveHostPreview(); // 2.12.9 tras + preview tout sous yo
     showLiveOverlay(liveSession.title, '', 'Fini live la');
     attachLiveScreenEnded(stream, liveSession);
     moveLiveFileVideo(source === 'video');
@@ -12314,7 +12408,7 @@ async function handleLiveSignal(msg) {
         signal.type === 'leave') {
       if (liveSession.frameRequesters) {
         liveSession.frameRequesters.delete(from);
-        // 2.12.8 : relè sèvè a rete aktif pandan gen espektatè
+        // 2.12.9 : relè sèvè a rete aktif pandan gen espektatè
         if (!liveSession.frameRequesters.size) {
           stopLiveFrameRelay();
         }
@@ -12445,6 +12539,7 @@ async function handleLiveSignal(msg) {
 function cleanupLiveLocal() {
   stopLiveFrameRelay(); // 2.12.7
   stopLiveAudioRelay(); // 2.12.7
+  if (liveSession) liveSession.audioRequesters = new Map(); // 2.12.9
   stopLiveAudioPlayback();
   const frameImg = $('live-frame-fallback');
   if (frameImg) { frameImg.classList.add('hidden'); frameImg.removeAttribute('src'); }
@@ -13981,7 +14076,18 @@ async function switchLiveSource(source) {
   const video = $('live-video');
   video.muted = true;
   video.srcObject = newStream;
+  ensureLiveHostPreview(); // 2.12.9
   attachLiveScreenEnded(newStream, session);
+  // 2.12.9 : relè imaj/son an swiv nouvo sous la touswit.
+  if (session.official &&
+      ((session.viewerCount || 0) > 0 ||
+       (session.frameRequesters && session.frameRequesters.size) ||
+       (session.audioRequesters && session.audioRequesters.size))) {
+    const savedAudioRequesters = session.audioRequesters;
+    stopLiveAudioRelay(); // ansyen stream la pa valab ankò
+    session.audioRequesters = savedAudioRequesters;
+    hostAutoStartLiveRelay('source-switch-' + source);
+  }
   moveLiveFileVideo(source === 'video');
   updateLiveHud();
   if (oldStream && oldStream !== newStream) stopLiveStream(oldStream);
