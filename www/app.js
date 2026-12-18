@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.1';
+const APP_VERSION = '2.12.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -594,6 +594,19 @@ Object.assign(I18N_DICT.zh, {"Kòd ou te resevwa a toujou valab. Antre l isit la
 Object.assign(I18N_DICT.ja, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "受信したコードはまだ有効です。ここに入力してください。新しいコードは送信しません。", "Kòd la ap ekspire nan ": "コードの有効期限はあと ", "Tann ": "新しいコードをリクエストする前に ", " segonn anvan w mande yon lòt kòd.": " 秒お待ちください。"});
 Object.assign(I18N_DICT.ko, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "받은 코드는 아직 유효합니다. 여기에 입력하세요. 새 코드는 보내지 않습니다.", "Kòd la ap ekspire nan ": "코드는 ", "Tann ": "새 코드를 요청하기 전에 ", " segonn anvan w mande yon lòt kòd.": "초 기다리세요."});
 Object.assign(I18N_DICT.ru, {"Kòd ou te resevwa a toujou valab. Antre l isit la — nou pa voye yon lòt kòd.": "Полученный код всё ещё действителен. Введите его здесь — мы не будем отправлять другой код.", "Kòd la ap ekspire nan ": "Срок действия кода истекает через ", "Tann ": "Подождите ", " segonn anvan w mande yon lòt kòd.": " секунд, прежде чем запрашивать другой код."});
+/* 2.12.2 : ekran live espektatè tankou foto a */
+Object.assign(I18N_DICT.fr, {"Pataje": "Partager", "Live kounye a": "Live maintenant", "Espektatè": "Spectateurs", "Renmen": "J'aime", "Pa renmen": "Je n'aime pas", "Plis opsyon": "Plus d'options", "Siyale live la": "Signaler le live", "Live la siyale. Mèsi.": "Live signalé. Merci.", "Gade live sa a sou NEVIATALK": "Regardez ce live sur NEVIATALK", "Redwi": "Réduire"});
+Object.assign(I18N_DICT.en, {"Pataje": "Share", "Live kounye a": "Live now", "Espektatè": "Viewers", "Renmen": "Like", "Pa renmen": "Dislike", "Plis opsyon": "More options", "Siyale live la": "Report live", "Live la siyale. Mèsi.": "Live reported. Thank you.", "Gade live sa a sou NEVIATALK": "Watch this live on NEVIATALK", "Redwi": "Reduce"});
+Object.assign(I18N_DICT.es, {"Pataje": "Compartir", "Live kounye a": "En directo ahora", "Espektatè": "Espectadores", "Renmen": "Me gusta", "Pa renmen": "No me gusta", "Plis opsyon": "Más opciones", "Siyale live la": "Denunciar el directo", "Live la siyale. Mèsi.": "Directo denunciado. Gracias.", "Gade live sa a sou NEVIATALK": "Mira este directo en NEVIATALK", "Redwi": "Reducir"});
+Object.assign(I18N_DICT.pt, {"Pataje": "Partilhar", "Live kounye a": "Ao vivo agora", "Espektatè": "Espectadores", "Renmen": "Gosto", "Pa renmen": "Não gosto", "Plis opsyon": "Mais opções", "Siyale live la": "Denunciar a live", "Live la siyale. Mèsi.": "Live denunciada. Obrigado.", "Gade live sa a sou NEVIATALK": "Assista a esta live no NEVIATALK", "Redwi": "Reduzir"});
+Object.assign(I18N_DICT.de, {"Pataje": "Teilen", "Live kounye a": "Jetzt live", "Espektatè": "Zuschauer", "Renmen": "Gefällt mir", "Pa renmen": "Gefällt mir nicht", "Plis opsyon": "Mehr Optionen", "Siyale live la": "Live melden", "Live la siyale. Mèsi.": "Live gemeldet. Danke.", "Gade live sa a sou NEVIATALK": "Sieh dir dieses Live auf NEVIATALK an", "Redwi": "Verkleinern"});
+Object.assign(I18N_DICT.it, {"Pataje": "Condividi", "Live kounye a": "In diretta ora", "Espektatè": "Spettatori", "Renmen": "Mi piace", "Pa renmen": "Non mi piace", "Plis opsyon": "Altre opzioni", "Siyale live la": "Segnala la diretta", "Live la siyale. Mèsi.": "Diretta segnalata. Grazie.", "Gade live sa a sou NEVIATALK": "Guarda questa diretta su NEVIATALK", "Redwi": "Riduci"});
+Object.assign(I18N_DICT.nl, {"Pataje": "Delen", "Live kounye a": "Nu live", "Espektatè": "Kijkers", "Renmen": "Leuk", "Pa renmen": "Niet leuk", "Plis opsyon": "Meer opties", "Siyale live la": "Live rapporteren", "Live la siyale. Mèsi.": "Live gerapporteerd. Bedankt.", "Gade live sa a sou NEVIATALK": "Bekijk deze live op NEVIATALK", "Redwi": "Verkleinen"});
+Object.assign(I18N_DICT.ar, {"Pataje": "مشاركة", "Live kounye a": "مباشر الآن", "Espektatè": "المشاهدون", "Renmen": "أعجبني", "Pa renmen": "لم يعجبني", "Plis opsyon": "خيارات إضافية", "Siyale live la": "الإبلاغ عن البث", "Live la siyale. Mèsi.": "تم الإبلاغ عن البث. شكرًا.", "Gade live sa a sou NEVIATALK": "شاهد هذا البث على NEVIATALK", "Redwi": "تصغير"});
+Object.assign(I18N_DICT.zh, {"Pataje": "分享", "Live kounye a": "正在直播", "Espektatè": "观众", "Renmen": "喜欢", "Pa renmen": "不喜欢", "Plis opsyon": "更多选项", "Siyale live la": "举报直播", "Live la siyale. Mèsi.": "已举报直播。谢谢。", "Gade live sa a sou NEVIATALK": "在 NEVIATALK 观看这场直播", "Redwi": "缩小"});
+Object.assign(I18N_DICT.ja, {"Pataje": "共有", "Live kounye a": "ライブ中", "Espektatè": "視聴者", "Renmen": "いいね", "Pa renmen": "よくない", "Plis opsyon": "その他のオプション", "Siyale live la": "ライブを報告", "Live la siyale. Mèsi.": "ライブを報告しました。ありがとうございます。", "Gade live sa a sou NEVIATALK": "NEVIATALKでこのライブを見る", "Redwi": "縮小"});
+Object.assign(I18N_DICT.ko, {"Pataje": "공유", "Live kounye a": "지금 라이브", "Espektatè": "시청자", "Renmen": "좋아요", "Pa renmen": "싫어요", "Plis opsyon": "추가 옵션", "Siyale live la": "라이브 신고", "Live la siyale. Mèsi.": "라이브가 신고되었습니다. 감사합니다.", "Gade live sa a sou NEVIATALK": "NEVIATALK에서 이 라이브 보기", "Redwi": "축소"});
+Object.assign(I18N_DICT.ru, {"Pataje": "Поделиться", "Live kounye a": "Сейчас в эфире", "Espektatè": "Зрители", "Renmen": "Нравится", "Pa renmen": "Не нравится", "Plis opsyon": "Дополнительные параметры", "Siyale live la": "Пожаловаться на эфир", "Live la siyale. Mèsi.": "Эфир отмечен жалобой. Спасибо.", "Gade live sa a sou NEVIATALK": "Смотрите этот эфир в NEVIATALK", "Redwi": "Свернуть"});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -3210,6 +3223,8 @@ function connectWs() {
       handleLiveViewers(msg);
     } else if (msg.kind === 'live-like') {
       handleLiveLike(msg); // 2.7.0
+    } else if (msg.kind === 'live-dislike') {
+      handleLiveDislike(msg); // 2.12.2
     } else if (msg.kind === 'live-comment') {
       handleLiveComment(msg);
     } else if (msg.kind === 'live-comment-deleted') {
@@ -8206,17 +8221,18 @@ function renderUserProfile() {
   for (const channel of channels) list.appendChild(channelRow(channel));
   $('user-profile-channels-empty').classList.toggle('hidden', channels.length > 0);
 }
-async function toggleFollowUser(phone, following) {
+async function toggleFollowUser(phone, following, displayName) {
+  const who = displayName || contactName(phone);
   let data = null;
   if (following) {
     data = await api('/follow/' + encodeURIComponent(phone), { method: 'DELETE' });
-    toast('Ou sispann suiv ' + contactName(phone) + '.');
+    toast('Ou sispann suiv ' + who + '.');
   } else {
     data = await api('/follow/' + encodeURIComponent(phone), { method: 'POST' });
     if (data && data.friend) {
-      toast(contactName(phone) + ' ak ou vin zanmi 🤝');
+      toast(who + ' ak ou vin zanmi 🤝');
     } else {
-      toast('Ou ap suiv ' + contactName(phone) + ' ✅');
+      toast('Ou ap suiv ' + who + ' ✅');
     }
   }
   if (data && data.friendsCount != null) {
@@ -9179,7 +9195,320 @@ function applyLiveViewerMode() {
       picker.classList.add('hidden');
     }
   }
+  renderLiveViewerPanel(); // 2.12.2 : panèl espektatè a
   return viewer;
+}
+/* 2.12.2 : ekran live espektatè a tankou foto a — videyo anlè
+   (badj LIVE, 👁 kantite, ⛶ anlè adwat), anba videyo a tit +
+   animatè + Suiv, ranje like/dislike/pataje/kado/⋮, kòmantè,
+   chan kòmantè + emoji, ba anba a (Kado/Ekran konplè/Redwi/
+   Espektatè/Kite live la). Admin/animatè a pa chanje ; touche
+   videyo a pa montre anyen lòt (2.12.1 rete). */
+function liveCompactCount(n) {
+  n = Number(n) || 0;
+  if (n < 1000) return String(n);
+  const v = n / 1000;
+  return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10)
+    .toString().replace(/\.0$/, '') + 'K';
+}
+function toggleLiveGiftPicker() {
+  const picker = $('live-gift-picker');
+  if (!picker) return;
+  const show = picker.classList.contains('hidden');
+  picker.classList.toggle('hidden', !show);
+  if (show) picker.dataset.viewerOpened = '1';
+  else delete picker.dataset.viewerOpened;
+}
+async function toggleLiveHostFollow() {
+  if (!liveSession || !liveSession.hostPhone ||
+      isMyPhone(liveSession.hostPhone)) return;
+  const btn = $('btn-live-viewer-follow');
+  if (btn) btn.disabled = true;
+  try {
+    await toggleFollowUser(liveSession.hostPhone,
+      !!liveSession.hostFollowing,
+      liveSession.hostName || liveSession.name);
+    liveSession.hostFollowing = !liveSession.hostFollowing;
+    renderLiveViewerPanel();
+  } catch (e) { toast(e.message); }
+  if (btn) btn.disabled = false;
+}
+async function sendLiveDislike() {
+  if (!liveSession || liveSession.role !== 'viewer') return;
+  try {
+    const data = await api(
+      '/live/' + encodeURIComponent(liveSession.id) + '/dislike',
+      { method: 'POST' });
+    if (data && liveSession) {
+      liveSession.dislikeCount = data.dislikeCount || 0;
+      liveSession.dislikedByMe = !!data.dislikedByMe;
+      renderLiveViewerPanel();
+    }
+  } catch (e) { toast(e.message); }
+}
+function handleLiveDislike(msg) {
+  if (!liveSessionMatches(msg)) return;
+  if (msg.dislikeCount != null) {
+    liveSession.dislikeCount = msg.dislikeCount;
+  }
+  renderLiveViewerPanel();
+}
+async function shareLiveInvite() {
+  if (!liveSession) return;
+  const title = liveSession.title || 'Live';
+  const host = liveSession.hostName || liveSession.name || '';
+  const deep = 'neviatalk://live/' + liveSession.id;
+  const text = trText('Gade live sa a sou NEVIATALK') + ' : « ' +
+    title + ' »' + (host ? ' — ' + host : '') + ' ' + deep +
+    ' · ' + dynamicDownloadLink();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'NEVIATALK LIVE', text,
+        url: dynamicDownloadLink() });
+      return;
+    } catch {}
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(trText('Lyen an kopye — kole l nan yon mesaj pou voye l.'));
+  } catch { toast(text); }
+}
+async function reportLiveFromViewer() {
+  if (!liveSession) return;
+  try {
+    await api('/live/' + encodeURIComponent(liveSession.id) + '/report',
+      { method: 'POST', body: {} });
+    toast(trText('Live la siyale. Mèsi.'));
+  } catch (e) { toast(e.message); }
+}
+async function blockLiveHostFromViewer() {
+  if (!liveSession || !liveSession.hostPhone) return;
+  const phone = liveSession.hostPhone;
+  const who = liveSession.hostName || liveSession.name ||
+    contactName(phone);
+  if (!liveConfirm(trText('Bloke ') + who + trText(
+      ' ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.'))) return;
+  try {
+    await api('/block/' + encodeURIComponent(phone), { method: 'POST' });
+    if (!isBlockedPhone(phone)) {
+      blockedList.push({ phone, name: who, avatar: null,
+        createdAt: Date.now() });
+    }
+    refreshAfterBlockChange();
+    loadBlocks().catch(() => {});
+    toast(trText('Ou bloke ') + who + '.');
+    endLiveSession(true);
+  } catch (e) { toast(e.message); }
+}
+function ensureLiveViewerPanel() {
+  let panel = $('live-viewer-panel');
+  if (panel) return panel;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  const liveBadge = document.createElement('span');
+  liveBadge.id = 'live-viewer-live-badge';
+  liveBadge.className = 'hidden';
+  liveBadge.setAttribute('data-no-i18n', '');
+  liveBadge.textContent = '● LIVE';
+  screen.appendChild(liveBadge);
+  const topFull = document.createElement('button');
+  topFull.id = 'btn-live-viewer-fullscreen-top';
+  topFull.type = 'button';
+  topFull.className = 'hidden';
+  topFull.textContent = '⛶';
+  topFull.addEventListener('click', (e) => {
+    e.stopPropagation(); toggleLiveFullscreen();
+  });
+  screen.appendChild(topFull);
+  panel = document.createElement('div');
+  panel.id = 'live-viewer-panel';
+  panel.className = 'hidden';
+  panel.innerHTML =
+    '<div class="live-viewer-head">' +
+    '<div class="live-viewer-title-wrap">' +
+    '<h2 id="live-viewer-title" data-no-i18n></h2>' +
+    '<p id="live-viewer-hostline"></p></div>' +
+    '<button type="button" id="btn-live-viewer-follow"></button></div>' +
+    '<div class="live-viewer-actions">' +
+    '<button type="button" id="btn-live-viewer-like">👍 ' +
+    '<span id="live-viewer-like-count">0</span></button>' +
+    '<button type="button" id="btn-live-viewer-dislike">👎 ' +
+    '<span id="live-viewer-dislike-count">0</span></button>' +
+    '<button type="button" id="btn-live-viewer-share">↗ ' +
+    '<span data-live-viewer-label="share"></span></button>' +
+    '<button type="button" id="btn-live-viewer-gift-action">🎁 ' +
+    '<span data-live-viewer-label="gift"></span></button>' +
+    '<button type="button" id="btn-live-viewer-menu" ' +
+    'aria-haspopup="menu">⋮</button>' +
+    '<div id="live-viewer-menu" class="hidden" role="menu">' +
+    '<button type="button" id="btn-live-viewer-rotate"></button>' +
+    '<button type="button" id="btn-live-viewer-report"></button>' +
+    '<button type="button" id="btn-live-viewer-block"></button>' +
+    '</div></div>' +
+    '<div id="live-viewer-comments-slot"></div>' +
+    '<div id="live-viewer-gift-slot"></div>' +
+    '<div id="live-viewer-comment-slot"></div>' +
+    '<div class="live-viewer-bottombar">' +
+    '<button type="button" id="btn-live-viewer-gift-bottom">' +
+    '<span class="live-viewer-bottom-icon">🎁</span>' +
+    '<span data-live-viewer-label="gift"></span></button>' +
+    '<button type="button" id="btn-live-viewer-fullscreen">' +
+    '<span class="live-viewer-bottom-icon">⛶</span>' +
+    '<span data-live-viewer-label="fullscreen"></span></button>' +
+    '<button type="button" id="btn-live-viewer-reduce">' +
+    '<span class="live-viewer-bottom-icon">▭</span>' +
+    '<span data-live-viewer-label="reduce"></span></button>' +
+    '<button type="button" id="btn-live-viewer-spectators">' +
+    '<span class="live-viewer-bottom-icon">👥</span>' +
+    '<span id="live-viewer-spectators-label"></span></button>' +
+    '<button type="button" id="btn-live-viewer-quit">' +
+    '<span class="live-viewer-bottom-icon">➜</span>' +
+    '<span data-live-viewer-label="quit"></span></button>' +
+    '</div>';
+  screen.appendChild(panel);
+  const closeMenu = () => {
+    const m = $('live-viewer-menu');
+    if (m) m.classList.add('hidden');
+  };
+  $('btn-live-viewer-follow').addEventListener('click',
+    toggleLiveHostFollow);
+  $('btn-live-viewer-like').addEventListener('click', sendLiveLike);
+  $('btn-live-viewer-dislike').addEventListener('click',
+    sendLiveDislike);
+  $('btn-live-viewer-share').addEventListener('click',
+    shareLiveInvite);
+  $('btn-live-viewer-gift-action').addEventListener('click',
+    toggleLiveGiftPicker);
+  $('btn-live-viewer-gift-bottom').addEventListener('click',
+    toggleLiveGiftPicker);
+  $('btn-live-viewer-menu').addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('live-viewer-menu').classList.toggle('hidden');
+  });
+  panel.addEventListener('click', (e) => {
+    if (!e.target.closest('#live-viewer-menu') &&
+        !e.target.closest('#btn-live-viewer-menu')) closeMenu();
+  });
+  $('btn-live-viewer-rotate').addEventListener('click', () => {
+    closeMenu(); toggleLiveOrientation();
+  });
+  $('btn-live-viewer-report').addEventListener('click', () => {
+    closeMenu(); reportLiveFromViewer();
+  });
+  $('btn-live-viewer-block').addEventListener('click', () => {
+    closeMenu(); blockLiveHostFromViewer();
+  });
+  $('btn-live-viewer-fullscreen').addEventListener('click',
+    () => toggleLiveFullscreen());
+  $('btn-live-viewer-reduce').addEventListener('click',
+    () => reduceLiveScreen());
+  $('btn-live-viewer-quit').addEventListener('click',
+    finishLiveFromUi);
+  return panel;
+}
+/* Deplase kòmantè/kado/chan an nan panèl espektatè a ; remete
+   yo nan #live-interact pou animatè a (ekran admin pa chanje). */
+function layoutLiveViewerNodes(viewer) {
+  const interact = $('live-interact');
+  if (!interact) return;
+  const empty = $('live-comments-empty');
+  const list = $('live-comments-list');
+  const picker = $('live-gift-picker');
+  const row = $('live-comment-row');
+  if (viewer) {
+    const cSlot = $('live-viewer-comments-slot');
+    const gSlot = $('live-viewer-gift-slot');
+    const iSlot = $('live-viewer-comment-slot');
+    if (!cSlot || !gSlot || !iSlot) return;
+    if (empty) cSlot.appendChild(empty);
+    if (list) cSlot.appendChild(list);
+    if (picker) gSlot.appendChild(picker);
+    if (row) {
+      if (!$('btn-live-comment-emoji')) {
+        const emojiBtn = document.createElement('button');
+        emojiBtn.id = 'btn-live-comment-emoji';
+        emojiBtn.type = 'button';
+        emojiBtn.textContent = '☺';
+        emojiBtn.setAttribute('aria-label', trText('Emoji'));
+        emojiBtn.addEventListener('click', () =>
+          toggleEmojiPanel($('live-comment-input')));
+        row.insertBefore(emojiBtn, $('btn-live-comment-send'));
+      }
+      iSlot.appendChild(row);
+    }
+  } else {
+    const bar = $('live-interact-bar');
+    for (const el of [empty, list, picker]) {
+      if (el) interact.insertBefore(el, bar);
+    }
+    if (row) interact.appendChild(row);
+    const send = $('btn-live-comment-send');
+    if (send) send.textContent = trText('Voye');
+  }
+}
+function renderLiveViewerPanel() {
+  const panel = ensureLiveViewerPanel();
+  if (!panel) return null;
+  const viewer = liveIsViewer();
+  panel.classList.toggle('hidden', !viewer);
+  const liveBadge = $('live-viewer-live-badge');
+  if (liveBadge) liveBadge.classList.toggle('hidden', !viewer);
+  const topFull = $('btn-live-viewer-fullscreen-top');
+  if (topFull) {
+    topFull.classList.toggle('hidden', !viewer);
+    topFull.setAttribute('aria-label', trText('Ekran konplè'));
+  }
+  layoutLiveViewerNodes(viewer);
+  if (!viewer || !liveSession) return panel;
+  $('live-viewer-title').textContent =
+    liveSession.title || 'Live';
+  const host = liveSession.hostName || liveSession.name || '';
+  $('live-viewer-hostline').textContent =
+    (host ? host + ' • ' : '') + trText('Live kounye a');
+  const followBtn = $('btn-live-viewer-follow');
+  followBtn.textContent = trText(liveSession.hostFollowing
+    ? 'Sispann suiv' : 'Suiv');
+  followBtn.classList.toggle('following',
+    !!liveSession.hostFollowing);
+  followBtn.classList.toggle('hidden',
+    !liveSession.hostPhone || isMyPhone(liveSession.hostPhone));
+  $('live-viewer-like-count').textContent =
+    liveCompactCount(liveSession.likeCount || 0);
+  $('live-viewer-dislike-count').textContent =
+    liveCompactCount(liveSession.dislikeCount || 0);
+  $('btn-live-viewer-like').setAttribute('aria-label',
+    trText('Renmen'));
+  const dislikeBtn = $('btn-live-viewer-dislike');
+  dislikeBtn.setAttribute('aria-label', trText('Pa renmen'));
+  dislikeBtn.setAttribute('aria-pressed',
+    liveSession.dislikedByMe ? 'true' : 'false');
+  dislikeBtn.classList.toggle('active', !!liveSession.dislikedByMe);
+  const labels = {
+    share: trText('Pataje'), gift: trText('Kado'),
+    fullscreen: trText('Ekran konplè'), reduce: trText('Redwi'),
+    quit: trText('Kite live la'),
+  };
+  for (const el of panel.querySelectorAll(
+      '[data-live-viewer-label]')) {
+    el.textContent = labels[el.dataset.liveViewerLabel] || '';
+  }
+  $('btn-live-viewer-menu').setAttribute('aria-label',
+    trText('Plis opsyon'));
+  $('btn-live-viewer-rotate').textContent =
+    '🔄 ' + trText('Pivote ekran an');
+  $('btn-live-viewer-report').textContent =
+    '🚩 ' + trText('Siyale live la');
+  $('btn-live-viewer-block').textContent =
+    trText('🚫 Bloke kontak la');
+  $('live-viewer-spectators-label').textContent =
+    liveCompactCount(liveSession.viewerCount || 0) + ' ' +
+    trText('Espektatè');
+  const send = $('btn-live-comment-send');
+  if (send) {
+    send.textContent = '➤';
+    send.setAttribute('aria-label', trText('Voye'));
+  }
+  return panel;
 }
 async function reduceLiveScreen() {
   // Redwi : soti ekran konplè a si l ladan l, sinon minimize
@@ -9576,7 +9905,7 @@ function renderLiveViewerBadge() {
   if (!badge) return null;
   badge.classList.toggle('hidden', !liveSession);
   if (liveSession) {
-    badge.textContent = '👁 ' + (liveSession.viewerCount || 0);
+    badge.textContent = '👁 ' + liveCompactCount(liveSession.viewerCount || 0);
     badge.dataset.count = String(liveSession.viewerCount || 0);
   }
   return badge;
@@ -9608,6 +9937,7 @@ function updateLiveSessionViewers(count, viewers) {
   }
   renderLiveStats(); // 2.8.0
   renderLiveViewerBadge(); // 2.9.6
+  renderLiveViewerPanel(); // 2.12.2 espektatè/spektatè anba a
   renderLiveMiniPlayer(); // 2.10.7 kontè banyè a
   // Si modèl lis la louvri sou live sa a, rafrechi l an dirèk.
   if (liveViewersModalLive &&
@@ -10710,6 +11040,9 @@ async function joinLive(live) {
     official: !!live.official,
     source: liveSourceFromServer(live.source),
     likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
+    dislikeCount: live.dislikeCount || 0,
+    dislikedByMe: !!live.dislikedByMe,
+    hostFollowing: !!live.hostFollowing,
     topGifters: live.topGifters || [],
     maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
     startedAt: live.startedAt || Date.now(),
@@ -10903,6 +11236,13 @@ function cleanupLiveLocal() {
   stopLiveBackgroundService(); // 2.10.6
   const waitingOverlay = $('live-waiting-overlay');
   if (waitingOverlay) waitingOverlay.classList.add('hidden');
+  layoutLiveViewerNodes(false); // 2.12.2 remete nœud animatè yo
+  const viewerPanel = $('live-viewer-panel');
+  if (viewerPanel) viewerPanel.classList.add('hidden');
+  const viewerLiveBadge = $('live-viewer-live-badge');
+  if (viewerLiveBadge) viewerLiveBadge.classList.add('hidden');
+  const viewerTopFull = $('btn-live-viewer-fullscreen-top');
+  if (viewerTopFull) viewerTopFull.classList.add('hidden');
   resetLiveDisplayControls(); // 2.9.4 : soti ekran konplè/pivote
   liveStatsChoiceLoadedFor = null;
   const finishTop = $('btn-live-finish-top'); // 2.9.3
@@ -11843,7 +12183,8 @@ function mergeLiveMeta(target, src) {
       'maxViewers', 'startedAt', 'peakViewers',
       'commentCount', 'giftCount', 'endedAt', 'durationSec', 'status', 'waiting',
       'waitingSince', 'waitingReason',
-      'title', 'name', 'hostName', 'avatar', 'hostPhone']) {
+      'title', 'name', 'hostName', 'avatar', 'hostPhone',
+      'dislikeCount', 'dislikedByMe', 'hostFollowing', 'hostAvatar']) {
     if (src[k] != null && src[k] !== '') target[k] = src[k];
   }
   return target;
@@ -12359,6 +12700,7 @@ function injectAdminOfficialLiveEntry() {
 /* ---------- Kè, kòmantè, kado (animatè + espektatè) ---------- */
 function initLiveInteract() {
   ensureLiveInteractUI();
+  applyLiveViewerMode(); // 2.12.2 : deplase nœud yo nan panèl la
   renderLiveFinishTopButton(); // 2.9.3
   renderLiveInteractMeta();
   renderLiveComments();
@@ -12394,6 +12736,7 @@ function renderLiveInteractMeta() {
           escapeHtml(trText(' pwen')) + '</span>').join('')
       : '';
   }
+  renderLiveViewerPanel(); // 2.12.2 like/dislike/suiv espektatè
   const badge = $('live-official-overlay-badge');
   if (badge) {
     badge.classList.toggle('hidden',
@@ -12738,13 +13081,8 @@ function ensureLiveInteractUI() {
   $('live-comment-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendLiveComment();
   });
-  $('btn-live-gift-toggle').addEventListener('click', () => {
-    const picker = $('live-gift-picker');
-    const show = picker.classList.contains('hidden');
-    picker.classList.toggle('hidden', !show);
-    if (show) picker.dataset.viewerOpened = '1';
-    else delete picker.dataset.viewerOpened;
-  });
+  $('btn-live-gift-toggle').addEventListener('click',
+    toggleLiveGiftPicker);
   $('btn-live-comments-toggle').addEventListener('click', () => {
     const list = $('live-comments-list');
     const show = list.classList.contains('hidden');
