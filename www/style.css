@@ -2175,3 +2175,18 @@ body.settings-overlay-open { overflow: hidden; }
   max-height: 52dvh; overflow-y: auto; pointer-events: auto !important;
   background: #1c1c28; box-shadow: 0 16px 44px rgba(0,0,0,.65); }
 #live-screen.live-viewer-only .live-gift-btn { pointer-events: auto !important; }
+
+/* 2.13.0 pataj live Facebook/YouTube */
+.live-share-sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.live-share-sheet.hidden{display:none}
+.live-share-card{background:var(--surface,#1c1c22);color:inherit;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}
+.live-share-card h3{margin:0 0 4px;font-size:17px}
+.live-share-card button{padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font-size:16px;text-align:left}
+#live-external-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+#live-external-banner.hidden{display:none}
+#live-external-banner button{padding:9px 12px;border-radius:999px;border:0;background:#1877f2;color:#fff;font-weight:600}
+#live-external-banner #btn-live-ext-youtube{background:#c00}
+.live-admin-share{display:flex;flex-direction:column;gap:9px;padding:12px}
+.live-admin-share input{padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;width:100%;box-sizing:border-box}
+.live-admin-share button{padding:12px;border-radius:12px;border:0;background:#6d28d9;color:#fff;font-weight:700}
+.live-admin-share-note{font-size:13px;opacity:.85;margin:0}
