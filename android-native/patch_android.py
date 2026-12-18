@@ -175,7 +175,8 @@ def main():
                  'NeviatalkGoogleSignInPlugin.java',
                  'NeviatalkLiveService.java',
                  'NeviatalkLiveBackgroundPlugin.java',
-                 'NeviatalkBiometricPlugin.java'):
+                 'NeviatalkBiometricPlugin.java',
+                 'NeviatalkUpdaterPlugin.java'):
         src = NATIVE_DIR / name
         if not src.exists():
             fail(f'{name} pa jwenn nan android-native/')
@@ -197,6 +198,7 @@ def main():
         'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
         'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK',
         'android.permission.USE_BIOMETRIC',
+        'android.permission.REQUEST_INSTALL_PACKAGES',
     ]
     add = ''.join(f'    <uses-permission android:name="{p}" />\n'
                   for p in perms if p not in s)
@@ -259,6 +261,28 @@ def main():
         assert '</application>' in s
         s = s.replace('</application>',
                       live_service + '    </application>', 1)
+    # 2.12.0 : FileProvider pou enstale APK aktyalizasyon an
+    if 'fileprovider' not in s:
+        provider = (
+            '        <provider\n'
+            '            android:name="androidx.core.content.FileProvider"\n'
+            '            android:authorities="com.ricks.whatching.fileprovider"\n'
+            '            android:exported="false"\n'
+            '            android:grantUriPermissions="true">\n'
+            '            <meta-data\n'
+            '                android:name="android.support.FILE_PROVIDER_PATHS"\n'
+            '                android:resource="@xml/neviatalk_file_paths" />\n'
+            '        </provider>\n')
+        assert '</application>' in s
+        s = s.replace('</application>', provider + '    </application>', 1)
+    xml_dir = APP / 'src/main/res/xml'
+    xml_dir.mkdir(parents=True, exist_ok=True)
+    (xml_dir / 'neviatalk_file_paths.xml').write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<paths>\n'
+        '    <external-files-path name="updates" path="Download/" />\n'
+        '    <files-path name="internal" path="." />\n'
+        '</paths>\n')
     MANIFEST.write_text(s)
     print('AndroidManifest.xml patche :')
     print(s)
@@ -310,6 +334,14 @@ def main():
                 '        super.onCreate(savedInstanceState);', 1)
             main_activity.write_text(java)
             java = main_activity.read_text()
+    if 'NeviatalkUpdaterPlugin' not in java:
+        if 'super.onCreate(savedInstanceState);' in java:
+            java = java.replace(
+                'super.onCreate(savedInstanceState);',
+                'registerPlugin(NeviatalkUpdaterPlugin.class);\n'
+                '        super.onCreate(savedInstanceState);', 1)
+            main_activity.write_text(java)
+            java = main_activity.read_text()
     if 'NeviatalkChannels' not in java:
         if 'import android.os.Bundle;' not in java:
             java = java.replace('import com.getcapacitor.BridgeActivity;',
@@ -327,6 +359,7 @@ def main():
             '        registerPlugin(NeviatalkGoogleSignInPlugin.class);\n'
             '        registerPlugin(NeviatalkLiveBackgroundPlugin.class);\n'
             '        registerPlugin(NeviatalkBiometricPlugin.class);\n'
+            '        registerPlugin(NeviatalkUpdaterPlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        NeviatalkChannels.create(this);\n'
             '        NeviatalkChannels.cancelActiveCallNotifications(this);\n'
