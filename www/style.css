@@ -1950,3 +1950,162 @@ body.settings-overlay-open { overflow: hidden; }
   .live-viewer-actions { margin-top: 9px; }
   .live-viewer-bottombar button { min-height: 50px; }
 }
+
+/* 2.12.3 : ekran live ADMIN tankou foto a */
+#live-admin-panel.hidden { display: none !important; }
+#live-screen.live-admin-only {
+  background: #070b18; overflow: hidden;
+}
+#live-screen.live-admin-only #live-screen-title,
+#live-screen.live-admin-only #live-screen-status,
+#live-screen.live-admin-only #live-hud,
+#live-screen.live-admin-only .live-host-header,
+#live-screen.live-admin-only #live-official-overlay-badge,
+#live-screen.live-admin-only .live-gradient-top,
+#live-screen.live-admin-only .live-gradient-bottom,
+#live-screen.live-admin-only #live-display-controls,
+#live-screen.live-admin-only #btn-live-finish-top,
+#live-screen.live-admin-only .call-actions,
+#live-screen.live-admin-only .live-action-label,
+#live-screen.live-admin-only #live-viewer-panel,
+#live-screen.live-admin-only #live-viewer-live-badge,
+#live-screen.live-admin-only #btn-live-viewer-fullscreen-top {
+  display: none !important;
+}
+#live-admin-panel {
+  position: absolute; inset: 0; z-index: 25;
+  display: flex; flex-direction: column;
+  background: #070b18; color: #fff;
+}
+.live-admin-header {
+  flex: none; display: flex; align-items: center; gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
+  background: linear-gradient(135deg, #6d00e8, #4b00b8);
+  border-radius: 0 0 24px 24px;
+}
+.live-admin-crown { font-size: 38px; line-height: 1; }
+.live-admin-head-text { flex: 1; display: flex;
+  flex-direction: column; min-width: 0; }
+.live-admin-head-text strong { font-size: 23px; letter-spacing: .4px; }
+.live-admin-head-text small { font-size: 15px; opacity: .92; }
+#btn-live-admin-gear {
+  flex: none; width: 46px; height: 46px; border: none;
+  border-radius: 50%; background: rgba(255,255,255,.14);
+  color: #fff; font-size: 25px; cursor: pointer;
+}
+.live-admin-body {
+  flex: 1; min-height: 0; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+}
+.live-admin-live-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 13px 16px; border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px; background: rgba(255,255,255,.05);
+  font-size: 16px; text-transform: uppercase;
+}
+.live-admin-live-dot {
+  flex: none; width: 13px; height: 13px; border-radius: 50%;
+  background: #ff1744; box-shadow: 0 0 12px #ff1744;
+}
+.live-admin-live-row strong { flex: 1; min-width: 0; }
+#live-admin-timer { font-size: 20px; font-weight: 800;
+  font-variant-numeric: tabular-nums; }
+.live-admin-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-top: 12px;
+}
+.live-admin-card {
+  min-width: 0; padding: 14px 6px 12px; border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px; text-align: center;
+}
+.live-admin-card-viewers { background: #073b7a; }
+.live-admin-card-comments { background: #045c46; }
+.live-admin-card-gifts { background: #5b3403; }
+.live-admin-card-icon { font-size: 27px; line-height: 1; }
+.live-admin-card strong { font-size: 27px; line-height: 1.1;
+  font-variant-numeric: tabular-nums; }
+.live-admin-card small { font-size: 13.5px; font-weight: 700;
+  overflow-wrap: anywhere; }
+#live-admin-video-slot {
+  margin-top: 14px; height: 30dvh; min-height: 190px;
+  border-radius: 18px; overflow: hidden; background: #000;
+}
+#live-screen.live-admin-only #live-admin-video-slot #live-video {
+  position: static; width: 100%; height: 100%;
+  object-fit: contain; background: #000;
+}
+.live-admin-actions {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-top: 14px;
+}
+.live-admin-actions button {
+  min-width: 0; min-height: 86px; padding: 10px 5px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 18px;
+  background: #151a2e; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px;
+  font-size: 15px; font-weight: 800; overflow-wrap: anywhere;
+}
+.live-admin-action-icon { font-size: 27px; line-height: 1; }
+#btn-live-admin-stop {
+  background: linear-gradient(135deg, #7c00ff, #5200c8);
+  border-color: rgba(255,255,255,.35);
+  box-shadow: 0 8px 24px rgba(124,0,255,.45);
+}
+#live-admin-manage, #live-admin-stats-slot { margin-top: 14px; }
+#live-screen.live-admin-only #live-admin-manage #live-host-source,
+#live-screen.live-admin-only #live-admin-manage #live-interact,
+#live-screen.live-admin-only #live-admin-stats-slot #live-stats-panel {
+  position: static; left: auto; right: auto; top: auto; bottom: auto;
+  width: 100%; max-height: none; margin: 0 0 12px;
+}
+.live-admin-options {
+  margin-top: 16px; padding: 16px;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 20px;
+  background: #101527;
+}
+.live-admin-options h2 { font-size: 20px; color: #b388ff;
+  margin-bottom: 8px; }
+.live-admin-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+  font-size: 16.5px; font-weight: 650; cursor: pointer;
+}
+.live-admin-option > span:first-child { flex: 1; min-width: 0; }
+.live-admin-option input {
+  position: absolute; opacity: 0; pointer-events: none;
+}
+.live-admin-switch {
+  flex: none; width: 56px; height: 32px; border-radius: 999px;
+  background: #3a4058; position: relative; transition: background .2s;
+}
+.live-admin-switch::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; transition: transform .2s;
+}
+.live-admin-option input:checked + .live-admin-switch {
+  background: #7c00ff;
+}
+.live-admin-option input:checked + .live-admin-switch::after {
+  transform: translateX(24px);
+}
+#btn-live-admin-notify {
+  width: 100%; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+  padding: 15px 2px 3px; border: none; background: transparent;
+  color: #fff; font-size: 16.5px; font-weight: 700; cursor: pointer;
+  text-align: left;
+}
+#btn-live-admin-notify:disabled { opacity: .55; }
+.live-admin-status {
+  margin-top: 16px; padding: 16px; border-radius: 16px;
+  background: #101527; color: #69f0ae; text-align: center;
+  font-size: 16.5px; font-weight: 800;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #live-admin-video-slot { height: 42dvh; }
+  .live-admin-actions button { min-height: 66px; }
+}

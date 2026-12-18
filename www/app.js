@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.2';
+const APP_VERSION = '2.12.3';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -611,6 +611,18 @@ const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
 }
+Object.assign(I18N_DICT.fr, {"Admin Live": "Admin Live", "Paramèt live la": "Paramètres du live", "Live la ap fèt kounye a": "Live en cours", "Jere live la": "Gérer le live", "Kanpe live la": "Arrêter le live", "Opsyon Admin": "Options Admin", "Otorize kòmantè yo": "Autoriser les commentaires", "Otorize kado yo": "Autoriser les cadeaux", "Otorize ekran konplè a": "Autoriser le plein écran", "Voye yon notifikasyon": "Envoyer une notification", "Live ou a ap fèt kounye a…": "Votre live est en cours…", "Kòmantè yo dezaktive pou live sa a.": "Les commentaires sont désactivés pour ce live.", "Kado yo dezaktive pou live sa a.": "Les cadeaux sont désactivés pour ce live.", "Ekran konplè a dezaktive pou live sa a.": "Le plein écran est désactivé pour ce live.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Notification envoyée à tous les utilisateurs connectés ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Écrivez le message de notification (optionnel) :"});
+Object.assign(I18N_DICT.en, {"Admin Live": "Admin Live", "Paramèt live la": "Live settings", "Live la ap fèt kounye a": "Live in progress", "Jere live la": "Manage live", "Kanpe live la": "Stop live", "Opsyon Admin": "Admin Options", "Otorize kòmantè yo": "Allow comments", "Otorize kado yo": "Allow gifts", "Otorize ekran konplè a": "Allow full screen", "Voye yon notifikasyon": "Send a notification", "Live ou a ap fèt kounye a…": "Your live is in progress…", "Kòmantè yo dezaktive pou live sa a.": "Comments are disabled for this live.", "Kado yo dezaktive pou live sa a.": "Gifts are disabled for this live.", "Ekran konplè a dezaktive pou live sa a.": "Full screen is disabled for this live.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Notification sent to all connected users ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Write the notification message (optional):"});
+Object.assign(I18N_DICT.es, {"Admin Live": "Admin en directo", "Paramèt live la": "Ajustes del directo", "Live la ap fèt kounye a": "Directo en curso", "Jere live la": "Gestionar el directo", "Kanpe live la": "Detener el directo", "Opsyon Admin": "Opciones de admin", "Otorize kòmantè yo": "Permitir comentarios", "Otorize kado yo": "Permitir regalos", "Otorize ekran konplè a": "Permitir pantalla completa", "Voye yon notifikasyon": "Enviar una notificación", "Live ou a ap fèt kounye a…": "Tu directo está en curso…", "Kòmantè yo dezaktive pou live sa a.": "Los comentarios están desactivados para este directo.", "Kado yo dezaktive pou live sa a.": "Los regalos están desactivados para este directo.", "Ekran konplè a dezaktive pou live sa a.": "La pantalla completa está desactivada para este directo.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Notificación enviada a todos los usuarios conectados ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Escribe el mensaje de notificación (opcional):"});
+Object.assign(I18N_DICT.pt, {"Admin Live": "Admin ao vivo", "Paramèt live la": "Definições da live", "Live la ap fèt kounye a": "Live em curso", "Jere live la": "Gerir a live", "Kanpe live la": "Parar a live", "Opsyon Admin": "Opções Admin", "Otorize kòmantè yo": "Permitir comentários", "Otorize kado yo": "Permitir presentes", "Otorize ekran konplè a": "Permitir ecrã inteiro", "Voye yon notifikasyon": "Enviar uma notificação", "Live ou a ap fèt kounye a…": "A tua live está em curso…", "Kòmantè yo dezaktive pou live sa a.": "Os comentários estão desativados para esta live.", "Kado yo dezaktive pou live sa a.": "Os presentes estão desativados para esta live.", "Ekran konplè a dezaktive pou live sa a.": "O ecrã inteiro está desativado para esta live.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Notificação enviada a todos os utilizadores ligados ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Escreve a mensagem de notificação (opcional):"});
+Object.assign(I18N_DICT.de, {"Admin Live": "Admin Live", "Paramèt live la": "Live-Einstellungen", "Live la ap fèt kounye a": "Live läuft", "Jere live la": "Live verwalten", "Kanpe live la": "Live beenden", "Opsyon Admin": "Admin-Optionen", "Otorize kòmantè yo": "Kommentare erlauben", "Otorize kado yo": "Geschenke erlauben", "Otorize ekran konplè a": "Vollbild erlauben", "Voye yon notifikasyon": "Benachrichtigung senden", "Live ou a ap fèt kounye a…": "Dein Live läuft…", "Kòmantè yo dezaktive pou live sa a.": "Kommentare sind für dieses Live deaktiviert.", "Kado yo dezaktive pou live sa a.": "Geschenke sind für dieses Live deaktiviert.", "Ekran konplè a dezaktive pou live sa a.": "Vollbild ist für dieses Live deaktiviert.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Benachrichtigung an alle verbundenen Nutzer gesendet ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Benachrichtigungstext schreiben (optional):"});
+Object.assign(I18N_DICT.it, {"Admin Live": "Admin Live", "Paramèt live la": "Impostazioni diretta", "Live la ap fèt kounye a": "Diretta in corso", "Jere live la": "Gestisci diretta", "Kanpe live la": "Interrompi diretta", "Opsyon Admin": "Opzioni Admin", "Otorize kòmantè yo": "Consenti commenti", "Otorize kado yo": "Consenti regali", "Otorize ekran konplè a": "Consenti schermo intero", "Voye yon notifikasyon": "Invia una notifica", "Live ou a ap fèt kounye a…": "La tua diretta è in corso…", "Kòmantè yo dezaktive pou live sa a.": "I commenti sono disattivati per questa diretta.", "Kado yo dezaktive pou live sa a.": "I regali sono disattivati per questa diretta.", "Ekran konplè a dezaktive pou live sa a.": "Lo schermo intero è disattivato per questa diretta.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Notifica inviata a tutti gli utenti collegati ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Scrivi il messaggio di notifica (facoltativo):"});
+Object.assign(I18N_DICT.nl, {"Admin Live": "Admin Live", "Paramèt live la": "Live-instellingen", "Live la ap fèt kounye a": "Live bezig", "Jere live la": "Live beheren", "Kanpe live la": "Live stoppen", "Opsyon Admin": "Admin-opties", "Otorize kòmantè yo": "Reacties toestaan", "Otorize kado yo": "Cadeaus toestaan", "Otorize ekran konplè a": "Volledig scherm toestaan", "Voye yon notifikasyon": "Melding sturen", "Live ou a ap fèt kounye a…": "Je live is bezig…", "Kòmantè yo dezaktive pou live sa a.": "Reacties zijn uitgeschakeld voor deze live.", "Kado yo dezaktive pou live sa a.": "Cadeaus zijn uitgeschakeld voor deze live.", "Ekran konplè a dezaktive pou live sa a.": "Volledig scherm is uitgeschakeld voor deze live.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Melding verzonden naar alle verbonden gebruikers ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Schrijf het meldingsbericht (optioneel):"});
+Object.assign(I18N_DICT.ar, {"Admin Live": "مشرف البث", "Paramèt live la": "إعدادات البث", "Live la ap fèt kounye a": "البث جارٍ الآن", "Jere live la": "إدارة البث", "Kanpe live la": "إيقاف البث", "Opsyon Admin": "خيارات المشرف", "Otorize kòmantè yo": "السماح بالتعليقات", "Otorize kado yo": "السماح بالهدايا", "Otorize ekran konplè a": "السماح بملء الشاشة", "Voye yon notifikasyon": "إرسال إشعار", "Live ou a ap fèt kounye a…": "بثك جارٍ الآن…", "Kòmantè yo dezaktive pou live sa a.": "التعليقات معطلة لهذا البث.", "Kado yo dezaktive pou live sa a.": "الهدايا معطلة لهذا البث.", "Ekran konplè a dezaktive pou live sa a.": "ملء الشاشة معطل لهذا البث.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "تم إرسال الإشعار إلى جميع المستخدمين المتصلين ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "اكتب رسالة الإشعار (اختياري):"});
+Object.assign(I18N_DICT.zh, {"Admin Live": "管理员直播", "Paramèt live la": "直播设置", "Live la ap fèt kounye a": "直播进行中", "Jere live la": "管理直播", "Kanpe live la": "停止直播", "Opsyon Admin": "管理员选项", "Otorize kòmantè yo": "允许评论", "Otorize kado yo": "允许礼物", "Otorize ekran konplè a": "允许全屏", "Voye yon notifikasyon": "发送通知", "Live ou a ap fèt kounye a…": "您的直播正在进行…", "Kòmantè yo dezaktive pou live sa a.": "此直播已禁用评论。", "Kado yo dezaktive pou live sa a.": "此直播已禁用礼物。", "Ekran konplè a dezaktive pou live sa a.": "此直播已禁用全屏。", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "已向所有在线用户发送通知 ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "填写通知消息（可选）："});
+Object.assign(I18N_DICT.ja, {"Admin Live": "管理者ライブ", "Paramèt live la": "ライブ設定", "Live la ap fèt kounye a": "ライブ配信中", "Jere live la": "ライブを管理", "Kanpe live la": "ライブを停止", "Opsyon Admin": "管理者オプション", "Otorize kòmantè yo": "コメントを許可", "Otorize kado yo": "ギフトを許可", "Otorize ekran konplè a": "全画面を許可", "Voye yon notifikasyon": "通知を送信", "Live ou a ap fèt kounye a…": "ライブ配信中です…", "Kòmantè yo dezaktive pou live sa a.": "このライブではコメントが無効です。", "Kado yo dezaktive pou live sa a.": "このライブではギフトが無効です。", "Ekran konplè a dezaktive pou live sa a.": "このライブでは全画面が無効です。", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "接続中のすべてのユーザーに通知を送信しました ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "通知メッセージを入力（任意）："});
+Object.assign(I18N_DICT.ko, {"Admin Live": "관리자 라이브", "Paramèt live la": "라이브 설정", "Live la ap fèt kounye a": "라이브 진행 중", "Jere live la": "라이브 관리", "Kanpe live la": "라이브 중지", "Opsyon Admin": "관리자 옵션", "Otorize kòmantè yo": "댓글 허용", "Otorize kado yo": "선물 허용", "Otorize ekran konplè a": "전체 화면 허용", "Voye yon notifikasyon": "알림 보내기", "Live ou a ap fèt kounye a…": "라이브가 진행 중입니다…", "Kòmantè yo dezaktive pou live sa a.": "이 라이브에서는 댓글이 비활성화되었습니다.", "Kado yo dezaktive pou live sa a.": "이 라이브에서는 선물이 비활성화되었습니다.", "Ekran konplè a dezaktive pou live sa a.": "이 라이브에서는 전체 화면이 비활성화되었습니다.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "연결된 모든 사용자에게 알림을 보냈습니다 ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "알림 메시지를 입력하세요(선택):"});
+Object.assign(I18N_DICT.ru, {"Admin Live": "Админ эфира", "Paramèt live la": "Настройки эфира", "Live la ap fèt kounye a": "Эфир идёт", "Jere live la": "Управлять эфиром", "Kanpe live la": "Остановить эфир", "Opsyon Admin": "Опции админа", "Otorize kòmantè yo": "Разрешить комментарии", "Otorize kado yo": "Разрешить подарки", "Otorize ekran konplè a": "Разрешить полный экран", "Voye yon notifikasyon": "Отправить уведомление", "Live ou a ap fèt kounye a…": "Ваш эфир идёт…", "Kòmantè yo dezaktive pou live sa a.": "Комментарии отключены для этого эфира.", "Kado yo dezaktive pou live sa a.": "Подарки отключены для этого эфира.", "Ekran konplè a dezaktive pou live sa a.": "Полный экран отключён для этого эфира.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Уведомление отправлено всем подключённым пользователям ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Напишите текст уведомления (необязательно):"});
 function trText(text) {
   if (!text || currentLang === 'ht') return text;
   const dict = I18N_DICT[currentLang];
@@ -3225,6 +3237,8 @@ function connectWs() {
       handleLiveLike(msg); // 2.7.0
     } else if (msg.kind === 'live-dislike') {
       handleLiveDislike(msg); // 2.12.2
+    } else if (msg.kind === 'live-options') {
+      handleLiveOptions(msg); // 2.12.3 opsyon admin
     } else if (msg.kind === 'live-comment') {
       handleLiveComment(msg);
     } else if (msg.kind === 'live-comment-deleted') {
@@ -9196,6 +9210,7 @@ function applyLiveViewerMode() {
     }
   }
   renderLiveViewerPanel(); // 2.12.2 : panèl espektatè a
+  renderLiveAdminPanel(); // 2.12.3 : panèl admin tankou foto a
   return viewer;
 }
 /* 2.12.2 : ekran live espektatè a tankou foto a — videyo anlè
@@ -9214,6 +9229,11 @@ function liveCompactCount(n) {
 function toggleLiveGiftPicker() {
   const picker = $('live-gift-picker');
   if (!picker) return;
+  if (liveIsViewer() && picker.classList.contains('hidden') &&
+      !liveOptionsOf(liveSession).giftsEnabled) {
+    toast(trText('Kado yo dezaktive pou live sa a.'));
+    return;
+  }
   const show = picker.classList.contains('hidden');
   picker.classList.toggle('hidden', !show);
   if (show) picker.dataset.viewerOpened = '1';
@@ -9508,6 +9528,29 @@ function renderLiveViewerPanel() {
     send.textContent = '➤';
     send.setAttribute('aria-label', trText('Voye'));
   }
+  // 2.12.3 : opsyon admin yo pou espektatè a.
+  const options = liveOptionsOf(liveSession);
+  const commentInput = $('live-comment-input');
+  if (commentInput) {
+    commentInput.disabled = !options.commentsEnabled;
+    commentInput.placeholder = trText(options.commentsEnabled
+      ? 'Ekri yon kòmantè…'
+      : 'Kòmantè yo dezaktive pou live sa a.');
+  }
+  if (send) send.disabled = !options.commentsEnabled;
+  for (const id of ['btn-live-viewer-gift-action',
+      'btn-live-viewer-gift-bottom']) {
+    const b = $(id);
+    if (b) b.disabled = !options.giftsEnabled;
+  }
+  for (const id of ['btn-live-viewer-fullscreen',
+      'btn-live-viewer-fullscreen-top']) {
+    const b = $(id);
+    if (b) {
+      b.disabled = !options.fullscreenEnabled;
+      b.classList.toggle('hidden', !options.fullscreenEnabled);
+    }
+  }
   return panel;
 }
 async function reduceLiveScreen() {
@@ -9518,6 +9561,298 @@ async function reduceLiveScreen() {
     return;
   }
   minimizeLiveToHome();
+}
+
+/* 2.12.3 : ekran live ADMIN tankou foto a — header 👑
+   NEVIATALK Admin Live + ⚙️, LIVE EN COURS + kwonomèt, kat
+   Espektatè/Kòmantè/Kado an dirèk, preview videyo a, bouton
+   Jere live la / Kanpe live la / Estatistik, Opsyon Admin
+   (kòmantè/kado/ekran konplè, sèvè a fòse yo), Voye yon
+   notifikasyon bay tout itilizatè ki konekte yo, epi eta
+   « Live ou a ap fèt kounye a… » anba a. Jere = kontwòl
+   sous/playlist/kòmantè ki egziste yo ; Estatistik = panèl
+   estatistik ki egziste a. */
+function liveOptionsOf(session) {
+  const o = (session && session.options) || {};
+  const pick = (k, alt) => typeof o[k] === 'boolean' ? o[k]
+    : session && typeof session[alt] === 'boolean'
+      ? session[alt] : true;
+  return {
+    commentsEnabled: pick('commentsEnabled', 'commentsEnabled'),
+    giftsEnabled: pick('giftsEnabled', 'giftsEnabled'),
+    fullscreenEnabled: pick('fullscreenEnabled',
+      'fullscreenEnabled'),
+  };
+}
+function liveIsAdminHost() {
+  return !!(liveSession && liveSession.role === 'host' &&
+    (liveSession.official || isAdminUser));
+}
+let liveAdminManageOpen = false;
+let liveAdminStatsOpen = false;
+function ensureLiveAdminPanel() {
+  let panel = $('live-admin-panel');
+  if (panel) return panel;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  panel = document.createElement('div');
+  panel.id = 'live-admin-panel';
+  panel.className = 'hidden';
+  panel.innerHTML =
+    '<header class="live-admin-header">' +
+    '<span class="live-admin-crown" aria-hidden="true">👑</span>' +
+    '<span class="live-admin-head-text">' +
+    '<strong data-no-i18n>NEVIATALK</strong>' +
+    '<small id="live-admin-subtitle"></small></span>' +
+    '<button type="button" id="btn-live-admin-gear" ' +
+    'aria-label="⚙️">⚙️</button></header>' +
+    '<div class="live-admin-body">' +
+    '<div class="live-admin-live-row">' +
+    '<span class="live-admin-live-dot" aria-hidden="true"></span>' +
+    '<strong id="live-admin-live-label"></strong>' +
+    '<span id="live-admin-timer" data-no-i18n>00:00</span></div>' +
+    '<div class="live-admin-cards">' +
+    '<div class="live-admin-card live-admin-card-viewers">' +
+    '<span class="live-admin-card-icon">👥</span>' +
+    '<strong id="live-admin-viewers-count" data-no-i18n>0</strong>' +
+    '<small data-live-admin-label="viewers"></small></div>' +
+    '<div class="live-admin-card live-admin-card-comments">' +
+    '<span class="live-admin-card-icon">💬</span>' +
+    '<strong id="live-admin-comments-count" data-no-i18n>0</strong>' +
+    '<small data-live-admin-label="comments"></small></div>' +
+    '<div class="live-admin-card live-admin-card-gifts">' +
+    '<span class="live-admin-card-icon">🎁</span>' +
+    '<strong id="live-admin-gifts-count" data-no-i18n>0</strong>' +
+    '<small data-live-admin-label="gifts"></small></div></div>' +
+    '<div id="live-admin-video-slot"></div>' +
+    '<div class="live-admin-actions">' +
+    '<button type="button" id="btn-live-admin-manage">' +
+    '<span class="live-admin-action-icon">📹</span>' +
+    '<span data-live-admin-label="manage"></span></button>' +
+    '<button type="button" id="btn-live-admin-stop">' +
+    '<span class="live-admin-action-icon">⏹️</span>' +
+    '<span data-live-admin-label="stop"></span></button>' +
+    '<button type="button" id="btn-live-admin-stats">' +
+    '<span class="live-admin-action-icon">📊</span>' +
+    '<span data-live-admin-label="stats"></span></button></div>' +
+    '<section id="live-admin-manage" class="hidden">' +
+    '<div id="live-admin-manage-slot"></div></section>' +
+    '<section id="live-admin-stats-slot" class="hidden"></section>' +
+    '<section class="live-admin-options">' +
+    '<h2>⚙️ <span data-live-admin-label="options"></span></h2>' +
+    '<label class="live-admin-option"><span>💬 ' +
+    '<span data-live-admin-label="allowComments"></span></span>' +
+    '<input type="checkbox" id="live-admin-opt-comments" ' +
+    'data-live-option="commentsEnabled">' +
+    '<span class="live-admin-switch" aria-hidden="true"></span>' +
+    '</label>' +
+    '<label class="live-admin-option"><span>🎁 ' +
+    '<span data-live-admin-label="allowGifts"></span></span>' +
+    '<input type="checkbox" id="live-admin-opt-gifts" ' +
+    'data-live-option="giftsEnabled">' +
+    '<span class="live-admin-switch" aria-hidden="true"></span>' +
+    '</label>' +
+    '<label class="live-admin-option"><span>⛶ ' +
+    '<span data-live-admin-label="allowFullscreen"></span></span>' +
+    '<input type="checkbox" id="live-admin-opt-fullscreen" ' +
+    'data-live-option="fullscreenEnabled">' +
+    '<span class="live-admin-switch" aria-hidden="true"></span>' +
+    '</label>' +
+    '<button type="button" id="btn-live-admin-notify">' +
+    '<span>🔔 <span data-live-admin-label="notify"></span></span>' +
+    '<span aria-hidden="true">›</span></button></section>' +
+    '<p class="live-admin-status">✅ ' +
+    '<span data-live-admin-label="running"></span></p>' +
+    '</div>';
+  screen.appendChild(panel);
+  $('btn-live-admin-gear').addEventListener('click', () => {
+    liveAdminManageOpen = true;
+    renderLiveAdminPanel();
+    const opts = panel.querySelector('.live-admin-options');
+    if (opts && opts.scrollIntoView) {
+      opts.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  $('btn-live-admin-manage').addEventListener('click', () => {
+    liveAdminManageOpen = !liveAdminManageOpen;
+    renderLiveAdminPanel();
+  });
+  $('btn-live-admin-stats').addEventListener('click', () => {
+    liveAdminStatsOpen = !liveAdminStatsOpen;
+    if (liveAdminStatsOpen) liveStatsOpen = true;
+    renderLiveAdminPanel();
+    renderLiveStats();
+  });
+  $('btn-live-admin-stop').addEventListener('click',
+    finishLiveFromUi);
+  $('btn-live-admin-notify').addEventListener('click',
+    sendLiveAdminNotification);
+  for (const input of panel.querySelectorAll('[data-live-option]')) {
+    input.addEventListener('change', () =>
+      setLiveAdminOption(input.dataset.liveOption, input.checked));
+  }
+  return panel;
+}
+function layoutLiveAdminNodes(admin) {
+  const screen = $('live-screen');
+  if (!screen) return;
+  const video = $('live-video');
+  const hostBar = $('live-host-source');
+  const interact = $('live-interact');
+  const stats = $('live-stats-panel');
+  if (admin) {
+    const vSlot = $('live-admin-video-slot');
+    if (video && vSlot && video.parentNode !== vSlot) {
+      vSlot.appendChild(video);
+    }
+    const mSlot = $('live-admin-manage-slot');
+    if (mSlot) {
+      if (hostBar && hostBar.parentNode !== mSlot) {
+        mSlot.appendChild(hostBar);
+      }
+      if (interact && interact.parentNode !== mSlot) {
+        mSlot.appendChild(interact);
+      }
+    }
+    const sSlot = $('live-admin-stats-slot');
+    if (stats && sSlot && stats.parentNode !== sSlot) {
+      sSlot.appendChild(stats);
+    }
+  } else {
+    if (video && video.parentNode !== screen) {
+      screen.insertBefore(video, screen.firstChild);
+    }
+    for (const el of [hostBar, interact, stats]) {
+      if (el && el.parentNode !== screen) screen.appendChild(el);
+    }
+  }
+}
+function renderLiveAdminPanel() {
+  const panel = ensureLiveAdminPanel();
+  if (!panel) return null;
+  const admin = liveIsAdminHost();
+  const screen = $('live-screen');
+  if (screen) screen.classList.toggle('live-admin-only', admin);
+  panel.classList.toggle('hidden', !admin);
+  layoutLiveAdminNodes(admin);
+  if (!admin || !liveSession) return panel;
+  $('live-admin-subtitle').textContent = trText('Admin Live');
+  $('btn-live-admin-gear').setAttribute('aria-label',
+    trText('Paramèt live la'));
+  $('live-admin-live-label').textContent =
+    trText('Live la ap fèt kounye a');
+  const started = liveSession.startedAt
+    ? Number(liveSession.startedAt) : Date.now();
+  $('live-admin-timer').textContent =
+    formatLiveDuration(Date.now() - started);
+  $('live-admin-viewers-count').textContent =
+    String(liveSession.viewerCount != null
+      ? liveSession.viewerCount
+      : (liveSession.peers ? liveSession.peers.size : 0));
+  $('live-admin-comments-count').textContent =
+    String(liveSession.commentCount || 0);
+  $('live-admin-gifts-count').textContent =
+    String(liveSession.giftCount || 0);
+  const labels = {
+    viewers: trText('Espektatè'), comments: trText('Kòmantè yo'),
+    gifts: trText('Kado yo'), manage: trText('Jere live la'),
+    stop: trText('Kanpe live la'), stats: trText('Estatistik'),
+    options: trText('Opsyon Admin'),
+    allowComments: trText('Otorize kòmantè yo'),
+    allowGifts: trText('Otorize kado yo'),
+    allowFullscreen: trText('Otorize ekran konplè a'),
+    notify: trText('Voye yon notifikasyon'),
+    running: trText('Live ou a ap fèt kounye a…'),
+  };
+  for (const el of panel.querySelectorAll(
+      '[data-live-admin-label]')) {
+    el.textContent = labels[el.dataset.liveAdminLabel] || '';
+  }
+  const options = liveOptionsOf(liveSession);
+  for (const input of panel.querySelectorAll('[data-live-option]')) {
+    input.checked = !!options[input.dataset.liveOption];
+  }
+  $('live-admin-manage').classList.toggle('hidden',
+    !liveAdminManageOpen);
+  $('live-admin-stats-slot').classList.toggle('hidden',
+    !liveAdminStatsOpen);
+  $('btn-live-admin-manage').setAttribute('aria-expanded',
+    liveAdminManageOpen ? 'true' : 'false');
+  $('btn-live-admin-stats').setAttribute('aria-expanded',
+    liveAdminStatsOpen ? 'true' : 'false');
+  return panel;
+}
+async function setLiveAdminOption(key, value) {
+  if (!liveSession) return;
+  const options = { ...liveOptionsOf(liveSession), [key]: !!value };
+  liveSession.options = options;
+  Object.assign(liveSession, options);
+  renderLiveAdminPanel();
+  try {
+    const data = await api(
+      '/live/' + encodeURIComponent(liveSession.id) + '/options',
+      { method: 'POST', body: options });
+    if (data && data.options && liveSession) {
+      liveSession.options = data.options;
+      Object.assign(liveSession, data.options);
+    }
+  } catch (e) {
+    toast(e.message);
+    // Remete eta sèvè a si demann nan echwe.
+    try {
+      const data = await api(
+        '/live/' + encodeURIComponent(liveSession.id));
+      const live = (data && data.live) || data;
+      if (live && liveSession) mergeLiveMeta(liveSession, live);
+    } catch {}
+  }
+  renderLiveAdminPanel();
+}
+async function sendLiveAdminNotification() {
+  if (!liveSession || !liveIsAdminHost()) return;
+  let message = '';
+  try {
+    if (typeof prompt === 'function') {
+      const entered = prompt(
+        trText('Ekri mesaj notifikasyon an (opsyonèl) :'),
+        '🔴 ' + (liveSession.title || 'NEVIATALK LIVE'));
+      if (entered === null) return; // anile
+      message = String(entered || '').trim();
+    }
+  } catch {}
+  const btn = $('btn-live-admin-notify');
+  if (btn) btn.disabled = true;
+  try {
+    await api('/live/' + encodeURIComponent(liveSession.id) +
+      '/notify', { method: 'POST', body: { message } });
+    toast(trText(
+      'Notifikasyon an voye bay tout itilizatè ki konekte yo ✅'));
+  } catch (e) { toast(e.message); }
+  if (btn) btn.disabled = false;
+}
+function handleLiveOptions(msg) {
+  if (!liveSessionMatches(msg)) return;
+  const options = msg.options || {
+    commentsEnabled: msg.commentsEnabled,
+    giftsEnabled: msg.giftsEnabled,
+    fullscreenEnabled: msg.fullscreenEnabled,
+  };
+  liveSession.options = { ...liveOptionsOf(liveSession), ...options };
+  Object.assign(liveSession, liveSession.options);
+  applyLiveOptionsToViewer();
+  renderLiveViewerPanel();
+  renderLiveAdminPanel();
+}
+function applyLiveOptionsToViewer() {
+  if (!liveIsViewer()) return;
+  const options = liveOptionsOf(liveSession);
+  if (!options.fullscreenEnabled && liveIsFullscreen()) {
+    toggleLiveFullscreen().catch(() => {});
+  }
+  if (!options.giftsEnabled) {
+    const picker = $('live-gift-picker');
+    if (picker) picker.classList.add('hidden');
+  }
 }
 function ensureLiveDisplayControls() {
   let controls = $('live-display-controls');
@@ -9688,6 +10023,13 @@ async function toggleLiveOrientation() {
 async function toggleLiveFullscreen() {
   const screen = $('live-screen');
   if (!screen) return;
+  // 2.12.3 : admin nan ka dezaktive ekran konplè espektatè yo
+  // (soti nan ekran konplè a rete toujou posib).
+  if (liveIsViewer() && !liveIsFullscreen() &&
+      !liveOptionsOf(liveSession).fullscreenEnabled) {
+    toast(trText('Ekran konplè a dezaktive pou live sa a.'));
+    return;
+  }
   if (document.fullscreenElement) {
     try { await document.exitFullscreen(); } catch {}
   } else if (liveDisplayCssFullscreen) {
@@ -9774,7 +10116,8 @@ function resetLiveDisplayControls() {
   const screen = $('live-screen');
   if (screen) {
     screen.classList.remove('live-css-fullscreen', 'live-css-rotated',
-      'live-controls-hidden', 'live-info-hidden', 'live-viewer-only');
+      'live-controls-hidden', 'live-info-hidden', 'live-viewer-only',
+      'live-admin-only');
     screen.dataset.liveRole = '';
     screen.dataset.liveInfo = 'hidden';
     screen.dataset.liveOrientation = '';
@@ -9838,6 +10181,7 @@ function updateLiveHud() {
   applyLivePreviewMode();
   renderLiveDisplayControls(); // 2.9.4
   renderLiveStats(); // 2.8.0 : dire + estatistik animatè a
+  renderLiveAdminPanel(); // 2.12.3 kat + kwonomèt admin
 }
 function startLiveHudTimer() {
   if (liveHudTimer) clearInterval(liveHudTimer);
@@ -10995,6 +11339,10 @@ async function startLive() {
         (state.me ? personName(state.me) : ''),
       waiting: !!live.waiting, waitingSince: live.waitingSince || null,
       waitingReason: live.waitingReason || null,
+      options: live.options || null,
+      commentsEnabled: live.commentsEnabled,
+      giftsEnabled: live.giftsEnabled,
+      fullscreenEnabled: live.fullscreenEnabled,
     };
     const video = $('live-video');
     video.muted = true;
@@ -11053,6 +11401,10 @@ async function joinLive(live) {
     name: live.name || live.hostName || '',
     waiting: !!live.waiting, waitingSince: live.waitingSince || null,
     waitingReason: live.waitingReason || null,
+    options: live.options || null,
+    commentsEnabled: live.commentsEnabled,
+    giftsEnabled: live.giftsEnabled,
+    fullscreenEnabled: live.fullscreenEnabled,
   };
   try {
     const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
@@ -11237,6 +11589,12 @@ function cleanupLiveLocal() {
   const waitingOverlay = $('live-waiting-overlay');
   if (waitingOverlay) waitingOverlay.classList.add('hidden');
   layoutLiveViewerNodes(false); // 2.12.2 remete nœud animatè yo
+  layoutLiveAdminNodes(false); // 2.12.3 remete videyo/kontwòl yo
+  liveAdminManageOpen = false;
+  liveAdminStatsOpen = false;
+  const adminPanel = $('live-admin-panel');
+  if (adminPanel) adminPanel.classList.add('hidden');
+  $('live-screen').classList.remove('live-admin-only');
   const viewerPanel = $('live-viewer-panel');
   if (viewerPanel) viewerPanel.classList.add('hidden');
   const viewerLiveBadge = $('live-viewer-live-badge');
@@ -12184,7 +12542,9 @@ function mergeLiveMeta(target, src) {
       'commentCount', 'giftCount', 'endedAt', 'durationSec', 'status', 'waiting',
       'waitingSince', 'waitingReason',
       'title', 'name', 'hostName', 'avatar', 'hostPhone',
-      'dislikeCount', 'dislikedByMe', 'hostFollowing', 'hostAvatar']) {
+      'dislikeCount', 'dislikedByMe', 'hostFollowing', 'hostAvatar',
+      'options', 'commentsEnabled', 'giftsEnabled',
+      'fullscreenEnabled']) {
     if (src[k] != null && src[k] !== '') target[k] = src[k];
   }
   return target;
