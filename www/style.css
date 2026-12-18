@@ -1635,8 +1635,10 @@ body.settings-overlay-open { overflow: hidden; }
 #live-float-body { flex: 1; min-height: 0; display: flex;
   flex-direction: column; padding: 8px; gap: 7px; }
 #live-float-video { width: 100%; aspect-ratio: 16/9; max-height: 38%;
-  object-fit: contain; background: #000; border-radius: 12px; }
+  object-fit: contain; background: #000; border-radius: 12px;
+  cursor: grab; touch-action: none; user-select: none; }
 #live-float-current { font-weight: 800; overflow-wrap: anywhere;
+  cursor: grab; touch-action: none; user-select: none;
   max-height: 42px; overflow: hidden; }
 #live-float-controls { display: flex; flex-wrap: wrap; gap: 6px; }
 #live-float-controls button { flex: 1; min-height: 44px; border: none;
@@ -1644,7 +1646,12 @@ body.settings-overlay-open { overflow: hidden; }
   font-weight: 900; padding: 7px 5px; }
 #live-float-controls .live-float-add { background: #00a884; }
 #live-mini-finish { background: #c81e3a !important; }
-.live-float-playlist-title { font-weight: 900; }
+.live-float-playlist-title { font-weight: 900; cursor: grab;
+  touch-action: none; user-select: none; }
+#live-mini-player.is-dragging { opacity: .96; }
+#live-mini-player.is-dragging #live-float-header,
+#live-mini-player.is-dragging #live-float-video { cursor: grabbing; }
+#live-float-playlist { touch-action: pan-y; }
 #live-float-playlist { flex: 1; min-height: 70px; overflow-y: auto;
   -webkit-overflow-scrolling: touch; margin: 0; padding: 0 2px 8px;
   list-style: none; }

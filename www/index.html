@@ -15,11 +15,13 @@ try {
   var _t = localStorage.getItem('whatching_token');
   var _m = localStorage.getItem('whatching_me');
   var _k = localStorage.getItem('whatching_known_account');
-  if ((_k && _k !== 'null') || (_m && _m !== 'null')) {
+  var _p = localStorage.getItem('whatching_pending_auth');
+  if ((_t && _t !== 'null') || (_k && _k !== 'null') ||
+      (_m && _m !== 'null') || (_p && _p !== 'null')) {
     document.documentElement.classList.add('known-account');
   }
   var _la = JSON.parse(localStorage.getItem('whatching_lastActiveAt') || 'null');
-  if (_t && _m && _t !== 'null' && _m !== 'null' &&
+  if (_t && _t !== 'null' && ((_m && _m !== 'null') || (_k && _k !== 'null')) &&
       (!_la || Date.now() - _la <= 30 * 24 * 60 * 60 * 1000)) {
     document.documentElement.classList.add('session-home');
   }
@@ -58,7 +60,7 @@ html[data-active-screen="shop"] #screen-shop,
 html[data-active-screen="cart"] #screen-cart,
 html[data-active-screen="orders"] #screen-orders,
 html[data-active-screen="my-business"] #screen-my-business { display: flex !important; }
-html.known-account .auth-name-field { display: none !important; }
+html.known-account .auth-name-field, html.known-account.auth-register .auth-name-field { display: none !important; }
 /* 2.11.4 : chan non an kache pa defo (koneksyon) — li parèt
    sèlman lè itilizatè a tape eksplisitman « Kreye kont ». */
 .auth-name-field { display: none !important; }
@@ -128,7 +130,7 @@ html.auth-register .auth-name-field { display: block !important; }
       </select>
     </label>
     <button id="btn-auth-settings" class="btn-link">Paramèt sèvè a</button>
-    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.8</p>
+    <p class="auth-version" data-no-i18n>NEVIATALK v2.11.9</p>
   </div>
 </section>
 
@@ -328,7 +330,7 @@ html.auth-register .auth-name-field { display: block !important; }
   <header class="topbar">
     <button id="btn-back-settings" class="icon-btn" aria-label="Retounen">←</button>
     <div class="topbar-title">Anviwònman</div>
-    <span id="settings-version" class="settings-version" data-no-i18n>v2.11.8</span>
+    <span id="settings-version" class="settings-version" data-no-i18n>v2.11.9</span>
   </header>
   <div class="settings-body">
 
@@ -1150,7 +1152,7 @@ html.auth-register .auth-name-field { display: block !important; }
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.11.8'; // 2.11.8 : ansyen bundle OTA pa janm kouvri nouvo APK a
+  var BUNDLED_VERSION = '2.11.9'; // 2.11.9 : ansyen bundle OTA pa janm kouvri nouvo APK a
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');

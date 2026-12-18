@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.8';
+const APP_VERSION = '2.11.9';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.8';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.9';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -879,6 +879,14 @@ function knownAccount() {
   }
   return null;
 }
+/* 2.11.9 : kont deja egziste sou telefòn sa a (sesyon, pwòp
+   kont sere, oswa known_account) = ekran enskripsyon an pa janm
+   parèt ankò, menm sou tape. Sèlman Akèy oswa koneksyon. */
+function hasExistingAccount() {
+  return !!(knownAccount() ||
+    (typeof state !== 'undefined' && (state.token || state.me)) ||
+    store.get('token', null) || store.get('me', null));
+}
 function prefillKnownAccount() {
   const known = knownAccount();
   if (!known) return;
@@ -1439,7 +1447,8 @@ function authError(text) {
 function setAuthMode(mode, explicitRegister) {
   // 2.11.3 : app la PA JANM montre enskripsyon an otomatikman.
   // San yon tape eksplisit sou « Kreye kont », mòd la se koneksyon.
-  if (mode === 'register' && !explicitRegister) mode = 'login';
+  if (mode === 'register' &&
+      (!explicitRegister || hasExistingAccount())) mode = 'login';
   authMode = mode === 'login' ? 'login' : 'register';
   const login = authMode === 'login';
   document.documentElement.classList.toggle('auth-register', !login);
@@ -1457,7 +1466,8 @@ function setAuthMode(mode, explicitRegister) {
     ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
   const toggle = $('btn-auth-mode-toggle');
   if (toggle) {
-    toggle.classList.remove('hidden'); // 2.11.3 : toggle la toujou vizib
+    // 2.11.9 : kont deja egziste -> pa gen bouton Kreye kont ditou.
+    toggle.classList.toggle('hidden', login && hasExistingAccount());
     toggle.textContent = login
       ? 'Mwen poko gen kont — Kreye kont'
       : 'Mwen gen kont deja — Konekte';
@@ -9964,10 +9974,12 @@ function liveFloatClampGeometry(g, vw, vh) {
   vw = Math.max(280, Number(vw) || 360);
   vh = Math.max(420, Number(vh) || 640);
   const w = Math.max(240, Math.min(vw - 12, Number(g && g.w) || 340));
-  const h = Math.max(340, Math.min(vh - 92, Number(g && g.h) || 540));
+  const h = Math.max(340, Math.min(vh - 12, Number(g && g.h) || 540));
   const x = Math.max(6, Math.min(vw - w - 6,
     g && Number.isFinite(g.x) ? g.x : vw - w - 10));
-  const y = Math.max(6, Math.min(vh - h - 82,
+  const effH = (typeof liveFloatCollapsed !== 'undefined' &&
+    liveFloatCollapsed) ? 54 : h;
+  const y = Math.max(6, Math.min(Math.max(6, vh - effH - 6),
     g && Number.isFinite(g.y) ? g.y : vh - h - 86));
   return { x: Math.round(x), y: Math.round(y),
     w: Math.round(w), h: Math.round(h),
@@ -10083,27 +10095,51 @@ function ensureLiveMiniPlayer() {
       onLiveFilesChosen(files, { mode: 'add' });
       renderLiveMiniPlayer();
     });
-  // Deplase fenèt la pa header a (pa sou bouton yo).
-  const header = box.querySelector('#live-float-header');
-  header.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button') && e.target.id !== 'live-mini-main') return;
-    if (liveFloatCollapsed) return;
+  // 2.11.9 : deplase fenèt la kote w vle a — trennen header a,
+  // videyo a, tit la oswa non videyo k ap jwe a. Bouton yo ak
+  // playlist la (defilman) pa deklanche drag la ; yon tape senp
+  // sou header a toujou louvri fenèt la lè l fèmen (collapsed).
+  let liveFloatDragMoved = false;
+  box.addEventListener('click', (e) => {
+    if (liveFloatDragMoved) {
+      liveFloatDragMoved = false;
+      e.preventDefault(); e.stopPropagation();
+    }
+  }, true);
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button != null && e.button !== 0) return;
+    if (e.target.closest('#live-float-resize, #live-float-playlist, ' +
+        '#live-float-controls, input, select, textarea')) return;
+    const btn = e.target.closest('button');
+    if (btn && btn.id !== 'live-mini-main') return;
+    if (!e.target.closest('#live-float-header, #live-float-video, ' +
+        '#live-float-current, .live-float-playlist-title')) return;
     const g = loadLiveFloatGeom();
     const sx = e.clientX, sy = e.clientY, ox = g.x, oy = g.y;
-    header.setPointerCapture(e.pointerId);
+    let dragging = false;
     const move = (ev) => {
+      if (!dragging &&
+          Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+      if (!dragging) {
+        dragging = true; liveFloatDragMoved = true;
+        box.classList.add('is-dragging');
+        try { box.setPointerCapture(ev.pointerId); } catch {}
+      }
+      ev.preventDefault();
       liveFloatGeom = { ...loadLiveFloatGeom(),
         x: ox + ev.clientX - sx, y: oy + ev.clientY - sy };
       applyLiveFloatGeom(box);
     };
     const up = () => {
-      header.removeEventListener('pointermove', move);
-      header.removeEventListener('pointerup', up);
-      header.removeEventListener('pointercancel', up);
+      box.classList.remove('is-dragging');
+      box.removeEventListener('pointermove', move);
+      box.removeEventListener('pointerup', up);
+      box.removeEventListener('pointercancel', up);
+      if (dragging) saveLiveFloatGeom();
     };
-    header.addEventListener('pointermove', move);
-    header.addEventListener('pointerup', up);
-    header.addEventListener('pointercancel', up);
+    box.addEventListener('pointermove', move);
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
   });
   // Redimansyone pa kwen ↘ la.
   const handle = box.querySelector('#live-float-resize');
