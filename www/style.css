@@ -1707,3 +1707,57 @@ body.settings-overlay-open { overflow: hidden; }
   background: rgba(255,255,255,.25); overflow: hidden; }
 .auto-update-fill { display: block; height: 100%; width: 0;
   background: #4ade80; transition: width .4s ease; }
+
+/* ---------- 2.12.1 : entèfas espektatè live la apa ----------
+   Espektatè a wè SÈLMAN : ⛔ Kite live la, 👁 kantite moun,
+   ekran konplè, redwi, pivote, ❤️ like, kòmantè, 🎁 kado.
+   Tout lòt bagay admin/animatè (tit, HUD, estatistik, sous,
+   playlist, donatè, total kado, ansyen bouton yo) kache nèt,
+   epi touche videyo a pa montre anyen lòt. */
+#live-screen.live-viewer-only #live-screen-title,
+#live-screen.live-viewer-only #live-screen-status,
+#live-screen.live-viewer-only #live-hud,
+#live-screen.live-viewer-only .live-host-header,
+#live-screen.live-viewer-only #live-official-overlay-badge,
+#live-screen.live-viewer-only .live-gradient-top,
+#live-screen.live-viewer-only .live-gradient-bottom,
+#live-screen.live-viewer-only #live-stats-panel,
+#live-screen.live-viewer-only #live-host-source,
+#live-screen.live-viewer-only #btn-live-minimize,
+#live-screen.live-viewer-only .call-actions,
+#live-screen.live-viewer-only .live-action-label,
+#live-screen.live-viewer-only #btn-live-fit,
+#live-screen.live-viewer-only #live-gift-summary,
+#live-screen.live-viewer-only #btn-live-comments-toggle,
+#live-screen.live-viewer-only .live-comment-delete {
+  display: none !important;
+}
+/* Lis blanch la rete vizib menm nan mòd ekran pwòp la. */
+#live-screen.live-viewer-only #live-display-controls,
+#live-screen.live-viewer-only #live-interact {
+  opacity: 1 !important; visibility: visible !important;
+  pointer-events: auto !important;
+}
+#live-screen.live-viewer-only #live-comments-list {
+  max-height: 16dvh; width: min(78%, 400px);
+}
+#live-screen.live-viewer-only #live-gift-picker.hidden {
+  display: none !important;
+}
+#live-ended-overlay.live-ended-viewer #live-ended-stats {
+  display: none !important;
+}
+#live-mini-player.live-mini-viewer .live-float-playlist-title,
+#live-mini-player.live-mini-viewer #live-float-playlist,
+#live-mini-player.live-mini-viewer [data-float-action="add"],
+#live-mini-player.live-mini-viewer [data-float-action="prev"],
+#live-mini-player.live-mini-viewer [data-float-action="next"] {
+  display: none !important;
+}
+#live-screen.live-viewer-only #live-interact {
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+#live-screen.live-viewer-only #live-hearts,
+#live-screen.live-viewer-only #live-gift-animation {
+  opacity: 1 !important; visibility: visible !important;
+}

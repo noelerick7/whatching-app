@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.0';
+const APP_VERSION = '2.12.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9155,6 +9155,41 @@ function liveActualOrientation() {
 function liveIsFullscreen() {
   return !!document.fullscreenElement || liveDisplayCssFullscreen;
 }
+/* 2.12.1 : entèfas espektatè a apa de admin/animatè a.
+   Espektatè a wè SÈLMAN : kite live la, 👁 kantite moun,
+   ekran konplè, redwi ekran an, pivote, ❤️ like, kòmantè,
+   🎁 kado. Touche videyo a pa montre anyen lòt. */
+function liveIsViewer() {
+  return !!(liveSession && liveSession.role === 'viewer');
+}
+function applyLiveViewerMode() {
+  const screen = $('live-screen');
+  if (!screen) return false;
+  const viewer = liveIsViewer();
+  screen.classList.toggle('live-viewer-only', viewer);
+  screen.dataset.liveRole = liveSession ? liveSession.role : '';
+  if (viewer) {
+    // Pa janm louvri panèl enfòmasyon animatè a pou espektatè.
+    liveInfoVisible = false;
+    screen.classList.add('live-info-hidden', 'live-controls-hidden');
+    screen.dataset.liveInfo = 'hidden';
+    const picker = $('live-gift-picker');
+    // Kado a rete disponib sèlman lè espektatè a tape 🎁 li menm.
+    if (picker && !picker.dataset.viewerOpened) {
+      picker.classList.add('hidden');
+    }
+  }
+  return viewer;
+}
+async function reduceLiveScreen() {
+  // Redwi : soti ekran konplè a si l ladan l, sinon minimize
+  // live la nan ti fenèt la sou Akèy (live la kontinye).
+  if (document.fullscreenElement || liveDisplayCssFullscreen) {
+    await toggleLiveFullscreen();
+    return;
+  }
+  minimizeLiveToHome();
+}
 function ensureLiveDisplayControls() {
   let controls = $('live-display-controls');
   if (controls) return controls;
@@ -9166,6 +9201,7 @@ function ensureLiveDisplayControls() {
   controls.innerHTML =
     '<button id="btn-live-fit" type="button"></button>' +
     '<button id="btn-live-fullscreen" type="button"></button>' +
+    '<button id="btn-live-reduce" type="button"></button>' +
     '<button id="btn-live-rotate" type="button"></button>';
   screen.appendChild(controls);
   $('btn-live-fit').addEventListener('click', (e) => {
@@ -9178,6 +9214,10 @@ function ensureLiveDisplayControls() {
     toggleLiveFullscreen();
     pokeLiveDisplayControls();
   });
+  $('btn-live-reduce').addEventListener('click', (e) => {
+    e.stopPropagation();
+    reduceLiveScreen();
+  });
   $('btn-live-rotate').addEventListener('click', (e) => {
     e.stopPropagation();
     toggleLiveOrientation();
@@ -9187,6 +9227,9 @@ function ensureLiveDisplayControls() {
     screen.dataset.liveDisplayWired = '1';
     const poke = (e) => {
       if (!liveSession) return;
+      // 2.12.1 : espektatè a touche ekran an = anyen pa parèt.
+      // Bouton lis blanch yo mache pou kont yo.
+      if (liveIsViewer()) return;
       // pointerdown + touchstart ka tire pou menm touche a sou
       // mobil : inyore dezyèm nan pou doub tape a pa deklanche fo.
       const pokeNow = Date.now();
@@ -9240,6 +9283,8 @@ function ensureLiveDisplayControls() {
   return controls;
 }
 function setLiveInfoVisible(visible) {
+  // 2.12.1 : enfòmasyon animatè a pa janm parèt pou espektatè.
+  if (liveIsViewer()) visible = false;
   liveInfoVisible = !!visible && !!liveSession;
   const screen = $('live-screen');
   if (screen) {
@@ -9277,8 +9322,8 @@ function hideLiveInfo() {
 }
 function pokeLiveDisplayControls() {
   // Kontwòl yo itilize l apre yon aksyon : montre enfòmasyon an
-  // epi rekòmanse delè auto-hide la.
-  if (liveSession) setLiveInfoVisible(true);
+  // epi rekòmanse delè auto-hide la. Espektatè : anyen lòt.
+  if (liveSession && !liveIsViewer()) setLiveInfoVisible(true);
 }
 function setLiveDisplayFit(fit) {
   liveDisplayFit = fit === 'cover' ? 'cover' : 'contain';
@@ -9346,6 +9391,16 @@ function renderLiveDisplayControls() {
   if (!controls) return null;
   controls.classList.toggle('hidden', !liveSession);
   if (!liveSession) return controls;
+  applyLiveViewerMode(); // 2.12.1
+  const viewer = liveIsViewer();
+  const fitVisibility = $('btn-live-fit');
+  if (fitVisibility) fitVisibility.classList.toggle('hidden', viewer);
+  const reduceBtn = $('btn-live-reduce');
+  if (reduceBtn) {
+    reduceBtn.classList.toggle('hidden', !viewer);
+    reduceBtn.textContent = '⛶ ' + trText('Redwi fenèt la');
+    reduceBtn.setAttribute('aria-label', trText('Redwi fenèt la'));
+  }
   const fitBtn = $('btn-live-fit');
   if (fitBtn) {
     const cover = liveDisplayFit === 'cover';
@@ -9390,7 +9445,8 @@ function resetLiveDisplayControls() {
   const screen = $('live-screen');
   if (screen) {
     screen.classList.remove('live-css-fullscreen', 'live-css-rotated',
-      'live-controls-hidden', 'live-info-hidden');
+      'live-controls-hidden', 'live-info-hidden', 'live-viewer-only');
+    screen.dataset.liveRole = '';
     screen.dataset.liveInfo = 'hidden';
     screen.dataset.liveOrientation = '';
   }
@@ -9506,6 +9562,9 @@ function ensureLiveViewerBadge() {
   badge.textContent = '👁 0';
   badge.addEventListener('click', (e) => {
     e.stopPropagation();
+    // 2.12.1 : pou espektatè a, 👁 a montre kantite a sèlman —
+    // li pa louvri lis/panèl enfòmasyon an.
+    if (liveIsViewer()) return;
     setLiveInfoVisible(true);
     openLiveSessionViewers();
   });
@@ -9714,6 +9773,10 @@ function ensureLiveEndedOverlay() {
 function showLiveEndedScreen(live) {
   const stats = liveStatsSummary(live);
   const overlay = ensureLiveEndedOverlay();
+  // 2.12.1 : espektatè a pa wè estatistik/donatè admin nan.
+  overlay.classList.toggle('live-ended-viewer', !!live &&
+    (live.role === 'viewer' ||
+      (live.role !== 'host' && !isMyPhone(liveHostPhone(live)))));
   $('live-ended-live-title').textContent = stats.title;
   $('live-ended-host').textContent = stats.hostName
     ? '👑 ' + stats.hostName : '';
@@ -10404,6 +10467,8 @@ function renderLiveMiniPlayer() {
   const show = !!(liveSession && liveMinimized);
   box.classList.toggle('hidden', !show);
   box.classList.toggle('is-collapsed', liveFloatCollapsed);
+  box.classList.toggle('live-mini-viewer',
+    !!(liveSession && liveSession.role === 'viewer'));
   if (!show) return box;
   applyLiveFloatGeom(box);
   const isHost = liveSession.role === 'host';
@@ -10478,7 +10543,8 @@ function ensureLiveMinimizeButton() {
 function renderLiveMinimizeButton() {
   const btn = ensureLiveMinimizeButton();
   if (!btn) return null;
-  btn.classList.toggle('hidden', !liveSession || liveMinimized);
+  btn.classList.toggle('hidden',
+    !liveSession || liveMinimized || liveIsViewer());
   btn.textContent = trText('⌂ Akèy');
   btn.setAttribute('aria-label', trText('Retounen nan live la'));
   return btn;
@@ -10498,6 +10564,7 @@ function restoreLiveOverlay() {
   liveMinimized = false;
   renderLiveMiniPlayer();
   $('live-screen').classList.remove('hidden');
+  applyLiveViewerMode(); // 2.12.1
   hideLiveInfo();
   renderLiveViewerBadge();
   renderLiveFinishTopButton();
@@ -10533,6 +10600,7 @@ function showLiveOverlay(title, status, actionLabel) {
     liveDisplayOrientation = liveActualOrientation();
   }
   ensureLiveDisplayControls();
+  applyLiveViewerMode(); // 2.12.1 : espektatè != admin
   applyLiveDisplayOrientation();
   renderLiveDisplayControls();
   hideLiveInfo(); // 2.9.5 : videyo pwòp, sèlman bouton anlè a
@@ -12670,8 +12738,13 @@ function ensureLiveInteractUI() {
   $('live-comment-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendLiveComment();
   });
-  $('btn-live-gift-toggle').addEventListener('click', () =>
-    $('live-gift-picker').classList.toggle('hidden'));
+  $('btn-live-gift-toggle').addEventListener('click', () => {
+    const picker = $('live-gift-picker');
+    const show = picker.classList.contains('hidden');
+    picker.classList.toggle('hidden', !show);
+    if (show) picker.dataset.viewerOpened = '1';
+    else delete picker.dataset.viewerOpened;
+  });
   $('btn-live-comments-toggle').addEventListener('click', () => {
     const list = $('live-comments-list');
     const show = list.classList.contains('hidden');
