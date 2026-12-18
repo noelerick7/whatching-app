@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.5';
+const APP_VERSION = '2.12.7';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.5';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.7';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -619,6 +619,18 @@ Object.assign(I18N_DICT.zh, {"Yon moun nan live la dwe mete app la ajou pou vide
 Object.assign(I18N_DICT.ja, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "ライブ参加者の一人がアプリを更新しないと映像が表示されません。", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "ライブ映像は予備チャンネルを使用中です。音声はライブ接続を通ります。"});
 Object.assign(I18N_DICT.ko, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "라이브 참여자 중 한 명이 앱을 업데이트해야 영상이 표시됩니다.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "라이브 화면은 예비 채널을 사용 중이며, 소리는 라이브 연결로 전달됩니다."});
 Object.assign(I18N_DICT.ru, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Одному из участников эфира нужно обновить приложение, чтобы появилось видео.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "Картинка эфира идёт по резервному каналу; звук — через соединение эфира."});
+Object.assign(I18N_DICT.fr, {"Aktive son an": "Activer le son", "Koupe son an": "Couper le son", "Tape 🔊 pou son an soti.": "Touchez 🔊 pour entendre le son."});
+Object.assign(I18N_DICT.en, {"Aktive son an": "Turn sound on", "Koupe son an": "Mute sound", "Tape 🔊 pou son an soti.": "Tap 🔊 to hear the sound."});
+Object.assign(I18N_DICT.es, {"Aktive son an": "Activar el sonido", "Koupe son an": "Silenciar", "Tape 🔊 pou son an soti.": "Toca 🔊 para escuchar el sonido."});
+Object.assign(I18N_DICT.pt, {"Aktive son an": "Ativar o som", "Koupe son an": "Silenciar", "Tape 🔊 pou son an soti.": "Toque em 🔊 para ouvir o som."});
+Object.assign(I18N_DICT.de, {"Aktive son an": "Ton einschalten", "Koupe son an": "Ton stummschalten", "Tape 🔊 pou son an soti.": "Tippe auf 🔊, um den Ton zu hören."});
+Object.assign(I18N_DICT.it, {"Aktive son an": "Attiva l’audio", "Koupe son an": "Disattiva l’audio", "Tape 🔊 pou son an soti.": "Tocca 🔊 per sentire l’audio."});
+Object.assign(I18N_DICT.nl, {"Aktive son an": "Geluid aanzetten", "Koupe son an": "Geluid dempen", "Tape 🔊 pou son an soti.": "Tik op 🔊 om het geluid te horen."});
+Object.assign(I18N_DICT.ar, {"Aktive son an": "تشغيل الصوت", "Koupe son an": "كتم الصوت", "Tape 🔊 pou son an soti.": "اضغط 🔊 لسماع الصوت."});
+Object.assign(I18N_DICT.zh, {"Aktive son an": "开启声音", "Koupe son an": "静音", "Tape 🔊 pou son an soti.": "点按 🔊 听声音。"});
+Object.assign(I18N_DICT.ja, {"Aktive son an": "音声をオン", "Koupe son an": "音声をオフ", "Tape 🔊 pou son an soti.": "🔊をタップして音声を聞く。"});
+Object.assign(I18N_DICT.ko, {"Aktive son an": "소리 켜기", "Koupe son an": "소리 끄기", "Tape 🔊 pou son an soti.": "🔊를 눌러 소리를 들으세요."});
+Object.assign(I18N_DICT.ru, {"Aktive son an": "Включить звук", "Koupe son an": "Выключить звук", "Tape 🔊 pou son an soti.": "Нажмите 🔊, чтобы услышать звук."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -3268,7 +3280,9 @@ function connectWs() {
     } else if (msg.kind === 'group-call-full') {
       handleGroupCallFull(msg);
     } else if (msg.kind === 'live-frame') {
-      handleLiveFrame(msg); // 2.12.5 relè imaj sekou
+      handleLiveFrame(msg); // 2.12.7 relè imaj sekou
+    } else if (msg.kind === 'live-audio') {
+      handleLiveAudio(msg); // 2.12.7 relè son sekou
     } else if (msg.kind === 'live-signal') {
       handleLiveSignal(msg);
     } else if (msg.kind === 'status-mention') {
@@ -9327,6 +9341,8 @@ function ensureLiveViewerVideoPlaying(force) {
 }
 function liveViewerGestureUnmute() {
   if (!liveIsViewer() || !liveSession) return;
+  liveSession.viewerUserMuted = false;
+  resumeLiveAudioRelay(); // 2.12.7
   const v = $('live-video');
   if (!v) return;
   liveSession.viewerUserMuted = false;
@@ -9347,7 +9363,7 @@ function liveViewerWatchdog() {
     // Pa gen tras videyo ditou apre join nan : mande offer ankò.
     if (liveSession.viewerJoinedAt &&
         Date.now() - liveSession.viewerJoinedAt > 2500) {
-      requestLiveFrameFallback(); // 2.12.5
+      requestLiveFrameFallback(); // 2.12.7
     }
     if (liveSession.viewerJoinedAt &&
         Date.now() - liveSession.viewerJoinedAt > 6000) {
@@ -9359,10 +9375,10 @@ function liveViewerWatchdog() {
   if (frames) {
     liveSession.viewerPlayingAt = Date.now();
     liveSession.viewerRenegotiations = 0;
-    stopLiveFrameFallbackRequest(); // 2.12.5 imaj WebRTC OK
+    stopLiveFrameFallbackRequest(); // 2.12.7 imaj WebRTC OK
     return;
   }
-  requestLiveFrameFallback(); // 2.12.5 relè imaj sekou
+  requestLiveFrameFallback(); // 2.12.7 relè imaj sekou
   ensureLiveViewerVideoPlaying(false);
   const since = liveSession.viewerTrackAt || liveSession.viewerJoinedAt || 0;
   if (since && Date.now() - since > 6000) {
@@ -9385,7 +9401,7 @@ function requestLiveRenegotiation(reason) {
   return true;
 }
 
-/* 2.12.5 : RELÈ IMAJ SEKOU pou live ofisyèl galri a.
+/* 2.12.7 : RELÈ IMAJ SEKOU pou live ofisyèl galri a.
    Si WebRTC espektatè a pa dekode okenn imaj (ekran nwa sou
    tablèt/telefòn), espektatè a mande relè a ; admin nan voye
    imaj JPEG canvas galri a via WebSocket/sèvè a (~10fps,
@@ -9393,7 +9409,7 @@ function requestLiveRenegotiation(reason) {
    espektatè a montre yo anba kontwòl yo. Son an rete via
    WebRTC si tras odiyo a la. Depi imaj WebRTC yo dekode,
    espektatè a kanpe demann nan epi imaj sekou a kache. */
-const LIVE_FRAME_MIN_VERSION = '2.12.5';
+const LIVE_FRAME_MIN_VERSION = '2.12.7';
 function livePeerVersionOld(v) {
   return !v || (typeof compareVersions === 'function' &&
     compareVersions(String(v), LIVE_FRAME_MIN_VERSION) < 0);
@@ -9468,9 +9484,8 @@ function handleLiveFrame(msg) {
     remote.getAudioTracks().some((t) => t.readyState === 'live'));
   const note = $('live-frame-note');
   if (note) {
-    note.textContent = trText('Imaj live la ap pase an sekou ; ' +
-      'son an pase via koneksyon live la.');
-    note.classList.toggle('hidden', hasAudio);
+    note.textContent = trText('Tape 🔊 pou son an soti.');
+    note.classList.toggle('hidden', !liveAudioRelayNeedsGesture());
   }
 }
 let liveFrameRelayTimer = null;
@@ -9552,6 +9567,326 @@ function sendLiveFrameRelayFrame() {
     } catch {}
   }, 'image/jpeg', 0.6);
 }
+
+/* 2.12.7 : RELÈ SON SEKOU live ofisyèl galri a. Admin nan
+   kaptire son videyo galri a : MediaRecorder opus/webm an
+   moso ~500ms si espektatè a sipòte MSE, sinon PCM 16kHz
+   mono (WebAudio) an moso 500ms. Sèvè a relè bay espektatè
+   ki mande yo. Espektatè a jwe via MSE oswa WebAudio ;
+   si autoplay bloke, tape 🔊 a demare son an. */
+function liveAudioRelaySupportedMime() {
+  if (!window.MediaSource || !MediaSource.isTypeSupported) return '';
+  for (const m of ['audio/webm; codecs="opus"','audio/webm',
+      'audio/mp4; codecs="mp4a.40.2"','audio/mp4']) {
+    try { if (MediaSource.isTypeSupported(m)) return m; } catch {}
+  }
+  return '';
+}
+function requestLiveAudioFallback(force) {
+  if (!liveIsViewer() || !liveSession.hostPhone ||
+      !liveSession.official || liveSession.source !== 'video') return false;
+  const now = Date.now();
+  if (!force && liveSession.audioFallbackRequested &&
+      now - (liveSession.audioFallbackAt || 0) < 5000) return false;
+  liveSession.audioFallbackRequested = true;
+  liveSession.audioFallbackAt = now;
+  sendWs({ kind: 'live-signal', liveId: liveSession.id,
+    to: liveSession.hostPhone,
+    signal: { type: 'audio-fallback-request', appVersion: APP_VERSION,
+      format: liveAudioRelaySupportedMime() ? 'opus' : 'pcm' } });
+  return true;
+}
+function stopLiveAudioFallbackRequest() {
+  stopLiveAudioPlayback();
+  if (!liveIsViewer() || !liveSession.audioFallbackRequested) return;
+  liveSession.audioFallbackRequested = false;
+  if (liveSession.hostPhone) sendWs({ kind: 'live-signal',
+    liveId: liveSession.id, to: liveSession.hostPhone,
+    signal: { type: 'audio-fallback-stop', appVersion: APP_VERSION } });
+}
+function liveAudioRelayNeedsGesture() {
+  return !!(liveSession && liveSession.audioRelayGestureNeeded &&
+    !liveSession.viewerUserMuted);
+}
+function updateLiveAudioButton() {
+  const b = $('btn-live-viewer-sound'); if (!b) return;
+  const muted = !!(liveSession && liveSession.viewerUserMuted);
+  b.textContent = muted ? '🔇' : '🔊';
+  b.setAttribute('aria-label', trText(muted ?
+    'Aktive son an' : 'Koupe son an'));
+  b.setAttribute('aria-pressed', muted ? 'true' : 'false');
+}
+function toggleLiveViewerSound() {
+  if (!liveSession) return;
+  liveSession.viewerUserMuted = !liveSession.viewerUserMuted;
+  const v = $('live-video');
+  if (v) v.muted = liveSession.viewerUserMuted ||
+    !!liveSession.audioRelayActive;
+  if (liveAudioPlayback.gain) liveAudioPlayback.gain.gain.value =
+    liveSession.viewerUserMuted ? 0 : 1;
+  if (liveAudioPlayback.audio) liveAudioPlayback.audio.muted =
+    !!liveSession.viewerUserMuted;
+  if (!liveSession.viewerUserMuted) resumeLiveAudioRelay();
+  updateLiveAudioButton(); renderLiveViewerPanel();
+}
+const liveAudioPlayback = { ctx:null, gain:null, nextAt:0,
+  audio:null, mse:null, sourceBuffer:null, queue:[], format:null,
+  segment:null };
+function stopLiveAudioPlayback() {
+  const p = liveAudioPlayback;
+  if (p.audio) { try { p.audio.pause(); } catch {}
+    try { URL.revokeObjectURL(p.audio.src); } catch {} }
+  if (p.ctx) { try { p.ctx.close(); } catch {} }
+  Object.assign(p, { ctx:null, gain:null, nextAt:0, audio:null,
+    mse:null, sourceBuffer:null, queue:[], format:null, segment:null });
+  if (liveSession) { liveSession.audioRelayActive = false;
+    liveSession.audioRelayGestureNeeded = false; }
+}
+function resumeLiveAudioRelay() {
+  const p = liveAudioPlayback; let ok = true;
+  if (p.ctx && p.ctx.state === 'suspended') {
+    p.ctx.resume().catch(() => {});
+    ok = p.ctx.state === 'running';
+  }
+  if (p.audio && p.audio.paused) {
+    p.audio.muted = !!(liveSession && liveSession.viewerUserMuted);
+    p.audio.play().then(() => {
+      if (liveSession) liveSession.audioRelayGestureNeeded = false;
+      renderLiveViewerPanel();
+    }).catch(() => {
+      if (liveSession) liveSession.audioRelayGestureNeeded = true;
+      renderLiveViewerPanel();
+    });
+  }
+  if (liveSession) liveSession.audioRelayGestureNeeded = !ok &&
+    !liveSession.viewerUserMuted;
+  updateLiveAudioButton();
+}
+function b64ToBytes(b64) {
+  const bin = atob(b64); const out = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function handleLiveAudio(msg) {
+  if (!liveIsViewer() || !liveSession ||
+      String(liveSession.id) !== String(msg.liveId) ||
+      typeof msg.data !== 'string' || !msg.data) return;
+  liveSession.audioRelayActive = true;
+  liveSession.audioFallbackAt = Date.now();
+  const v = $('live-video'); if (v) v.muted = true; // pa doub son
+  let bytes; try { bytes = b64ToBytes(msg.data); } catch { return; }
+  if (msg.format === 'pcm') playLivePcmChunk(bytes,
+    Number(msg.sampleRate) || 16000);
+  else playLiveOpusChunk(bytes, msg);
+  updateLiveAudioButton();
+}
+function playLivePcmChunk(bytes, sampleRate) {
+  const p = liveAudioPlayback;
+  if (!p.ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    p.ctx = new AC(); p.gain = p.ctx.createGain();
+    p.gain.gain.value = liveSession.viewerUserMuted ? 0 : 1;
+    p.gain.connect(p.ctx.destination); p.nextAt = 0;
+  }
+  if (p.ctx.state === 'suspended') {
+    liveSession.audioRelayGestureNeeded = true;
+    p.ctx.resume().catch(() => {}); renderLiveViewerPanel();
+  }
+  const n = Math.floor(bytes.byteLength / 2);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, n*2);
+  const buf = p.ctx.createBuffer(1, n, sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let i=0;i<n;i++) ch[i] = view.getInt16(i*2, true) / 32768;
+  const src = p.ctx.createBufferSource(); src.buffer = buf;
+  src.connect(p.gain);
+  const start = Math.max(p.ctx.currentTime + 0.08, p.nextAt || 0);
+  // Si nou an reta plis pase 1.5s, sote devan (senkro apwoksimatif).
+  p.nextAt = (start - p.ctx.currentTime > 1.5) ?
+    p.ctx.currentTime + 0.08 : start;
+  src.start(p.nextAt); p.nextAt += buf.duration;
+}
+function resetLiveMse(mime, segment) {
+  const p = liveAudioPlayback;
+  if (p.audio) { try { p.audio.pause(); } catch {} }
+  p.audio = document.createElement('audio');
+  p.audio.autoplay = true; p.audio.playsInline = true;
+  p.audio.muted = !!(liveSession && liveSession.viewerUserMuted);
+  p.mse = new MediaSource(); p.sourceBuffer = null; p.queue = [];
+  p.format = 'opus'; p.segment = segment;
+  p.audio.src = URL.createObjectURL(p.mse);
+  p.mse.addEventListener('sourceopen', () => {
+    try { p.sourceBuffer = p.mse.addSourceBuffer(mime);
+      p.sourceBuffer.mode = 'sequence';
+      p.sourceBuffer.addEventListener('updateend', pumpLiveMse);
+      pumpLiveMse();
+    } catch { requestLiveAudioFallback(true); }
+  }, { once:true });
+  resumeLiveAudioRelay();
+}
+function pumpLiveMse() {
+  const p = liveAudioPlayback;
+  if (!p.sourceBuffer || p.sourceBuffer.updating || !p.queue.length) return;
+  try { p.sourceBuffer.appendBuffer(p.queue.shift()); }
+  catch { p.queue = []; }
+  if (p.audio && p.audio.buffered.length) {
+    const end = p.audio.buffered.end(p.audio.buffered.length-1);
+    if (end - p.audio.currentTime > 2) p.audio.currentTime = end - 0.5;
+  }
+}
+function playLiveOpusChunk(bytes, msg) {
+  const p = liveAudioPlayback;
+  const mime = String(msg.mime || 'audio/webm; codecs="opus"');
+  if (!window.MediaSource || !MediaSource.isTypeSupported(mime)) {
+    // MSE pa sipòte : mande PCM a admin nan.
+    if (liveSession) liveSession.audioFallbackRequested = false;
+    sendWs({ kind:'live-signal', liveId:liveSession.id,
+      to:liveSession.hostPhone,
+      signal:{ type:'audio-fallback-request', appVersion:APP_VERSION,
+        format:'pcm' } });
+    return;
+  }
+  if (!p.audio || p.segment !== msg.segment || msg.init) {
+    if (msg.init || !p.audio) resetLiveMse(mime, msg.segment);
+    else if (p.segment !== msg.segment) return; // tann init segman an
+  }
+  if (p.queue.length > 12) p.queue.splice(0, p.queue.length - 12);
+  p.queue.push(bytes); pumpLiveMse(); resumeLiveAudioRelay();
+}
+/* Admin : kaptire + voye son galri a */
+let liveAudioRelay = null;
+function liveGalleryAudioStream() {
+  if (liveSession && liveSession.stream) {
+    const tracks = liveSession.stream.getAudioTracks()
+      .filter((t) => t.readyState === 'live');
+    if (tracks.length) return new MediaStream(tracks);
+  }
+  const el = $('live-file-video');
+  const capture = el && (el.captureStream || el.mozCaptureStream);
+  if (!capture) return null;
+  try { const raw = capture.call(el);
+    const tracks = raw.getAudioTracks();
+    return tracks.length ? new MediaStream(tracks) : null;
+  } catch { return null; }
+}
+function bytesToB64(buf) {
+  let bin=''; const b=new Uint8Array(buf);
+  for (let i=0;i<b.length;i+=32768)
+    bin += String.fromCharCode.apply(null,b.subarray(i,i+32768));
+  return btoa(bin);
+}
+function sendLiveAudioChunk(format, data, extra) {
+  if (!liveSession || liveSession.role !== 'host' ||
+      !liveSession.audioRequesters || !liveSession.audioRequesters.size)
+    return;
+  const ws = state.ws;
+  if (!ws || ws.readyState !== WebSocket.OPEN ||
+      (ws.bufferedAmount || 0) > 384*1024) return; // drop
+  sendWs(Object.assign({ kind:'live-audio', liveId:liveSession.id,
+    format, ts:Date.now(), appVersion:APP_VERSION, data }, extra||{}));
+}
+function stopLiveAudioRelay() {
+  const r = liveAudioRelay; liveAudioRelay = null;
+  if (!r) return;
+  if (r.recorder && r.recorder.state !== 'inactive') {
+    try { r.recorder.stop(); } catch {}
+  }
+  if (r.processor) { try { r.processor.disconnect(); } catch {} }
+  if (r.source) { try { r.source.disconnect(); } catch {} }
+  if (r.ctx) { try { r.ctx.close(); } catch {} }
+  if (liveSession) liveSession.audioRequesters = new Map();
+}
+function startLiveAudioRelay() {
+  if (!liveSession || liveSession.role !== 'host' ||
+      !liveSession.official || liveSession.source !== 'video' ||
+      !liveSession.audioRequesters || !liveSession.audioRequesters.size)
+    return false;
+  const wantsPcm = [...liveSession.audioRequesters.values()]
+    .includes('pcm');
+  const format = wantsPcm ? 'pcm' : 'opus';
+  if (liveAudioRelay && liveAudioRelay.format === format &&
+      liveAudioRelay.liveId === liveSession.id) {
+    // Nouvo espektatè opus : rekòmanse segman an pou init la.
+    if (format === 'opus' && liveAudioRelay.restart) liveAudioRelay.restart();
+    return true;
+  }
+  stopLiveAudioRelay();
+  const stream = liveGalleryAudioStream();
+  if (!stream) return false;
+  const relay = { format, liveId:liveSession.id, seq:0,
+    segment:Date.now() };
+  liveAudioRelay = relay;
+  if (format === 'opus' && window.MediaRecorder) {
+    let mime = '';
+    for (const m of ['audio/webm;codecs=opus','audio/webm',
+        'audio/mp4']) {
+      try { if (MediaRecorder.isTypeSupported(m)) { mime=m; break; } }
+      catch {}
+    }
+    if (mime) {
+      const startRecorder = () => {
+        if (liveAudioRelay !== relay) return;
+        relay.segment = Date.now(); let first = true;
+        try {
+          relay.recorder = new MediaRecorder(stream,
+            { mimeType:mime, audioBitsPerSecond:64000 });
+        } catch { relay.format='pcm'; startLivePcmRelay(relay, stream); return; }
+        relay.recorder.ondataavailable = async (e) => {
+          if (!e.data || !e.data.size) return;
+          try { sendLiveAudioChunk('opus',
+            bytesToB64(await e.data.arrayBuffer()),
+            { mime: mime.replace('codecs=','codecs="') +
+                (mime.includes('codecs=') ? '"' : ''),
+              seq:++relay.seq, segment:relay.segment,
+              init:first, durationMs:500 }); first=false; } catch {}
+        };
+        try { relay.recorder.start(500); } catch {}
+      };
+      relay.restart = () => {
+        if (relay.recorder && relay.recorder.state !== 'inactive') {
+          relay.recorder.onstop = startRecorder;
+          try { relay.recorder.stop(); } catch { startRecorder(); }
+        } else startRecorder();
+      };
+      startRecorder(); return true;
+    }
+  }
+  relay.format = 'pcm';
+  return startLivePcmRelay(relay, stream);
+}
+function startLivePcmRelay(relay, stream) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  try {
+    relay.ctx = new AC();
+    relay.source = relay.ctx.createMediaStreamSource(stream);
+    relay.processor = relay.ctx.createScriptProcessor(4096,1,1);
+    const targetRate = 16000; let acc = [];
+    relay.processor.onaudioprocess = (e) => {
+      if (liveAudioRelay !== relay) return;
+      const input = e.inputBuffer.getChannelData(0);
+      const ratio = relay.ctx.sampleRate / targetRate;
+      for (let i=0;i<input.length;i+=ratio) {
+        const v = Math.max(-1,Math.min(1,input[Math.floor(i)]));
+        acc.push(v < 0 ? v*32768 : v*32767);
+      }
+      while (acc.length >= 8000) {
+        const chunk = acc.splice(0,8000);
+        const buf = new ArrayBuffer(16000);
+        const view = new DataView(buf);
+        chunk.forEach((v,i)=>view.setInt16(i*2,v,true));
+        sendLiveAudioChunk('pcm', bytesToB64(buf),
+          { sampleRate:targetRate, seq:++relay.seq,
+            segment:relay.segment, durationMs:500 });
+      }
+    };
+    const mute = relay.ctx.createGain(); mute.gain.value = 0;
+    relay.source.connect(relay.processor);
+    relay.processor.connect(mute); mute.connect(relay.ctx.destination);
+    if (relay.ctx.state === 'suspended') relay.ctx.resume().catch(()=>{});
+    return true;
+  } catch { return false; }
+}
 function applyLiveViewerMode() {
   const screen = $('live-screen');
   if (!screen) return false;
@@ -9597,7 +9932,7 @@ function toggleLiveGiftPicker() {
   }
   const show = picker.classList.contains('hidden');
   picker.classList.toggle('hidden', !show);
-  if (show) picker.dataset.viewerOpened = '1';
+  if (show) { picker.dataset.viewerOpened = '1'; picker.scrollIntoView && picker.scrollIntoView({block:'nearest'}); }
   else delete picker.dataset.viewerOpened;
 }
 async function toggleLiveHostFollow() {
@@ -9719,6 +10054,7 @@ function ensureLiveViewerPanel() {
     '<span data-live-viewer-label="share"></span></button>' +
     '<button type="button" id="btn-live-viewer-gift-action">🎁 ' +
     '<span data-live-viewer-label="gift"></span></button>' +
+     '<button type="button" id="btn-live-viewer-sound">🔊</button>' +
     '<button type="button" id="btn-live-viewer-menu" ' +
     'aria-haspopup="menu">⋮</button>' +
     '<div id="live-viewer-menu" class="hidden" role="menu">' +
@@ -9762,6 +10098,9 @@ function ensureLiveViewerPanel() {
     toggleLiveGiftPicker);
   $('btn-live-viewer-gift-bottom').addEventListener('click',
     toggleLiveGiftPicker);
+  $('btn-live-viewer-sound').addEventListener('click', (e) => {
+    e.stopPropagation(); toggleLiveViewerSound();
+  });
   $('btn-live-viewer-menu').addEventListener('click', (e) => {
     e.stopPropagation();
     $('live-viewer-menu').classList.toggle('hidden');
@@ -9790,7 +10129,28 @@ function ensureLiveViewerPanel() {
 }
 /* Deplase kòmantè/kado/chan an nan panèl espektatè a ; remete
    yo nan #live-interact pou animatè a (ekran admin pa chanje). */
+let liveViewerInteractDelegated = false;
+function ensureLiveViewerInteractDelegation() {
+  if (liveViewerInteractDelegated) return;
+  liveViewerInteractDelegated = true;
+  document.addEventListener('click', (e) => {
+    if (!liveSession) return;
+    const gift = e.target.closest && e.target.closest('[data-live-gift]');
+    if (gift) { e.preventDefault(); e.stopPropagation();
+      sendLiveGift(liveGiftById(gift.dataset.liveGift)); return; }
+    if (e.target.closest && e.target.closest('#btn-live-comment-send')) {
+      e.preventDefault(); sendLiveComment();
+    }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target &&
+        e.target.id === 'live-comment-input') {
+      e.preventDefault(); sendLiveComment();
+    }
+  }, true);
+}
 function layoutLiveViewerNodes(viewer) {
+  ensureLiveViewerInteractDelegation();
   const interact = $('live-interact');
   if (!interact) return;
   const empty = $('live-comments-empty');
@@ -9874,6 +10234,7 @@ function renderLiveViewerPanel() {
       '[data-live-viewer-label]')) {
     el.textContent = labels[el.dataset.liveViewerLabel] || '';
   }
+  updateLiveAudioButton();
   $('btn-live-viewer-menu').setAttribute('aria-label',
     trText('Plis opsyon'));
   $('btn-live-viewer-rotate').textContent =
@@ -9936,9 +10297,10 @@ async function reduceLiveScreen() {
    estatistik ki egziste a. */
 function liveOptionsOf(session) {
   const o = (session && session.options) || {};
-  const pick = (k, alt) => typeof o[k] === 'boolean' ? o[k]
-    : session && typeof session[alt] === 'boolean'
-      ? session[alt] : true;
+  const pick = (k, alt) => o[k] === false || o[k] === 0 ||
+      o[k] === '0' ? false
+    : session && (session[alt] === false || session[alt] === 0 ||
+      session[alt] === '0') ? false : true; // 2.12.7 defò aktive
   return {
     commentsEnabled: pick('commentsEnabled', 'commentsEnabled'),
     giftsEnabled: pick('giftsEnabled', 'giftsEnabled'),
@@ -11814,6 +12176,9 @@ async function joinLive(live) {
     if (hostPhone) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
         signal: { type: 'join', appVersion: APP_VERSION } });
+      // 2.12.7 : imaj + son sekou touswit (dual ak WebRTC)
+      requestLiveFrameFallback();
+      requestLiveAudioFallback(true);
     }
   } catch (e) {
     cleanupLiveLocal();
@@ -11873,8 +12238,24 @@ async function handleLiveSignal(msg) {
         liveSession.frameRequesters = new Set();
       }
       liveSession.frameRequesters.add(from);
-      startLiveFrameRelay(); // 2.12.5
+      startLiveFrameRelay(); // 2.12.7
       return;
+    }
+    if (signal.type === 'audio-fallback-request') {
+      if (!liveSession.audioRequesters)
+        liveSession.audioRequesters = new Map();
+      liveSession.audioRequesters.set(from,
+        signal.format === 'pcm' ? 'pcm' : 'opus');
+      startLiveAudioRelay(); // 2.12.7
+      return;
+    }
+    if (signal.type === 'audio-fallback-stop' ||
+        signal.type === 'leave') {
+      if (liveSession.audioRequesters) {
+        liveSession.audioRequesters.delete(from);
+        if (!liveSession.audioRequesters.size) stopLiveAudioRelay();
+      }
+      if (signal.type === 'audio-fallback-stop') return;
     }
     if (signal.type === 'frame-fallback-stop' ||
         signal.type === 'leave') {
@@ -11944,7 +12325,7 @@ async function handleLiveSignal(msg) {
   }
   // Espektatè
   if (livePeerVersionOld(signal.appVersion)) {
-    warnLivePeerOldVersion(); // 2.12.5 admin ansyen vèsyon
+    warnLivePeerOldVersion(); // 2.12.7 admin ansyen vèsyon
   }
   if (signal.type === 'offer') {
     if (liveSession.pc && ['closed', 'failed'].includes(
@@ -12008,7 +12389,9 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
-  stopLiveFrameRelay(); // 2.12.5
+  stopLiveFrameRelay(); // 2.12.7
+  stopLiveAudioRelay(); // 2.12.7
+  stopLiveAudioPlayback();
   const frameImg = $('live-frame-fallback');
   if (frameImg) { frameImg.classList.add('hidden'); frameImg.removeAttribute('src'); }
   const frameNote = $('live-frame-note');
@@ -13835,6 +14218,9 @@ async function loadLiveComments() {
 }
 async function sendLiveComment() {
   if (!liveSession) return;
+  if (liveIsViewer() && !liveOptionsOf(liveSession).commentsEnabled) {
+    toast(trText('Kòmantè yo dezaktive pou live sa a.')); return;
+  }
   const input = $('live-comment-input');
   const text = input.value.trim();
   if (!text) return;
@@ -13879,6 +14265,9 @@ async function sendLiveLike() {
 }
 async function sendLiveGift(gift) {
   if (!liveSession || !gift) return;
+  if (liveIsViewer() && !liveOptionsOf(liveSession).giftsEnabled) {
+    toast(trText('Kado yo dezaktive pou live sa a.')); return;
+  }
   lastLocalLiveGift = { id: gift.id, at: Date.now() };
   animateLiveGift(gift.emoji);
   const picker = $('live-gift-picker');
@@ -14044,7 +14433,7 @@ function ensureLiveInteractUI() {
     '<button type="button" id="btn-live-gift-toggle">🎁 Kado</button>' +
     '</div>' +
     '<div id="live-comment-row">' +
-    '<input id="live-comment-input" type="text" maxlength="300" ' +
+    '<input id="live-comment-input" type="text" maxlength="300" enterkeyhint="send" ' +
     'placeholder="Ekri yon kòmantè…" autocomplete="off">' +
     '<button type="button" id="btn-live-comment-send">Voye</button>' +
     '</div>';

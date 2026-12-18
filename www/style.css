@@ -2155,3 +2155,23 @@ body.settings-overlay-open { overflow: hidden; }
   }
   #live-viewer-panel { padding-left: 28px; padding-right: 28px; }
 }
+
+/* 2.12.7 : kòmantè + kado espektatè toujou aksesib */
+#live-viewer-panel { overflow-y: auto !important; pointer-events: auto !important; }
+#live-viewer-comments-slot { min-height: 72px; }
+#live-viewer-comment-slot { position: sticky; bottom: 76px; z-index: 35;
+  background: #101018; padding: 6px 0; }
+.live-viewer-bottombar { position: sticky; bottom: 0; z-index: 36;
+  background: #101018; }
+#live-screen.live-viewer-only #live-comment-row,
+#live-screen.live-viewer-only #live-comment-input,
+#live-screen.live-viewer-only #btn-live-comment-send,
+#live-screen.live-viewer-only #btn-live-viewer-gift-action,
+#live-screen.live-viewer-only #btn-live-viewer-gift-bottom {
+  pointer-events: auto !important; }
+#live-screen.live-viewer-only #live-gift-picker:not(.hidden) {
+  position: fixed; left: 12px; right: 12px;
+  bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60;
+  max-height: 52dvh; overflow-y: auto; pointer-events: auto !important;
+  background: #1c1c28; box-shadow: 0 16px 44px rgba(0,0,0,.65); }
+#live-screen.live-viewer-only .live-gift-btn { pointer-events: auto !important; }
