@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.4';
+const APP_VERSION = '2.12.5';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.5';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -607,6 +607,18 @@ Object.assign(I18N_DICT.zh, {"Pataje": "分享", "Live kounye a": "正在直播"
 Object.assign(I18N_DICT.ja, {"Pataje": "共有", "Live kounye a": "ライブ中", "Espektatè": "視聴者", "Renmen": "いいね", "Pa renmen": "よくない", "Plis opsyon": "その他のオプション", "Siyale live la": "ライブを報告", "Live la siyale. Mèsi.": "ライブを報告しました。ありがとうございます。", "Gade live sa a sou NEVIATALK": "NEVIATALKでこのライブを見る", "Redwi": "縮小"});
 Object.assign(I18N_DICT.ko, {"Pataje": "공유", "Live kounye a": "지금 라이브", "Espektatè": "시청자", "Renmen": "좋아요", "Pa renmen": "싫어요", "Plis opsyon": "추가 옵션", "Siyale live la": "라이브 신고", "Live la siyale. Mèsi.": "라이브가 신고되었습니다. 감사합니다.", "Gade live sa a sou NEVIATALK": "NEVIATALK에서 이 라이브 보기", "Redwi": "축소"});
 Object.assign(I18N_DICT.ru, {"Pataje": "Поделиться", "Live kounye a": "Сейчас в эфире", "Espektatè": "Зрители", "Renmen": "Нравится", "Pa renmen": "Не нравится", "Plis opsyon": "Дополнительные параметры", "Siyale live la": "Пожаловаться на эфир", "Live la siyale. Mèsi.": "Эфир отмечен жалобой. Спасибо.", "Gade live sa a sou NEVIATALK": "Смотрите этот эфир в NEVIATALK", "Redwi": "Свернуть"});
+Object.assign(I18N_DICT.fr, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Une personne du live doit mettre l’app à jour pour que la vidéo apparaisse.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "L’image du live passe en secours ; le son passe par la connexion du live."});
+Object.assign(I18N_DICT.en, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Someone in the live must update the app for the video to appear.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "The live picture is using the fallback; audio goes through the live connection."});
+Object.assign(I18N_DICT.es, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Una persona del live debe actualizar la app para que aparezca el video.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "La imagen del live usa el modo de respaldo; el audio va por la conexión del live."});
+Object.assign(I18N_DICT.pt, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Uma pessoa da live precisa atualizar o app para o vídeo aparecer.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "A imagem da live usa o modo reserva; o áudio vai pela conexão da live."});
+Object.assign(I18N_DICT.de, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Eine Person im Live muss die App aktualisieren, damit das Video erscheint.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "Das Live-Bild nutzt den Ersatzweg; der Ton läuft über die Live-Verbindung."});
+Object.assign(I18N_DICT.it, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Una persona nella live deve aggiornare l’app perché il video appaia.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "L’immagine della live usa il canale di riserva; l’audio passa dalla connessione live."});
+Object.assign(I18N_DICT.nl, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Iemand in de live moet de app bijwerken zodat de video verschijnt.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "Het livebeeld gebruikt de reserveweg; geluid gaat via de liveverbinding."});
+Object.assign(I18N_DICT.ar, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "يجب على أحد المشاركين في البث تحديث التطبيق حتى يظهر الفيديو.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "صورة البث تستخدم القناة الاحتياطية؛ والصوت يمر عبر اتصال البث."});
+Object.assign(I18N_DICT.zh, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "直播中的某人需要更新应用，视频才能显示。", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "直播画面正在使用备用通道；声音通过直播连接传输。"});
+Object.assign(I18N_DICT.ja, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "ライブ参加者の一人がアプリを更新しないと映像が表示されません。", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "ライブ映像は予備チャンネルを使用中です。音声はライブ接続を通ります。"});
+Object.assign(I18N_DICT.ko, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "라이브 참여자 중 한 명이 앱을 업데이트해야 영상이 표시됩니다.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "라이브 화면은 예비 채널을 사용 중이며, 소리는 라이브 연결로 전달됩니다."});
+Object.assign(I18N_DICT.ru, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Одному из участников эфира нужно обновить приложение, чтобы появилось видео.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "Картинка эфира идёт по резервному каналу; звук — через соединение эфира."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -3255,6 +3267,8 @@ function connectWs() {
       handleGroupCallSignal(msg);
     } else if (msg.kind === 'group-call-full') {
       handleGroupCallFull(msg);
+    } else if (msg.kind === 'live-frame') {
+      handleLiveFrame(msg); // 2.12.5 relè imaj sekou
     } else if (msg.kind === 'live-signal') {
       handleLiveSignal(msg);
     } else if (msg.kind === 'status-mention') {
@@ -9332,6 +9346,10 @@ function liveViewerWatchdog() {
   if (!hasVideo) {
     // Pa gen tras videyo ditou apre join nan : mande offer ankò.
     if (liveSession.viewerJoinedAt &&
+        Date.now() - liveSession.viewerJoinedAt > 2500) {
+      requestLiveFrameFallback(); // 2.12.5
+    }
+    if (liveSession.viewerJoinedAt &&
         Date.now() - liveSession.viewerJoinedAt > 6000) {
       requestLiveRenegotiation('no-track');
     }
@@ -9341,8 +9359,10 @@ function liveViewerWatchdog() {
   if (frames) {
     liveSession.viewerPlayingAt = Date.now();
     liveSession.viewerRenegotiations = 0;
+    stopLiveFrameFallbackRequest(); // 2.12.5 imaj WebRTC OK
     return;
   }
+  requestLiveFrameFallback(); // 2.12.5 relè imaj sekou
   ensureLiveViewerVideoPlaying(false);
   const since = liveSession.viewerTrackAt || liveSession.viewerJoinedAt || 0;
   if (since && Date.now() - since > 6000) {
@@ -9363,6 +9383,174 @@ function requestLiveRenegotiation(reason) {
     to: liveSession.hostPhone,
     signal: { type: 'renegotiate', reason: reason || 'black-video' } });
   return true;
+}
+
+/* 2.12.5 : RELÈ IMAJ SEKOU pou live ofisyèl galri a.
+   Si WebRTC espektatè a pa dekode okenn imaj (ekran nwa sou
+   tablèt/telefòn), espektatè a mande relè a ; admin nan voye
+   imaj JPEG canvas galri a via WebSocket/sèvè a (~10fps,
+   max 854x480, kalite .6, drop si backpressure) epi
+   espektatè a montre yo anba kontwòl yo. Son an rete via
+   WebRTC si tras odiyo a la. Depi imaj WebRTC yo dekode,
+   espektatè a kanpe demann nan epi imaj sekou a kache. */
+const LIVE_FRAME_MIN_VERSION = '2.12.5';
+function livePeerVersionOld(v) {
+  return !v || (typeof compareVersions === 'function' &&
+    compareVersions(String(v), LIVE_FRAME_MIN_VERSION) < 0);
+}
+function warnLivePeerOldVersion() {
+  if (!liveSession || liveSession.peerOldVersionWarned) return;
+  liveSession.peerOldVersionWarned = true;
+  toast(trText('Yon moun nan live la dwe mete app la ajou ' +
+    'pou videyo a parèt.'));
+}
+function ensureLiveFrameImg() {
+  let img = $('live-frame-fallback');
+  if (img) return img;
+  const screen = $('live-screen');
+  if (!screen) return null;
+  img = document.createElement('img');
+  img.id = 'live-frame-fallback';
+  img.className = 'hidden';
+  img.alt = '';
+  img.setAttribute('data-no-i18n', '');
+  const video = $('live-video');
+  if (video && video.parentNode === screen) {
+    screen.insertBefore(img, video.nextSibling);
+  } else screen.appendChild(img);
+  const note = document.createElement('div');
+  note.id = 'live-frame-note';
+  note.className = 'hidden';
+  screen.appendChild(note);
+  return img;
+}
+function requestLiveFrameFallback() {
+  if (!liveIsViewer() || !liveSession.hostPhone ||
+      !liveSession.official || liveSession.source !== 'video') {
+    return false;
+  }
+  const now = Date.now();
+  if (liveSession.frameFallbackRequested &&
+      now - (liveSession.frameFallbackAt || 0) < 5000) return false;
+  liveSession.frameFallbackRequested = true;
+  liveSession.frameFallbackAt = now;
+  sendWs({ kind: 'live-signal', liveId: liveSession.id,
+    to: liveSession.hostPhone,
+    signal: { type: 'frame-fallback-request',
+      appVersion: APP_VERSION } });
+  return true;
+}
+function stopLiveFrameFallbackRequest() {
+  const img = $('live-frame-fallback');
+  if (img) img.classList.add('hidden');
+  const note = $('live-frame-note');
+  if (note) note.classList.add('hidden');
+  if (!liveIsViewer() || !liveSession.frameFallbackRequested) return;
+  liveSession.frameFallbackRequested = false;
+  if (liveSession.hostPhone) {
+    sendWs({ kind: 'live-signal', liveId: liveSession.id,
+      to: liveSession.hostPhone,
+      signal: { type: 'frame-fallback-stop',
+        appVersion: APP_VERSION } });
+  }
+}
+function handleLiveFrame(msg) {
+  if (!liveIsViewer() || !liveSession ||
+      String(liveSession.id) !== String(msg.liveId) ||
+      typeof msg.data !== 'string' || !msg.data) return;
+  const img = ensureLiveFrameImg();
+  if (!img) return;
+  img.src = 'data:image/jpeg;base64,' + msg.data;
+  img.classList.remove('hidden');
+  liveSession.frameFallbackAt = Date.now();
+  const remote = liveViewerRemoteStream();
+  const hasAudio = !!(remote && remote.getAudioTracks &&
+    remote.getAudioTracks().some((t) => t.readyState === 'live'));
+  const note = $('live-frame-note');
+  if (note) {
+    note.textContent = trText('Imaj live la ap pase an sekou ; ' +
+      'son an pase via koneksyon live la.');
+    note.classList.toggle('hidden', hasAudio);
+  }
+}
+let liveFrameRelayTimer = null;
+let liveFrameRelayBusy = false;
+let liveFrameRelaySeq = 0;
+let liveFrameRelayCanvas = null;
+function liveFrameRelayFps() {
+  const n = liveSession
+    ? Math.max(liveSession.peers.size,
+        liveSession.viewerCount || 0) : 0;
+  return n <= 5 ? 10 : n <= 20 ? 8 : 5;
+}
+function stopLiveFrameRelay() {
+  if (liveFrameRelayTimer) clearTimeout(liveFrameRelayTimer);
+  liveFrameRelayTimer = null;
+  liveFrameRelayBusy = false;
+  if (liveSession) liveSession.frameRequesters = new Set();
+}
+function startLiveFrameRelay() {
+  if (!liveSession || liveSession.role !== 'host' ||
+      !liveSession.official || liveSession.source !== 'video' ||
+      liveFrameRelayTimer) return false;
+  const tick = () => {
+    liveFrameRelayTimer = null;
+    if (!liveSession || liveSession.role !== 'host' ||
+        !liveSession.frameRequesters ||
+        !liveSession.frameRequesters.size) return;
+    sendLiveFrameRelayFrame();
+    liveFrameRelayTimer = setTimeout(tick,
+      Math.round(1000 / liveFrameRelayFps()));
+  };
+  liveFrameRelayTimer = setTimeout(tick, 30);
+  return true;
+}
+function sendLiveFrameRelayFrame() {
+  if (liveFrameRelayBusy || !liveSession ||
+      liveSession.role !== 'host' || liveSession.waiting) return;
+  const ws = state.ws;
+  if (!ws || ws.readyState !== WebSocket.OPEN) return;
+  if ((ws.bufferedAmount || 0) > 256 * 1024) return; // drop
+  const el = $('live-file-video');
+  if (!el || el.readyState < 2 || !el.videoWidth) return;
+  drawLiveGalleryFrame(el);
+  const src = liveGalleryCanvas;
+  if (!src || !src.width) return;
+  if (!liveFrameRelayCanvas) {
+    liveFrameRelayCanvas = document.createElement('canvas');
+  }
+  const scale = Math.min(1, 854 / src.width, 480 / src.height);
+  const w = Math.max(2, Math.round(src.width * scale));
+  const h = Math.max(2, Math.round(src.height * scale));
+  if (liveFrameRelayCanvas.width !== w ||
+      liveFrameRelayCanvas.height !== h) {
+    liveFrameRelayCanvas.width = w;
+    liveFrameRelayCanvas.height = h;
+  }
+  const ctx = liveFrameRelayCanvas.getContext('2d');
+  if (!ctx) return;
+  try { ctx.drawImage(src, 0, 0, w, h); } catch { return; }
+  if (!liveFrameRelayCanvas.toBlob) return;
+  liveFrameRelayBusy = true;
+  const liveId = liveSession.id;
+  liveFrameRelayCanvas.toBlob(async (blob) => {
+    liveFrameRelayBusy = false;
+    if (!blob || !liveSession || liveSession.id !== liveId ||
+        liveSession.role !== 'host') return;
+    if ((state.ws && state.ws.bufferedAmount || 0) >
+        256 * 1024) return; // drop frame, pa anpile
+    try {
+      const buf = new Uint8Array(await blob.arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < buf.length; i += 32768) {
+        bin += String.fromCharCode.apply(null,
+          buf.subarray(i, i + 32768));
+      }
+      sendWs({ kind: 'live-frame', liveId,
+        seq: ++liveFrameRelaySeq, ts: Date.now(), w, h,
+        appVersion: APP_VERSION, data: btoa(bin) });
+    } catch {}
+  }, 'image/jpeg', 0.6);
 }
 function applyLiveViewerMode() {
   const screen = $('live-screen');
@@ -11625,7 +11813,7 @@ async function joinLive(live) {
     initLiveInteract(); // 2.7.0 : kè/kòmantè/kado
     if (hostPhone) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
-        signal: { type: 'join' } });
+        signal: { type: 'join', appVersion: APP_VERSION } });
     }
   } catch (e) {
     cleanupLiveLocal();
@@ -11678,6 +11866,26 @@ async function handleLiveSignal(msg) {
   if (!signal || !signal.type || !from || isMyPhone(from)) return;
   if (!liveSession || String(liveSession.id) !== String(msg.liveId)) return;
   if (liveSession.role === 'host') {
+    if (livePeerVersionOld(signal.appVersion) &&
+        signal.type !== 'leave') warnLivePeerOldVersion();
+    if (signal.type === 'frame-fallback-request') {
+      if (!liveSession.frameRequesters) {
+        liveSession.frameRequesters = new Set();
+      }
+      liveSession.frameRequesters.add(from);
+      startLiveFrameRelay(); // 2.12.5
+      return;
+    }
+    if (signal.type === 'frame-fallback-stop' ||
+        signal.type === 'leave') {
+      if (liveSession.frameRequesters) {
+        liveSession.frameRequesters.delete(from);
+        if (!liveSession.frameRequesters.size) {
+          stopLiveFrameRelay();
+        }
+      }
+      if (signal.type === 'frame-fallback-stop') return;
+    }
     if (signal.type === 'join' || signal.type === 'renegotiate') {
       if (!liveSession.peers.has(from) &&
           liveSession.peers.size >= liveMaxViewers()) {
@@ -11705,7 +11913,8 @@ async function handleLiveSignal(msg) {
           alreadyPeer ? { iceRestart: true } : undefined);
         await peer.pc.setLocalDescription(offer);
         sendWs({ kind: 'live-signal', liveId: liveSession.id, to: from,
-          signal: { type: 'offer', sdp: peer.pc.localDescription } });
+          signal: { type: 'offer', sdp: peer.pc.localDescription,
+            appVersion: APP_VERSION } });
       } catch {}
       if (signal.type === 'join') {
         toast(contactName(from) + ' antre nan live la 🔴');
@@ -11734,6 +11943,9 @@ async function handleLiveSignal(msg) {
     return;
   }
   // Espektatè
+  if (livePeerVersionOld(signal.appVersion)) {
+    warnLivePeerOldVersion(); // 2.12.5 admin ansyen vèsyon
+  }
   if (signal.type === 'offer') {
     if (liveSession.pc && ['closed', 'failed'].includes(
         liveSession.pc.connectionState)) {
@@ -11796,6 +12008,11 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
+  stopLiveFrameRelay(); // 2.12.5
+  const frameImg = $('live-frame-fallback');
+  if (frameImg) { frameImg.classList.add('hidden'); frameImg.removeAttribute('src'); }
+  const frameNote = $('live-frame-note');
+  if (frameNote) frameNote.classList.add('hidden');
   stopLiveGalleryDrawLoop(); // 2.12.4
   liveMinimized = false; // 2.10.7
   const mini = $('live-mini-player');
@@ -13057,7 +13274,8 @@ function liveRenegotiate(session) {
     const offer = await peer.pc.createOffer();
     await peer.pc.setLocalDescription(offer);
     sendWs({ kind: 'live-signal', liveId: session.id, to: phone,
-      signal: { type: 'offer', sdp: peer.pc.localDescription } });
+      signal: { type: 'offer', sdp: peer.pc.localDescription,
+            appVersion: APP_VERSION } });
   };
 }
 /* Rekaptire videyo playlist aktyèl la epi ranplase tras yo sou
@@ -13311,7 +13529,8 @@ async function switchLiveSource(source) {
         const offer = await peer.pc.createOffer();
         await peer.pc.setLocalDescription(offer);
         sendWs({ kind: 'live-signal', liveId: session.id, to: phone,
-          signal: { type: 'offer', sdp: peer.pc.localDescription } });
+          signal: { type: 'offer', sdp: peer.pc.localDescription,
+            appVersion: APP_VERSION } });
       });
   } catch {
     stopLiveStream(newStream);

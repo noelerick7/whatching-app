@@ -1771,7 +1771,7 @@ body.settings-overlay-open { overflow: hidden; }
 #live-viewer-menu.hidden { display: none !important; }
 #btn-live-comment-emoji { display: none; }
 #live-screen.live-viewer-only {
-  --live-viewer-video-h: 38dvh;
+  --live-viewer-video-h: min(38dvh, 56.25vw);
   background: #0b0b12;
 }
 #live-screen.live-viewer-only #live-video {
@@ -2121,4 +2121,37 @@ body.settings-overlay-open { overflow: hidden; }
 }
 #live-screen.live-viewer-only #live-video {
   display: block; visibility: visible; opacity: 1; z-index: 1;
+}
+
+/* 2.12.5 : relè imaj sekou + layout tablèt espektatè */
+#live-frame-fallback {
+  position: absolute; z-index: 2; inset: 0 0 auto 0;
+  width: 100%; height: var(--live-viewer-video-h, 38dvh);
+  object-fit: cover; background: #000; pointer-events: none;
+}
+#live-frame-fallback.hidden, #live-frame-note.hidden {
+  display: none !important;
+}
+#live-frame-note {
+  position: absolute; z-index: 32; left: 12px;
+  top: calc(var(--live-viewer-video-h, 38dvh) - 38px);
+  max-width: calc(100% - 24px); padding: 6px 10px;
+  border-radius: 999px; background: rgba(8,8,14,.72);
+  color: #fff; font-size: 12.5px; font-weight: 700;
+  pointer-events: none;
+}
+#live-screen.live-viewer-only #live-video { z-index: 1; }
+#live-screen.live-viewer-only:fullscreen #live-frame-fallback,
+#live-screen.live-viewer-only.live-css-fullscreen
+  #live-frame-fallback { height: 100dvh; }
+#live-viewer-panel { overflow-y: auto; }
+.live-viewer-bottombar {
+  position: sticky; bottom: 0; z-index: 5;
+  background: #101018; padding-bottom: 2px;
+}
+@media (min-width: 700px) {
+  #live-screen.live-viewer-only {
+    --live-viewer-video-h: min(42dvh, 56.25vw);
+  }
+  #live-viewer-panel { padding-left: 28px; padding-right: 28px; }
 }
