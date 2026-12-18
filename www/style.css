@@ -2190,3 +2190,8 @@ body.settings-overlay-open { overflow: hidden; }
 .live-admin-share input{padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;width:100%;box-sizing:border-box}
 .live-admin-share button{padding:12px;border-radius:12px;border:0;background:#6d28d9;color:#fff;font-weight:700}
 .live-admin-share-note{font-size:13px;opacity:.85;margin:0}
+
+/* 2.13.2 kamera devan/dèyè */
+.live-camera-facing{margin:10px 0}.live-camera-facing-label{font-weight:800;margin-bottom:6px}
+.live-switch-camera-btn{position:absolute;z-index:30;right:12px;top:64px;padding:10px 14px;border:0;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-weight:800}
+.live-camera-device-labels{word-break:break-word}

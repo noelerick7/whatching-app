@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.13.1';
+const APP_VERSION = '2.13.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.13.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.13.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -683,6 +683,18 @@ Object.assign(I18N_DICT.zh, {"Admin Live": "管理员直播", "Paramèt live la"
 Object.assign(I18N_DICT.ja, {"Admin Live": "管理者ライブ", "Paramèt live la": "ライブ設定", "Live la ap fèt kounye a": "ライブ配信中", "Jere live la": "ライブを管理", "Kanpe live la": "ライブを停止", "Opsyon Admin": "管理者オプション", "Otorize kòmantè yo": "コメントを許可", "Otorize kado yo": "ギフトを許可", "Otorize ekran konplè a": "全画面を許可", "Voye yon notifikasyon": "通知を送信", "Live ou a ap fèt kounye a…": "ライブ配信中です…", "Kòmantè yo dezaktive pou live sa a.": "このライブではコメントが無効です。", "Kado yo dezaktive pou live sa a.": "このライブではギフトが無効です。", "Ekran konplè a dezaktive pou live sa a.": "このライブでは全画面が無効です。", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "接続中のすべてのユーザーに通知を送信しました ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "通知メッセージを入力（任意）："});
 Object.assign(I18N_DICT.ko, {"Admin Live": "관리자 라이브", "Paramèt live la": "라이브 설정", "Live la ap fèt kounye a": "라이브 진행 중", "Jere live la": "라이브 관리", "Kanpe live la": "라이브 중지", "Opsyon Admin": "관리자 옵션", "Otorize kòmantè yo": "댓글 허용", "Otorize kado yo": "선물 허용", "Otorize ekran konplè a": "전체 화면 허용", "Voye yon notifikasyon": "알림 보내기", "Live ou a ap fèt kounye a…": "라이브가 진행 중입니다…", "Kòmantè yo dezaktive pou live sa a.": "이 라이브에서는 댓글이 비활성화되었습니다.", "Kado yo dezaktive pou live sa a.": "이 라이브에서는 선물이 비활성화되었습니다.", "Ekran konplè a dezaktive pou live sa a.": "이 라이브에서는 전체 화면이 비활성화되었습니다.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "연결된 모든 사용자에게 알림을 보냈습니다 ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "알림 메시지를 입력하세요(선택):"});
 Object.assign(I18N_DICT.ru, {"Admin Live": "Админ эфира", "Paramèt live la": "Настройки эфира", "Live la ap fèt kounye a": "Эфир идёт", "Jere live la": "Управлять эфиром", "Kanpe live la": "Остановить эфир", "Opsyon Admin": "Опции админа", "Otorize kòmantè yo": "Разрешить комментарии", "Otorize kado yo": "Разрешить подарки", "Otorize ekran konplè a": "Разрешить полный экран", "Voye yon notifikasyon": "Отправить уведомление", "Live ou a ap fèt kounye a…": "Ваш эфир идёт…", "Kòmantè yo dezaktive pou live sa a.": "Комментарии отключены для этого эфира.", "Kado yo dezaktive pou live sa a.": "Подарки отключены для этого эфира.", "Ekran konplè a dezaktive pou live sa a.": "Полный экран отключён для этого эфира.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Уведомление отправлено всем подключённым пользователям ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Напишите текст уведомления (необязательно):"});
+Object.assign(I18N_DICT.fr, {"Chwazi kamera a": "Choisissez la caméra", "🤳 Kamera devan": "🤳 Caméra avant", "📷 Kamera dèyè": "📷 Caméra arrière", "🔄 Chanje kamera": "🔄 Changer de caméra", "Kamera devan an aktif 🤳": "Caméra avant active 🤳", "Kamera dèyè a aktif 📷": "Caméra arrière active 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Impossible de changer de caméra maintenant. Le live continue avec la caméra actuelle.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Cette caméra n'est pas disponible sur cet appareil. Choisissez l'autre caméra."});
+Object.assign(I18N_DICT.en, {"Chwazi kamera a": "Choose the camera", "🤳 Kamera devan": "🤳 Front camera", "📷 Kamera dèyè": "📷 Back camera", "🔄 Chanje kamera": "🔄 Switch camera", "Kamera devan an aktif 🤳": "Front camera on 🤳", "Kamera dèyè a aktif 📷": "Back camera on 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Can't switch camera now. The live continues with the current camera.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "That camera isn't available on this device. Choose the other camera."});
+Object.assign(I18N_DICT.es, {"Chwazi kamera a": "Elige la cámara", "🤳 Kamera devan": "🤳 Cámara frontal", "📷 Kamera dèyè": "📷 Cámara trasera", "🔄 Chanje kamera": "🔄 Cambiar cámara", "Kamera devan an aktif 🤳": "Cámara frontal activa 🤳", "Kamera dèyè a aktif 📷": "Cámara trasera activa 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "No se puede cambiar la cámara ahora. El directo sigue con la cámara actual.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Esa cámara no está disponible en este dispositivo. Elige la otra."});
+Object.assign(I18N_DICT.pt, {"Chwazi kamera a": "Escolha a câmera", "🤳 Kamera devan": "🤳 Câmera frontal", "📷 Kamera dèyè": "📷 Câmera traseira", "🔄 Chanje kamera": "🔄 Trocar câmera", "Kamera devan an aktif 🤳": "Câmera frontal ativa 🤳", "Kamera dèyè a aktif 📷": "Câmera traseira ativa 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Não foi possível trocar a câmera agora. A live continua com a câmera atual.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Essa câmera não está disponível neste aparelho. Escolha a outra."});
+Object.assign(I18N_DICT.de, {"Chwazi kamera a": "Kamera wählen", "🤳 Kamera devan": "🤳 Frontkamera", "📷 Kamera dèyè": "📷 Rückkamera", "🔄 Chanje kamera": "🔄 Kamera wechseln", "Kamera devan an aktif 🤳": "Frontkamera aktiv 🤳", "Kamera dèyè a aktif 📷": "Rückkamera aktiv 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Kamerawechsel jetzt nicht möglich. Der Live geht mit der aktuellen Kamera weiter.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Diese Kamera ist auf diesem Gerät nicht verfügbar. Wähle die andere."});
+Object.assign(I18N_DICT.it, {"Chwazi kamera a": "Scegli la fotocamera", "🤳 Kamera devan": "🤳 Fotocamera anteriore", "📷 Kamera dèyè": "📷 Fotocamera posteriore", "🔄 Chanje kamera": "🔄 Cambia fotocamera", "Kamera devan an aktif 🤳": "Fotocamera anteriore attiva 🤳", "Kamera dèyè a aktif 📷": "Fotocamera posteriore attiva 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Impossibile cambiare fotocamera ora. La live continua con quella attuale.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Questa fotocamera non è disponibile su questo dispositivo. Scegli l'altra."});
+Object.assign(I18N_DICT.nl, {"Chwazi kamera a": "Kies de camera", "🤳 Kamera devan": "🤳 Voorcamera", "📷 Kamera dèyè": "📷 Achtercamera", "🔄 Chanje kamera": "🔄 Camera wisselen", "Kamera devan an aktif 🤳": "Voorcamera actief 🤳", "Kamera dèyè a aktif 📷": "Achtercamera actief 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Camera wisselen lukt nu niet. De live gaat door met de huidige camera.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Die camera is niet beschikbaar op dit apparaat. Kies de andere."});
+Object.assign(I18N_DICT.ar, {"Chwazi kamera a": "اختر الكاميرا", "🤳 Kamera devan": "🤳 الكاميرا الأمامية", "📷 Kamera dèyè": "📷 الكاميرا الخلفية", "🔄 Chanje kamera": "🔄 تبديل الكاميرا", "Kamera devan an aktif 🤳": "الكاميرا الأمامية مفعّلة 🤳", "Kamera dèyè a aktif 📷": "الكاميرا الخلفية مفعّلة 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "لا يمكن تبديل الكاميرا الآن. يستمر البث بالكاميرا الحالية.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "هذه الكاميرا غير متاحة على هذا الجهاز. اختر الكاميرا الأخرى."});
+Object.assign(I18N_DICT.zh, {"Chwazi kamera a": "选择摄像头", "🤳 Kamera devan": "🤳 前置摄像头", "📷 Kamera dèyè": "📷 后置摄像头", "🔄 Chanje kamera": "🔄 切换摄像头", "Kamera devan an aktif 🤳": "前置摄像头已启用 🤳", "Kamera dèyè a aktif 📷": "后置摄像头已启用 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "现在无法切换摄像头，直播将继续使用当前摄像头。", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "此设备没有该摄像头，请选择另一个。"});
+Object.assign(I18N_DICT.ja, {"Chwazi kamera a": "カメラを選んでください", "🤳 Kamera devan": "🤳 前面カメラ", "📷 Kamera dèyè": "📷 背面カメラ", "🔄 Chanje kamera": "🔄 カメラ切替", "Kamera devan an aktif 🤳": "前面カメラが有効です 🤳", "Kamera dèyè a aktif 📷": "背面カメラが有効です 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "今はカメラを切り替えられません。現在のカメラでライブを続けます。", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "この端末ではそのカメラは使えません。もう一方を選んでください。"});
+Object.assign(I18N_DICT.ko, {"Chwazi kamera a": "카메라 선택", "🤳 Kamera devan": "🤳 전면 카메라", "📷 Kamera dèyè": "📷 후면 카메라", "🔄 Chanje kamera": "🔄 카메라 전환", "Kamera devan an aktif 🤳": "전면 카메라 켜짐 🤳", "Kamera dèyè a aktif 📷": "후면 카메라 켜짐 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "지금은 카메라를 바꿀 수 없어요. 현재 카메라로 라이브가 계속돼요.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "이 기기에서는 그 카메라를 쓸 수 없어요. 다른 카메라를 선택하세요."});
+Object.assign(I18N_DICT.ru, {"Chwazi kamera a": "Выберите камеру", "🤳 Kamera devan": "🤳 Фронтальная камера", "📷 Kamera dèyè": "📷 Основная камера", "🔄 Chanje kamera": "🔄 Сменить камеру", "Kamera devan an aktif 🤳": "Фронтальная камера включена 🤳", "Kamera dèyè a aktif 📷": "Основная камера включена 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Сейчас нельзя сменить камеру. Эфир продолжается с текущей камерой.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Эта камера недоступна на устройстве. Выберите другую."});
 function trText(text) {
   if (!text || currentLang === 'ht') return text;
   const dict = I18N_DICT[currentLang];
@@ -3298,7 +3310,7 @@ function connectWs() {
     } else if (msg.kind === 'live-dislike') {
       handleLiveDislike(msg); // 2.12.2
     } else if (msg.kind === 'live-external-links') {
-      handleLiveExternalLinks(msg); // 2.13.1
+      handleLiveExternalLinks(msg); // 2.13.2
     } else if (msg.kind === 'live-options') {
       handleLiveOptions(msg); // 2.12.3 opsyon admin
     } else if (msg.kind === 'live-comment') {
@@ -10128,7 +10140,7 @@ function handleLiveDislike(msg) {
   }
   renderLiveViewerPanel();
 }
-/* 2.13.1 : pataje live NEVIATALK la sou Facebook / YouTube /
+/* 2.13.2 : pataje live NEVIATALK la sou Facebook / YouTube /
    WhatsApp / kopye. Facebook gen lyen pataj ofisyèl ; YouTube
    pa gen pataj tèks ofisyèl, donk nou kopye tèks la epi louvri
    YouTube pou kole l (onèt, pa fo bouton). */
@@ -10221,7 +10233,7 @@ function shareLiveInvite() {
   }
   sheet.classList.remove('hidden');
 }
-/* 2.13.1 : banyè espektatè « Gade sou Facebook/YouTube » lè
+/* 2.13.2 : banyè espektatè « Gade sou Facebook/YouTube » lè
    animatè a anonse lyen ekstèn yo. */
 function renderLiveExternalBanner() {
   const box = $('live-external-banner');
@@ -10497,7 +10509,7 @@ function renderLiveViewerPanel() {
     el.textContent = labels[el.dataset.liveViewerLabel] || '';
   }
   updateLiveAudioButton();
-  renderLiveExternalBanner(); // 2.13.1
+  renderLiveExternalBanner(); // 2.13.2
   $('btn-live-viewer-menu').setAttribute('aria-label',
     trText('Plis opsyon'));
   $('btn-live-viewer-rotate').textContent =
@@ -10804,7 +10816,7 @@ function renderLiveAdminPanel() {
     liveAdminManageOpen ? 'true' : 'false');
   $('btn-live-admin-stats').setAttribute('aria-expanded',
     liveAdminStatsOpen ? 'true' : 'false');
-  // 2.13.1 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
+  // 2.13.2 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
   const fbUrl = $('live-admin-facebook-url');
   if (fbUrl && document.activeElement !== fbUrl) {
     fbUrl.value = liveSession.facebookUrl || getLiveLink('facebook') || '';
@@ -10874,7 +10886,7 @@ function saveLiveRestreamKeysSilent() {
   store.set('restream_youtube_key',
     ($('live-admin-yt-stream-key').value || '').trim());
 }
-/* 2.13.1 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
+/* 2.13.2 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
    Kle difizyon yo PA janm pati : yo rete nan store lokal la. */
 async function announceLiveExternalLinks() {
   if (!liveSession || !liveIsAdminHost()) return;
@@ -11282,7 +11294,8 @@ function applyLivePreviewMode() {
   video.classList.toggle('live-fit-cover',
     liveDisplayFit === 'cover');
   video.classList.toggle('live-preview-mirrored',
-    host && source === 'camera');
+    host && source === 'camera' &&
+      (liveSession.cameraFacing || liveCameraFacing) === 'user');
   video.dataset.liveSource = source;
   video.dataset.liveRole = host ? 'host' : 'viewer';
   video.dataset.liveFit = liveDisplayFit;
@@ -11300,8 +11313,10 @@ function updateLiveHud() {
   if (note) {
     note.textContent = !host ? ''
       : source === 'camera'
-        ? trText('Preview kamera a an miwa pou ou ; ' +
-            'espektatè yo wè w nòmalman')
+        ? ((liveSession.cameraFacing || liveCameraFacing) === 'user'
+          ? trText('Preview kamera a an miwa pou ou ; ' +
+              'espektatè yo wè w nòmalman')
+          : trText('Sa w ap wè a se sa espektatè yo wè'))
         : trText('Sa w ap wè a se sa espektatè yo wè');
     note.classList.toggle('hidden', !host);
   }
@@ -12478,6 +12493,7 @@ async function startLive() {
       viewers: live.viewers || [], connected: true,
       official: !!live.official || official,
       source: liveSourceFromServer(live.source || source),
+      cameraFacing: liveCameraFacing,
       likeCount: live.likeCount || 0, giftTotal: live.giftTotal || 0,
       topGifters: live.topGifters || [],
       maxViewers: live.maxViewers || LIVE_MAX_VIEWERS, comments: [],
@@ -12950,6 +12966,9 @@ const LIVE_GIFTS = [
   { id: 'trophy', emoji: '🏆', name: 'Twofe', points: 2000 },
 ];
 let liveSource = 'camera'; // camera | video | screen (chwa anvan live la)
+let liveCameraFacing = store.get('live_camera_facing', 'user') === 'environment' ? 'environment' : 'user'; // 2.13.2 devan/dèyè, sonje chwa a
+let liveCameraDeviceLabels = [];
+let liveCameraSwitchBusy = false;
 let liveOfficialNext = false; // admin sèlman : pwochen live la ofisyèl
 let liveFileObjectUrl = null;
 
@@ -14187,6 +14206,247 @@ async function refreshLiveCaptureAfterPlaylistChange(seq) {
   }
   return true;
 }
+
+/* 2.13.2 : KAMERA DEVAN / DÈYÈ — chwa anvan live la + 🔄
+   pandan live la. facingMode exact an premye, ideal an sekou,
+   nenpòt kamera an dènye sekou ; non aparèy yo (enumerateDevices)
+   parèt si navigatè a bay yo. */
+function liveCameraFacingLabel(facing) {
+  return facing === 'environment' ? '📷 Kamera dèyè'
+    : '🤳 Kamera devan';
+}
+function setLiveCameraFacing(facing, opts) {
+  liveCameraFacing = facing === 'environment' ? 'environment' : 'user';
+  store.set('live_camera_facing', liveCameraFacing);
+  if (liveSession && liveSession.role === 'host' &&
+      liveSession.source === 'camera' && !(opts && opts.keepSession)) {
+    liveSession.cameraFacing = liveCameraFacing;
+  }
+  renderLiveCameraFacingUI();
+  applyLivePreviewMode();
+  return liveCameraFacing;
+}
+async function refreshLiveCameraDeviceLabels() {
+  try {
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.enumerateDevices) return [];
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    liveCameraDeviceLabels = devices
+      .filter((d) => d.kind === 'videoinput' && d.label)
+      .map((d) => d.label);
+  } catch { liveCameraDeviceLabels = []; }
+  renderLiveCameraFacingUI();
+  return liveCameraDeviceLabels;
+}
+function liveCameraActualFacing(stream, requested) {
+  const track = stream && stream.getVideoTracks()[0];
+  const settings = track && track.getSettings
+    ? track.getSettings() : {};
+  if (settings.facingMode === 'environment' ||
+      settings.facingMode === 'user') return settings.facingMode;
+  const label = ((track && track.label) || '').toLowerCase();
+  if (/back|rear|environment|dèyè|arrière|trasera/.test(label)) {
+    return 'environment';
+  }
+  if (/front|user|selfie|devan|avant|frontal/.test(label)) {
+    return 'user';
+  }
+  return requested;
+}
+async function getLiveCameraStream(facing) {
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+    throw new Error(trText(
+      'Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.'));
+  }
+  const want = facing === 'environment' ? 'environment' : 'user';
+  const attempts = [
+    { audio: true, video: { facingMode: { exact: want } } },
+    { audio: true, video: { facingMode: { ideal: want } } },
+    { audio: true, video: true },
+  ];
+  let lastError = null;
+  for (const constraints of attempts) {
+    try {
+      const stream = await navigator.mediaDevices
+        .getUserMedia(constraints);
+      const actual = liveCameraActualFacing(stream, want);
+      stream._neviatalkCameraFacing = actual;
+      if (actual !== want && constraints !== attempts[2]) {
+        // Kontwòl la pa t respekte : eseye pwochen nivo a.
+        try { stream.getTracks().forEach((t) => t.stop()); } catch {}
+        continue;
+      }
+      setLiveCameraFacing(actual);
+      refreshLiveCameraDeviceLabels().catch(() => {});
+      return stream;
+    } catch (e) {
+      lastError = e;
+      if (e && (e.name === 'NotAllowedError' ||
+          e.name === 'SecurityError')) break;
+    }
+  }
+  if (lastError && (lastError.name === 'OverconstrainedError' ||
+      lastError.name === 'NotFoundError' ||
+      lastError.name === 'DevicesNotFoundError')) {
+    throw new Error(trText(
+      'Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.'));
+  }
+  throw new Error('Kamera/mikwo a pa disponib. ' +
+    'Bay app la pèmisyon yo pou live la.');
+}
+function liveCameraFacingHtml() {
+  return '<div class="live-camera-facing" data-live-camera-facing>' +
+    '<div class="live-camera-facing-label">Chwazi kamera a</div>' +
+    '<div class="live-source-row">' +
+    '<button type="button" class="live-source-btn" ' +
+    'data-live-facing="user">🤳 Kamera devan</button>' +
+    '<button type="button" class="live-source-btn" ' +
+    'data-live-facing="environment">📷 Kamera dèyè</button></div>' +
+    '<p class="settings-note live-camera-device-labels hidden" ' +
+    'data-no-i18n></p></div>';
+}
+function bindLiveCameraFacing(rootEl) {
+  const scope = rootEl || document;
+  for (const btn of scope.querySelectorAll('[data-live-facing]')) {
+    if (btn.dataset.liveFacingBound) continue;
+    btn.dataset.liveFacingBound = '1';
+    btn.addEventListener('click', () =>
+      chooseLiveCameraFacing(btn.dataset.liveFacing));
+  }
+  renderLiveCameraFacingUI();
+}
+function renderLiveCameraFacingUI() {
+  const current = liveSession && liveSession.role === 'host' &&
+      liveSession.source === 'camera'
+    ? (liveSession.cameraFacing || liveCameraFacing)
+    : liveCameraFacing;
+  for (const btn of document.querySelectorAll('[data-live-facing]')) {
+    const active = btn.dataset.liveFacing === current;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.disabled = liveCameraSwitchBusy;
+  }
+  const labels = liveCameraDeviceLabels.filter(Boolean);
+  for (const el of document.querySelectorAll(
+      '.live-camera-device-labels')) {
+    el.textContent = labels.length ? '📷 ' + labels.join(' · ') : '';
+    el.classList.toggle('hidden', !labels.length);
+  }
+  const switchBtn = $('btn-live-switch-camera');
+  if (switchBtn) {
+    const show = !!(liveSession && liveSession.role === 'host' &&
+      liveSession.source === 'camera');
+    switchBtn.classList.toggle('hidden', !show);
+    switchBtn.disabled = liveCameraSwitchBusy;
+    switchBtn.textContent = trText('🔄 Chanje kamera');
+    switchBtn.setAttribute('aria-label',
+      trText('🔄 Chanje kamera') + ' — ' +
+      trText(liveCameraFacingLabel(current)));
+  }
+}
+async function chooseLiveCameraFacing(facing) {
+  const want = facing === 'environment' ? 'environment' : 'user';
+  if (liveSession && liveSession.role === 'host') {
+    if (liveSession.source !== 'camera') {
+      setLiveCameraFacing(want, { keepSession: true });
+      await switchLiveSource('camera');
+      return;
+    }
+    if ((liveSession.cameraFacing || liveCameraFacing) === want) {
+      renderLiveCameraFacingUI();
+      return;
+    }
+    await switchLiveCamera(want);
+    return;
+  }
+  setLiveCameraFacing(want);
+  toast(trText(want === 'environment'
+    ? 'Kamera dèyè a aktif 📷' : 'Kamera devan an aktif 🤳'));
+}
+/* Chanje kamera pandan live la : nouvo tras videyo a ranplase
+   ansyen an sou TOUT peer yo (replaceTrack, san renegosyasyon),
+   preview a chanje, son an rete menm tras la, relè imaj/son
+   an kontinye (li desine preview a). Si l echwe, ansyen
+   kamera a rete epi live la pa koupe. */
+async function switchLiveCamera(facing) {
+  if (!liveSession || liveSession.role !== 'host' ||
+      liveSession.source !== 'camera' || liveCameraSwitchBusy) {
+    return false;
+  }
+  const session = liveSession;
+  const want = facing === 'environment' ? 'environment' : 'user';
+  liveCameraSwitchBusy = true;
+  renderLiveCameraFacingUI();
+  let newStream = null;
+  try {
+    newStream = await getLiveCameraStream(want);
+    if (liveSession !== session) {
+      stopLiveStream(newStream);
+      return false;
+    }
+    const newTrack = newStream.getVideoTracks()[0];
+    if (!newTrack) throw new Error('no-video-track');
+    try { newTrack.enabled = true; } catch {}
+    if ('contentHint' in newTrack) {
+      try { newTrack.contentHint = 'motion'; } catch {}
+    }
+    for (const peer of session.peers.values()) {
+      const pc = peer.pc || peer;
+      let replaced = false;
+      for (const sender of pc.getSenders()) {
+        if (sender.track && sender.track.kind === 'video') {
+          await sender.replaceTrack(newTrack);
+          replaced = true;
+          break;
+        }
+      }
+      if (!replaced) pc.addTrack(newTrack, session.stream);
+    }
+    const oldTracks = session.stream
+      ? session.stream.getVideoTracks() : [];
+    if (session.stream) {
+      for (const t of oldTracks) {
+        try { session.stream.removeTrack(t); } catch {}
+      }
+      session.stream.addTrack(newTrack);
+    } else {
+      session.stream = newStream;
+    }
+    // Son nouvo stream la pa bezwen : ansyen mikwo a kontinye.
+    for (const t of newStream.getAudioTracks()) {
+      try { t.stop(); } catch {}
+    }
+    for (const t of oldTracks) {
+      if (t !== newTrack) { try { t.stop(); } catch {} }
+    }
+    const actual = newStream._neviatalkCameraFacing || want;
+    session.cameraFacing = actual;
+    setLiveCameraFacing(actual);
+    const video = $('live-video');
+    if (video) {
+      video.muted = true;
+      video.srcObject = session.stream;
+      if (video.paused) video.play().catch(() => {});
+    }
+    ensureLiveHostPreview();
+    applyLivePreviewMode(); // miwa = kamera devan sèlman
+    updateLiveHud();
+    toast(trText(actual === 'environment'
+      ? 'Kamera dèyè a aktif 📷' : 'Kamera devan an aktif 🤳'));
+    return true;
+  } catch (e) {
+    if (newStream) stopLiveStream(newStream);
+    toast(e && e.message && /pa disponib/.test(e.message)
+      ? e.message
+      : trText('Pa ka chanje kamera a kounye a. ' +
+          'Live la kontinye ak kamera aktyèl la.'));
+    return false;
+  } finally {
+    liveCameraSwitchBusy = false;
+    renderLiveCameraFacingUI();
+  }
+}
 async function getLiveSourceStream(source) {
   if (source === 'video') {
     const el = $('live-file-video');
@@ -14228,10 +14488,7 @@ async function getLiveSourceStream(source) {
     await addLiveMicIfNoAudio(stream);
     return stream;
   }
-  try { return await getLocalStream(true); } catch {
-    throw new Error('Kamera/mikwo a pa disponib. ' +
-      'Bay app la pèmisyon yo pou live la.');
-  }
+  return getLiveCameraStream(liveCameraFacing);
 }
 /* Ranplase tras videyo+odiyo sou tout peer animatè a. Si yon kalite
    tras pat egziste anvan (egzanp live la te kòmanse san son),
@@ -14344,6 +14601,10 @@ async function switchLiveSource(source) {
   }
   session.stream = newStream;
   session.source = source;
+  if (source === 'camera') {
+    session.cameraFacing = newStream._neviatalkCameraFacing ||
+      liveCameraFacing;
+  }
   liveSource = source;
   const video = $('live-video');
   video.muted = true;
@@ -14429,6 +14690,7 @@ function updateLiveSourceUI() {
     hostBar.classList.toggle('hidden',
       !(advanced && liveSession && liveSession.role === 'host'));
   }
+  renderLiveCameraFacingUI();
   if (liveSession) updateLiveHud();
   const loopBtn = $('btn-live-video-loop');
   if (loopBtn) loopBtn.classList.toggle('active',
@@ -14823,7 +15085,7 @@ function ensureLiveInteractUI() {
     'class="live-host-playlist-open">' +
     '🎞️ Chwazi videyo nan playlist la</button>' +
     '<div id="live-host-source-body" class="hidden">' +
-    liveSourceButtonsHtml() +
+    liveSourceButtonsHtml() + liveCameraFacingHtml() +
     '<div id="live-host-file-slot"></div>' +
     '<div id="live-file-controls" class="live-file-controls hidden">' +
     '<button type="button" id="btn-live-video-back" ' +
@@ -14837,6 +15099,18 @@ function ensureLiveInteractUI() {
     liveTrimControlsHtml('live-host') +
     livePlaylistHtml('live-host') + '</div>';
   screen.appendChild(hostBar);
+  const switchCamBtn = document.createElement('button');
+  switchCamBtn.id = 'btn-live-switch-camera';
+  switchCamBtn.type = 'button';
+  switchCamBtn.className = 'live-switch-camera-btn hidden';
+  switchCamBtn.textContent = '🔄 Chanje kamera';
+  switchCamBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const current = liveSession && liveSession.cameraFacing
+      ? liveSession.cameraFacing : liveCameraFacing;
+    switchLiveCamera(current === 'environment' ? 'user' : 'environment');
+  });
+  screen.appendChild(switchCamBtn);
   const interact = document.createElement('div');
   interact.id = 'live-interact';
   interact.innerHTML =
@@ -14874,6 +15148,7 @@ function ensureLiveInteractUI() {
     btn.addEventListener('click', () =>
       selectLiveSource(btn.dataset.liveSource));
   }
+  bindLiveCameraFacing(screen);
   $('btn-live-host-source-toggle').addEventListener('click', (e) => {
     const body = $('live-host-source-body');
     const show = body.classList.contains('hidden');
@@ -14970,7 +15245,7 @@ function injectLive270UI() {
   panel.id = 'live-source-panel';
   panel.innerHTML =
     '<h2>Sous live la</h2>' +
-    liveSourceButtonsHtml() +
+    liveSourceButtonsHtml() + liveCameraFacingHtml() +
     '<p id="live-camera-only-note" class="settings-note">📷 Ak 500 abòne, live NEVIATALK la se ak kamera sèlman. Videyo sou telefòn nan, playlist la ak pataje ekran pa disponib pou live nòmal la.</p>' +
     '<p id="live-source-video-note" class="settings-note">Chwazi yon videyo sou aparèy ou a, ' +
     'gade l anvan, epi live la ap pase videyo a. Ou ka mete poz, ' +
@@ -14996,6 +15271,7 @@ function injectLive270UI() {
     btn.addEventListener('click', () =>
       selectLiveSource(btn.dataset.liveSource));
   }
+  bindLiveCameraFacing(panel);
   $('btn-live-official-toggle').addEventListener('click', () =>
     setLiveOfficialNext(!liveOfficialNext));
   $('btn-open-nvlive').addEventListener('click', openNeviatalkLive);
@@ -15122,7 +15398,7 @@ function injectNeviatalkLiveUI() {
     'accept="video/*,.mp4,.mov,.mkv,.webm,.3gp,.m4v" multiple></div>' +
     '<div id="nvlive-camera-panel" class="nvlive-panel hidden">' +
     '<p class="settings-note">Kamera telefòn ou a ap pase an dirèk ' +
-    'pou tout moun.</p></div>' +
+    'pou tout moun.</p>' + liveCameraFacingHtml() + '</div>' +
     '<div id="nvlive-screen-panel" class="nvlive-panel hidden">' +
     '<p class="settings-note">Pataje ekran an mache nan app la : ' +
     'Android ap mande w pèmisyon, epi ekran telefòn ou a ap ' +
@@ -15197,6 +15473,7 @@ function renderNeviatalkLiveMode() {
     const panel = $('nvlive-' + m + '-panel');
     if (panel) panel.classList.toggle('hidden', m !== mode);
   }
+  bindLiveCameraFacing(document);
   updateNeviatalkLiveStartButton(); // 2.10.3
 }
 function selectNeviatalkLiveMode(mode) {
