@@ -2125,7 +2125,7 @@ body.settings-overlay-open { overflow: hidden; }
 
 /* 2.12.5 : relè imaj sekou + layout tablèt espektatè */
 #live-frame-fallback {
-  position: absolute; z-index: 2; inset: 0 0 auto 0;
+  position: absolute; z-index: 5; display: block; visibility: visible; opacity: 1; inset: 0 0 auto 0;
   width: 100%; height: var(--live-viewer-video-h, 38dvh);
   object-fit: cover; background: #000; pointer-events: none;
 }

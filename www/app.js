@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.7';
+const APP_VERSION = '2.12.8';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.7';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.8';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -620,17 +620,29 @@ Object.assign(I18N_DICT.ja, {"Yon moun nan live la dwe mete app la ajou pou vide
 Object.assign(I18N_DICT.ko, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "라이브 참여자 중 한 명이 앱을 업데이트해야 영상이 표시됩니다.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "라이브 화면은 예비 채널을 사용 중이며, 소리는 라이브 연결로 전달됩니다."});
 Object.assign(I18N_DICT.ru, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Одному из участников эфира нужно обновить приложение, чтобы появилось видео.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "Картинка эфира идёт по резервному каналу; звук — через соединение эфира."});
 Object.assign(I18N_DICT.fr, {"Aktive son an": "Activer le son", "Koupe son an": "Couper le son", "Tape 🔊 pou son an soti.": "Touchez 🔊 pour entendre le son."});
+Object.assign(I18N_DICT.fr, {"Ap tann imaj live la…": "En attente de l’image du live…"});
 Object.assign(I18N_DICT.en, {"Aktive son an": "Turn sound on", "Koupe son an": "Mute sound", "Tape 🔊 pou son an soti.": "Tap 🔊 to hear the sound."});
+Object.assign(I18N_DICT.en, {"Ap tann imaj live la…": "Waiting for the live image…"});
 Object.assign(I18N_DICT.es, {"Aktive son an": "Activar el sonido", "Koupe son an": "Silenciar", "Tape 🔊 pou son an soti.": "Toca 🔊 para escuchar el sonido."});
+Object.assign(I18N_DICT.es, {"Ap tann imaj live la…": "Esperando la imagen del directo…"});
 Object.assign(I18N_DICT.pt, {"Aktive son an": "Ativar o som", "Koupe son an": "Silenciar", "Tape 🔊 pou son an soti.": "Toque em 🔊 para ouvir o som."});
+Object.assign(I18N_DICT.pt, {"Ap tann imaj live la…": "Aguardando a imagem da live…"});
 Object.assign(I18N_DICT.de, {"Aktive son an": "Ton einschalten", "Koupe son an": "Ton stummschalten", "Tape 🔊 pou son an soti.": "Tippe auf 🔊, um den Ton zu hören."});
+Object.assign(I18N_DICT.de, {"Ap tann imaj live la…": "Warten auf das Live-Bild…"});
 Object.assign(I18N_DICT.it, {"Aktive son an": "Attiva l’audio", "Koupe son an": "Disattiva l’audio", "Tape 🔊 pou son an soti.": "Tocca 🔊 per sentire l’audio."});
+Object.assign(I18N_DICT.it, {"Ap tann imaj live la…": "In attesa dell’immagine della diretta…"});
 Object.assign(I18N_DICT.nl, {"Aktive son an": "Geluid aanzetten", "Koupe son an": "Geluid dempen", "Tape 🔊 pou son an soti.": "Tik op 🔊 om het geluid te horen."});
+Object.assign(I18N_DICT.nl, {"Ap tann imaj live la…": "Wachten op het livebeeld…"});
 Object.assign(I18N_DICT.ar, {"Aktive son an": "تشغيل الصوت", "Koupe son an": "كتم الصوت", "Tape 🔊 pou son an soti.": "اضغط 🔊 لسماع الصوت."});
+Object.assign(I18N_DICT.ar, {"Ap tann imaj live la…": "في انتظار صورة البث…"});
 Object.assign(I18N_DICT.zh, {"Aktive son an": "开启声音", "Koupe son an": "静音", "Tape 🔊 pou son an soti.": "点按 🔊 听声音。"});
+Object.assign(I18N_DICT.zh, {"Ap tann imaj live la…": "正在等待直播画面…"});
 Object.assign(I18N_DICT.ja, {"Aktive son an": "音声をオン", "Koupe son an": "音声をオフ", "Tape 🔊 pou son an soti.": "🔊をタップして音声を聞く。"});
+Object.assign(I18N_DICT.ja, {"Ap tann imaj live la…": "ライブ映像を待っています…"});
 Object.assign(I18N_DICT.ko, {"Aktive son an": "소리 켜기", "Koupe son an": "소리 끄기", "Tape 🔊 pou son an soti.": "🔊를 눌러 소리를 들으세요."});
+Object.assign(I18N_DICT.ko, {"Ap tann imaj live la…": "라이브 영상을 기다리는 중…"});
 Object.assign(I18N_DICT.ru, {"Aktive son an": "Включить звук", "Koupe son an": "Выключить звук", "Tape 🔊 pou son an soti.": "Нажмите 🔊, чтобы услышать звук."});
+Object.assign(I18N_DICT.ru, {"Ap tann imaj live la…": "Ожидание изображения эфира…"});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -3279,6 +3291,13 @@ function connectWs() {
       handleGroupCallSignal(msg);
     } else if (msg.kind === 'group-call-full') {
       handleGroupCallFull(msg);
+    } else if (msg.kind === 'live-relay-start') {
+      if (liveSession && String(liveSession.id) === String(msg.liveId)) {
+        liveSession.viewerCount = Math.max(liveSession.viewerCount || 0,
+          Number(msg.viewerCount) || 1);
+        hostAutoStartLiveRelay('server-join');
+        startLiveAudioRelay();
+      }
     } else if (msg.kind === 'live-frame') {
       handleLiveFrame(msg); // 2.12.7 relè imaj sekou
     } else if (msg.kind === 'live-audio') {
@@ -9375,7 +9394,7 @@ function liveViewerWatchdog() {
   if (frames) {
     liveSession.viewerPlayingAt = Date.now();
     liveSession.viewerRenegotiations = 0;
-    stopLiveFrameFallbackRequest(); // 2.12.7 imaj WebRTC OK
+    requestLiveFrameFallback(); // 2.12.8 relè a rete aktif (WebRTC ka dekode imaj nwa)
     return;
   }
   requestLiveFrameFallback(); // 2.12.7 relè imaj sekou
@@ -9409,7 +9428,7 @@ function requestLiveRenegotiation(reason) {
    espektatè a montre yo anba kontwòl yo. Son an rete via
    WebRTC si tras odiyo a la. Depi imaj WebRTC yo dekode,
    espektatè a kanpe demann nan epi imaj sekou a kache. */
-const LIVE_FRAME_MIN_VERSION = '2.12.7';
+const LIVE_FRAME_MIN_VERSION = '2.12.8';
 function livePeerVersionOld(v) {
   return !v || (typeof compareVersions === 'function' &&
     compareVersions(String(v), LIVE_FRAME_MIN_VERSION) < 0);
@@ -9450,6 +9469,13 @@ function requestLiveFrameFallback() {
       now - (liveSession.frameFallbackAt || 0) < 5000) return false;
   liveSession.frameFallbackRequested = true;
   liveSession.frameFallbackAt = now;
+  ensureLiveFrameImg();
+  const waitNote = $('live-frame-note');
+  if (waitNote && !liveSession.frameReceivedAt) {
+    waitNote.textContent = trText('Ap tann imaj live la…');
+    waitNote.classList.remove('hidden');
+  }
+  console.log('[live-frame] request live=' + liveSession.id);
   sendWs({ kind: 'live-signal', liveId: liveSession.id,
     to: liveSession.hostPhone,
     signal: { type: 'frame-fallback-request',
@@ -9476,6 +9502,8 @@ function handleLiveFrame(msg) {
       typeof msg.data !== 'string' || !msg.data) return;
   const img = ensureLiveFrameImg();
   if (!img) return;
+  if (!liveSession.frameReceivedAt) console.log('[live-frame] first frame seq=' + (msg.seq||0));
+  liveSession.frameReceivedAt = Date.now();
   img.src = 'data:image/jpeg;base64,' + msg.data;
   img.classList.remove('hidden');
   liveSession.frameFallbackAt = Date.now();
@@ -9487,6 +9515,16 @@ function handleLiveFrame(msg) {
     note.textContent = trText('Tape 🔊 pou son an soti.');
     note.classList.toggle('hidden', !liveAudioRelayNeedsGesture());
   }
+}
+function hostAutoStartLiveRelay(reason) {
+  if (!liveSession || liveSession.role !== 'host' ||
+      !liveSession.official || liveSession.source !== 'video') return false;
+  if (!liveSession.frameRequesters) liveSession.frameRequesters = new Set();
+  liveSession.frameRequesters.add('__server_relay__');
+  console.log('[live-frame] host auto-start ' + (reason || ''));
+  const started = startLiveFrameRelay();
+  sendLiveFrameRelayFrame(); // premye imaj touswit
+  return started;
 }
 let liveFrameRelayTimer = null;
 let liveFrameRelayBusy = false;
@@ -9513,6 +9551,11 @@ function startLiveFrameRelay() {
     if (!liveSession || liveSession.role !== 'host' ||
         !liveSession.frameRequesters ||
         !liveSession.frameRequesters.size) return;
+    if ((liveSession.viewerCount || 0) <= 0 &&
+        !(liveSession.peers && liveSession.peers.size)) {
+      liveSession.frameRequesters.delete('__server_relay__');
+      if (!liveSession.frameRequesters.size) return;
+    }
     sendLiveFrameRelayFrame();
     liveFrameRelayTimer = setTimeout(tick,
       Math.round(1000 / liveFrameRelayFps()));
@@ -9527,14 +9570,22 @@ function sendLiveFrameRelayFrame() {
   if (!ws || ws.readyState !== WebSocket.OPEN) return;
   if ((ws.bufferedAmount || 0) > 256 * 1024) return; // drop
   const el = $('live-file-video');
-  if (!el || el.readyState < 2 || !el.videoWidth) return;
+  if (el && el.paused && !el.ended && liveSession && !liveSession.waiting) {
+    el.play().catch(() => {});
+  }
+  if (!el || el.readyState < 2 || !el.videoWidth) {
+    if ((liveFrameRelaySeq % 50) === 0)
+      console.log('[live-frame] host no frame readyState=' +
+        (el ? el.readyState : 'no-el'));
+    return;
+  }
   drawLiveGalleryFrame(el);
   const src = liveGalleryCanvas;
   if (!src || !src.width) return;
   if (!liveFrameRelayCanvas) {
     liveFrameRelayCanvas = document.createElement('canvas');
   }
-  const scale = Math.min(1, 854 / src.width, 480 / src.height);
+  const scale = Math.min(1, 640 / src.width, 360 / src.height);
   const w = Math.max(2, Math.round(src.width * scale));
   const h = Math.max(2, Math.round(src.height * scale));
   if (liveFrameRelayCanvas.width !== w ||
@@ -9565,7 +9616,7 @@ function sendLiveFrameRelayFrame() {
         seq: ++liveFrameRelaySeq, ts: Date.now(), w, h,
         appVersion: APP_VERSION, data: btoa(bin) });
     } catch {}
-  }, 'image/jpeg', 0.6);
+  }, 'image/jpeg', 0.55);
 }
 
 /* 2.12.7 : RELÈ SON SEKOU live ofisyèl galri a. Admin nan
@@ -11053,6 +11104,8 @@ function handleLiveViewers(msg) {
     mergeLiveMeta(liveSession, msg); // 2.7.0
     updateLiveSessionViewers(count, viewers);
     renderLiveInteractMeta();
+    if (liveSession.role === 'host' && (count || 0) > 0)
+      hostAutoStartLiveRelay('viewer-joined');
   } else if (liveViewersModalLive &&
       String(liveViewersModalLive.id) === String(liveId)) {
     if (count != null) liveViewersModalLive.viewerCount = count;
@@ -12261,6 +12314,7 @@ async function handleLiveSignal(msg) {
         signal.type === 'leave') {
       if (liveSession.frameRequesters) {
         liveSession.frameRequesters.delete(from);
+        // 2.12.8 : relè sèvè a rete aktif pandan gen espektatè
         if (!liveSession.frameRequesters.size) {
           stopLiveFrameRelay();
         }
