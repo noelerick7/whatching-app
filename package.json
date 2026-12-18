@@ -1,6 +1,6 @@
 {
   "name": "neviatalk",
-  "version": "2.13.1",
+  "version": "2.13.2",
   "description": "NEVIATALK \u2014 app mesaj (t\u00e8ks, vwa, imaj, dokiman, ap\u00e8l videyo) pou Android, bati ak Capacitor.",
   "private": true,
   "scripts": {
