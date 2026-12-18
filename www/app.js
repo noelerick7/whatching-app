@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.9';
+const APP_VERSION = '2.12.0';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.9';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -5216,6 +5216,225 @@ async function downloadUpdateAutomatic() {
     return false;
   }
 }
+
+/* ============================================================
+   2.12.0 : AKTYALIZASYON OTOMATIK
+   - Verifikasyon lè app la louvri, lè l retounen devan, epi
+     chak 30 minit pandan l louvri.
+   - Si gen nouvo vèsyon, APK a telechaje OTOMATIKMAN an
+     background (DownloadManager natif, Wi-Fi oswa done mobil),
+     ak yon ti banyè pwogrè ki pa deranje chat la.
+   - Lè telechajman an fini, enstalasyon Android la louvri
+     OTOMATIKMAN sou ansyen app la : nouvo a ranplase ansyen
+     an, kont la ak done yo rete. Android egzije itilizatè a
+     tape « Enstale » pou konfime (sekirite telefòn nan) —
+     okenn app pa ka enstale an silans san Play Store.
+   - Ni admin nan ni itilizatè yo pa bezwen ale telechaje
+     chak nouvo vèsyon ankò.
+   ============================================================ */
+let autoUpdateState = store.get('auto_update_state', null) ||
+  { version: null, status: 'idle', progress: 0, downloadId: -1,
+    attempts: 0, lastTryAt: 0, installerOpenedFor: null };
+let autoUpdatePollTimer = null;
+let autoUpdateBusy = false;
+function saveAutoUpdateState() { store.set('auto_update_state', autoUpdateState); }
+function updaterPlugin() {
+  const cap = window.Capacitor;
+  return (cap && cap.Plugins && cap.Plugins.NeviatalkUpdater) || null;
+}
+/* Desizyon pi (testab) : kisa aktyalizasyon otomatik la dwe fè ? */
+function decideAutoUpdate(info, currentVersion, state, now) {
+  if (!info || !(info.latestVersion || info.version)) return 'offline';
+  const latest = info.latestVersion || info.version;
+  if (compareVersions(latest, currentVersion) <= 0) return 'current';
+  const st = state || {};
+  if (st.version === latest && st.status === 'downloaded') return 'install';
+  if (st.version === latest &&
+      (st.status === 'downloading' || st.status === 'paused')) return 'wait';
+  if (st.version === latest && st.status === 'failed' &&
+      (st.attempts || 0) >= 3 &&
+      (now || Date.now()) - (st.lastTryAt || 0) < 60 * 60 * 1000) {
+    return 'retry-later';
+  }
+  return 'download';
+}
+function ensureAutoUpdateBanner() {
+  let el = $('auto-update-banner');
+  if (el) return el;
+  el = document.createElement('button');
+  el.type = 'button';
+  el.id = 'auto-update-banner';
+  el.className = 'auto-update-banner hidden';
+  el.innerHTML = '<span class="auto-update-text"></span>' +
+    '<span class="auto-update-bar"><span class="auto-update-fill"></span></span>';
+  el.addEventListener('click', () => {
+    if (autoUpdateState.status === 'downloaded') maybeOpenInstaller(true);
+    else if (autoUpdateState.status === 'failed') {
+      autoUpdateState.attempts = 0;
+      saveAutoUpdateState();
+      checkUpdate(true);
+    }
+  });
+  document.body.appendChild(el);
+  return el;
+}
+function renderAutoUpdateBanner() {
+  const el = ensureAutoUpdateBanner();
+  const st = autoUpdateState;
+  const active = st.version &&
+    compareVersions(st.version, APP_VERSION) > 0 &&
+    ['downloading', 'paused', 'downloaded', 'failed'].includes(st.status);
+  el.classList.toggle('hidden', !active);
+  if (!active) return;
+  const text = el.querySelector('.auto-update-text');
+  const fill = el.querySelector('.auto-update-fill');
+  if (st.status === 'downloaded') {
+    text.textContent = '✅ ' + trText(
+      'Telechajman an fini. Konfime enstalasyon an sou telefòn ou.') +
+      ' (' + st.version + ')';
+    fill.style.width = '100%';
+  } else if (st.status === 'failed') {
+    text.textContent = '🔄 ' + trText('Nouvo aktyalizasyon disponib') +
+      ' (' + st.version + ')';
+    fill.style.width = '0%';
+  } else {
+    text.textContent = '⬇️ ' + trText('Ap telechaje aktyalizasyon an…') +
+      ' ' + (st.progress || 0) + '% (' + st.version + ')';
+    fill.style.width = Math.min(100, st.progress || 0) + '%';
+  }
+}
+function autoUpdateBlockedByCallOrLive() {
+  const callVisible = ['call-screen', 'group-call-screen', 'incoming-call']
+    .some((id) => { const e = $(id); return e && !e.classList.contains('hidden'); });
+  return callVisible || !!liveSession;
+}
+async function maybeOpenInstaller(force) {
+  const plugin = updaterPlugin();
+  if (!plugin || autoUpdateState.status !== 'downloaded') return false;
+  if (!force && autoUpdateBlockedByCallOrLive()) return false;
+  if (!force &&
+      autoUpdateState.installerOpenedFor === autoUpdateState.version &&
+      Date.now() - (autoUpdateState.installerOpenedAt || 0) < 10 * 60 * 1000) {
+    return false; // pa relouvri enstalasyon an an bouk
+  }
+  try {
+    const r = await plugin.install({ version: autoUpdateState.version });
+    autoUpdateState.installerOpenedFor = autoUpdateState.version;
+    autoUpdateState.installerOpenedAt = Date.now();
+    saveAutoUpdateState();
+    renderAutoUpdateBanner();
+    return !!(r && r.opened);
+  } catch (e) {
+    return false;
+  }
+}
+function pollAutoUpdate() {
+  if (autoUpdatePollTimer) return;
+  autoUpdatePollTimer = setInterval(async () => {
+    const plugin = updaterPlugin();
+    if (!plugin || !autoUpdateState.version) return;
+    if (autoUpdateState.status === 'downloaded') {
+      maybeOpenInstaller(false); // apre apèl/live la fini
+      return;
+    }
+    if (!['downloading', 'paused'].includes(autoUpdateState.status)) return;
+    try {
+      const st = await plugin.getState();
+      if (!st || st.version !== autoUpdateState.version) return;
+      autoUpdateState.status = st.status;
+      autoUpdateState.progress = st.progress || 0;
+      autoUpdateState.downloadId = st.downloadId;
+      saveAutoUpdateState();
+      renderAutoUpdateBanner();
+      renderUpdateUI();
+      if (st.status === 'downloaded') maybeOpenInstaller(false);
+      if (st.status === 'failed') scheduleAutoUpdateRetry();
+    } catch {}
+  }, 2000);
+}
+function scheduleAutoUpdateRetry() {
+  const delay = Math.min(30, 2 * Math.pow(2, autoUpdateState.attempts || 0)) *
+    60 * 1000;
+  setTimeout(() => checkUpdate(false), delay);
+}
+async function startAutomaticUpdate(info) {
+  const action = decideAutoUpdate(info, APP_VERSION, autoUpdateState, Date.now());
+  if (action === 'current') {
+    if (autoUpdateState.version &&
+        compareVersions(autoUpdateState.version, APP_VERSION) <= 0) {
+      autoUpdateState = { version: null, status: 'idle', progress: 0,
+        downloadId: -1, attempts: 0, lastTryAt: 0, installerOpenedFor: null };
+      saveAutoUpdateState();
+      renderAutoUpdateBanner();
+    }
+    return action;
+  }
+  if (action === 'install') { renderAutoUpdateBanner(); maybeOpenInstaller(false); return action; }
+  if (action === 'wait') { pollAutoUpdate(); renderAutoUpdateBanner(); return action; }
+  if (action !== 'download' || autoUpdateBusy) return action;
+  const latest = info.latestVersion || info.version;
+  const url = validGithubUrl(info.apkUrl) ? info.apkUrl : apkDownloadUrl(latest);
+  const plugin = updaterPlugin();
+  autoUpdateState.version = latest;
+  autoUpdateState.lastTryAt = Date.now();
+  if (!plugin) {
+    // Ansyen APK san plugin natif la : dènye telechajman manyèl la,
+    // apre sa tout aktyalizasyon ap otomatik.
+    autoUpdateState.status = 'failed';
+    saveAutoUpdateState();
+    renderAutoUpdateBanner();
+    return 'no-plugin';
+  }
+  autoUpdateBusy = true;
+  try {
+    const st = await plugin.startDownload({
+      url, version: latest,
+      sha256: info.apkSha256 || '', size: info.apkSize || 0,
+    });
+    autoUpdateState.status = (st && st.status) || 'downloading';
+    autoUpdateState.progress = (st && st.progress) || 0;
+    autoUpdateState.downloadId = st ? st.downloadId : -1;
+    if (autoUpdateState.status === 'failed') {
+      autoUpdateState.attempts = (autoUpdateState.attempts || 0) + 1;
+      scheduleAutoUpdateRetry();
+    }
+    saveAutoUpdateState();
+    renderAutoUpdateBanner();
+    pollAutoUpdate();
+    if (autoUpdateState.status === 'downloaded') maybeOpenInstaller(false);
+    return 'downloading';
+  } catch (e) {
+    autoUpdateState.status = 'failed';
+    autoUpdateState.attempts = (autoUpdateState.attempts || 0) + 1;
+    saveAutoUpdateState();
+    renderAutoUpdateBanner();
+    scheduleAutoUpdateRetry();
+    return 'failed';
+  } finally {
+    autoUpdateBusy = false;
+  }
+}
+/* Reprann yon telechajman ki te kòmanse anvan app la fèmen. */
+async function resumeAutomaticUpdate() {
+  const plugin = updaterPlugin();
+  if (plugin && autoUpdateState.version &&
+      compareVersions(autoUpdateState.version, APP_VERSION) > 0) {
+    try {
+      const st = await plugin.getState();
+      if (st && st.version === autoUpdateState.version &&
+          st.status !== 'none') {
+        autoUpdateState.status = st.status;
+        autoUpdateState.progress = st.progress || 0;
+        autoUpdateState.downloadId = st.downloadId;
+        saveAutoUpdateState();
+      }
+    } catch {}
+  }
+  renderAutoUpdateBanner();
+  pollAutoUpdate();
+  if (autoUpdateState.status === 'downloaded') maybeOpenInstaller(false);
+}
+
 function openSettingsUpdate() {
   openSettings('home');
   organizeSettings261();
@@ -5524,11 +5743,16 @@ $('btn-settings-update').addEventListener('click', async () => {
     setTimeout(() => location.reload(), 600);
     return;
   }
-  if (otaApkNeeded) {
-    // 2.9.7 : tout bagay otomatik apre yon sèl peze
+  if (otaApkNeeded || updateAvailable) {
+    // 2.12.0 : menm flo otomatik la — telechajman an background,
+    // enstalasyon an louvri pou kont li.
     otaBusyText = trText('Ap telechaje aktyalizasyon an…');
     renderUpdateUI();
-    await downloadUpdateAutomatic();
+    if (autoUpdateState.status === 'downloaded') {
+      await maybeOpenInstaller(true);
+    } else {
+      await startAutomaticUpdate(lastUpdateInfo || info);
+    }
     otaBusy = false;
     otaBusyText = '';
     renderUpdateUI();
@@ -5598,6 +5822,9 @@ async function checkUpdate(manual) {
         }
       } catch {}
     }
+    // 2.12.0 : nouvo vèsyon = telechajman otomatik an background,
+    // enstalasyon an louvri pou kont li lè l fini.
+    if (newer) startAutomaticUpdate(data);
     if (manual && otaPendingVersion) toast('Nouvo vèsyon ' + otaPendingVersion + ' telechaje an silans. Li ap aplike lè w rouvri app la — ou pa bezwen telechaje anyen.');
     else if (manual && !newer) toast('✅ ' + trText('Ou sou dènye vèsyon an'));
     return data;
@@ -5614,12 +5841,17 @@ async function checkUpdate(manual) {
 $('btn-check-update').addEventListener('click', () => checkUpdate(true));
 /* Verifye ankò lè app la retounen devan (limite 5 minit nan checkUpdate) */
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && state.token) checkUpdate(false);
+  if (!document.hidden) {
+    resumeAutomaticUpdate();
+    if (state.token) checkUpdate(false);
+  }
 });
 /* OTA : premye verifikasyon an silans kèk segonn apre demaraj la,
    epi pwen wouj la si yon vèsyon deja telechaje an atant. */
 renderUpdateUI();
-setTimeout(() => { otaCheckAndDownload(false); }, 6000);
+setTimeout(() => { resumeAutomaticUpdate(); checkUpdate(false); }, 4000);
+/* 2.12.0 : verifikasyon peryodik chak 30 minit pandan app la louvri. */
+setInterval(() => { if (!document.hidden) checkUpdate(false); }, 30 * 60 * 1000);
 
 /* ---------------- Demaraj ---------------- */
 async function enterApp() {

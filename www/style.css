@@ -1694,3 +1694,16 @@ body.settings-overlay-open { overflow: hidden; }
 
 /* 2.11.8 : pwòp kont la (non/nimewo/email/Admin) sou plizyè liy */
 #settings-me { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* 2.12.0 : banyè aktyalizasyon otomatik (pa deranje chat la) */
+.auto-update-banner { position: fixed; left: 12px; right: 12px;
+  bottom: 86px; z-index: 80; display: block; width: calc(100% - 24px);
+  padding: 12px 14px; border: none; border-radius: 14px;
+  background: #14532d; color: #fff; font-size: 14px; text-align: left;
+  box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.auto-update-banner.hidden { display: none; }
+.auto-update-text { display: block; margin-bottom: 8px; }
+.auto-update-bar { display: block; height: 6px; border-radius: 3px;
+  background: rgba(255,255,255,.25); overflow: hidden; }
+.auto-update-fill { display: block; height: 100%; width: 0;
+  background: #4ade80; transition: width .4s ease; }
