@@ -2109,3 +2109,16 @@ body.settings-overlay-open { overflow: hidden; }
   #live-admin-video-slot { height: 42dvh; }
   .live-admin-actions button { min-height: 66px; }
 }
+
+/* 2.12.4 : videyo galri a pandan live la — teknikman vizib
+   (pa display:none) pou WebView la kontinye pwodui imaj pou
+   canvas la ; preview admin nan se #live-video ki montre l. */
+#live-file-video.live-file-capture-active {
+  position: fixed !important; left: 0; bottom: 0;
+  width: 160px !important; height: 90px !important;
+  opacity: .01; pointer-events: none; z-index: 1;
+  display: block !important; visibility: visible !important;
+}
+#live-screen.live-viewer-only #live-video {
+  display: block; visibility: visible; opacity: 1; z-index: 1;
+}

@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.12.3';
+const APP_VERSION = '2.12.4';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9192,6 +9192,178 @@ function liveIsFullscreen() {
 function liveIsViewer() {
   return !!(liveSession && liveSession.role === 'viewer');
 }
+
+/* 2.12.4 : videyo espektatè a pa dwe rete nwa.
+   Kòz yo : (1) joinLive te mete muted=false anvan ontrack,
+   donk autoplay ak son an te ka bloke epi videyo a rete an poz
+   sou yon ekran nwa ; (2) ontrack te pran e.streams[0] sèlman,
+   san re-atache lè tras la unmute, lè layout/fullscreen chanje,
+   oswa lè yon dezyèm tras (odiyo) rive ; (3) pa t gen watchdog
+   si okenn imaj pa t dekode. Kounye a : demare muted+playsinline,
+   jwe, apre demute ; tras yo fusionne nan yon sèl remoteStream ;
+   re-atache sou chak chanjman afichaj ; watchdog la mande yon
+   renegosyasyon (ICE restart) si pa gen imaj apre kèk segonn. */
+let liveViewerPlaySeq = 0;
+function liveViewerRemoteStream() {
+  if (!liveSession) return null;
+  if (!liveSession.remoteStream &&
+      typeof MediaStream !== 'undefined') {
+    liveSession.remoteStream = new MediaStream();
+  }
+  return liveSession.remoteStream || liveSession.stream || null;
+}
+function attachLiveViewerTrack(track, stream) {
+  if (!liveSession || liveSession.role !== 'viewer') return null;
+  const remote = liveViewerRemoteStream();
+  const incoming = [];
+  if (stream && stream.getTracks) incoming.push(...stream.getTracks());
+  if (track && !incoming.includes(track)) incoming.push(track);
+  for (const t of incoming) {
+    try { t.enabled = true; } catch {}
+    if (remote && remote.getTracks &&
+        !remote.getTracks().includes(t)) {
+      // Yon sèl tras pa kalite : retire ansyen an si renegosyasyon
+      // an bay yon nouvo tras videyo/odiyo.
+      for (const old of [...remote.getTracks()]) {
+        if (old.kind === t.kind && old !== t) {
+          try { remote.removeTrack(old); } catch {}
+        }
+      }
+      try { remote.addTrack(t); } catch {}
+    }
+    if (!t._neviatalkLiveBound) {
+      t._neviatalkLiveBound = true;
+      t.addEventListener('unmute', () => {
+        if (liveSession) liveSession.viewerTrackMuted = false;
+        ensureLiveViewerVideoPlaying(true);
+      });
+      t.addEventListener('mute', () => {
+        if (liveSession) liveSession.viewerTrackMuted = true;
+      });
+      t.addEventListener('ended', () => {
+        if (liveSession) liveSession.viewerTrackEnded = true;
+      });
+    }
+  }
+  if (remote) liveSession.stream = remote;
+  liveSession.viewerTrackAt = Date.now();
+  liveSession.viewerTrackMuted = !!(track && track.muted);
+  return ensureLiveViewerVideoPlaying(true);
+}
+function ensureLiveViewerVideoPlaying(force) {
+  if (!liveSession || liveSession.role !== 'viewer') return false;
+  const v = $('live-video');
+  const remote = liveViewerRemoteStream();
+  if (!v || !remote || !remote.getTracks().length) return false;
+  v.autoplay = true;
+  v.playsInline = true;
+  v.setAttribute('playsinline', '');
+  v.setAttribute('webkit-playsinline', '');
+  if (!v._neviatalkViewerBound) {
+    v._neviatalkViewerBound = true;
+    for (const ev of ['loadedmetadata', 'canplay', 'playing',
+        'stalled', 'waiting', 'suspend']) {
+      v.addEventListener(ev, () => {
+        if (liveIsViewer() && ev !== 'playing') {
+          ensureLiveViewerVideoPlaying(false);
+        }
+        if (liveIsViewer() && ev === 'playing' && liveSession) {
+          liveSession.viewerPlayingAt = Date.now();
+          liveSession.viewerRenegotiations = 0;
+        }
+      });
+    }
+  }
+  if (v.srcObject !== remote) {
+    // Re-atache : nouvo srcObject la fòse WebView la rekòmanse
+    // dekode a (layout/fullscreen/renegosyasyon).
+    try { v.srcObject = null; } catch {}
+    v.srcObject = remote;
+  }
+  const seq = ++liveViewerPlaySeq;
+  const tryPlay = async () => {
+    if (!liveIsViewer() || seq !== liveViewerPlaySeq) return;
+    // 1) Jwe muted an premye : autoplay toujou otorize konsa.
+    if (v.paused || force) {
+      const wasMuted = v.muted;
+      v.muted = true;
+      try { await v.play(); } catch {}
+      if (!liveIsViewer() || seq !== liveViewerPlaySeq) return;
+      if (v.paused) { v.muted = wasMuted; return; }
+    }
+    // 2) Videyo a ap jwe : demute pou son an pase. Si demute a
+    // mete l an poz (politique autoplay), remete muted epi rejwe ;
+    // son an ap aktive sou premye tape itilizatè a (kontwòl yo).
+    if (v.muted && !liveSession.viewerUserMuted) {
+      v.muted = false;
+      try { await v.play(); } catch {}
+      if (v.paused) {
+        v.muted = true;
+        liveSession.viewerNeedsGestureUnmute = true;
+        try { await v.play(); } catch {}
+      } else {
+        liveSession.viewerNeedsGestureUnmute = false;
+      }
+    }
+    if (!v.paused) liveSession.viewerPlayingAt = Date.now();
+  };
+  tryPlay().catch(() => {});
+  syncLiveFloatVideo();
+  return true;
+}
+function liveViewerGestureUnmute() {
+  if (!liveIsViewer() || !liveSession) return;
+  const v = $('live-video');
+  if (!v) return;
+  liveSession.viewerUserMuted = false;
+  if (v.muted || v.paused) {
+    v.muted = false;
+    liveSession.viewerNeedsGestureUnmute = false;
+    v.play().catch(() => ensureLiveViewerVideoPlaying(true));
+  }
+}
+function liveViewerWatchdog() {
+  if (!liveIsViewer() || liveMinimized) return;
+  const v = $('live-video');
+  if (!v) return;
+  const remote = liveViewerRemoteStream();
+  const hasVideo = !!(remote && remote.getVideoTracks &&
+    remote.getVideoTracks().some((t) => t.readyState === 'live'));
+  if (!hasVideo) {
+    // Pa gen tras videyo ditou apre join nan : mande offer ankò.
+    if (liveSession.viewerJoinedAt &&
+        Date.now() - liveSession.viewerJoinedAt > 6000) {
+      requestLiveRenegotiation('no-track');
+    }
+    return;
+  }
+  const frames = v.videoWidth > 0 && v.readyState >= 2 && !v.paused;
+  if (frames) {
+    liveSession.viewerPlayingAt = Date.now();
+    liveSession.viewerRenegotiations = 0;
+    return;
+  }
+  ensureLiveViewerVideoPlaying(false);
+  const since = liveSession.viewerTrackAt || liveSession.viewerJoinedAt || 0;
+  if (since && Date.now() - since > 6000) {
+    requestLiveRenegotiation('black-video');
+  }
+}
+function requestLiveRenegotiation(reason) {
+  if (!liveIsViewer() || !liveSession.hostPhone) return false;
+  const now = Date.now();
+  if (liveSession.viewerRenegotiateAt &&
+      now - liveSession.viewerRenegotiateAt < 8000) return false;
+  if ((liveSession.viewerRenegotiations || 0) >= 4) return false;
+  liveSession.viewerRenegotiateAt = now;
+  liveSession.viewerRenegotiations =
+    (liveSession.viewerRenegotiations || 0) + 1;
+  liveSession.viewerTrackAt = now; // tann nouvo offer la
+  sendWs({ kind: 'live-signal', liveId: liveSession.id,
+    to: liveSession.hostPhone,
+    signal: { type: 'renegotiate', reason: reason || 'black-video' } });
+  return true;
+}
 function applyLiveViewerMode() {
   const screen = $('live-screen');
   if (!screen) return false;
@@ -9211,6 +9383,7 @@ function applyLiveViewerMode() {
   }
   renderLiveViewerPanel(); // 2.12.2 : panèl espektatè a
   renderLiveAdminPanel(); // 2.12.3 : panèl admin tankou foto a
+  if (viewer) ensureLiveViewerVideoPlaying(true); // 2.12.4
   return viewer;
 }
 /* 2.12.2 : ekran live espektatè a tankou foto a — videyo anlè
@@ -9406,6 +9579,7 @@ function ensureLiveViewerPanel() {
     $('live-viewer-menu').classList.toggle('hidden');
   });
   panel.addEventListener('click', (e) => {
+    liveViewerGestureUnmute(); // 2.12.4 son apre autoplay muted
     if (!e.target.closest('#live-viewer-menu') &&
         !e.target.closest('#btn-live-viewer-menu')) closeMenu();
   });
@@ -9938,8 +10112,10 @@ function ensureLiveDisplayControls() {
     };
     screen.addEventListener('pointerdown', poke);
     screen.addEventListener('touchstart', poke, { passive: true });
-    document.addEventListener('fullscreenchange',
-      renderLiveDisplayControls);
+    document.addEventListener('fullscreenchange', () => {
+      renderLiveDisplayControls();
+      if (liveIsViewer()) ensureLiveViewerVideoPlaying(true);
+    });
     window.addEventListener('resize', applyLiveDisplayOrientation);
     window.addEventListener('orientationchange',
       applyLiveDisplayOrientation);
@@ -10056,6 +10232,9 @@ async function toggleLiveFullscreen() {
   }
   renderLiveDisplayControls();
   pokeLiveDisplayControls();
+  if (liveIsViewer()) {
+    setTimeout(() => ensureLiveViewerVideoPlaying(true), 60);
+  }
 }
 function renderLiveDisplayControls() {
   const controls = ensureLiveDisplayControls();
@@ -10178,6 +10357,7 @@ function updateLiveHud() {
     duration.textContent = formatLiveDuration(Date.now() - started);
   }
   hud.classList.toggle('hidden', !liveSession);
+  liveViewerWatchdog(); // 2.12.4 ekran nwa -> renegosyasyon
   applyLivePreviewMode();
   renderLiveDisplayControls(); // 2.9.4
   renderLiveStats(); // 2.8.0 : dire + estatistik animatè a
@@ -10992,7 +11172,8 @@ function setLiveFloatSize(delta) {
 function syncLiveFloatVideo() {
   const v = $('live-float-video');
   if (!v || !liveSession) return;
-  const stream = liveSession.stream ||
+  const stream = (liveSession.role === 'viewer'
+      ? liveViewerRemoteStream() : liveSession.stream) ||
     ($('live-video') && $('live-video').srcObject);
   if (stream && v.srcObject !== stream) v.srcObject = stream;
   v.muted = true;
@@ -11247,7 +11428,8 @@ function restoreLiveOverlay() {
   renderLiveStats();
   renderLivePlaylistPanels(); // 2.10.8 🔴 Ap jwe ajou
   const video = $('live-video');
-  if (video && video.paused) video.play().catch(() => {});
+  if (liveIsViewer()) ensureLiveViewerVideoPlaying(true);
+  else if (video && video.paused) video.play().catch(() => {});
   return true;
 }
 function showLiveOverlay(title, status, actionLabel) {
@@ -11382,7 +11564,9 @@ async function joinLive(live) {
   let hostPhone = liveHostPhone(live);
   liveSession = {
     role: 'viewer', id: live.id, title: live.title || 'Live',
-    stream: null, peers: new Map(), pc: null, hostPhone, iceQueue: [],
+    stream: null, remoteStream: null, peers: new Map(), pc: null,
+    hostPhone, iceQueue: [], viewerJoinedAt: Date.now(),
+    viewerRenegotiations: 0,
     viewerCount: liveViewerCount(live), viewers: live.viewers || [],
     connected: false,
     official: !!live.official,
@@ -11410,7 +11594,12 @@ async function joinLive(live) {
     const data = await api('/live/' + encodeURIComponent(live.id) + '/join',
       { method: 'POST' });
     const video = $('live-video');
-    video.muted = false;
+    // 2.12.4 : demare muted+playsinline (autoplay garanti), son
+    // an aktive apre videyo a fin kòmanse jwe / premye tape a.
+    video.muted = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
     video.srcObject = null;
     if (data.live) {
       if (liveIsEnded(data.live)) {
@@ -11455,8 +11644,10 @@ function createLiveHostPeer(viewerPhone) {
   peer = { pc, iceQueue: [] };
   liveSession.peers.set(viewerPhone, peer);
   if (liveSession.stream) {
-    liveSession.stream.getTracks()
-      .forEach((t) => pc.addTrack(t, liveSession.stream));
+    liveSession.stream.getTracks().forEach((t) => {
+      try { t.enabled = true; } catch {} // 2.12.4 pa janm muted
+      pc.addTrack(t, liveSession.stream);
+    });
   }
   pc.onicecandidate = (e) => {
     if (e.candidate) {
@@ -11487,7 +11678,7 @@ async function handleLiveSignal(msg) {
   if (!signal || !signal.type || !from || isMyPhone(from)) return;
   if (!liveSession || String(liveSession.id) !== String(msg.liveId)) return;
   if (liveSession.role === 'host') {
-    if (signal.type === 'join') {
+    if (signal.type === 'join' || signal.type === 'renegotiate') {
       if (!liveSession.peers.has(from) &&
           liveSession.peers.size >= liveMaxViewers()) {
         sendWs({ kind: 'live-signal', liveId: liveSession.id, to: from,
@@ -11496,14 +11687,29 @@ async function handleLiveSignal(msg) {
       }
       const alreadyPeer = liveSession.peers.has(from);
       const peer = createLiveHostPeer(from);
-      if (alreadyPeer && peer.pc.signalingState !== 'stable') return;
+      // 2.12.4 : yon re-join / renegosyasyon (ekran nwa) toujou
+      // resevwa yon nouvo offer ak ICE restart, menm si peer la
+      // te la deja — ansyen an te retounen san offer epi
+      // espektatè a rete nwa.
+      if (alreadyPeer && peer.pc.signalingState !== 'stable' &&
+          signal.type === 'join') return;
+      // Asire tras sous aktyèl la (galri canvas/kamera) sou peer la.
+      if (liveSession.stream) {
+        try {
+          await replaceLiveSenderTracks([[from, peer]],
+            liveSession.stream, null);
+        } catch {}
+      }
       try {
-        const offer = await peer.pc.createOffer();
+        const offer = await peer.pc.createOffer(
+          alreadyPeer ? { iceRestart: true } : undefined);
         await peer.pc.setLocalDescription(offer);
         sendWs({ kind: 'live-signal', liveId: liveSession.id, to: from,
           signal: { type: 'offer', sdp: peer.pc.localDescription } });
       } catch {}
-      toast(contactName(from) + ' antre nan live la 🔴');
+      if (signal.type === 'join') {
+        toast(contactName(from) + ' antre nan live la 🔴');
+      }
     } else if (signal.type === 'answer') {
       const peer = liveSession.peers.get(from);
       if (peer) {
@@ -11529,6 +11735,12 @@ async function handleLiveSignal(msg) {
   }
   // Espektatè
   if (signal.type === 'offer') {
+    if (liveSession.pc && ['closed', 'failed'].includes(
+        liveSession.pc.connectionState)) {
+      try { liveSession.pc.close(); } catch {}
+      liveSession.pc = null;
+      liveSession.iceQueue = [];
+    }
     if (!liveSession.pc) {
       const pc = new RTCPeerConnection(RTC_CONFIG);
       liveSession.pc = pc;
@@ -11540,16 +11752,23 @@ async function handleLiveSignal(msg) {
         }
       };
       pc.ontrack = (e) => {
-        const v = $('live-video');
-        v.srcObject = e.streams[0];
-        liveSession.stream = e.streams[0]; // 2.10.9
-        syncLiveFloatVideo();
-        // 2.10.7 : apre replaceTrack tranzisyon playlist la,
-        // fòse lekti a pou nouvo videyo a afiche.
-        if (v.paused) v.play().catch(() => {});
+        // 2.12.4 : fusionne tras la (videyo oswa odiyo, nan nenpòt
+        // lòd) nan remoteStream la epi re-atache l muted anvan
+        // demute — e.streams[0] ka manke oswa chanje pa tras.
+        attachLiveViewerTrack(e.track,
+          e.streams && e.streams[0]);
         liveSession.connected = true;
         $('live-screen-status').textContent =
           '🔴 An dirèk · ' + liveCountLabel(liveSession.viewerCount || 0);
+      };
+      pc.onconnectionstatechange = () => {
+        if (!liveSession || liveSession.pc !== pc) return;
+        if (['failed', 'disconnected'].includes(pc.connectionState)) {
+          requestLiveRenegotiation('connection-' + pc.connectionState);
+        }
+        if (pc.connectionState === 'connected') {
+          ensureLiveViewerVideoPlaying(true);
+        }
       };
     }
     try {
@@ -11577,6 +11796,7 @@ async function handleLiveSignal(msg) {
   }
 }
 function cleanupLiveLocal() {
+  stopLiveGalleryDrawLoop(); // 2.12.4
   liveMinimized = false; // 2.10.7
   const mini = $('live-mini-player');
   if (mini) mini.classList.add('hidden');
@@ -11612,6 +11832,7 @@ function cleanupLiveLocal() {
   if (statsPanel) statsPanel.classList.add('hidden');
   $('live-screen').classList.add('hidden');
   $('live-video').srcObject = null;
+  if (liveSession) liveSession.remoteStream = null;
   // 2.7.0 : netwaye UI entèaksyon an + remete videyo fichye a an plas
   const wasHostVideo = !!(liveSession &&
     liveSession.role === 'host' && liveSession.source === 'video');
@@ -12304,6 +12525,7 @@ async function loadLivePlaylistItem(index) {
       duration: item.duration || 0, endAction: liveTrim.endAction };
     attachLiveTrimVideo(el, true);
     el.classList.remove('hidden');
+    if (isLiveHostPlaying()) moveLiveFileVideo(true); // 2.12.4
     try { el.load(); } catch {}
   }
   const label = livePlaylistCurrentLabel();
@@ -12556,6 +12778,10 @@ function stopLiveStream(stream) {
     try { stream._neviatalkScreenCleanup(); } catch {}
     stream._neviatalkScreenCleanup = null;
   }
+  if (stream._neviatalkGalleryCleanup) {
+    try { stream._neviatalkGalleryCleanup(); } catch {}
+    stream._neviatalkGalleryCleanup = null;
+  }
   try { stream.getTracks().forEach((t) => t.stop()); } catch {}
   if (stream._liveExtraStream) {
     try {
@@ -12678,6 +12904,135 @@ function waitLiveVideoReady(el, timeoutMs) {
     setTimeout(() => finish(el.readyState >= 2), timeoutMs || 4000);
   });
 }
+
+/* 2.12.4 : SOUS GALRI A VIA CANVAS — koreksyon ekran nwa a.
+   Kòz la : captureStream() dirèk sou #live-file-video a, epi
+   pandan live la eleman sa a te display:none (moveLiveFileVideo
+   + ba sous la kache nan panèl admin nan). Nan WebView Android
+   la, yon videyo kache ka sispann pwodui imaj : tras la rete
+   muted/nwa pou espektatè yo pandan preview admin nan sanble
+   nòmal. Kounye a nou desine videyo galri a sou yon canvas
+   (requestVideoFrameCallback / rAF) epi canvas.captureStream(30)
+   se tras videyo peer yo resevwa a ; eleman videyo a rete
+   teknikman vizib (ti, prèske transparan) pandan live la.
+   Tranzisyon playlist : menm canvas la kontinye, donk menm tras
+   la rete sou peer yo — pa gen replaceTrack videyo ki ka rete
+   kole sou yon imaj nwa/friz. */
+let liveGalleryCanvas = null;
+let liveGalleryCtx = null;
+let liveGalleryDrawStop = null;
+function liveGalleryCanvasSize(el) {
+  const vw = el.videoWidth || 1280;
+  const vh = el.videoHeight || 720;
+  const scale = Math.min(1, 1280 / vw, 720 / vh);
+  const even = (n) => Math.max(2, Math.round(n / 2) * 2);
+  return { w: even(vw * scale), h: even(vh * scale) };
+}
+function drawLiveGalleryFrame(el) {
+  if (!liveGalleryCanvas || !liveGalleryCtx || !el) return false;
+  if (el.readyState < 2 || !el.videoWidth) return false;
+  const size = liveGalleryCanvasSize(el);
+  if (liveGalleryCanvas.width !== size.w ||
+      liveGalleryCanvas.height !== size.h) {
+    liveGalleryCanvas.width = size.w;
+    liveGalleryCanvas.height = size.h;
+  }
+  try {
+    liveGalleryCtx.drawImage(el, 0, 0,
+      liveGalleryCanvas.width, liveGalleryCanvas.height);
+    return true;
+  } catch { return false; }
+}
+function startLiveGalleryDrawLoop(el) {
+  stopLiveGalleryDrawLoop();
+  let stopped = false;
+  let rafId = null;
+  let lastPlayRetry = 0;
+  const tick = () => {
+    if (stopped) return;
+    drawLiveGalleryFrame(el);
+    // Si WebView la mete videyo galri a an poz (background /
+    // layout), relanse l — sof pandan ekran atant la.
+    if (el.paused && !el.ended && liveSession &&
+        liveSession.role === 'host' &&
+        liveSession.source === 'video' && !liveSession.waiting &&
+        Date.now() - lastPlayRetry > 2000) {
+      lastPlayRetry = Date.now();
+      el.play().catch(() => {});
+    }
+    schedule();
+  };
+  const schedule = () => {
+    if (stopped) return;
+    if (el.requestVideoFrameCallback) {
+      rafId = el.requestVideoFrameCallback(tick);
+    } else {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+  schedule();
+  liveGalleryDrawStop = () => {
+    stopped = true;
+    if (rafId != null) {
+      try {
+        if (el.cancelVideoFrameCallback) {
+          el.cancelVideoFrameCallback(rafId);
+        }
+      } catch {}
+      try { cancelAnimationFrame(rafId); } catch {}
+    }
+  };
+  return liveGalleryDrawStop;
+}
+function stopLiveGalleryDrawLoop() {
+  if (liveGalleryDrawStop) {
+    try { liveGalleryDrawStop(); } catch {}
+    liveGalleryDrawStop = null;
+  }
+}
+async function captureLiveGalleryCanvasStream(el) {
+  await waitLiveVideoReady(el, 4000);
+  el.muted = false;
+  try { await el.play(); } catch {}
+  await waitLiveVideoReady(el, 2000);
+  if (!liveGalleryCanvas) {
+    liveGalleryCanvas = document.createElement('canvas');
+    liveGalleryCtx = liveGalleryCanvas.getContext('2d');
+  }
+  const size = liveGalleryCanvasSize(el);
+  liveGalleryCanvas.width = size.w;
+  liveGalleryCanvas.height = size.h;
+  if (liveGalleryCtx) {
+    liveGalleryCtx.fillStyle = '#000';
+    liveGalleryCtx.fillRect(0, 0, size.w, size.h);
+  }
+  drawLiveGalleryFrame(el);
+  if (!liveGalleryCanvas.captureStream) return null;
+  const stream = liveGalleryCanvas.captureStream(30);
+  if (!stream.getVideoTracks().length) return null;
+  stream._neviatalkGalleryCanvas = true;
+  const stop = startLiveGalleryDrawLoop(el);
+  stream._neviatalkGalleryCleanup = () => {
+    if (liveGalleryDrawStop === stop) stopLiveGalleryDrawLoop();
+  };
+  // Son videyo galri a : tras odiyo captureStream eleman an
+  // (videyo a li menm rete teknikman vizib, gade CSS la).
+  try {
+    const capture = el.captureStream || el.mozCaptureStream;
+    if (capture) {
+      const raw = capture.call(el);
+      for (const t of raw.getAudioTracks()) {
+        try { t.enabled = true; } catch {}
+        stream.addTrack(t);
+      }
+      stream._neviatalkGalleryRawStream = raw;
+    }
+  } catch {}
+  for (const t of stream.getTracks()) {
+    try { t.enabled = true; } catch {}
+  }
+  return stream;
+}
 async function captureLiveFileStream(el) {
   const capture = el.captureStream || el.mozCaptureStream;
   if (!capture) {
@@ -12714,8 +13069,51 @@ async function refreshLiveCaptureAfterPlaylistChange(seq) {
       session.source !== 'video') return false;
   const el = $('live-file-video');
   if (!el || !liveFileObjectUrl) return false;
+  // 2.12.4 : si sous la se canvas galri a, menm tras videyo a
+  // kontinye pou peer yo — nou sèlman relanse lekti a, redimansyone
+  // canvas la, desine premye imaj la, epi ranplase son an si bezwen.
+  const current = session.stream;
+  if (current && current._neviatalkGalleryCanvas) {
+    await waitLiveVideoReady(el, 4000);
+    try { await el.play(); } catch {}
+    if (liveSession !== session || seq !== livePlaylistLoadSeq) {
+      return false;
+    }
+    startLiveGalleryDrawLoop(el);
+    drawLiveGalleryFrame(el);
+    try {
+      const capture = el.captureStream || el.mozCaptureStream;
+      if (capture) {
+        const raw = capture.call(el);
+        const audio = raw.getAudioTracks()[0];
+        if (audio) {
+          audio.enabled = true;
+          const oldAudio = current.getAudioTracks()[0];
+          if (oldAudio !== audio) {
+            if (oldAudio) {
+              try { current.removeTrack(oldAudio); } catch {}
+            }
+            try { current.addTrack(audio); } catch {}
+            await replaceLiveSenderTracks(
+              [...session.peers.entries()], current,
+              liveRenegotiate(session));
+          }
+          current._neviatalkGalleryRawStream = raw;
+        }
+      }
+    } catch {}
+    const preview = $('live-video');
+    if (preview && preview.srcObject !== current) {
+      preview.muted = true;
+      preview.srcObject = current;
+      if (preview.paused) preview.play().catch(() => {});
+    }
+    syncLiveFloatVideo();
+    return true;
+  }
   let newStream;
-  try { newStream = await captureLiveFileStream(el); }
+  try { newStream = await captureLiveGalleryCanvasStream(el) ||
+      await captureLiveFileStream(el); }
   catch { return false; }
   if (liveSession !== session || seq !== livePlaylistLoadSeq ||
       session.source !== 'video') {
@@ -12773,15 +13171,12 @@ async function getLiveSourceStream(source) {
     if (!el || !liveFileObjectUrl) {
       throw new Error(trText(LIVE_PLAYLIST_MIN_MSG));
     }
-    const capture = el.captureStream || el.mozCaptureStream;
-    if (!capture) {
-      throw new Error('Aparèy sa a pa sipòte pase yon videyo an live ' +
-        '(captureStream). Eseye ak kamera a, oswa sou yon lòt navigatè.');
-    }
     el.loop = false; // 2.9.2 : trim la jere bouk/fen an
     try { el.currentTime = liveTrim.start; } catch {}
-    // 2.10.7 : tann videyo a pare ANVAN captureStream la.
-    const stream = await captureLiveFileStream(el);
+    // 2.12.4 : canvas an premye (tras la pa rete nwa lè eleman
+    // videyo a nan yon panèl kache) ; captureStream dirèk an sekou.
+    const stream = await captureLiveGalleryCanvasStream(el) ||
+      await captureLiveFileStream(el);
     await addLiveMicIfNoAudio(stream);
     return stream;
   }
@@ -12822,6 +13217,10 @@ async function getLiveSourceStream(source) {
 async function replaceLiveSenderTracks(entries, newStream, renegotiate) {
   const byKind = {};
   for (const t of newStream.getTracks()) {
+    try { t.enabled = true; } catch {} // 2.12.4
+    if (t.kind === 'video' && 'contentHint' in t) {
+      try { t.contentHint = 'motion'; } catch {}
+    }
     if (!byKind[t.kind]) byKind[t.kind] = t;
   }
   for (const [phone, peer] of entries) {
@@ -12870,8 +13269,14 @@ function moveLiveFileVideo(toOverlay) {
   // 2.7.4 : pandan live la, gwo preview plen ekran an (#live-video,
   // captureStream) montre videyo a deja — ti preview doub la kache
   // pou l pa kouvri ekran an ; kontwòl yo rete vizib.
-  el.classList.toggle('hidden', !liveFileObjectUrl || toOverlay);
-  if (slot) slot.classList.toggle('hidden', !!toOverlay);
+  // 2.12.4 : pandan live la, eleman videyo galri a pa janm
+  // display:none (WebView la ka sispann pwodui imaj -> ekran
+  // nwa pou espektatè yo) ; li vin ti epi prèske transparan,
+  // preview admin nan se #live-video (canvas la) ki montre l.
+  el.classList.toggle('live-file-capture-active',
+    !!(toOverlay && liveFileObjectUrl));
+  el.classList.toggle('hidden', !liveFileObjectUrl);
+  if (slot) slot.classList.toggle('hidden', false);
   const controls = $('live-file-controls');
   if (controls) {
     controls.classList.toggle('hidden',
