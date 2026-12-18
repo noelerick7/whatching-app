@@ -1684,3 +1684,6 @@ body.settings-overlay-open { overflow: hidden; }
 .app-lock-overlay.hidden { display: none; }
 .app-lock-overlay .btn-block { max-width: 340px; width: 100%; }
 .app-lock-pad { margin: 8px 0; }
+
+/* 2.11.8 : pwòp kont la (non/nimewo/email/Admin) sou plizyè liy */
+#settings-me { white-space: pre-line; overflow-wrap: anywhere; }

@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.11.7';
+const APP_VERSION = '2.11.8';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.7';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.11.8';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -858,6 +858,8 @@ function rememberKnownAccount(info) {
     name: info.name || prev.name || '',
     phone: info.phone,
     email: info.email || prev.email || '',
+    isAdmin: typeof info.isAdmin === 'boolean'
+      ? info.isAdmin : !!prev.isAdmin,
   });
 }
 /* 2.11.2 : yon kont ki te deja konekte sou telefòn sa a pa janm
@@ -896,7 +898,7 @@ function wsUrl() {
 
 const state = {
   token: store.get('token', null),
-  me: store.get('me', null),            // { name, phone, avatar }
+  me: store.get('me', null),            // { name, phone, email, avatar, isAdmin }
   contacts: [],                          // [{ phone, name, avatar, online, lastSeen }]
   conversations: [],                     // [{ phone, name, avatar, online, lastSeen, lastMessage, unread }]
   chatsQuery: '',
@@ -926,8 +928,72 @@ const state = {
   },
 };
 
-/* 2.2.0 : panèl admin (sèlman si /admin/me di isAdmin) */
-let isAdminUser = false;
+/* 2.2.0 : panèl admin (sèlman si sèvè a di isAdmin).
+   2.11.8 : dènye eta admin sèvè a te konfime a rete sere ak
+   pwòp kont la, konsa kat 👑 Admin la parèt touswit lè app la
+   louvri epi yon erè rezo/sèvè k ap reveye pa fè l disparèt. */
+let isAdminUser = !!(state.me && state.me.isAdmin);
+let adminMeRetryTimer = null;
+function renderOwnAccountSettings() {
+  const el = $('settings-me');
+  if (!el) return;
+  if (!state.me) {
+    el.textContent = trText('Ou poko konekte.');
+    return;
+  }
+  const known = knownAccount() || {};
+  const email = state.me.email || known.email || '—';
+  // Pwòp kont pwopriyetè a SÈLMAN : non + nimewo + email +
+  // 👑 Admin si sèvè a konfime l, pou l verifye ki kont ki
+  // konekte tout bon. Valè yo pa janm tradui (data-no-i18n).
+  el.innerHTML =
+    escapeHtml(trText('Non ou')) + ' : <span data-no-i18n>' +
+      escapeHtml(state.me.name || '—') + '</span>\n' +
+    escapeHtml(trText('Nimewo telefòn ou')) + ' : <span data-no-i18n>' +
+      escapeHtml(state.me.phone || '—') + '</span>\n' +
+    escapeHtml(trText('Email ou')) + ' : <span data-no-i18n>' +
+      escapeHtml(email) + '</span>' +
+    (isAdminUser ? '\n👑 Admin' : '');
+}
+function applyOwnAccount(data) {
+  const own = data && data.me ? data.me : data;
+  if (!own || (!own.phone && !own.name && !own.email &&
+      typeof own.isAdmin !== 'boolean')) return false;
+  const prev = state.me || {};
+  state.me = {
+    name: own.name || prev.name || '',
+    phone: own.phone || prev.phone || '',
+    email: own.email || prev.email || '',
+    avatar: 'avatar' in own ? (own.avatar || null) : (prev.avatar || null),
+    isAdmin: typeof own.isAdmin === 'boolean'
+      ? own.isAdmin : !!prev.isAdmin,
+  };
+  isAdminUser = !!state.me.isAdmin;
+  store.set('me', state.me);
+  rememberKnownAccount(state.me);
+  renderOwnAccountSettings();
+  if (typeof renderProfile === 'function') renderProfile();
+  if (typeof renderHomeProfile === 'function') renderHomeProfile();
+  if (typeof updateAdminVisibility === 'function') {
+    updateAdminVisibility();
+  }
+  if (typeof updateLiveSourceUI === 'function') updateLiveSourceUI();
+  return true;
+}
+async function loadOwnAccount() {
+  if (!state.token) return null;
+  const token = state.token;
+  try {
+    const data = await api('/me');
+    if (state.token !== token) return null;
+    applyOwnAccount(data);
+    return data;
+  } catch (e) {
+    // Ansyen sèvè san /me oswa rezo fèb : /admin/me + /settings
+    // rafrechi menm enfòmasyon yo ; eta admin ki sere a rete.
+    return null;
+  }
+}
 let settingsPageCategory2115 = null; // 2.11.5 paj kategori Paramèt ki louvri a
 let adminReturnTo = 'home';
 let adminStats = null;
@@ -1672,8 +1738,12 @@ async function handleAuthResult2100(data, login) {
   sessionExpiryHandled = false;
   state.token = data.token;
   state.me = {
-    name: data.name, phone: data.phone, avatar: data.avatar || null,
+    name: data.name, phone: data.phone,
+    email: data.email || pendingEmail || '',
+    avatar: data.avatar || null,
+    isAdmin: !!data.isAdmin, // 2.11.8 : sèvè a konfime depi login
   };
+  isAdminUser = !!state.me.isAdmin;
   store.set('token', state.token);
   store.set('me', state.me);
   rememberKnownAccount({ name: data.name, phone: data.phone,
@@ -2993,7 +3063,10 @@ function connectWs() {
   ws.onmessage = (event) => {
     let msg;
     try { msg = JSON.parse(event.data); } catch { return; }
-    if (msg.kind === 'presence') {
+    if (msg.kind === 'me') {
+      // 2.11.8 : WS la rafrechi pwòp kont la + 👑 Admin.
+      applyOwnAccount(msg.me || msg);
+    } else if (msg.kind === 'presence') {
       const c = state.contacts.find((x) => x.phone === msg.phone);
       if (c) { c.online = msg.online; c.lastSeen = msg.lastSeen; }
       else { loadContacts().catch(() => {}); return; }
@@ -4883,9 +4956,7 @@ $('btn-viewer-delete').addEventListener('click', async () => {
 let settingsReturnTo = 'home';
 function openSettings(returnTo) {
   settingsReturnTo = returnTo || (state.token ? 'home' : 'auth');
-  $('settings-me').textContent = state.me
-    ? state.me.name + ' · ' + state.me.phone
-    : 'Ou poko konekte.';
+  renderOwnAccountSettings(); // 2.11.8 : non/nimewo/email/Admin
   updateSyncSettingsUI();
   const sap = $('set-status-autoplay');
   if (sap) sap.checked = statusAutoplayOn();
@@ -4909,17 +4980,13 @@ function openSettings(returnTo) {
   if (state.token) { loadBlocks().catch(() => {}); loadStatusPrivacy().catch(() => {}); }
   showScreen('settings');
   if (state.token) {
+    loadOwnAccount().catch(() => {}); // 2.11.8
+    loadAdminMe().catch(() => {}); // 2.11.8 : 👑 Admin rafrechi
     api('/settings')
       .then((d) => {
         $('set-autodelete').checked = d.autoDelete24h;
         applyPrivacySettings(d); // 2.5.0 : hideOnline/hideReadReceipts
-        if (state.me && 'avatar' in d) {
-          state.me.avatar = d.avatar || null;
-          if (d.name) state.me.name = d.name;
-          if (d.phone) state.me.phone = d.phone; // 2.7.3 kanonik
-          store.set('me', state.me);
-          renderProfile();
-        }
+        applyOwnAccount(d); // non/nimewo kanonik/email/isAdmin
       })
       .catch(() => {});
   }
@@ -5570,15 +5637,11 @@ async function enterApp() {
   // Senkronize foto profil mwen an ak sa sèvè a genyen an
   api('/settings').then((d) => {
     applyPrivacySettings(d); // 2.5.0 : vi prive
-    if (state.me && 'avatar' in d) {
-      state.me.avatar = d.avatar || null;
-      // 2.7.3 : sèvè a se sous verite a pou non + nimewo kanonik
-      // la (apre fizyon kont doub yo, nimewo lokal la chanje).
-      if (d.name) state.me.name = d.name;
-      if (d.phone) state.me.phone = d.phone;
-      store.set('me', state.me);
-    }
+    // 2.7.3/2.11.8 : sèvè a se sous verite a pou non, nimewo
+    // kanonik, email ak isAdmin pwòp kont la.
+    applyOwnAccount(d);
   }).catch(() => {});
+  loadOwnAccount().catch(() => {}); // 2.11.8 : pwòp kont + isAdmin
   loadAdminMe().catch(() => {}); // 2.2.0 : kat 👑 Admin si se admin
   initPushNotifications(); // 2.3.0 : push FCM + apèl an background
   checkPendingCalls().catch(() => {}); // apèl an atant depi notifikasyon
@@ -5594,7 +5657,8 @@ async function enterApp() {
   const known = knownAccount();
   if (state.token && !state.me && known) {
     state.me = { name: known.name || '', phone: known.phone,
-      avatar: null };
+      email: known.email || '', avatar: null,
+      isAdmin: !!known.isAdmin };
   }
   if (state.token && state.me) {
     clearPendingAuth();
@@ -13890,15 +13954,26 @@ async function loadAdminMe() {
   try {
     const data = await api('/admin/me');
     if (state.token !== token) return; // kont la chanje antretan
+    applyOwnAccount(data); // 2.11.8 : non/nimewo/email/isAdmin
     isAdminUser = !!(data && data.isAdmin);
     if (data && data.hostGiftTotalLifetime != null) {
       hostGiftLifetime = data; // 2.9.7
       renderHostDonorsPanel();
     }
   } catch (e) {
-    // Ansyen sèvè san /admin/me (404) oswa erè rezo : pa admin.
-    // 401 / kont sispann deja jere pa api() + sessionExpired().
-    if (state.token === token) isAdminUser = false;
+    // 2.11.8 : erè rezo / sèvè k ap reveye / ansyen sèvè pa dwe
+    // fè 👑 Admin disparèt si sèvè a te deja konfime l pou kont
+    // sa a. Nou kenbe dènye eta konfime a epi nou reeseye yon
+    // fwa apre kèk segonn. 401/sispann deja jere pa api().
+    if (state.token === token && !(state.me && state.me.isAdmin)) {
+      isAdminUser = false;
+    }
+    if (state.token === token && !adminMeRetryTimer) {
+      adminMeRetryTimer = setTimeout(() => {
+        adminMeRetryTimer = null;
+        if (state.token === token) loadAdminMe().catch(() => {});
+      }, 6000);
+    }
   }
   updateAdminVisibility();
   if (typeof updateLiveSourceUI === 'function') updateLiveSourceUI();
@@ -16652,6 +16727,8 @@ function processPendingDeepLink() {
     if (stateChange && stateChange.isActive && state.token) {
       checkPendingCalls().catch(() => {});
       checkPendingApprovals2100().catch(() => {}); // 2.10.0
+      loadOwnAccount().catch(() => {}); // 2.11.8
+      loadAdminMe().catch(() => {}); // 2.11.8
       initPushNotifications(); // 2.4.3 : re-anrejistre token an
       maybeSyncContactsOnForeground271(); // 2.7.1
     }
@@ -16662,6 +16739,8 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state.token) {
     checkPendingCalls().catch(() => {});
     checkPendingApprovals2100().catch(() => {}); // 2.10.0
+    loadOwnAccount().catch(() => {}); // 2.11.8
+    loadAdminMe().catch(() => {}); // 2.11.8
     initPushNotifications(); // 2.4.3 : re-anrejistre token an
     maybeSyncContactsOnForeground271(); // 2.7.1
   }
