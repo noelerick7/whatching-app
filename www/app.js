@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.13.0';
+const APP_VERSION = '2.13.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.12.9';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.13.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -655,6 +655,18 @@ Object.assign(I18N_DICT.zh, {"Pataje live la sou Facebook / YouTube": "在 Faceb
 Object.assign(I18N_DICT.ja, {"Pataje live la sou Facebook / YouTube": "Facebook / YouTube でライブを共有", "Gade sou Facebook": "Facebook で見る", "Gade sou YouTube": "YouTube で見る", "Pataje sou Facebook": "Facebook で共有", "Pataje sou YouTube": "YouTube で共有", "Pataje sou WhatsApp": "WhatsApp で共有", "Kopye lyen an": "リンクをコピー", "Lòt app…": "他のアプリ…", "Anonse lyen yo bay espektatè yo": "視聴者にリンクを告知", "Lyen yo anonse ✅ Espektatè yo wè bouton Facebook/YouTube yo.": "リンクを告知しました ✅ 視聴者に Facebook/YouTube ボタンが表示されます。", "Kle difizyon Facebook (stream key)": "Facebook ストリームキー", "Kle difizyon YouTube (stream key)": "YouTube ストリームキー", "Kle yo rete sou telefòn sa a sèlman. Yo pa janm voye sou sèvè a.": "キーはこの電話にのみ保存され、サーバーに送信されることはありません。", "Restream dirèk sou Facebook/YouTube bezwen yon sèvè relè (RTMP/ffmpeg) ki poko aktive. Pou kounye a, anonse lyen live Facebook/YouTube ou a bay espektatè yo.": "Facebook/YouTube への直接再配信には未有効のリレーサーバー (RTMP/ffmpeg) が必要です。今はライブリンクを視聴者に告知してください。", "Sere kle yo": "キーを保存", "Kle yo sere sou telefòn nan ✅": "キーを電話に保存しました ✅", "Tèks la kopye — kole l sou YouTube.": "テキストをコピーしました — YouTube に貼り付けてください。", "Live sa a ap pase tou sou :": "このライブは次でも配信中：", "Mete lyen live Facebook ou a (si w an live la tou)": "Facebook ライブのリンク（そちらでも配信中の場合）", "Mete lyen live YouTube ou a (si w an live la tou)": "YouTube ライブのリンク（そちらでも配信中の場合）"});
 Object.assign(I18N_DICT.ko, {"Pataje live la sou Facebook / YouTube": "Facebook / YouTube에 라이브 공유", "Gade sou Facebook": "Facebook에서 보기", "Gade sou YouTube": "YouTube에서 보기", "Pataje sou Facebook": "Facebook에 공유", "Pataje sou YouTube": "YouTube에 공유", "Pataje sou WhatsApp": "WhatsApp에 공유", "Kopye lyen an": "링크 복사", "Lòt app…": "다른 앱…", "Anonse lyen yo bay espektatè yo": "시청자에게 링크 알리기", "Lyen yo anonse ✅ Espektatè yo wè bouton Facebook/YouTube yo.": "링크가 알려졌습니다 ✅ 시청자에게 Facebook/YouTube 버튼이 보입니다.", "Kle difizyon Facebook (stream key)": "Facebook 스트림 키", "Kle difizyon YouTube (stream key)": "YouTube 스트림 키", "Kle yo rete sou telefòn sa a sèlman. Yo pa janm voye sou sèvè a.": "키는 이 전화에만 저장되며 서버로 전송되지 않습니다.", "Restream dirèk sou Facebook/YouTube bezwen yon sèvè relè (RTMP/ffmpeg) ki poko aktive. Pou kounye a, anonse lyen live Facebook/YouTube ou a bay espektatè yo.": "Facebook/YouTube 직접 재송출에는 아직 활성화되지 않은 릴레이 서버(RTMP/ffmpeg)가 필요합니다. 지금은 라이브 링크를 시청자에게 알리세요.", "Sere kle yo": "키 저장", "Kle yo sere sou telefòn nan ✅": "키가 전화에 저장되었습니다 ✅", "Tèks la kopye — kole l sou YouTube.": "텍스트가 복사되었습니다 — YouTube에 붙여넣으세요.", "Live sa a ap pase tou sou :": "이 라이브는 다음에서도 진행 중:", "Mete lyen live Facebook ou a (si w an live la tou)": "Facebook 라이브 링크(그곳에서도 라이브 중인 경우)", "Mete lyen live YouTube ou a (si w an live la tou)": "YouTube 라이브 링크(그곳에서도 라이브 중인 경우)"});
 Object.assign(I18N_DICT.ru, {"Pataje live la sou Facebook / YouTube": "Поделиться эфиром в Facebook / YouTube", "Gade sou Facebook": "Смотреть в Facebook", "Gade sou YouTube": "Смотреть на YouTube", "Pataje sou Facebook": "Поделиться в Facebook", "Pataje sou YouTube": "Поделиться на YouTube", "Pataje sou WhatsApp": "Поделиться в WhatsApp", "Kopye lyen an": "Скопировать ссылку", "Lòt app…": "Другое приложение…", "Anonse lyen yo bay espektatè yo": "Объявить ссылки зрителям", "Lyen yo anonse ✅ Espektatè yo wè bouton Facebook/YouTube yo.": "Ссылки объявлены ✅ Зрители видят кнопки Facebook/YouTube.", "Kle difizyon Facebook (stream key)": "Ключ трансляции Facebook", "Kle difizyon YouTube (stream key)": "Ключ трансляции YouTube", "Kle yo rete sou telefòn sa a sèlman. Yo pa janm voye sou sèvè a.": "Ключи хранятся только на этом телефоне и никогда не отправляются на сервер.", "Restream dirèk sou Facebook/YouTube bezwen yon sèvè relè (RTMP/ffmpeg) ki poko aktive. Pou kounye a, anonse lyen live Facebook/YouTube ou a bay espektatè yo.": "Прямой рестрим в Facebook/YouTube требует релей-сервера (RTMP/ffmpeg), который ещё не включён. Пока объявите ссылку зрителям.", "Sere kle yo": "Сохранить ключи", "Kle yo sere sou telefòn nan ✅": "Ключи сохранены на телефоне ✅", "Tèks la kopye — kole l sou YouTube.": "Текст скопирован — вставьте его на YouTube.", "Live sa a ap pase tou sou :": "Этот эфир также идёт на:", "Mete lyen live Facebook ou a (si w an live la tou)": "Ссылка на ваш эфир в Facebook (если вы также там в эфире)", "Mete lyen live YouTube ou a (si w an live la tou)": "Ссылка на ваш эфир в YouTube (если вы также там в эфире)"});
+Object.assign(I18N_DICT.fr, {"Aktive relè a": "Activer le relais", "Kanpe relè a": "Arrêter le relais", "Relè a pa aktive.": "Le relais n'est pas actif.", "Eta relè a": "État du relais", "Mete kle Facebook ak/oswa YouTube la.": "Entrez la clé Facebook et/ou YouTube.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relais activé ✅ Le live passe sur Facebook/YouTube.", "Relè a kanpe.": "Relais arrêté.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Les clés sont sur le téléphone ; envoyées au serveur uniquement à l'activation, jamais stockées là-bas.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "Relais RTMP actif : entrez la clé Facebook et/ou YouTube, touchez Activer le relais, le live passe en direct sur les plateformes."});
+Object.assign(I18N_DICT.en, {"Aktive relè a": "Start relay", "Kanpe relè a": "Stop relay", "Relè a pa aktive.": "Relay is not active.", "Eta relè a": "Relay status", "Mete kle Facebook ak/oswa YouTube la.": "Enter the Facebook and/or YouTube key.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relay active ✅ Live is streaming to Facebook/YouTube.", "Relè a kanpe.": "Relay stopped.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Keys stay on the phone; sent to the server only when starting the relay, never stored there.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMP relay active: enter the Facebook and/or YouTube key, tap Start relay, and the live streams directly to the platforms."});
+Object.assign(I18N_DICT.es, {"Aktive relè a": "Activar relé", "Kanpe relè a": "Detener relé", "Relè a pa aktive.": "El relé no está activo.", "Eta relè a": "Estado del relé", "Mete kle Facebook ak/oswa YouTube la.": "Introduce la clave de Facebook y/o YouTube.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relé activo ✅ El directo va a Facebook/YouTube.", "Relè a kanpe.": "Relé detenido.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Las claves quedan en el teléfono; solo se envían al activar, nunca se guardan en el servidor.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "Relé RTMP activo: introduce la clave, toca Activar relé y el directo va a las plataformas."});
+Object.assign(I18N_DICT.pt, {"Aktive relè a": "Ativar relé", "Kanpe relè a": "Parar relé", "Relè a pa aktive.": "O relé não está ativo.", "Eta relè a": "Estado do relé", "Mete kle Facebook ak/oswa YouTube la.": "Insere a chave do Facebook e/ou YouTube.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relé ativo ✅ O direto vai para Facebook/YouTube.", "Relè a kanpe.": "Relé parado.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "As chaves ficam no telefone; só são enviadas ao ativar, nunca guardadas no servidor.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "Relé RTMP ativo: insere a chave, toca Ativar relé e o direto vai para as plataformas."});
+Object.assign(I18N_DICT.de, {"Aktive relè a": "Relay starten", "Kanpe relè a": "Relay stoppen", "Relè a pa aktive.": "Relay ist nicht aktiv.", "Eta relè a": "Relay-Status", "Mete kle Facebook ak/oswa YouTube la.": "Facebook- und/oder YouTube-Schlüssel eingeben.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relay aktiv ✅ Live geht an Facebook/YouTube.", "Relè a kanpe.": "Relay gestoppt.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Schlüssel bleiben auf dem Handy; nur beim Start gesendet, nie auf dem Server gespeichert.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMP-Relay aktiv: Schlüssel eingeben, Relay starten tippen, Live geht direkt an die Plattformen."});
+Object.assign(I18N_DICT.it, {"Aktive relè a": "Avvia relay", "Kanpe relè a": "Ferma relay", "Relè a pa aktive.": "Il relay non è attivo.", "Eta relè a": "Stato relay", "Mete kle Facebook ak/oswa YouTube la.": "Inserisci la chiave Facebook e/o YouTube.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relay attivo ✅ La diretta va su Facebook/YouTube.", "Relè a kanpe.": "Relay fermato.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Le chiavi restano sul telefono; inviate solo all'avvio, mai salvate sul server.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "Relay RTMP attivo: inserisci la chiave, tocca Avvia relay e la diretta va sulle piattaforme."});
+Object.assign(I18N_DICT.nl, {"Aktive relè a": "Relay starten", "Kanpe relè a": "Relay stoppen", "Relè a pa aktive.": "Relay is niet actief.", "Eta relè a": "Relaystatus", "Mete kle Facebook ak/oswa YouTube la.": "Voer de Facebook- en/of YouTube-sleutel in.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Relay actief ✅ Live gaat naar Facebook/YouTube.", "Relè a kanpe.": "Relay gestopt.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Sleutels blijven op de telefoon; alleen bij starten verzonden, nooit op server opgeslagen.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMP-relay actief: voer sleutel in, tik Relay starten en live gaat naar de platforms."});
+Object.assign(I18N_DICT.ar, {"Aktive relè a": "تشغيل المرحّل", "Kanpe relè a": "إيقاف المرحّل", "Relè a pa aktive.": "المرحّل غير نشط.", "Eta relè a": "حالة المرحّل", "Mete kle Facebook ak/oswa YouTube la.": "أدخل مفتاح فيسبوك و/أو يوتيوب.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "المرحّل نشط ✅ البث يذهب إلى فيسبوك/يوتيوب.", "Relè a kanpe.": "توقف المرحّل.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "المفاتيح تبقى على الهاتف؛ تُرسل فقط عند التشغيل ولا تُحفظ على الخادم.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "مرحّل RTMP نشط: أدخل المفتاح واضغط تشغيل المرحّل ليذهب البث إلى المنصات."});
+Object.assign(I18N_DICT.zh, {"Aktive relè a": "启动中继", "Kanpe relè a": "停止中继", "Relè a pa aktive.": "中继未激活。", "Eta relè a": "中继状态", "Mete kle Facebook ak/oswa YouTube la.": "输入 Facebook 和/或 YouTube 密钥。", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "中继已激活 ✅ 直播正在推送到 Facebook/YouTube。", "Relè a kanpe.": "中继已停止。", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "密钥保存在手机上；仅在启动时发送，绝不存储在服务器。", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMP 中继已激活：输入密钥，点击启动中继，直播将直接推送到平台。"});
+Object.assign(I18N_DICT.ja, {"Aktive relè a": "リレー開始", "Kanpe relè a": "リレー停止", "Relè a pa aktive.": "リレーは無効です。", "Eta relè a": "リレーの状態", "Mete kle Facebook ak/oswa YouTube la.": "Facebook / YouTube キーを入力。", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "リレー有効 ✅ Facebook/YouTubeへ配信中。", "Relè a kanpe.": "リレー停止。", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "キーは電話に保存；開始時のみ送信、サーバーに保存されません。", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMPリレー有効：キーを入力しリレー開始をタップすると配信されます。"});
+Object.assign(I18N_DICT.ko, {"Aktive relè a": "릴레이 시작", "Kanpe relè a": "릴레이 중지", "Relè a pa aktive.": "릴레이가 꺼져 있습니다.", "Eta relè a": "릴레이 상태", "Mete kle Facebook ak/oswa YouTube la.": "Facebook 및/또는 YouTube 키 입력.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "릴레이 활성 ✅ Facebook/YouTube로 송출 중.", "Relè a kanpe.": "릴레이 중지됨.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "키는 휴대폰에 저장; 시작할 때만 전송, 서버에 저장 안 됨.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMP 릴레이 활성: 키 입력 후 릴레이 시작을 누르면 송출됩니다."});
+Object.assign(I18N_DICT.ru, {"Aktive relè a": "Запустить ретрансляцию", "Kanpe relè a": "Остановить ретрансляцию", "Relè a pa aktive.": "Ретрансляция не активна.", "Eta relè a": "Статус ретрансляции", "Mete kle Facebook ak/oswa YouTube la.": "Введите ключ Facebook и/или YouTube.", "Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.": "Ретрансляция активна ✅ Эфир идёт на Facebook/YouTube.", "Relè a kanpe.": "Ретрансляция остановлена.", "Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.": "Ключи на телефоне; отправляются только при запуске, на сервере не хранятся.", "Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.": "RTMP-ретрансляция активна: введите ключ, нажмите запуск, эфир пойдёт на платформы."});
 const I18N_KEYS = {};
 for (const l of SUPPORTED_LANGS) {
   if (l !== 'ht') I18N_KEYS[l] = Object.keys(I18N_DICT[l] || {}).sort((a,b)=>b.length-a.length);
@@ -3286,7 +3298,7 @@ function connectWs() {
     } else if (msg.kind === 'live-dislike') {
       handleLiveDislike(msg); // 2.12.2
     } else if (msg.kind === 'live-external-links') {
-      handleLiveExternalLinks(msg); // 2.13.0
+      handleLiveExternalLinks(msg); // 2.13.1
     } else if (msg.kind === 'live-options') {
       handleLiveOptions(msg); // 2.12.3 opsyon admin
     } else if (msg.kind === 'live-comment') {
@@ -10116,7 +10128,7 @@ function handleLiveDislike(msg) {
   }
   renderLiveViewerPanel();
 }
-/* 2.13.0 : pataje live NEVIATALK la sou Facebook / YouTube /
+/* 2.13.1 : pataje live NEVIATALK la sou Facebook / YouTube /
    WhatsApp / kopye. Facebook gen lyen pataj ofisyèl ; YouTube
    pa gen pataj tèks ofisyèl, donk nou kopye tèks la epi louvri
    YouTube pou kole l (onèt, pa fo bouton). */
@@ -10209,7 +10221,7 @@ function shareLiveInvite() {
   }
   sheet.classList.remove('hidden');
 }
-/* 2.13.0 : banyè espektatè « Gade sou Facebook/YouTube » lè
+/* 2.13.1 : banyè espektatè « Gade sou Facebook/YouTube » lè
    animatè a anonse lyen ekstèn yo. */
 function renderLiveExternalBanner() {
   const box = $('live-external-banner');
@@ -10485,7 +10497,7 @@ function renderLiveViewerPanel() {
     el.textContent = labels[el.dataset.liveViewerLabel] || '';
   }
   updateLiveAudioButton();
-  renderLiveExternalBanner(); // 2.13.0
+  renderLiveExternalBanner(); // 2.13.1
   $('btn-live-viewer-menu').setAttribute('aria-label',
     trText('Plis opsyon'));
   $('btn-live-viewer-rotate').textContent =
@@ -10627,6 +10639,11 @@ function ensureLiveAdminPanel() {
     'autocomplete="off">' +
     '<button type="button" id="btn-live-admin-save-keys">' +
     '<span data-live-admin-label="saveKeys"></span></button>' +
+    '<button type="button" id="btn-live-admin-restream-start">' +
+    '<span data-live-admin-label="restreamStart"></span></button>' +
+    '<button type="button" id="btn-live-admin-restream-stop">' +
+    '<span data-live-admin-label="restreamStop"></span></button>' +
+    '<p class="live-admin-share-note" id="live-admin-restream-status"></p>' +
     '<p class="live-admin-share-note" id="live-admin-keys-note"></p>' +
     '<p class="live-admin-share-note" id="live-admin-restream-note"></p>' +
     '</section>' +
@@ -10684,6 +10701,10 @@ function ensureLiveAdminPanel() {
     announceLiveExternalLinks);
   $('btn-live-admin-save-keys').addEventListener('click',
     saveLiveRestreamKeys);
+  $('btn-live-admin-restream-start').addEventListener('click',
+    () => setLiveRestream(true));
+  $('btn-live-admin-restream-stop').addEventListener('click',
+    () => setLiveRestream(false));
   for (const input of panel.querySelectorAll('[data-live-option]')) {
     input.addEventListener('change', () =>
       setLiveAdminOption(input.dataset.liveOption, input.checked));
@@ -10764,6 +10785,8 @@ function renderLiveAdminPanel() {
     shareLive: trText('Pataje'),
     announceLinks: trText('Anonse lyen yo bay espektatè yo'),
     saveKeys: trText('Sere kle yo'),
+    restreamStart: trText('Aktive relè a'),
+    restreamStop: trText('Kanpe relè a'),
   };
   for (const el of panel.querySelectorAll(
       '[data-live-admin-label]')) {
@@ -10781,7 +10804,7 @@ function renderLiveAdminPanel() {
     liveAdminManageOpen ? 'true' : 'false');
   $('btn-live-admin-stats').setAttribute('aria-expanded',
     liveAdminStatsOpen ? 'true' : 'false');
-  // 2.13.0 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
+  // 2.13.1 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
   const fbUrl = $('live-admin-facebook-url');
   if (fbUrl && document.activeElement !== fbUrl) {
     fbUrl.value = liveSession.facebookUrl || getLiveLink('facebook') || '';
@@ -10806,13 +10829,52 @@ function renderLiveAdminPanel() {
   }
   const keysNote = $('live-admin-keys-note');
   if (keysNote) keysNote.textContent = trText(
-    'Kle yo rete sou telefòn sa a sèlman. Yo pa janm voye sou sèvè a.');
+    'Kle yo sere sou telefòn nan; yo voye sou sèvè a sèlman lè w aktive relè a, epi yo pa janm sere la.');
   const rsNote = $('live-admin-restream-note');
   if (rsNote) rsNote.textContent = trText(
-    'Restream dirèk sou Facebook/YouTube bezwen yon sèvè relè (RTMP/ffmpeg) ki poko aktive. Pou kounye a, anonse lyen live Facebook/YouTube ou a bay espektatè yo.');
+    'Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.');
+  const rsStatus = $('live-admin-restream-status');
+  if (rsStatus) rsStatus.textContent = liveRestreamStatusText();
   return panel;
 }
-/* 2.13.0 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
+let liveRestreamState = null;
+function liveRestreamStatusText() {
+  const r = liveRestreamState;
+  if (!r) return trText('Relè a pa aktive.');
+  const f = (n) => n && n.state === 'live' ? '🔴' :
+    n && n.state === 'error' ? '⚠️' : '⚪';
+  return trText('Eta relè a') + ' : Facebook ' + f(r.facebook) +
+    ' · YouTube ' + f(r.youtube) +
+    ((r.facebook && r.facebook.error) || (r.youtube && r.youtube.error)
+      ? ' — ' + ((r.facebook && r.facebook.error) ||
+        (r.youtube && r.youtube.error)) : '');
+}
+async function setLiveRestream(start) {
+  if (!liveSession || !liveIsAdminHost()) return;
+  saveLiveRestreamKeysSilent();
+  const body = start ? {
+    facebookKey: ($('live-admin-fb-stream-key').value || '').trim() || undefined,
+    youtubeKey: ($('live-admin-yt-stream-key').value || '').trim() || undefined,
+  } : {};
+  if (start && !body.facebookKey && !body.youtubeKey)
+    return toast(trText('Mete kle Facebook ak/oswa YouTube la.'));
+  try {
+    const data = await api('/live/' + encodeURIComponent(liveSession.id) +
+      '/restream/' + (start ? 'start' : 'stop'),
+      { method: 'POST', body });
+    liveRestreamState = data.restream || null;
+    toast(trText(start ? 'Relè a aktive ✅ Live la ap pase sou Facebook/YouTube.' :
+      'Relè a kanpe.'));
+  } catch (e) { toast(e.message); }
+  renderLiveAdminPanel();
+}
+function saveLiveRestreamKeysSilent() {
+  store.set('restream_facebook_key',
+    ($('live-admin-fb-stream-key').value || '').trim());
+  store.set('restream_youtube_key',
+    ($('live-admin-yt-stream-key').value || '').trim());
+}
+/* 2.13.1 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
    Kle difizyon yo PA janm pati : yo rete nan store lokal la. */
 async function announceLiveExternalLinks() {
   if (!liveSession || !liveIsAdminHost()) return;
