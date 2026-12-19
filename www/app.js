@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.0';
+const APP_VERSION = '2.14.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.0';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.1';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -3322,7 +3322,7 @@ function connectWs() {
     } else if (msg.kind === 'live-dislike') {
       handleLiveDislike(msg); // 2.12.2
     } else if (msg.kind === 'live-external-links') {
-      handleLiveExternalLinks(msg); // 2.14.0
+      handleLiveExternalLinks(msg); // 2.14.1
     } else if (msg.kind === 'live-options') {
       handleLiveOptions(msg); // 2.12.3 opsyon admin
     } else if (msg.kind === 'live-comment') {
@@ -9511,7 +9511,7 @@ function ensureLiveFrameImg() {
 }
 function requestLiveFrameFallback() {
   if (!liveIsViewer() || !liveSession.hostPhone ||
-      !liveSession.official) { // 2.12.9 tout sous ofisyèl yo
+      false) { // 2.14.1 tout live
     return false;
   }
   const now = Date.now();
@@ -9519,7 +9519,7 @@ function requestLiveFrameFallback() {
       now - (liveSession.frameFallbackAt || 0) < 5000) return false;
   liveSession.frameFallbackRequested = true;
   liveSession.frameFallbackAt = now;
-  ensureLiveFrameImg();
+  ensureLiveFrameImg(); startLiveSnapshotPoll();
   const waitNote = $('live-frame-note');
   if (waitNote && !liveSession.frameReceivedAt) {
     waitNote.textContent = trText('Ap tann imaj live la…');
@@ -9546,6 +9546,22 @@ function stopLiveFrameFallbackRequest() {
         appVersion: APP_VERSION } });
   }
 }
+
+let liveSnapshotTimer=null;
+function startLiveSnapshotPoll(){
+  if(liveSnapshotTimer||!liveIsViewer())return;
+  const tick=async()=>{
+    liveSnapshotTimer=null;
+    if(!liveIsViewer()||!liveSession)return;
+    if(!liveSession.frameReceivedAt||Date.now()-liveSession.frameReceivedAt>2000){
+      try{const d=await api('/live/'+encodeURIComponent(liveSession.id)+'/snapshot');
+        if(d&&d.hasFrame&&d.data)handleLiveFrame({liveId:liveSession.id,data:d.data,seq:d.seq});
+      }catch{}
+    }
+    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,700);
+  };
+  liveSnapshotTimer=setTimeout(tick,1200);
+}
 function handleLiveFrame(msg) {
   if (!liveIsViewer() || !liveSession ||
       String(liveSession.id) !== String(msg.liveId) ||
@@ -9568,7 +9584,7 @@ function handleLiveFrame(msg) {
 }
 function hostAutoStartLiveRelay(reason) {
   if (!liveSession || liveSession.role !== 'host' ||
-      !liveSession.official) return false; // 2.12.9 tout sous yo
+      false) return false; // 2.14.1 tout live
   if (!liveSession.frameRequesters) liveSession.frameRequesters = new Set();
   liveSession.frameRequesters.add('__server_relay__');
   // 2.12.9 : son an demare tou, san tann demann espektatè a.
@@ -9638,7 +9654,7 @@ function stopLiveFrameRelay() {
 }
 function startLiveFrameRelay() {
   if (!liveSession || liveSession.role !== 'host' ||
-      !liveSession.official || liveFrameRelayTimer) return false;
+      liveFrameRelayTimer) return false; // 2.14.1
   const tick = () => {
     liveFrameRelayTimer = null;
     if (!liveSession || liveSession.role !== 'host' ||
@@ -9759,7 +9775,7 @@ function liveAudioRelaySupportedMime() {
 }
 function requestLiveAudioFallback(force) {
   if (!liveIsViewer() || !liveSession.hostPhone ||
-      !liveSession.official) return false; // 2.12.9 tout sous yo
+      false) return false; // 2.14.1 tout live
   const now = Date.now();
   if (!force && liveSession.audioFallbackRequested &&
       now - (liveSession.audioFallbackAt || 0) < 5000) return false;
@@ -10152,7 +10168,7 @@ function handleLiveDislike(msg) {
   }
   renderLiveViewerPanel();
 }
-/* 2.14.0 : pataje live NEVIATALK la sou Facebook / YouTube /
+/* 2.14.1 : pataje live NEVIATALK la sou Facebook / YouTube /
    WhatsApp / kopye. Facebook gen lyen pataj ofisyèl ; YouTube
    pa gen pataj tèks ofisyèl, donk nou kopye tèks la epi louvri
    YouTube pou kole l (onèt, pa fo bouton). */
@@ -10245,7 +10261,7 @@ function shareLiveInvite() {
   }
   sheet.classList.remove('hidden');
 }
-/* 2.14.0 : banyè espektatè « Gade sou Facebook/YouTube » lè
+/* 2.14.1 : banyè espektatè « Gade sou Facebook/YouTube » lè
    animatè a anonse lyen ekstèn yo. */
 function renderLiveExternalBanner() {
   const box = $('live-external-banner');
@@ -10521,7 +10537,7 @@ function renderLiveViewerPanel() {
     el.textContent = labels[el.dataset.liveViewerLabel] || '';
   }
   updateLiveAudioButton();
-  renderLiveExternalBanner(); // 2.14.0
+  renderLiveExternalBanner(); // 2.14.1
   $('btn-live-viewer-menu').setAttribute('aria-label',
     trText('Plis opsyon'));
   $('btn-live-viewer-rotate').textContent =
@@ -10848,7 +10864,7 @@ function renderLiveAdminPanel() {
     liveAdminManageOpen ? 'true' : 'false');
   $('btn-live-admin-stats').setAttribute('aria-expanded',
     liveAdminStatsOpen ? 'true' : 'false');
-  // 2.14.0 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
+  // 2.14.1 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
   const fbUrl = $('live-admin-facebook-url');
   if (fbUrl && document.activeElement !== fbUrl) {
     fbUrl.value = liveSession.facebookUrl || getLiveLink('facebook') || '';
@@ -10986,7 +11002,7 @@ function saveLiveRestreamKeysSilent() {
   store.set('restream_youtube_key',
     ($('live-admin-yt-stream-key').value || '').trim());
 }
-/* 2.14.0 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
+/* 2.14.1 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
    Kle difizyon yo PA janm pati : yo rete nan store lokal la. */
 async function announceLiveExternalLinks() {
   if (!liveSession || !liveIsAdminHost()) return;
@@ -12617,7 +12633,7 @@ async function startLive() {
     showLiveOverlay(liveSession.title, '', 'Fini live la');
     attachLiveScreenEnded(stream, liveSession);
     moveLiveFileVideo(source === 'video');
-    initLiveInteract();
+    initLiveInteract(); hostAutoStartLiveRelay('live-start');
     startLiveBackgroundService(); // 2.10.6 ofisyèl an background
     updateLiveHostStatus();
     toast(official
@@ -13066,7 +13082,7 @@ const LIVE_GIFTS = [
   { id: 'trophy', emoji: '🏆', name: 'Twofe', points: 2000 },
 ];
 let liveSource = 'camera'; // camera | video | screen (chwa anvan live la)
-let liveCameraFacing = store.get('live_camera_facing', 'user') === 'environment' ? 'environment' : 'user'; // 2.14.0 devan/dèyè, sonje chwa a
+let liveCameraFacing = store.get('live_camera_facing', 'user') === 'environment' ? 'environment' : 'user'; // 2.14.1 devan/dèyè, sonje chwa a
 let liveCameraDeviceLabels = [];
 let liveCameraSwitchBusy = false;
 let liveOfficialNext = false; // admin sèlman : pwochen live la ofisyèl
@@ -14307,7 +14323,7 @@ async function refreshLiveCaptureAfterPlaylistChange(seq) {
   return true;
 }
 
-/* 2.14.0 : KAMERA DEVAN / DÈYÈ — chwa anvan live la + 🔄
+/* 2.14.1 : KAMERA DEVAN / DÈYÈ — chwa anvan live la + 🔄
    pandan live la. facingMode exact an premye, ideal an sekou,
    nenpòt kamera an dènye sekou ; non aparèy yo (enumerateDevices)
    parèt si navigatè a bay yo. */
