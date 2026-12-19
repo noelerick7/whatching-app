@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.13.2';
+const APP_VERSION = '2.14.0';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.13.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.0';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -684,6 +684,18 @@ Object.assign(I18N_DICT.ja, {"Admin Live": "管理者ライブ", "Paramèt live 
 Object.assign(I18N_DICT.ko, {"Admin Live": "관리자 라이브", "Paramèt live la": "라이브 설정", "Live la ap fèt kounye a": "라이브 진행 중", "Jere live la": "라이브 관리", "Kanpe live la": "라이브 중지", "Opsyon Admin": "관리자 옵션", "Otorize kòmantè yo": "댓글 허용", "Otorize kado yo": "선물 허용", "Otorize ekran konplè a": "전체 화면 허용", "Voye yon notifikasyon": "알림 보내기", "Live ou a ap fèt kounye a…": "라이브가 진행 중입니다…", "Kòmantè yo dezaktive pou live sa a.": "이 라이브에서는 댓글이 비활성화되었습니다.", "Kado yo dezaktive pou live sa a.": "이 라이브에서는 선물이 비활성화되었습니다.", "Ekran konplè a dezaktive pou live sa a.": "이 라이브에서는 전체 화면이 비활성화되었습니다.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "연결된 모든 사용자에게 알림을 보냈습니다 ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "알림 메시지를 입력하세요(선택):"});
 Object.assign(I18N_DICT.ru, {"Admin Live": "Админ эфира", "Paramèt live la": "Настройки эфира", "Live la ap fèt kounye a": "Эфир идёт", "Jere live la": "Управлять эфиром", "Kanpe live la": "Остановить эфир", "Opsyon Admin": "Опции админа", "Otorize kòmantè yo": "Разрешить комментарии", "Otorize kado yo": "Разрешить подарки", "Otorize ekran konplè a": "Разрешить полный экран", "Voye yon notifikasyon": "Отправить уведомление", "Live ou a ap fèt kounye a…": "Ваш эфир идёт…", "Kòmantè yo dezaktive pou live sa a.": "Комментарии отключены для этого эфира.", "Kado yo dezaktive pou live sa a.": "Подарки отключены для этого эфира.", "Ekran konplè a dezaktive pou live sa a.": "Полный экран отключён для этого эфира.", "Notifikasyon an voye bay tout itilizatè ki konekte yo ✅": "Уведомление отправлено всем подключённым пользователям ✅", "Ekri mesaj notifikasyon an (opsyonèl) :": "Напишите текст уведомления (необязательно):"});
 Object.assign(I18N_DICT.fr, {"Chwazi kamera a": "Choisissez la caméra", "🤳 Kamera devan": "🤳 Caméra avant", "📷 Kamera dèyè": "📷 Caméra arrière", "🔄 Chanje kamera": "🔄 Changer de caméra", "Kamera devan an aktif 🤳": "Caméra avant active 🤳", "Kamera dèyè a aktif 📷": "Caméra arrière active 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Impossible de changer de caméra maintenant. Le live continue avec la caméra actuelle.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Cette caméra n'est pas disponible sur cet appareil. Choisissez l'autre caméra."});
+Object.assign(I18N_DICT.fr, {"Ajoute platfòm yo": "Ajouter des plateformes", "Poko konekte": "Pas encore connecté", "Konekte ✅": "Connecté ✅", "Koneksyon an poko konfigire sou sèvè a.": "La connexion n'est pas encore configurée sur le serveur.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "Quand vous lancez le live officiel, il part automatiquement sur les plateformes connectées.", "Platfòm nan dekonekte.": "Plateforme déconnectée.", "Ap chaje platfòm yo…": "Chargement des plateformes…", "Pa ka chaje platfòm yo kounye a.": "Impossible de charger les plateformes pour le moment."});
+Object.assign(I18N_DICT.en, {"Ajoute platfòm yo": "Add platforms", "Poko konekte": "Not connected yet", "Konekte ✅": "Connected ✅", "Koneksyon an poko konfigire sou sèvè a.": "This connection is not configured on the server yet.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "When you start the official live, it automatically goes live on connected platforms.", "Platfòm nan dekonekte.": "Platform disconnected.", "Ap chaje platfòm yo…": "Loading platforms…", "Pa ka chaje platfòm yo kounye a.": "Cannot load platforms right now."});
+Object.assign(I18N_DICT.es, {"Ajoute platfòm yo": "Añadir plataformas", "Poko konekte": "Aún no conectado", "Konekte ✅": "Conectado ✅", "Koneksyon an poko konfigire sou sèvè a.": "Esta conexión aún no está configurada en el servidor.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "Al iniciar el directo oficial, saldrá automáticamente en las plataformas conectadas.", "Platfòm nan dekonekte.": "Plataforma desconectada.", "Ap chaje platfòm yo…": "Cargando plataformas…", "Pa ka chaje platfòm yo kounye a.": "No se pueden cargar las plataformas ahora."});
+Object.assign(I18N_DICT.pt, {"Ajoute platfòm yo": "Adicionar plataformas", "Poko konekte": "Ainda não conectado", "Konekte ✅": "Conectado ✅", "Koneksyon an poko konfigire sou sèvè a.": "Esta ligação ainda não está configurada no servidor.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "Ao iniciar o direto oficial, ele entra automaticamente nas plataformas conectadas.", "Platfòm nan dekonekte.": "Plataforma desligada.", "Ap chaje platfòm yo…": "A carregar plataformas…", "Pa ka chaje platfòm yo kounye a.": "Não foi possível carregar as plataformas agora."});
+Object.assign(I18N_DICT.de, {"Ajoute platfòm yo": "Plattformen hinzufügen", "Poko konekte": "Noch nicht verbunden", "Konekte ✅": "Verbunden ✅", "Koneksyon an poko konfigire sou sèvè a.": "Diese Verbindung ist auf dem Server noch nicht eingerichtet.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "Beim Start des offiziellen Lives geht er automatisch auf verbundenen Plattformen live.", "Platfòm nan dekonekte.": "Plattform getrennt.", "Ap chaje platfòm yo…": "Plattformen werden geladen…", "Pa ka chaje platfòm yo kounye a.": "Plattformen können gerade nicht geladen werden."});
+Object.assign(I18N_DICT.it, {"Ajoute platfòm yo": "Aggiungi piattaforme", "Poko konekte": "Non ancora collegato", "Konekte ✅": "Collegato ✅", "Koneksyon an poko konfigire sou sèvè a.": "Questa connessione non è ancora configurata sul server.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "Quando avvii la diretta ufficiale, va automaticamente sulle piattaforme collegate.", "Platfòm nan dekonekte.": "Piattaforma scollegata.", "Ap chaje platfòm yo…": "Caricamento piattaforme…", "Pa ka chaje platfòm yo kounye a.": "Impossibile caricare le piattaforme ora."});
+Object.assign(I18N_DICT.nl, {"Ajoute platfòm yo": "Platforms toevoegen", "Poko konekte": "Nog niet verbonden", "Konekte ✅": "Verbonden ✅", "Koneksyon an poko konfigire sou sèvè a.": "Deze verbinding is nog niet op de server ingesteld.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "Bij de officiële live gaat hij automatisch live op verbonden platforms.", "Platfòm nan dekonekte.": "Platform losgekoppeld.", "Ap chaje platfòm yo…": "Platforms laden…", "Pa ka chaje platfòm yo kounye a.": "Kan platforms nu niet laden."});
+Object.assign(I18N_DICT.ar, {"Ajoute platfòm yo": "إضافة منصات", "Poko konekte": "غير متصل بعد", "Konekte ✅": "متصل ✅", "Koneksyon an poko konfigire sou sèvè a.": "هذا الاتصال غير مهيأ على الخادم بعد.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "عند بدء البث الرسمي، يبدأ تلقائيًا على المنصات المتصلة.", "Platfòm nan dekonekte.": "تم فصل المنصة.", "Ap chaje platfòm yo…": "جارٍ تحميل المنصات…", "Pa ka chaje platfòm yo kounye a.": "تعذر تحميل المنصات الآن."});
+Object.assign(I18N_DICT.zh, {"Ajoute platfòm yo": "添加平台", "Poko konekte": "尚未连接", "Konekte ✅": "已连接 ✅", "Koneksyon an poko konfigire sou sèvè a.": "此连接尚未在服务器上配置。", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "开始官方直播时，会自动在已连接平台开播。", "Platfòm nan dekonekte.": "平台已断开。", "Ap chaje platfòm yo…": "正在加载平台…", "Pa ka chaje platfòm yo kounye a.": "现在无法加载平台。"});
+Object.assign(I18N_DICT.ja, {"Ajoute platfòm yo": "プラットフォームを追加", "Poko konekte": "未接続", "Konekte ✅": "接続済み ✅", "Koneksyon an poko konfigire sou sèvè a.": "この接続はサーバーでまだ設定されていません。", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "公式ライブを開始すると、接続済みプラットフォームでも自動で開始します。", "Platfòm nan dekonekte.": "プラットフォームを切断しました。", "Ap chaje platfòm yo…": "プラットフォームを読み込み中…", "Pa ka chaje platfòm yo kounye a.": "プラットフォームを読み込めません。"});
+Object.assign(I18N_DICT.ko, {"Ajoute platfòm yo": "플랫폼 추가", "Poko konekte": "아직 연결 안 됨", "Konekte ✅": "연결됨 ✅", "Koneksyon an poko konfigire sou sèvè a.": "이 연결은 서버에 아직 설정되지 않았습니다.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "공식 라이브를 시작하면 연결된 플랫폼에서도 자동으로 시작됩니다.", "Platfòm nan dekonekte.": "플랫폼 연결이 해제되었습니다.", "Ap chaje platfòm yo…": "플랫폼 불러오는 중…", "Pa ka chaje platfòm yo kounye a.": "지금 플랫폼을 불러올 수 없습니다."});
+Object.assign(I18N_DICT.ru, {"Ajoute platfòm yo": "Добавить платформы", "Poko konekte": "Ещё не подключено", "Konekte ✅": "Подключено ✅", "Koneksyon an poko konfigire sou sèvè a.": "Это подключение ещё не настроено на сервере.", "Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.": "При запуске официального эфира он автоматически начнётся на подключённых платформах.", "Platfòm nan dekonekte.": "Платформа отключена.", "Ap chaje platfòm yo…": "Загрузка платформ…", "Pa ka chaje platfòm yo kounye a.": "Сейчас не удаётся загрузить платформы."});
 Object.assign(I18N_DICT.en, {"Chwazi kamera a": "Choose the camera", "🤳 Kamera devan": "🤳 Front camera", "📷 Kamera dèyè": "📷 Back camera", "🔄 Chanje kamera": "🔄 Switch camera", "Kamera devan an aktif 🤳": "Front camera on 🤳", "Kamera dèyè a aktif 📷": "Back camera on 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Can't switch camera now. The live continues with the current camera.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "That camera isn't available on this device. Choose the other camera."});
 Object.assign(I18N_DICT.es, {"Chwazi kamera a": "Elige la cámara", "🤳 Kamera devan": "🤳 Cámara frontal", "📷 Kamera dèyè": "📷 Cámara trasera", "🔄 Chanje kamera": "🔄 Cambiar cámara", "Kamera devan an aktif 🤳": "Cámara frontal activa 🤳", "Kamera dèyè a aktif 📷": "Cámara trasera activa 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "No se puede cambiar la cámara ahora. El directo sigue con la cámara actual.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Esa cámara no está disponible en este dispositivo. Elige la otra."});
 Object.assign(I18N_DICT.pt, {"Chwazi kamera a": "Escolha a câmera", "🤳 Kamera devan": "🤳 Câmera frontal", "📷 Kamera dèyè": "📷 Câmera traseira", "🔄 Chanje kamera": "🔄 Trocar câmera", "Kamera devan an aktif 🤳": "Câmera frontal ativa 🤳", "Kamera dèyè a aktif 📷": "Câmera traseira ativa 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Não foi possível trocar a câmera agora. A live continua com a câmera atual.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Essa câmera não está disponível neste aparelho. Escolha a outra."});
@@ -3310,7 +3322,7 @@ function connectWs() {
     } else if (msg.kind === 'live-dislike') {
       handleLiveDislike(msg); // 2.12.2
     } else if (msg.kind === 'live-external-links') {
-      handleLiveExternalLinks(msg); // 2.13.2
+      handleLiveExternalLinks(msg); // 2.14.0
     } else if (msg.kind === 'live-options') {
       handleLiveOptions(msg); // 2.12.3 opsyon admin
     } else if (msg.kind === 'live-comment') {
@@ -10140,7 +10152,7 @@ function handleLiveDislike(msg) {
   }
   renderLiveViewerPanel();
 }
-/* 2.13.2 : pataje live NEVIATALK la sou Facebook / YouTube /
+/* 2.14.0 : pataje live NEVIATALK la sou Facebook / YouTube /
    WhatsApp / kopye. Facebook gen lyen pataj ofisyèl ; YouTube
    pa gen pataj tèks ofisyèl, donk nou kopye tèks la epi louvri
    YouTube pou kole l (onèt, pa fo bouton). */
@@ -10233,7 +10245,7 @@ function shareLiveInvite() {
   }
   sheet.classList.remove('hidden');
 }
-/* 2.13.2 : banyè espektatè « Gade sou Facebook/YouTube » lè
+/* 2.14.0 : banyè espektatè « Gade sou Facebook/YouTube » lè
    animatè a anonse lyen ekstèn yo. */
 function renderLiveExternalBanner() {
   const box = $('live-external-banner');
@@ -10509,7 +10521,7 @@ function renderLiveViewerPanel() {
     el.textContent = labels[el.dataset.liveViewerLabel] || '';
   }
   updateLiveAudioButton();
-  renderLiveExternalBanner(); // 2.13.2
+  renderLiveExternalBanner(); // 2.14.0
   $('btn-live-viewer-menu').setAttribute('aria-label',
     trText('Plis opsyon'));
   $('btn-live-viewer-rotate').textContent =
@@ -10637,6 +10649,21 @@ function ensureLiveAdminPanel() {
     '<section id="live-admin-manage" class="hidden">' +
     '<div id="live-admin-manage-slot"></div></section>' +
     '<section id="live-admin-stats-slot" class="hidden"></section>' +
+    '<section class="live-admin-platforms">' +
+    '<h2>📡 <span data-live-admin-label="platforms"></span></h2>' +
+    '<div class="live-platform-grid">' +
+    '<div class="live-platform-card" id="live-platform-facebook">' +
+    '<span class="live-platform-icon live-platform-fb" data-no-i18n>f</span>' +
+    '<strong data-no-i18n>Facebook</strong>' +
+    '<small id="live-platform-facebook-status"></small>' +
+    '<button type="button" id="btn-platform-facebook"></button></div>' +
+    '<div class="live-platform-card" id="live-platform-youtube">' +
+    '<span class="live-platform-icon live-platform-yt" data-no-i18n>▶</span>' +
+    '<strong data-no-i18n>YouTube</strong>' +
+    '<small id="live-platform-youtube-status"></small>' +
+    '<button type="button" id="btn-platform-youtube"></button></div>' +
+    '</div><p class="live-admin-share-note" id="live-platforms-note"></p>' +
+    '</section>' +
     '<section class="live-admin-share">' +
     '<h2>📤 <span data-live-admin-label="shareExternal"></span></h2>' +
     '<button type="button" id="btn-live-admin-share">↗ ' +
@@ -10709,6 +10736,10 @@ function ensureLiveAdminPanel() {
   $('btn-live-admin-notify').addEventListener('click',
     sendLiveAdminNotification);
   $('btn-live-admin-share').addEventListener('click', shareLiveInvite);
+  $('btn-platform-facebook').addEventListener('click',
+    () => toggleLivePlatform('facebook'));
+  $('btn-platform-youtube').addEventListener('click',
+    () => toggleLivePlatform('youtube'));
   $('btn-live-admin-announce-links').addEventListener('click',
     announceLiveExternalLinks);
   $('btn-live-admin-save-keys').addEventListener('click',
@@ -10793,6 +10824,7 @@ function renderLiveAdminPanel() {
     allowFullscreen: trText('Otorize ekran konplè a'),
     notify: trText('Voye yon notifikasyon'),
     running: trText('Live ou a ap fèt kounye a…'),
+    platforms: trText('Ajoute platfòm yo'),
     shareExternal: trText('Pataje live la sou Facebook / YouTube'),
     shareLive: trText('Pataje'),
     announceLinks: trText('Anonse lyen yo bay espektatè yo'),
@@ -10816,7 +10848,7 @@ function renderLiveAdminPanel() {
     liveAdminManageOpen ? 'true' : 'false');
   $('btn-live-admin-stats').setAttribute('aria-expanded',
     liveAdminStatsOpen ? 'true' : 'false');
-  // 2.13.2 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
+  // 2.14.0 : ranpli chan pataj/restream yo (san kraze sa k ap tape)
   const fbUrl = $('live-admin-facebook-url');
   if (fbUrl && document.activeElement !== fbUrl) {
     fbUrl.value = liveSession.facebookUrl || getLiveLink('facebook') || '';
@@ -10847,9 +10879,77 @@ function renderLiveAdminPanel() {
     'Relè RTMP a aktive : mete kle Facebook ak/oswa YouTube la, peze Aktive relè a, epi live la ap pase dirèk sou platfòm yo.');
   const rsStatus = $('live-admin-restream-status');
   if (rsStatus) rsStatus.textContent = liveRestreamStatusText();
+  renderLivePlatforms();
   return panel;
 }
 let liveRestreamState = null;
+
+let livePlatformsState = null;
+let livePlatformsAt = 0;
+let livePlatformsLoading = false;
+async function refreshLivePlatforms(force) {
+  if (livePlatformsLoading) return;
+  if (!force && Date.now() - livePlatformsAt < 30000) return;
+  livePlatformsLoading = true;
+  try {
+    const data = await api('/platforms/status');
+    livePlatformsState = data.platforms || null;
+    livePlatformsAt = Date.now();
+  } catch { livePlatformsState = livePlatformsState || {}; livePlatformsAt = Date.now(); }
+  livePlatformsLoading = false;
+  renderLivePlatforms(true);
+}
+function renderLivePlatforms(skipFetch) {
+  const note = $('live-platforms-note');
+  if (!note) return;
+  if (!skipFetch) refreshLivePlatforms(false);
+  note.textContent = trText(
+    'Lè w kòmanse live ofisyèl la, l ap ale live otomatikman sou platfòm ki konekte yo.');
+  for (const p of ['facebook', 'youtube']) {
+    const st = livePlatformsState && livePlatformsState[p];
+    const status = $('live-platform-' + p + '-status');
+    const btn = $('btn-platform-' + p);
+    if (!status || !btn) continue;
+    if (!st) { status.textContent = trText('Ap chaje platfòm yo…'); btn.textContent = trText('Konekte'); btn.disabled = true; continue; }
+    btn.disabled = false;
+    if (st.connected) {
+      status.textContent = trText('Konekte ✅') +
+        (st.accountName ? ' · ' + st.accountName : '');
+      status.classList.add('live-platform-connected');
+      btn.textContent = trText('Dekonekte');
+    } else if (!st.configured) {
+      status.textContent = trText('Koneksyon an poko konfigire sou sèvè a.');
+      status.classList.remove('live-platform-connected');
+      btn.textContent = trText('Konekte');
+    } else {
+      status.textContent = trText('Poko konekte');
+      status.classList.remove('live-platform-connected');
+      btn.textContent = trText('Konekte');
+    }
+  }
+}
+async function toggleLivePlatform(platform) {
+  const st = livePlatformsState && livePlatformsState[platform];
+  try {
+    if (st && st.connected) {
+      const data = await api('/platforms/' + platform + '/disconnect',
+        { method: 'POST', body: {} });
+      livePlatformsState = data.platforms || livePlatformsState;
+      livePlatformsAt = Date.now();
+      toast(trText('Platfòm nan dekonekte.'));
+    } else {
+      const data = await api('/platforms/' + platform + '/connect',
+        { method: 'POST', body: {} });
+      if (data.authUrl) {
+        const win = window.open(data.authUrl, '_system');
+        if (!win) window.location.href = data.authUrl;
+      }
+      livePlatformsAt = 0;
+    }
+  } catch (e) { toast(e.message); }
+  renderLivePlatforms(true);
+}
+
 function liveRestreamStatusText() {
   const r = liveRestreamState;
   if (!r) return trText('Relè a pa aktive.');
@@ -10886,7 +10986,7 @@ function saveLiveRestreamKeysSilent() {
   store.set('restream_youtube_key',
     ($('live-admin-yt-stream-key').value || '').trim());
 }
-/* 2.13.2 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
+/* 2.14.0 : anonse lyen FB/YT yo (sèvè + WS bay espektatè yo).
    Kle difizyon yo PA janm pati : yo rete nan store lokal la. */
 async function announceLiveExternalLinks() {
   if (!liveSession || !liveIsAdminHost()) return;
@@ -12966,7 +13066,7 @@ const LIVE_GIFTS = [
   { id: 'trophy', emoji: '🏆', name: 'Twofe', points: 2000 },
 ];
 let liveSource = 'camera'; // camera | video | screen (chwa anvan live la)
-let liveCameraFacing = store.get('live_camera_facing', 'user') === 'environment' ? 'environment' : 'user'; // 2.13.2 devan/dèyè, sonje chwa a
+let liveCameraFacing = store.get('live_camera_facing', 'user') === 'environment' ? 'environment' : 'user'; // 2.14.0 devan/dèyè, sonje chwa a
 let liveCameraDeviceLabels = [];
 let liveCameraSwitchBusy = false;
 let liveOfficialNext = false; // admin sèlman : pwochen live la ofisyèl
@@ -14207,7 +14307,7 @@ async function refreshLiveCaptureAfterPlaylistChange(seq) {
   return true;
 }
 
-/* 2.13.2 : KAMERA DEVAN / DÈYÈ — chwa anvan live la + 🔄
+/* 2.14.0 : KAMERA DEVAN / DÈYÈ — chwa anvan live la + 🔄
    pandan live la. facingMode exact an premye, ideal an sekou,
    nenpòt kamera an dènye sekou ; non aparèy yo (enumerateDevices)
    parèt si navigatè a bay yo. */
