@@ -187,6 +187,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .bubble.theirs { align-self: flex-start; background: var(--theirs);
   border-bottom-left-radius: 4px; }
 .bubble img.msg-img { max-width: 100%; border-radius: 10px; display: block; }
+.bubble video.msg-video { max-width: 100%; width: 260px; border-radius: 10px; display: block; background: #000; }
 .bubble audio { width: 220px; max-width: 100%; display: block; }
 .bubble .doc-link { color: var(--green); font-weight: 600; text-decoration: none;
   display: flex; align-items: center; gap: 8px; }

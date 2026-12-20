@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.1';
+const APP_VERSION = '2.14.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.1';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.2';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -2957,6 +2957,10 @@ function messageBodyHtml(m) {
     return '<img class="msg-img" alt="Foto" src="' + m.body + '">' +
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje foto a">⬇️</button>';
   }
+  if (m.type === 'video') {
+    return '<video class="msg-video" controls playsinline preload="metadata" src="' + m.body + '"></video>' +
+      '<button class="msg-download" title="Telechaje" aria-label="Telechaje videyo a">⬇️</button>';
+  }
   if (m.type === 'voice') {
     return '<audio controls preload="metadata" src="' + m.body + '"></audio>' +
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje vwa a">⬇️</button>';
@@ -3121,6 +3125,8 @@ $('file-input').addEventListener('change', () => {
   reader.onload = () => {
     if (file.type.startsWith('image/')) {
       sendMessage('image', reader.result);
+    } else if (file.type.startsWith('video/')) {
+      sendMessage('video', reader.result);
     } else {
       sendMessage('document', JSON.stringify({ name: file.name, data: reader.result }));
     }
