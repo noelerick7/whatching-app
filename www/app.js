@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.2';
+const APP_VERSION = '2.14.3';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.2';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -1575,11 +1575,11 @@ function setAuthMode(mode, explicitRegister) {
     ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
   const toggle = $('btn-auth-mode-toggle');
   if (toggle) {
-    // 2.11.9 : kont deja egziste -> pa gen bouton Kreye kont ditou.
-    toggle.classList.toggle('hidden', login && hasExistingAccount());
+    // Bouton an toujou parèt pou itilizatè a chwazi mòd la li menm.
+    toggle.classList.remove('hidden');
     toggle.textContent = login
-      ? 'Mwen poko gen kont — Kreye kont'
-      : 'Mwen gen kont deja — Konekte';
+      ? 'Kreye yon kont'
+      : 'MWEN GEN YON KONT DEJA';
   }
   authError('');
 }
