@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.3';
+const APP_VERSION = '2.14.4';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -1515,19 +1515,26 @@ function authError(text) {
 (function injectAuthModeUI() {
   const step = $('auth-step-register');
   const codeStep = $('auth-step-code');
-  if (!step || $('btn-auth-mode-toggle')) return;
-  const toggle = document.createElement('button');
-  toggle.id = 'btn-auth-mode-toggle';
-  toggle.type = 'button';
-  toggle.className = 'btn-link auth-mode-toggle';
-  toggle.textContent = 'Mwen poko gen kont — Kreye kont';
-  step.appendChild(toggle);
-  toggle.addEventListener('click', () => {
-    // 2.11.3 : enskripsyon an parèt SÈLMAN si itilizatè a tape
-    // eksplisitman « Mwen poko gen kont — Kreye kont ».
-    if (authMode === 'login') setAuthMode('register', true);
-    else setAuthMode('login');
-  });
+  if (!step || $('btn-mode-login')) return;
+  // 2.14.4 : DE bouton toujou vizib anlè fòm nan, pou itilizatè a
+  // toujou wè « MWEN GEN YON KONT DEJA » kèlkeswa mòd la.
+  const bar = document.createElement('div');
+  bar.className = 'auth-mode-bar';
+  const btnLogin = document.createElement('button');
+  btnLogin.id = 'btn-mode-login';
+  btnLogin.type = 'button';
+  btnLogin.className = 'auth-mode-btn';
+  btnLogin.textContent = 'MWEN GEN YON KONT DEJA';
+  const btnRegister = document.createElement('button');
+  btnRegister.id = 'btn-mode-register';
+  btnRegister.type = 'button';
+  btnRegister.className = 'auth-mode-btn';
+  btnRegister.textContent = 'Kreye yon kont';
+  bar.appendChild(btnLogin);
+  bar.appendChild(btnRegister);
+  step.insertBefore(bar, step.firstChild);
+  btnLogin.addEventListener('click', () => setAuthMode('login'));
+  btnRegister.addEventListener('click', () => setAuthMode('register', true));
   if (codeStep && !$('btn-resend-code')) {
     const resend = document.createElement('button');
     resend.id = 'btn-resend-code';
@@ -1556,8 +1563,7 @@ function authError(text) {
 function setAuthMode(mode, explicitRegister) {
   // 2.11.3 : app la PA JANM montre enskripsyon an otomatikman.
   // San yon tape eksplisit sou « Kreye kont », mòd la se koneksyon.
-  if (mode === 'register' &&
-      (!explicitRegister || hasExistingAccount())) mode = 'login';
+  if (mode === 'register' && !explicitRegister) mode = 'login';
   authMode = mode === 'login' ? 'login' : 'register';
   const login = authMode === 'login';
   document.documentElement.classList.toggle('auth-register', !login);
@@ -1573,14 +1579,10 @@ function setAuthMode(mode, explicitRegister) {
   if (notes[2]) notes[2].classList.toggle('hidden', login);
   $('btn-register').textContent = login
     ? 'Voye kòd koneksyon an' : 'Voye kòd konfimasyon an';
-  const toggle = $('btn-auth-mode-toggle');
-  if (toggle) {
-    // Bouton an toujou parèt pou itilizatè a chwazi mòd la li menm.
-    toggle.classList.remove('hidden');
-    toggle.textContent = login
-      ? 'Kreye yon kont'
-      : 'MWEN GEN YON KONT DEJA';
-  }
+  const btnLogin = $('btn-mode-login');
+  const btnRegister = $('btn-mode-register');
+  if (btnLogin) btnLogin.classList.toggle('active', login);
+  if (btnRegister) btnRegister.classList.toggle('active', !login);
   authError('');
 }
 
