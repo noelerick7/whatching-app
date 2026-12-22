@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.16';
+const APP_VERSION = '2.14.17';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.16';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.17';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9713,6 +9713,7 @@ function requestLiveFrameFallback() {
 function stopLiveFrameFallbackRequest() {
   const img = $('live-frame-fallback');
   if (img) img.classList.add('hidden');
+  const cv=$('live-frame-canvas'); if(cv)cv.classList.add('hidden');
   const note = $('live-frame-note');
   if (note) note.classList.add('hidden');
   if (!liveIsViewer() || !liveSession.frameFallbackRequested) return;
@@ -9731,14 +9732,14 @@ function startLiveSnapshotPoll(){
   const tick=async()=>{
     liveSnapshotTimer=null;
     if(!liveIsViewer()||!liveSession)return;
-    if(!liveSession.wsFrameAt||Date.now()-liveSession.wsFrameAt>3000){
+    if(!liveSession.wsFrameAt||Date.now()-liveSession.wsFrameAt>5000){
       try{const d=await api('/live/'+encodeURIComponent(liveSession.id)+'/snapshot');
         if(d&&d.hasFrame&&d.data)handleLiveFrame({liveId:liveSession.id,data:d.data,seq:d.seq,viaSnapshot:true});
       }catch{}
     }
-    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,1500);
+    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,2500);
   };
-  liveSnapshotTimer=setTimeout(tick,1200);
+  liveSnapshotTimer=setTimeout(tick,2000);
 }
 function handleLiveFrame(msg) {
   if (!liveIsViewer() || !liveSession ||
@@ -9751,25 +9752,38 @@ function handleLiveFrame(msg) {
   if (!msg.viaSnapshot) liveSession.wsFrameAt = Date.now();
   liveSession.frameCount=(liveSession.frameCount||0)+1;
   if(liveSession.frameCount%25===0)console.log('[live-diag] viewer frames='+liveSession.frameCount+' audio='+(liveSession.audioCount||0)+' ws='+(state.ws?state.ws.bufferedAmount:-1));
-  // 2.14.16 double-buffer: decode offscreen, swap only when ready;
-  // coalesce to latest frame so decode never queues/freezes.
+  // 2.14.17 : canvas double-buffer — decode offscreen (ImageBitmap
+  // si disponib), drawImage sou canvas vizib la; coalesce dènye
+  // frame sèlman, pa janm queue. Pi dous pase swap img.src.
   liveSession.pendingFrameData=msg.data;
   if(!liveSession.frameDecoding){
     liveSession.frameDecoding=true;
-    const swap=()=>{
+    const draw=async()=>{
       const data=liveSession&&liveSession.pendingFrameData;
       if(!data||!liveIsViewer()){if(liveSession)liveSession.frameDecoding=false;return;}
       liveSession.pendingFrameData=null;
-      let back=$('live-frame-fallback-2');
-      if(!back){back=document.createElement('img');back.id='live-frame-fallback-2';back.className='hidden';back.alt='';back.setAttribute('data-no-i18n','');img.parentNode.insertBefore(back,img.nextSibling);}
-      const front=liveSession.frameFrontBack?back:img;
-      const hidden=liveSession.frameFrontBack?img:back;
-      const pre=new Image();
-      pre.onload=()=>{hidden.src=pre.src;hidden.classList.remove('hidden');front.classList.add('hidden');liveSession.frameFrontBack=!liveSession.frameFrontBack;swap();};
-      pre.onerror=()=>swap();
-      pre.src='data:image/jpeg;base64,'+data;
+      try{
+        let cv=$('live-frame-canvas');
+        if(!cv){cv=document.createElement('canvas');cv.id='live-frame-canvas';cv.className='hidden';img.parentNode.insertBefore(cv,img.nextSibling);}
+        const bin=atob(data);const bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        const blob=new Blob([bytes],{type:'image/jpeg'});
+        let bmp=null;
+        if(window.createImageBitmap){try{bmp=await createImageBitmap(blob);}catch{}}
+        if(!bmp){bmp=await new Promise((res,rej)=>{const im=new Image();const u=URL.createObjectURL(blob);im.onload=()=>{URL.revokeObjectURL(u);res(im);};im.onerror=(e)=>{URL.revokeObjectURL(u);rej(e);};im.src=u;});}
+        const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight;
+        if(bw&&bh){
+          if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
+          const cctx=cv.getContext('2d',{alpha:false});
+          if(cctx)cctx.drawImage(bmp,0,0,bw,bh);
+          cv.classList.remove('hidden');img.classList.add('hidden');
+          const back=$('live-frame-fallback-2');if(back)back.classList.add('hidden');
+        }
+        if(bmp.close)try{bmp.close();}catch{}
+      }catch{}
+      draw();
     };
-    swap();
+    draw();
   }
   liveSession.frameFallbackAt = Date.now();
   const note = $('live-frame-note');
@@ -9834,12 +9848,12 @@ let liveFrameRelayBusy = false;
 let liveFrameRelaySeq = 0;
 let liveFrameRelayCanvas = null;
 function liveFrameRelayFps() {
-  const n = liveSession
-    ? Math.max(liveSession.peers.size,
-        liveSession.viewerCount || 0) : 0;
+  // 2.14.17 : 6fps lè buffer ba (imaj dous), 3fps lè l wo.
   const buf=state.ws&&state.ws.readyState===WebSocket.OPEN?(state.ws.bufferedAmount||0):0;
-  if(buf>64*1024)return 2; if(buf>32*1024)return 3;
-  return n <= 0 ? 2 : n <= 5 ? 5 : n <= 20 ? 4 : 3;
+  if(buf>96*1024)return 2;
+  if(buf>48*1024)return 3;
+  if(buf>24*1024)return 4;
+  return 6;
 }
 function stopLiveFrameRelay() {
   if (liveFrameRelayTimer) clearTimeout(liveFrameRelayTimer);
@@ -9928,7 +9942,7 @@ function sendLiveFrameRelayFrame() {
           if (!liveFrameRelayCanvas) {
             liveFrameRelayCanvas = document.createElement('canvas');
           }
-          const sc = Math.min(1, 512 / bmp.width, 288 / bmp.height);
+          const sc = Math.min(1, 448 / bmp.width, 252 / bmp.height);
           liveFrameRelayCanvas.width = Math.max(2, Math.round(bmp.width * sc));
           liveFrameRelayCanvas.height = Math.max(2, Math.round(bmp.height * sc));
           liveFrameRelayCanvas.getContext('2d').drawImage(bmp, 0, 0,
@@ -9945,7 +9959,7 @@ function sendLiveFrameRelayFrame() {
               ts: Date.now(), w: liveFrameRelayCanvas.width,
               h: liveFrameRelayCanvas.height,
               appVersion: APP_VERSION, data: btoa(bin) });
-          }, 'image/jpeg', 0.45);
+          }, 'image/jpeg', 0.4);
         }).catch(() => { liveFrameRelayBusy = false; });
       }
     } catch {}
@@ -9962,7 +9976,7 @@ function sendLiveFrameRelayFrame() {
   if (!liveFrameRelayCanvas) {
     liveFrameRelayCanvas = document.createElement('canvas');
   }
-  const scale = Math.min(1, 512 / srcW, 288 / srcH);
+  const scale = Math.min(1, 448 / srcW, 252 / srcH);
   const w = Math.max(2, Math.round(srcW * scale));
   const h = Math.max(2, Math.round(srcH * scale));
   if (liveFrameRelayCanvas.width !== w ||
@@ -9994,7 +10008,7 @@ function sendLiveFrameRelayFrame() {
         seq: ++liveFrameRelaySeq, ts: Date.now(), w, h,
         appVersion: APP_VERSION, data: btoa(bin) });
     } catch {}
-  }, 'image/jpeg', 0.45);
+  }, 'image/jpeg', 0.4);
 }
 
 /* 2.12.7 : RELÈ SON SEKOU live ofisyèl la (tout sous yo, 2.12.9).

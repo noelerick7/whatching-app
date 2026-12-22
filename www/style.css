@@ -2231,3 +2231,7 @@ body.settings-overlay-open { overflow: hidden; }
 #live-frame-fallback-2.hidden{display:none!important}
 #live-screen.live-viewer-only:fullscreen #live-frame-fallback-2,#live-screen.live-viewer-only.live-css-fullscreen #live-frame-fallback-2{height:100dvh}
 #live-frame-note.big-tap{left:50%;transform:translateX(-50%);top:calc(var(--live-viewer-video-h,38dvh) - 64px);padding:14px 22px;font-size:18px;background:#f5c518;color:#111;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+
+#live-frame-canvas{position:absolute;z-index:5;display:block;visibility:visible;opacity:1;inset:0 0 auto 0;width:100%;height:var(--live-viewer-video-h,38dvh);object-fit:cover;background:#000;pointer-events:none}
+#live-frame-canvas.hidden{display:none!important}
+#live-screen.live-viewer-only:fullscreen #live-frame-canvas,#live-screen.live-viewer-only.live-css-fullscreen #live-frame-canvas{height:100dvh}
