@@ -69,8 +69,8 @@ jobs:
           s = p.read_text()
           # Vèsyon : versionCode dwe ogmante chak nouvo vèsyon pou
           # Android aksepte enstale l sou ansyen an.
-          s = re.sub(r'versionCode\s+\d+', 'versionCode 21416', s)
-          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.14.16"', s)
+          s = re.sub(r'versionCode\s+\d+', 'versionCode 21417', s)
+          s = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.14.17"', s)
           signing = '''
               signingConfigs {
                   release {
@@ -131,5 +131,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v2.14.16 --yes --cleanup-tag || true
-          gh release create v2.14.16 Whatching.apk --title "NEVIATALK 2.14.16" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
+          gh release delete v2.14.17 --yes --cleanup-tag || true
+          gh release create v2.14.17 Whatching.apk --title "NEVIATALK 2.14.17" --notes "NEVIATALK APK - telechaje Whatching.apk epi enstale li sou Android. Si w te gen yon ansyen vèsyon, enstale sa a sou li pou w mete ajou san pèdi kont ou."
