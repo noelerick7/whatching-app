@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.6';
+const APP_VERSION = '2.14.7';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.6';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.7';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -2937,7 +2937,8 @@ function renderChatHeader() {
   $('chat-name').textContent = personName(c);
   $('chat-presence-dot').className = 'presence-dot' + (c.online ? ' online' : '');
   if (!$('typing-bubble').classList.contains('hidden')) return; // « ap ekri… » rete
-  $('chat-status').textContent = c.online ? 'An liy' : fmtLastSeen(c.lastSeen);
+  $('chat-status').textContent = c.online ? '🟢 An liy kounye a' : fmtLastSeen(c.lastSeen);
+  $('chat-status').classList.toggle('status-online', !!c.online);
 }
 async function markRead() {
   if (!state.currentPeer) return;
@@ -3230,12 +3231,19 @@ function connectWs() {
       // 2.11.8 : WS la rafrechi pwòp kont la + 👑 Admin.
       applyOwnAccount(msg.me || msg);
     } else if (msg.kind === 'presence') {
+      // 2.14.7 : prezans an dirèk — lis yo + konvèsasyon ki louvri a
       const c = state.contacts.find((x) => x.phone === msg.phone);
       if (c) { c.online = msg.online; c.lastSeen = msg.lastSeen; }
-      else { loadContacts().catch(() => {}); return; }
-      renderContacts();
       const conv = state.conversations.find((x) => x.phone === msg.phone);
-      if (conv) { conv.online = msg.online; conv.lastSeen = msg.lastSeen; renderChats(); }
+      if (conv) { conv.online = msg.online; conv.lastSeen = msg.lastSeen; }
+      if (state.currentPeer && state.currentPeer.phone === msg.phone) {
+        state.currentPeer.online = msg.online;
+        state.currentPeer.lastSeen = msg.lastSeen;
+        renderChatHeader();
+      }
+      if (!c && !conv) loadContacts().catch(() => {});
+      renderContacts();
+      renderChats();
       renderApel();
     } else if (msg.kind === 'typing') {
       if (state.currentPeer && msg.from === state.currentPeer.phone) {

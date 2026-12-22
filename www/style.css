@@ -2220,3 +2220,7 @@ body.settings-overlay-open { overflow: hidden; }
 .msg-video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border: none; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-left: 5px; }
 .msg-video-duration { position: absolute; left: 10px; bottom: 8px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
 .msg-video-time { position: absolute; right: 10px; bottom: 8px; color: #fff; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
+
+#chat-status.status-online { color: #25d366; font-weight: 700; }
+.contact-status.online { color: #25d366; font-weight: 700; }
+.presence-dot.online { background: #25d366 !important; box-shadow: 0 0 0 2px rgba(37,211,102,.35); }
