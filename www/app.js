@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.10';
+const APP_VERSION = '2.14.11';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.10';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.11';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9769,7 +9769,8 @@ function startLiveFrameRelay() {
    Sekou : preview a, apre eleman fichye a. */
 function liveRelayDrawable() {
   if (!liveSession) return null;
-  if (liveSession.source === 'video') {
+  if (liveSession.source === 'video' || liveSession.source === 'file' ||
+      liveSession.source === 'gallery') {
     const el = $('live-file-video');
     if (el && el.paused && !el.ended && !liveSession.waiting) {
       el.play().catch(() => {});
@@ -9801,6 +9802,47 @@ function sendLiveFrameRelayFrame() {
   const srcW = src && (src.videoWidth || src.width) || 0;
   const srcH = src && (src.videoHeight || src.height) || 0;
   if (!src || !srcW || !srcH) {
+    // 2.14.11 : relanse eleman yo epi eseye ImageCapture
+    const pv = $('live-video');
+    if (pv && pv.paused) pv.play().catch(() => {});
+    const fe = $('live-file-video');
+    if (fe && fe.paused && !fe.ended && !liveSession.waiting) {
+      fe.play().catch(() => {});
+    }
+    try {
+      const track = liveSession.stream &&
+        liveSession.stream.getVideoTracks &&
+        liveSession.stream.getVideoTracks()[0];
+      if (track && window.ImageCapture && !liveFrameRelayBusy) {
+        liveFrameRelayBusy = true;
+        const liveId2 = liveSession.id;
+        new ImageCapture(track).grabFrame().then((bmp) => {
+          liveFrameRelayBusy = false;
+          if (!bmp || !liveSession || liveSession.id !== liveId2) return;
+          if (!liveFrameRelayCanvas) {
+            liveFrameRelayCanvas = document.createElement('canvas');
+          }
+          const sc = Math.min(1, 640 / bmp.width, 360 / bmp.height);
+          liveFrameRelayCanvas.width = Math.max(2, Math.round(bmp.width * sc));
+          liveFrameRelayCanvas.height = Math.max(2, Math.round(bmp.height * sc));
+          liveFrameRelayCanvas.getContext('2d').drawImage(bmp, 0, 0,
+            liveFrameRelayCanvas.width, liveFrameRelayCanvas.height);
+          liveFrameRelayCanvas.toBlob(async (blob) => {
+            if (!blob) return;
+            const buf = new Uint8Array(await blob.arrayBuffer());
+            let bin = '';
+            for (let i = 0; i < buf.length; i += 32768) {
+              bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+            }
+            sendWs({ kind: 'live-frame', liveId: liveId2,
+              source: liveSession.source, seq: ++liveFrameRelaySeq,
+              ts: Date.now(), w: liveFrameRelayCanvas.width,
+              h: liveFrameRelayCanvas.height,
+              appVersion: APP_VERSION, data: btoa(bin) });
+          }, 'image/jpeg', 0.55);
+        }).catch(() => { liveFrameRelayBusy = false; });
+      }
+    } catch {}
     if ((liveFrameRelaySeq % 50) === 0) {
       const preview = $('live-video');
       console.log('[live-frame] host no frame source=' +
