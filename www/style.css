@@ -2213,3 +2213,10 @@ body.settings-overlay-open { overflow: hidden; }
 
 .live-admin-goto-share { display: block; width: 100%; margin: 12px 0; padding: 14px; border: 2px solid #f5b921; border-radius: 14px; background: #f5b921; color: #111; font-weight: 800; font-size: 16px; cursor: pointer; }
 .live-admin-key-label { display: block; margin: 12px 0 4px; font-weight: 700; }
+
+/* Video nan chat — stil WhatsApp */
+.bubble .msg-video-wrap { position: relative; width: min(78vw, 340px); max-width: 100%; border-radius: 14px; overflow: hidden; background: #000; }
+.bubble .msg-video-wrap video.msg-video { width: 100%; max-height: 420px; display: block; border-radius: 14px; background: #000; }
+.msg-video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border: none; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-left: 5px; }
+.msg-video-duration { position: absolute; left: 10px; bottom: 8px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
+.msg-video-time { position: absolute; right: 10px; bottom: 8px; color: #fff; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }

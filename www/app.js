@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.5';
+const APP_VERSION = '2.14.6';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.5';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.6';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -2960,7 +2960,14 @@ function messageBodyHtml(m) {
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje foto a">⬇️</button>';
   }
   if (m.type === 'video') {
-    return '<video class="msg-video" controls playsinline preload="metadata" src="' + m.body + '"></video>' +
+    // Stil WhatsApp : gwo imaj video a, bouton ▶ nan mitan,
+    // dire a anba a goch, lè a + tchèk yo anba a dwat.
+    return '<div class="msg-video-wrap">' +
+      '<video class="msg-video" playsinline preload="metadata" src="' + m.body + '"></video>' +
+      '<button type="button" class="msg-video-play" aria-label="Jwe videyo a">▶</button>' +
+      '<span class="msg-video-duration">🎥 --:--</span>' +
+      '<span class="msg-video-time">' + escapeHtml(fmtTime(m.createdAt)) +
+      ticksHtml(m) + '</span></div>' +
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje videyo a">⬇️</button>';
   }
   if (m.type === 'voice') {
@@ -3031,6 +3038,35 @@ function renderMessages(scrollBottom) {
       dl.addEventListener('click', (e) => {
         e.stopPropagation();
         downloadMessage(m);
+      });
+    }
+    const vwrap = div.querySelector('.msg-video-wrap');
+    if (vwrap) {
+      const vid = vwrap.querySelector('video');
+      const playBtn = vwrap.querySelector('.msg-video-play');
+      const dur = vwrap.querySelector('.msg-video-duration');
+      vid.addEventListener('loadedmetadata', () => {
+        const t = Math.round(vid.duration || 0);
+        if (t > 0) {
+          dur.textContent = '🎥 ' + Math.floor(t / 60) + ':' +
+            String(t % 60).padStart(2, '0');
+        }
+      });
+      const togglePlay = (e) => {
+        e.stopPropagation();
+        if (vid.paused) {
+          vid.controls = true;
+          vid.play().catch(() => {});
+          playBtn.classList.add('hidden');
+        } else {
+          vid.pause();
+          playBtn.classList.remove('hidden');
+        }
+      };
+      playBtn.addEventListener('click', togglePlay);
+      vid.addEventListener('click', togglePlay);
+      vid.addEventListener('ended', () => {
+        playBtn.classList.remove('hidden');
       });
     }
     attachLongPress(div, () => openMessageMenu(m));
@@ -3120,8 +3156,8 @@ $('file-input').addEventListener('change', () => {
   const file = $('file-input').files[0];
   $('file-input').value = '';
   if (!file) return;
-  if (file.size > 8 * 1024 * 1024) {
-    return toast('Fichye a twò gwo (limit 8 Mo).');
+  if (file.size > 45 * 1024 * 1024) {
+    return toast('Fichye a twò gwo (limit 45 Mo).');
   }
   const reader = new FileReader();
   reader.onload = () => {
@@ -4723,8 +4759,8 @@ $('status-video-input').addEventListener('change', () => {
   if (!file.type.startsWith('video/')) {
     return toast('Chwazi yon fichye videyo nan galri a.');
   }
-  if (file.size > 8 * 1024 * 1024) {
-    return toast('Videyo a twò gwo (limit ~8 Mo). Chwazi yon pi kout.');
+  if (file.size > 45 * 1024 * 1024) {
+    return toast('Videyo a twò gwo (limit ~45 Mo). Chwazi yon pi kout.');
   }
   clearStatusMentions();
   statusVideoFile = file;
@@ -7166,7 +7202,7 @@ $('channel-file-input').addEventListener('change', () => {
   const file = $('channel-file-input').files[0];
   $('channel-file-input').value = '';
   if (!file) return;
-  if (file.size > 8 * 1024 * 1024) return toast('Fichye a twò gwo (limit 8 Mo).');
+  if (file.size > 45 * 1024 * 1024) return toast('Fichye a twò gwo (limit 45 Mo).');
   let type = null;
   if (file.type.startsWith('image/')) type = 'photo';
   else if (file.type.startsWith('video/')) type = 'video';
