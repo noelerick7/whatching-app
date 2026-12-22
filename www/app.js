@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.8';
+const APP_VERSION = '2.14.9';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.8';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.9';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -3250,6 +3250,13 @@ function connectWs() {
   state.ws = ws;
   ws.onopen = () => {
     state.wsRetryMs = 1000;
+    // 2.14.9 : rafrechi prezans (pwen vèt) chak 30 segonn
+    clearInterval(state.presenceTimer);
+    state.presenceTimer = setInterval(() => {
+      if (!state.token) return;
+      loadContacts().catch(() => {});
+      loadConversations().catch(() => {});
+    }, 30000);
     flushWsQueue(); // 2.3.0 : siyal an atant (repons apèl depi notifikasyon)
     loadContacts().catch(() => {});
     loadConversations().catch(() => {});
