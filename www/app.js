@@ -10,7 +10,7 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.17';
+const APP_VERSION = '2.15.0';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
@@ -13018,10 +13018,7 @@ async function joinLive(live) {
       liveCountLabel(liveSession.viewerCount || 0),
       'Kite live la');
     initLiveInteract(); // 2.7.0 : kè/kòmantè/kado
-    if (hostPhone) {
-      sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
-        signal: { type: 'join', appVersion: APP_VERSION } });
-    }
+    // 2.15.0 single transport: server relay only, no WebRTC live
     requestLiveAudioFallback(true); // 2.14.16 son depi antre
     // 2.14.16 : imaj sekou (snapshot HTTP) touswit, menm san
     // hostPhone — sinon ekran an rete nwa san okenn esè.
@@ -13036,7 +13033,8 @@ async function joinLive(live) {
   }
 }
 
-function createLiveHostPeer(viewerPhone) {
+function createLiveHostPeer(viewerPhone) { return null; // 2.15.0
+
   let peer = liveSession.peers.get(viewerPhone);
   if (peer) return peer;
   const pc = new RTCPeerConnection(RTC_CONFIG);
@@ -13071,7 +13069,8 @@ async function flushLiveIce(peer) {
   }
   peer.iceQueue = [];
 }
-async function handleLiveSignal(msg) {
+async function handleLiveSignal(msg) { return; // 2.15.0 WebRTC live disabled
+
   const signal = msg.signal || msg.data;
   const from = msg.from;
   if (!signal || !signal.type || !from || isMyPhone(from)) return;
