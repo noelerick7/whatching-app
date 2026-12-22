@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.15';
+const APP_VERSION = '2.14.16';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.15';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.16';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -619,29 +619,29 @@ Object.assign(I18N_DICT.zh, {"Yon moun nan live la dwe mete app la ajou pou vide
 Object.assign(I18N_DICT.ja, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "ライブ参加者の一人がアプリを更新しないと映像が表示されません。", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "ライブ映像は予備チャンネルを使用中です。音声はライブ接続を通ります。"});
 Object.assign(I18N_DICT.ko, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "라이브 참여자 중 한 명이 앱을 업데이트해야 영상이 표시됩니다.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "라이브 화면은 예비 채널을 사용 중이며, 소리는 라이브 연결로 전달됩니다."});
 Object.assign(I18N_DICT.ru, {"Yon moun nan live la dwe mete app la ajou pou videyo a parèt.": "Одному из участников эфира нужно обновить приложение, чтобы появилось видео.", "Imaj live la ap pase an sekou ; son an pase via koneksyon live la.": "Картинка эфира идёт по резервному каналу; звук — через соединение эфира."});
-Object.assign(I18N_DICT.fr, {"Aktive son an": "Activer le son", "Koupe son an": "Couper le son", "Tape 🔊 pou son an soti.": "Touchez 🔊 pour entendre le son."});
+Object.assign(I18N_DICT.fr, {"Aktive son an": "Activer le son", "Koupe son an": "Couper le son"});
 Object.assign(I18N_DICT.fr, {"Ap tann imaj live la…": "En attente de l’image du live…"});
-Object.assign(I18N_DICT.en, {"Aktive son an": "Turn sound on", "Koupe son an": "Mute sound", "Tape 🔊 pou son an soti.": "Tap 🔊 to hear the sound."});
+Object.assign(I18N_DICT.en, {"Aktive son an": "Turn sound on", "Koupe son an": "Mute sound"});
 Object.assign(I18N_DICT.en, {"Ap tann imaj live la…": "Waiting for the live image…"});
-Object.assign(I18N_DICT.es, {"Aktive son an": "Activar el sonido", "Koupe son an": "Silenciar", "Tape 🔊 pou son an soti.": "Toca 🔊 para escuchar el sonido."});
+Object.assign(I18N_DICT.es, {"Aktive son an": "Activar el sonido", "Koupe son an": "Silenciar"});
 Object.assign(I18N_DICT.es, {"Ap tann imaj live la…": "Esperando la imagen del directo…"});
-Object.assign(I18N_DICT.pt, {"Aktive son an": "Ativar o som", "Koupe son an": "Silenciar", "Tape 🔊 pou son an soti.": "Toque em 🔊 para ouvir o som."});
+Object.assign(I18N_DICT.pt, {"Aktive son an": "Ativar o som", "Koupe son an": "Silenciar"});
 Object.assign(I18N_DICT.pt, {"Ap tann imaj live la…": "Aguardando a imagem da live…"});
-Object.assign(I18N_DICT.de, {"Aktive son an": "Ton einschalten", "Koupe son an": "Ton stummschalten", "Tape 🔊 pou son an soti.": "Tippe auf 🔊, um den Ton zu hören."});
+Object.assign(I18N_DICT.de, {"Aktive son an": "Ton einschalten", "Koupe son an": "Ton stummschalten"});
 Object.assign(I18N_DICT.de, {"Ap tann imaj live la…": "Warten auf das Live-Bild…"});
-Object.assign(I18N_DICT.it, {"Aktive son an": "Attiva l’audio", "Koupe son an": "Disattiva l’audio", "Tape 🔊 pou son an soti.": "Tocca 🔊 per sentire l’audio."});
+Object.assign(I18N_DICT.it, {"Aktive son an": "Attiva l’audio", "Koupe son an": "Disattiva l’audio"});
 Object.assign(I18N_DICT.it, {"Ap tann imaj live la…": "In attesa dell’immagine della diretta…"});
-Object.assign(I18N_DICT.nl, {"Aktive son an": "Geluid aanzetten", "Koupe son an": "Geluid dempen", "Tape 🔊 pou son an soti.": "Tik op 🔊 om het geluid te horen."});
+Object.assign(I18N_DICT.nl, {"Aktive son an": "Geluid aanzetten", "Koupe son an": "Geluid dempen"});
 Object.assign(I18N_DICT.nl, {"Ap tann imaj live la…": "Wachten op het livebeeld…"});
-Object.assign(I18N_DICT.ar, {"Aktive son an": "تشغيل الصوت", "Koupe son an": "كتم الصوت", "Tape 🔊 pou son an soti.": "اضغط 🔊 لسماع الصوت."});
+Object.assign(I18N_DICT.ar, {"Aktive son an": "تشغيل الصوت", "Koupe son an": "كتم الصوت"});
 Object.assign(I18N_DICT.ar, {"Ap tann imaj live la…": "في انتظار صورة البث…"});
-Object.assign(I18N_DICT.zh, {"Aktive son an": "开启声音", "Koupe son an": "静音", "Tape 🔊 pou son an soti.": "点按 🔊 听声音。"});
+Object.assign(I18N_DICT.zh, {"Aktive son an": "开启声音", "Koupe son an": "静音"});
 Object.assign(I18N_DICT.zh, {"Ap tann imaj live la…": "正在等待直播画面…"});
-Object.assign(I18N_DICT.ja, {"Aktive son an": "音声をオン", "Koupe son an": "音声をオフ", "Tape 🔊 pou son an soti.": "🔊をタップして音声を聞く。"});
+Object.assign(I18N_DICT.ja, {"Aktive son an": "音声をオン", "Koupe son an": "音声をオフ"});
 Object.assign(I18N_DICT.ja, {"Ap tann imaj live la…": "ライブ映像を待っています…"});
-Object.assign(I18N_DICT.ko, {"Aktive son an": "소리 켜기", "Koupe son an": "소리 끄기", "Tape 🔊 pou son an soti.": "🔊를 눌러 소리를 들으세요."});
+Object.assign(I18N_DICT.ko, {"Aktive son an": "소리 켜기", "Koupe son an": "소리 끄기"});
 Object.assign(I18N_DICT.ko, {"Ap tann imaj live la…": "라이브 영상을 기다리는 중…"});
-Object.assign(I18N_DICT.ru, {"Aktive son an": "Включить звук", "Koupe son an": "Выключить звук", "Tape 🔊 pou son an soti.": "Нажмите 🔊, чтобы услышать звук."});
+Object.assign(I18N_DICT.ru, {"Aktive son an": "Включить звук", "Koupe son an": "Выключить звук"});
 Object.assign(I18N_DICT.ru, {"Ap tann imaj live la…": "Ожидание изображения эфира…"});
 Object.assign(I18N_DICT.fr, {"Pataje live la sou Facebook / YouTube": "Partager le live sur Facebook / YouTube", "Gade sou Facebook": "Regarder sur Facebook", "Gade sou YouTube": "Regarder sur YouTube", "Pataje sou Facebook": "Partager sur Facebook", "Pataje sou YouTube": "Partager sur YouTube", "Pataje sou WhatsApp": "Partager sur WhatsApp", "Kopye lyen an": "Copier le lien", "Lòt app…": "Autre application…", "Anonse lyen yo bay espektatè yo": "Annoncer les liens aux spectateurs", "Lyen yo anonse ✅ Espektatè yo wè bouton Facebook/YouTube yo.": "Liens annoncés ✅ Les spectateurs voient les boutons Facebook/YouTube.", "Kle difizyon Facebook (stream key)": "Clé de diffusion Facebook (stream key)", "Kle difizyon YouTube (stream key)": "Clé de diffusion YouTube (stream key)", "Kle yo rete sou telefòn sa a sèlman. Yo pa janm voye sou sèvè a.": "Les clés restent uniquement sur ce téléphone. Elles ne sont jamais envoyées au serveur.", "Restream dirèk sou Facebook/YouTube bezwen yon sèvè relè (RTMP/ffmpeg) ki poko aktive. Pou kounye a, anonse lyen live Facebook/YouTube ou a bay espektatè yo.": "Le restream direct vers Facebook/YouTube nécessite un serveur relais (RTMP/ffmpeg) pas encore activé. Pour l'instant, annoncez votre lien live Facebook/YouTube aux spectateurs.", "Sere kle yo": "Enregistrer les clés", "Kle yo sere sou telefòn nan ✅": "Clés enregistrées sur le téléphone ✅", "Tèks la kopye — kole l sou YouTube.": "Texte copié — collez-le sur YouTube.", "Live sa a ap pase tou sou :": "Ce live passe aussi sur :", "Mete lyen live Facebook ou a (si w an live la tou)": "Lien de votre live Facebook (si vous y êtes aussi en live)", "Mete lyen live YouTube ou a (si w an live la tou)": "Lien de votre live YouTube (si vous y êtes aussi en live)"});
 Object.assign(I18N_DICT.en, {"Pataje live la sou Facebook / YouTube": "Share the live on Facebook / YouTube", "Gade sou Facebook": "Watch on Facebook", "Gade sou YouTube": "Watch on YouTube", "Pataje sou Facebook": "Share on Facebook", "Pataje sou YouTube": "Share on YouTube", "Pataje sou WhatsApp": "Share on WhatsApp", "Kopye lyen an": "Copy the link", "Lòt app…": "Other app…", "Anonse lyen yo bay espektatè yo": "Announce the links to viewers", "Lyen yo anonse ✅ Espektatè yo wè bouton Facebook/YouTube yo.": "Links announced ✅ Viewers see the Facebook/YouTube buttons.", "Kle difizyon Facebook (stream key)": "Facebook stream key", "Kle difizyon YouTube (stream key)": "YouTube stream key", "Kle yo rete sou telefòn sa a sèlman. Yo pa janm voye sou sèvè a.": "Keys stay only on this phone. They are never sent to the server.", "Restream dirèk sou Facebook/YouTube bezwen yon sèvè relè (RTMP/ffmpeg) ki poko aktive. Pou kounye a, anonse lyen live Facebook/YouTube ou a bay espektatè yo.": "Direct restreaming to Facebook/YouTube needs a relay server (RTMP/ffmpeg) that is not active yet. For now, announce your Facebook/YouTube live link to viewers.", "Sere kle yo": "Save the keys", "Kle yo sere sou telefòn nan ✅": "Keys saved on the phone ✅", "Tèks la kopye — kole l sou YouTube.": "Text copied — paste it on YouTube.", "Live sa a ap pase tou sou :": "This live is also on:", "Mete lyen live Facebook ou a (si w an live la tou)": "Your Facebook live link (if you are live there too)", "Mete lyen live YouTube ou a (si w an live la tou)": "Your YouTube live link (if you are live there too)"});
@@ -2215,7 +2215,7 @@ ensureDevicesSettings2100();
 
 /* ---------------- Kontak ---------------- */
 function applyPresenceLive(list, since) {
-  // 2.14.15 : yon evènman prezans WS ki rive pandan fetch
+  // 2.14.16 : yon evènman prezans WS ki rive pandan fetch
   // HTTP la pa dwe efase pa repons ki pi vye a.
   if (!state.presenceLive || !Array.isArray(list)) return;
   for (const item of list) {
@@ -3259,7 +3259,7 @@ $('btn-rec-cancel').addEventListener('click', () => stopRecording(false));
 /* ---------------- WebSocket (tan reyèl) ---------------- */
 function connectWs() {
   if (!state.token) return;
-  // 2.14.15 : pa kreye dezyèm sokèt pandan premye a ap konekte
+  // 2.14.16 : pa kreye dezyèm sokèt pandan premye a ap konekte
   // (watchdog + onclose te ka double yo ; ansyen sokèt la ki
   // fèmen te fè sèvè a wè moun nan offline / koupe relè a).
   if (state.ws && (state.ws.readyState === WebSocket.OPEN ||
@@ -3298,7 +3298,7 @@ function connectWs() {
       // 2.11.8 : WS la rafrechi pwòp kont la + 👑 Admin.
       applyOwnAccount(msg.me || msg);
     } else if (msg.kind === 'presence') {
-      // 2.14.15 : match ak samePhone (fòma nimewo ka diferan :
+      // 2.14.16 : match ak samePhone (fòma nimewo ka diferan :
       // +509… vs 509… vs lokal) — egalite egzak la te rate
       // mizajou yo epi pwen vèt la pa t parèt.
       if (!state.presenceLive) state.presenceLive = {};
@@ -3527,7 +3527,7 @@ function connectWs() {
     else clearInterval(ping);
   }, 25000);
 }
-// 2.14.15 : retou an premye plan (Android touye WS an background)
+// 2.14.16 : retou an premye plan (Android touye WS an background)
 // = rekonekte touswit + rafrechi prezans, san tann watchdog la.
 if (!window.__neviatalkPresenceFg) {
   window.__neviatalkPresenceFg = true;
@@ -3549,7 +3549,7 @@ function flushWsQueue() {
   }
 }
 function queueWs(obj) {
-  // 2.14.15 : son live la pase pa HTTP si WS la pa louvri
+  // 2.14.16 : son live la pase pa HTTP si WS la pa louvri
   // (POST /live/:id/audio — sèvè a dwe relè l bay espektatè yo).
   if (obj && obj.kind === 'live-audio' &&
       !(state.ws && state.ws.readyState === WebSocket.OPEN)) {
@@ -3566,7 +3566,7 @@ function queueWs(obj) {
   // 2.14.12 : imaj live la pase pa HTTP si WS la pa louvri
   if (obj && obj.kind === 'live-frame' &&
       !(state.ws && state.ws.readyState === WebSocket.OPEN)) {
-    // 2.14.15 : HTTP pi lou pase WS — yon sèl POST an vòl,
+    // 2.14.16 : HTTP pi lou pase WS — yon sèl POST an vòl,
     // max ~4 imaj/s, drop rès yo (pa anpile).
     const now = Date.now();
     if (queueWs.frameHttpBusy ||
@@ -9685,7 +9685,7 @@ function ensureLiveFrameImg() {
   return img;
 }
 function requestLiveFrameFallback() {
-  // 2.14.15 : snapshot HTTP a pa bezwen hostPhone — demare
+  // 2.14.16 : snapshot HTTP a pa bezwen hostPhone — demare
   // poll la menm si nimewo animatè a manke nan repons lan.
   if (!liveIsViewer() || false) { // 2.14.1 tout live
     return false;
@@ -9751,7 +9751,7 @@ function handleLiveFrame(msg) {
   if (!msg.viaSnapshot) liveSession.wsFrameAt = Date.now();
   liveSession.frameCount=(liveSession.frameCount||0)+1;
   if(liveSession.frameCount%25===0)console.log('[live-diag] viewer frames='+liveSession.frameCount+' audio='+(liveSession.audioCount||0)+' ws='+(state.ws?state.ws.bufferedAmount:-1));
-  // 2.14.15 double-buffer: decode offscreen, swap only when ready;
+  // 2.14.16 double-buffer: decode offscreen, swap only when ready;
   // coalesce to latest frame so decode never queues/freezes.
   liveSession.pendingFrameData=msg.data;
   if(!liveSession.frameDecoding){
@@ -9773,12 +9773,7 @@ function handleLiveFrame(msg) {
   }
   liveSession.frameFallbackAt = Date.now();
   const note = $('live-frame-note');
-  if (note) {
-    const need=liveAudioRelayNeedsGesture()||liveSession.viewerNeedsGestureUnmute||!liveSession.audioCount;
-    note.textContent = trText('Tape 🔊 pou son an soti.');
-    note.classList.toggle('hidden',!need);
-    note.classList.toggle('big-tap',!!need);
-  }
+  if (note) { note.classList.add('hidden'); note.classList.remove('big-tap'); }
 }
 function hostAutoStartLiveRelay(reason) {
   if (!liveSession || liveSession.role !== 'host' ||
@@ -9903,7 +9898,7 @@ function sendLiveFrameRelayFrame() {
   if (liveFrameRelayBusy || !liveSession ||
       liveSession.role !== 'host' ||
       (liveSession.waiting && liveSession.source === 'video')) return;
-  // 2.14.15 : pa kanpe si WS la fèmen — queueWs voye imaj la
+  // 2.14.16 : pa kanpe si WS la fèmen — queueWs voye imaj la
   // pa HTTP (POST /live/:id/frame). Anvan, return sa a te fè
   // chemen HTTP 2.14.12 la pa janm rive mache (ekran nwa).
   const ws = state.ws;
@@ -10017,7 +10012,7 @@ function liveAudioRelaySupportedMime() {
   return '';
 }
 function requestLiveAudioFallback(force) {
-  // 2.14.15 : PCM toujou (MSE/opus te ka rete an silans sou
+  // 2.14.16 : PCM toujou (MSE/opus te ka rete an silans sou
   // Android WebView) ; demann nan pa bloke si hostPhone manke.
   if (!liveIsViewer()) return false;
   const now = Date.now();
@@ -10056,7 +10051,7 @@ function updateLiveAudioButton() {
 }
 function toggleLiveViewerSound() {
   if (!liveSession) return;
-  // 2.14.15 : si son an bloke pa autoplay, premye tape 🔊 a
+  // 2.14.16 : si son an bloke pa autoplay, premye tape 🔊 a
   // debloke l (li pa dwe koupe l).
   if (liveAudioRelayNeedsGesture() ||
       liveSession.viewerNeedsGestureUnmute) {
@@ -10134,7 +10129,7 @@ function playLivePcmChunk(bytes, sampleRate) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     p.ctx = new AC(); p.gain = p.ctx.createGain();
-    p.gain.gain.value = liveSession.viewerUserMuted ? 0 : 1.4;
+    p.gain.gain.value = liveSession.viewerUserMuted ? 0 : 1;
     p.gain.connect(p.ctx.destination); p.nextAt = 0;
   }
   if (p.ctx.state === 'suspended') {
@@ -10144,7 +10139,7 @@ function playLivePcmChunk(bytes, sampleRate) {
       renderLiveViewerPanel();
     }).catch(() => {}); renderLiveViewerPanel();
   }
-  if(p.ctx.state!=='running')return; // pa anpile pandan autoplay bloke
+  if(p.ctx.state!=='running'){p.queue.push({bytes,sampleRate});if(p.queue.length>16)p.queue.splice(0,p.queue.length-16);unlockLiveAudio();return;}
   if(p.nextAt && p.nextAt-p.ctx.currentTime>0.6)return; // drop reta, pa kole
   const n = Math.floor(bytes.byteLength / 2);
   const view = new DataView(bytes.buffer, bytes.byteOffset, n*2);
@@ -10237,7 +10232,7 @@ function sendLiveAudioChunk(format, data, extra) {
   if (!liveSession || liveSession.role !== 'host' ||
       !liveSession.audioRequesters || !liveSession.audioRequesters.size)
     return;
-  // 2.14.15 : son an gen priyorite sou imaj yo — pa janm drop
+  // 2.14.16 : son an gen priyorite sou imaj yo — pa janm drop
   // l pou backpressure (imaj yo drop yo menm a 256Ko) ; si WS
   // la fèmen, queueWs voye l pa HTTP.
   const ws = state.ws;
@@ -10252,6 +10247,7 @@ function stopLiveAudioRelay() {
   }
   if (r.processor) { try { r.processor.disconnect(); } catch {} }
   if (r.source) { try { r.source.disconnect(); } catch {} }
+  if (r.resumeTimer) clearInterval(r.resumeTimer);
   if (r.ctx) { try { r.ctx.close(); } catch {} }
   // 2.12.9 : PA efase audioRequesters isit la — startLiveAudioRelay
   // rele stop anvan l rekòmanse, epi efase demann yo te touye
@@ -10261,8 +10257,8 @@ function stopLiveAudioRelay() {
 function startLiveAudioRelay() {
   if (!liveSession || liveSession.role !== 'host' ||
       !liveSession.audioRequesters || !liveSession.audioRequesters.size)
-    return false; // 2.14.15 tout live, pa sèlman ofisyèl
-  const format = 'pcm'; // 2.14.15 PCM toujou, san MSE/opus
+    return false; // 2.14.16 tout live, pa sèlman ofisyèl
+  const format = 'pcm'; // 2.14.16 PCM toujou, san MSE/opus
   if (liveAudioRelay && liveAudioRelay.format === format &&
       liveAudioRelay.liveId === liveSession.id) {
     // Nouvo espektatè opus : rekòmanse segman an pou init la.
@@ -10344,6 +10340,7 @@ function startLivePcmRelay(relay, stream) {
     relay.source.connect(relay.processor);
     relay.processor.connect(mute); mute.connect(relay.ctx.destination);
     if (relay.ctx.state === 'suspended') relay.ctx.resume().catch(()=>{});
+    relay.resumeTimer=setInterval(()=>{if(liveAudioRelay===relay&&relay.ctx.state==='suspended')relay.ctx.resume().catch(()=>{});},1000);
     relay.ctx.onstatechange = () => {
       if (liveAudioRelay === relay && relay.ctx.state === 'suspended')
         relay.ctx.resume().catch(()=>{});
@@ -12935,7 +12932,10 @@ async function startLive() {
   renderLiveEligibility();
 }
 
+document.addEventListener('pointerdown',()=>{if(liveIsViewer())unlockLiveAudio();if(liveAudioRelay&&liveAudioRelay.ctx&&liveAudioRelay.ctx.state==='suspended')liveAudioRelay.ctx.resume().catch(()=>{});},true);
+function unlockLiveAudio(){try{const p=liveAudioPlayback;if(!p.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;p.ctx=new AC();p.gain=p.ctx.createGain();p.gain.gain.value=1;p.gain.connect(p.ctx.destination);p.nextAt=0;}if(p.ctx.state==='suspended')p.ctx.resume().then(()=>{if(p.queue&&p.queue.length){const q=p.queue.splice(0);q.forEach(c=>playLivePcmChunk(c.bytes,c.sampleRate));}}).catch(()=>{});}catch{}}
 async function joinLive(live) {
+  unlockLiveAudio(); // join tap = gesture, son otomatik san mesaj
   if (!live || live.id == null) return toast('Live la pa disponib ankò.');
   if (liveSession && String(liveSession.id) === String(live.id)) {
     return toast('Ou deja nan live sa a.');
@@ -13008,8 +13008,8 @@ async function joinLive(live) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
         signal: { type: 'join', appVersion: APP_VERSION } });
     }
-    requestLiveAudioFallback(true); // 2.14.15 son depi antre
-    // 2.14.15 : imaj sekou (snapshot HTTP) touswit, menm san
+    requestLiveAudioFallback(true); // 2.14.16 son depi antre
+    // 2.14.16 : imaj sekou (snapshot HTTP) touswit, menm san
     // hostPhone — sinon ekran an rete nwa san okenn esè.
     requestLiveFrameFallback();
   } catch (e) {
@@ -13077,7 +13077,7 @@ async function handleLiveSignal(msg) {
       if (!liveSession.audioRequesters)
         liveSession.audioRequesters = new Map();
       liveSession.audioRequesters.set(from,
-        'pcm'); // 2.14.15 PCM toujou
+        'pcm'); // 2.14.16 PCM toujou
       startLiveAudioRelay(); // 2.12.7
       return;
     }
@@ -14429,7 +14429,7 @@ function stopLiveGalleryDrawLoop() {
 }
 async function captureLiveGalleryCanvasStream(el) {
   await waitLiveVideoReady(el, 4000);
-  el.muted = false;
+  el.muted = false; el.volume = 1;
   try { await el.play(); } catch {}
   await waitLiveVideoReady(el, 2000);
   if (!liveGalleryCanvas) {
