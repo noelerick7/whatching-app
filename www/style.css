@@ -2140,7 +2140,10 @@ body.settings-overlay-open { overflow: hidden; }
   max-width: calc(100% - 24px); padding: 6px 10px;
   border-radius: 999px; background: rgba(8,8,14,.72);
   color: #fff; font-size: 12.5px; font-weight: 700;
-  pointer-events: none;
+  pointer-events: auto; cursor: pointer;
+}
+#btn-live-viewer-sound.needs-gesture {
+  background: #f5c518; color: #111; font-weight: 800;
 }
 #live-screen.live-viewer-only #live-video { z-index: 1; }
 #live-screen.live-viewer-only:fullscreen #live-frame-fallback,
