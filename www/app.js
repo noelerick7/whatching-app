@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.14';
+const APP_VERSION = '2.14.15';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.14';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.15';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -2215,7 +2215,7 @@ ensureDevicesSettings2100();
 
 /* ---------------- Kontak ---------------- */
 function applyPresenceLive(list, since) {
-  // 2.14.14 : yon evènman prezans WS ki rive pandan fetch
+  // 2.14.15 : yon evènman prezans WS ki rive pandan fetch
   // HTTP la pa dwe efase pa repons ki pi vye a.
   if (!state.presenceLive || !Array.isArray(list)) return;
   for (const item of list) {
@@ -3259,7 +3259,7 @@ $('btn-rec-cancel').addEventListener('click', () => stopRecording(false));
 /* ---------------- WebSocket (tan reyèl) ---------------- */
 function connectWs() {
   if (!state.token) return;
-  // 2.14.14 : pa kreye dezyèm sokèt pandan premye a ap konekte
+  // 2.14.15 : pa kreye dezyèm sokèt pandan premye a ap konekte
   // (watchdog + onclose te ka double yo ; ansyen sokèt la ki
   // fèmen te fè sèvè a wè moun nan offline / koupe relè a).
   if (state.ws && (state.ws.readyState === WebSocket.OPEN ||
@@ -3298,7 +3298,7 @@ function connectWs() {
       // 2.11.8 : WS la rafrechi pwòp kont la + 👑 Admin.
       applyOwnAccount(msg.me || msg);
     } else if (msg.kind === 'presence') {
-      // 2.14.14 : match ak samePhone (fòma nimewo ka diferan :
+      // 2.14.15 : match ak samePhone (fòma nimewo ka diferan :
       // +509… vs 509… vs lokal) — egalite egzak la te rate
       // mizajou yo epi pwen vèt la pa t parèt.
       if (!state.presenceLive) state.presenceLive = {};
@@ -3527,7 +3527,7 @@ function connectWs() {
     else clearInterval(ping);
   }, 25000);
 }
-// 2.14.14 : retou an premye plan (Android touye WS an background)
+// 2.14.15 : retou an premye plan (Android touye WS an background)
 // = rekonekte touswit + rafrechi prezans, san tann watchdog la.
 if (!window.__neviatalkPresenceFg) {
   window.__neviatalkPresenceFg = true;
@@ -3549,29 +3549,28 @@ function flushWsQueue() {
   }
 }
 function queueWs(obj) {
-  // 2.14.14 : son live la pase pa HTTP si WS la pa louvri
+  // 2.14.15 : son live la pase pa HTTP si WS la pa louvri
   // (POST /live/:id/audio — sèvè a dwe relè l bay espektatè yo).
   if (obj && obj.kind === 'live-audio' &&
       !(state.ws && state.ws.readyState === WebSocket.OPEN)) {
-    if (queueWs.audioHttpBusy) return true; // drop, pa anpile
-    queueWs.audioHttpBusy = true;
+    queueWs.audioHttpBusy=(queueWs.audioHttpBusy||0); if(queueWs.audioHttpBusy>=3)return true; queueWs.audioHttpBusy++;
     api('/live/' + obj.liveId + '/audio', { method: 'POST',
       body: { data: obj.data, format: obj.format,
         sampleRate: obj.sampleRate, seq: obj.seq,
         segment: obj.segment, ts: obj.ts,
         durationMs: obj.durationMs } })
       .catch(() => {})
-      .finally(() => { queueWs.audioHttpBusy = false; });
+      .finally(() => { queueWs.audioHttpBusy--; });
     return true;
   }
   // 2.14.12 : imaj live la pase pa HTTP si WS la pa louvri
   if (obj && obj.kind === 'live-frame' &&
       !(state.ws && state.ws.readyState === WebSocket.OPEN)) {
-    // 2.14.14 : HTTP pi lou pase WS — yon sèl POST an vòl,
+    // 2.14.15 : HTTP pi lou pase WS — yon sèl POST an vòl,
     // max ~4 imaj/s, drop rès yo (pa anpile).
     const now = Date.now();
     if (queueWs.frameHttpBusy ||
-        now - (queueWs.frameHttpAt || 0) < 250) return true;
+        now - (queueWs.frameHttpAt || 0) < 400) return true;
     queueWs.frameHttpBusy = true;
     queueWs.frameHttpAt = now;
     api('/live/' + obj.liveId + '/frame', { method: 'POST',
@@ -9582,6 +9581,8 @@ function ensureLiveViewerVideoPlaying(force) {
 function liveViewerGestureUnmute() {
   if (!liveIsViewer() || !liveSession) return;
   liveSession.viewerUserMuted = false;
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!liveAudioPlayback.ctx){liveAudioPlayback.ctx=new AC();liveAudioPlayback.gain=liveAudioPlayback.ctx.createGain();liveAudioPlayback.gain.gain.value=1.4;liveAudioPlayback.gain.connect(liveAudioPlayback.ctx.destination);}if(liveAudioPlayback.ctx)liveAudioPlayback.ctx.resume();}catch{}
+  requestLiveAudioFallback(true);
   resumeLiveAudioRelay(); // 2.12.7
   const v = $('live-video');
   if (!v) return;
@@ -9684,7 +9685,7 @@ function ensureLiveFrameImg() {
   return img;
 }
 function requestLiveFrameFallback() {
-  // 2.14.14 : snapshot HTTP a pa bezwen hostPhone — demare
+  // 2.14.15 : snapshot HTTP a pa bezwen hostPhone — demare
   // poll la menm si nimewo animatè a manke nan repons lan.
   if (!liveIsViewer() || false) { // 2.14.1 tout live
     return false;
@@ -9730,12 +9731,12 @@ function startLiveSnapshotPoll(){
   const tick=async()=>{
     liveSnapshotTimer=null;
     if(!liveIsViewer()||!liveSession)return;
-    if(!liveSession.frameReceivedAt||Date.now()-liveSession.frameReceivedAt>2000){
+    if(!liveSession.wsFrameAt||Date.now()-liveSession.wsFrameAt>3000){
       try{const d=await api('/live/'+encodeURIComponent(liveSession.id)+'/snapshot');
-        if(d&&d.hasFrame&&d.data)handleLiveFrame({liveId:liveSession.id,data:d.data,seq:d.seq});
+        if(d&&d.hasFrame&&d.data)handleLiveFrame({liveId:liveSession.id,data:d.data,seq:d.seq,viaSnapshot:true});
       }catch{}
     }
-    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,700);
+    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,1500);
   };
   liveSnapshotTimer=setTimeout(tick,1200);
 }
@@ -9747,18 +9748,36 @@ function handleLiveFrame(msg) {
   if (!img) return;
   if (!liveSession.frameReceivedAt) console.log('[live-frame] first frame seq=' + (msg.seq||0));
   liveSession.frameReceivedAt = Date.now();
-  img.src = 'data:image/jpeg;base64,' + msg.data;
-  img.classList.remove('hidden');
+  if (!msg.viaSnapshot) liveSession.wsFrameAt = Date.now();
+  liveSession.frameCount=(liveSession.frameCount||0)+1;
+  if(liveSession.frameCount%25===0)console.log('[live-diag] viewer frames='+liveSession.frameCount+' audio='+(liveSession.audioCount||0)+' ws='+(state.ws?state.ws.bufferedAmount:-1));
+  // 2.14.15 double-buffer: decode offscreen, swap only when ready;
+  // coalesce to latest frame so decode never queues/freezes.
+  liveSession.pendingFrameData=msg.data;
+  if(!liveSession.frameDecoding){
+    liveSession.frameDecoding=true;
+    const swap=()=>{
+      const data=liveSession&&liveSession.pendingFrameData;
+      if(!data||!liveIsViewer()){if(liveSession)liveSession.frameDecoding=false;return;}
+      liveSession.pendingFrameData=null;
+      let back=$('live-frame-fallback-2');
+      if(!back){back=document.createElement('img');back.id='live-frame-fallback-2';back.className='hidden';back.alt='';back.setAttribute('data-no-i18n','');img.parentNode.insertBefore(back,img.nextSibling);}
+      const front=liveSession.frameFrontBack?back:img;
+      const hidden=liveSession.frameFrontBack?img:back;
+      const pre=new Image();
+      pre.onload=()=>{hidden.src=pre.src;hidden.classList.remove('hidden');front.classList.add('hidden');liveSession.frameFrontBack=!liveSession.frameFrontBack;swap();};
+      pre.onerror=()=>swap();
+      pre.src='data:image/jpeg;base64,'+data;
+    };
+    swap();
+  }
   liveSession.frameFallbackAt = Date.now();
-  const remote = liveViewerRemoteStream();
-  const hasAudio = !!(remote && remote.getAudioTracks &&
-    remote.getAudioTracks().some((t) => t.readyState === 'live'));
   const note = $('live-frame-note');
   if (note) {
+    const need=liveAudioRelayNeedsGesture()||liveSession.viewerNeedsGestureUnmute||!liveSession.audioCount;
     note.textContent = trText('Tape 🔊 pou son an soti.');
-    note.classList.toggle('hidden',
-      !(liveAudioRelayNeedsGesture() ||
-        liveSession.viewerNeedsGestureUnmute));
+    note.classList.toggle('hidden',!need);
+    note.classList.toggle('big-tap',!!need);
   }
 }
 function hostAutoStartLiveRelay(reason) {
@@ -9823,7 +9842,9 @@ function liveFrameRelayFps() {
   const n = liveSession
     ? Math.max(liveSession.peers.size,
         liveSession.viewerCount || 0) : 0;
-  return n <= 0 ? 3 : n <= 5 ? 10 : n <= 20 ? 8 : 5;
+  const buf=state.ws&&state.ws.readyState===WebSocket.OPEN?(state.ws.bufferedAmount||0):0;
+  if(buf>64*1024)return 2; if(buf>32*1024)return 3;
+  return n <= 0 ? 2 : n <= 5 ? 5 : n <= 20 ? 4 : 3;
 }
 function stopLiveFrameRelay() {
   if (liveFrameRelayTimer) clearTimeout(liveFrameRelayTimer);
@@ -9882,12 +9903,12 @@ function sendLiveFrameRelayFrame() {
   if (liveFrameRelayBusy || !liveSession ||
       liveSession.role !== 'host' ||
       (liveSession.waiting && liveSession.source === 'video')) return;
-  // 2.14.14 : pa kanpe si WS la fèmen — queueWs voye imaj la
+  // 2.14.15 : pa kanpe si WS la fèmen — queueWs voye imaj la
   // pa HTTP (POST /live/:id/frame). Anvan, return sa a te fè
   // chemen HTTP 2.14.12 la pa janm rive mache (ekran nwa).
   const ws = state.ws;
   if (ws && ws.readyState === WebSocket.OPEN &&
-      (ws.bufferedAmount || 0) > 128 * 1024) return; // drop
+      (ws.bufferedAmount || 0) > 64 * 1024) return; // drop
   const src = liveRelayDrawable();
   const srcW = src && (src.videoWidth || src.width) || 0;
   const srcH = src && (src.videoHeight || src.height) || 0;
@@ -9912,7 +9933,7 @@ function sendLiveFrameRelayFrame() {
           if (!liveFrameRelayCanvas) {
             liveFrameRelayCanvas = document.createElement('canvas');
           }
-          const sc = Math.min(1, 640 / bmp.width, 360 / bmp.height);
+          const sc = Math.min(1, 512 / bmp.width, 288 / bmp.height);
           liveFrameRelayCanvas.width = Math.max(2, Math.round(bmp.width * sc));
           liveFrameRelayCanvas.height = Math.max(2, Math.round(bmp.height * sc));
           liveFrameRelayCanvas.getContext('2d').drawImage(bmp, 0, 0,
@@ -9929,7 +9950,7 @@ function sendLiveFrameRelayFrame() {
               ts: Date.now(), w: liveFrameRelayCanvas.width,
               h: liveFrameRelayCanvas.height,
               appVersion: APP_VERSION, data: btoa(bin) });
-          }, 'image/jpeg', 0.55);
+          }, 'image/jpeg', 0.45);
         }).catch(() => { liveFrameRelayBusy = false; });
       }
     } catch {}
@@ -9946,7 +9967,7 @@ function sendLiveFrameRelayFrame() {
   if (!liveFrameRelayCanvas) {
     liveFrameRelayCanvas = document.createElement('canvas');
   }
-  const scale = Math.min(1, 640 / srcW, 360 / srcH);
+  const scale = Math.min(1, 512 / srcW, 288 / srcH);
   const w = Math.max(2, Math.round(srcW * scale));
   const h = Math.max(2, Math.round(srcH * scale));
   if (liveFrameRelayCanvas.width !== w ||
@@ -9965,7 +9986,7 @@ function sendLiveFrameRelayFrame() {
     if (!blob || !liveSession || liveSession.id !== liveId ||
         liveSession.role !== 'host') return;
     if ((state.ws && state.ws.bufferedAmount || 0) >
-        128 * 1024) return; // drop frame, kite plas pou son, pa anpile
+        64 * 1024) return; // drop frame, kite plas pou son, pa anpile
     try {
       const buf = new Uint8Array(await blob.arrayBuffer());
       let bin = '';
@@ -9978,7 +9999,7 @@ function sendLiveFrameRelayFrame() {
         seq: ++liveFrameRelaySeq, ts: Date.now(), w, h,
         appVersion: APP_VERSION, data: btoa(bin) });
     } catch {}
-  }, 'image/jpeg', 0.55);
+  }, 'image/jpeg', 0.45);
 }
 
 /* 2.12.7 : RELÈ SON SEKOU live ofisyèl la (tout sous yo, 2.12.9).
@@ -9996,7 +10017,7 @@ function liveAudioRelaySupportedMime() {
   return '';
 }
 function requestLiveAudioFallback(force) {
-  // 2.14.14 : PCM toujou (MSE/opus te ka rete an silans sou
+  // 2.14.15 : PCM toujou (MSE/opus te ka rete an silans sou
   // Android WebView) ; demann nan pa bloke si hostPhone manke.
   if (!liveIsViewer()) return false;
   const now = Date.now();
@@ -10035,7 +10056,7 @@ function updateLiveAudioButton() {
 }
 function toggleLiveViewerSound() {
   if (!liveSession) return;
-  // 2.14.14 : si son an bloke pa autoplay, premye tape 🔊 a
+  // 2.14.15 : si son an bloke pa autoplay, premye tape 🔊 a
   // debloke l (li pa dwe koupe l).
   if (liveAudioRelayNeedsGesture() ||
       liveSession.viewerNeedsGestureUnmute) {
@@ -10098,7 +10119,7 @@ function handleLiveAudio(msg) {
   if (!liveIsViewer() || !liveSession ||
       String(liveSession.id) !== String(msg.liveId) ||
       typeof msg.data !== 'string' || !msg.data) return;
-  liveSession.audioRelayActive = true;
+  liveSession.audioRelayActive = true; liveSession.audioCount=(liveSession.audioCount||0)+1;
   liveSession.audioFallbackAt = Date.now();
   const v = $('live-video'); if (v) v.muted = true; // pa doub son
   let bytes; try { bytes = b64ToBytes(msg.data); } catch { return; }
@@ -10113,7 +10134,7 @@ function playLivePcmChunk(bytes, sampleRate) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     p.ctx = new AC(); p.gain = p.ctx.createGain();
-    p.gain.gain.value = liveSession.viewerUserMuted ? 0 : 1;
+    p.gain.gain.value = liveSession.viewerUserMuted ? 0 : 1.4;
     p.gain.connect(p.ctx.destination); p.nextAt = 0;
   }
   if (p.ctx.state === 'suspended') {
@@ -10123,6 +10144,8 @@ function playLivePcmChunk(bytes, sampleRate) {
       renderLiveViewerPanel();
     }).catch(() => {}); renderLiveViewerPanel();
   }
+  if(p.ctx.state!=='running')return; // pa anpile pandan autoplay bloke
+  if(p.nextAt && p.nextAt-p.ctx.currentTime>0.6)return; // drop reta, pa kole
   const n = Math.floor(bytes.byteLength / 2);
   const view = new DataView(bytes.buffer, bytes.byteOffset, n*2);
   const buf = p.ctx.createBuffer(1, n, sampleRate);
@@ -10214,7 +10237,7 @@ function sendLiveAudioChunk(format, data, extra) {
   if (!liveSession || liveSession.role !== 'host' ||
       !liveSession.audioRequesters || !liveSession.audioRequesters.size)
     return;
-  // 2.14.14 : son an gen priyorite sou imaj yo — pa janm drop
+  // 2.14.15 : son an gen priyorite sou imaj yo — pa janm drop
   // l pou backpressure (imaj yo drop yo menm a 256Ko) ; si WS
   // la fèmen, queueWs voye l pa HTTP.
   const ws = state.ws;
@@ -10238,8 +10261,8 @@ function stopLiveAudioRelay() {
 function startLiveAudioRelay() {
   if (!liveSession || liveSession.role !== 'host' ||
       !liveSession.audioRequesters || !liveSession.audioRequesters.size)
-    return false; // 2.14.14 tout live, pa sèlman ofisyèl
-  const format = 'pcm'; // 2.14.14 PCM toujou, san MSE/opus
+    return false; // 2.14.15 tout live, pa sèlman ofisyèl
+  const format = 'pcm'; // 2.14.15 PCM toujou, san MSE/opus
   if (liveAudioRelay && liveAudioRelay.format === format &&
       liveAudioRelay.liveId === liveSession.id) {
     // Nouvo espektatè opus : rekòmanse segman an pou init la.
@@ -10296,7 +10319,7 @@ function startLivePcmRelay(relay, stream) {
   try {
     relay.ctx = new AC();
     relay.source = relay.ctx.createMediaStreamSource(stream);
-    relay.processor = relay.ctx.createScriptProcessor(4096,1,1);
+    relay.processor = relay.ctx.createScriptProcessor(2048,1,1);
     const targetRate = 16000; let acc = [];
     relay.processor.onaudioprocess = (e) => {
       if (liveAudioRelay !== relay) return;
@@ -10306,14 +10329,15 @@ function startLivePcmRelay(relay, stream) {
         const v = Math.max(-1,Math.min(1,input[Math.floor(i)]));
         acc.push(v < 0 ? v*32768 : v*32767);
       }
-      while (acc.length >= 8000) {
-        const chunk = acc.splice(0,8000);
-        const buf = new ArrayBuffer(16000);
+      while (acc.length >= 2000) {
+        const chunk = acc.splice(0,2000);
+        const buf = new ArrayBuffer(4000);
         const view = new DataView(buf);
         chunk.forEach((v,i)=>view.setInt16(i*2,v,true));
         sendLiveAudioChunk('pcm', bytesToB64(buf),
           { sampleRate:targetRate, seq:++relay.seq,
-            segment:relay.segment, durationMs:500 });
+            segment:relay.segment, durationMs:125 });
+        relay.sent=(relay.sent||0)+1; if(relay.sent%40===0){let rms=0;chunk.forEach(v=>rms+=v*v);console.log('[live-diag] host audio chunks='+relay.sent+' rms='+Math.round(Math.sqrt(rms/chunk.length))+' ctx='+relay.ctx.state+' wsBuf='+(state.ws?state.ws.bufferedAmount:-1));}
       }
     };
     const mute = relay.ctx.createGain(); mute.gain.value = 0;
@@ -12984,8 +13008,8 @@ async function joinLive(live) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
         signal: { type: 'join', appVersion: APP_VERSION } });
     }
-    requestLiveAudioFallback(true); // 2.14.14 son depi antre
-    // 2.14.14 : imaj sekou (snapshot HTTP) touswit, menm san
+    requestLiveAudioFallback(true); // 2.14.15 son depi antre
+    // 2.14.15 : imaj sekou (snapshot HTTP) touswit, menm san
     // hostPhone — sinon ekran an rete nwa san okenn esè.
     requestLiveFrameFallback();
   } catch (e) {
@@ -13053,7 +13077,7 @@ async function handleLiveSignal(msg) {
       if (!liveSession.audioRequesters)
         liveSession.audioRequesters = new Map();
       liveSession.audioRequesters.set(from,
-        'pcm'); // 2.14.14 PCM toujou
+        'pcm'); // 2.14.15 PCM toujou
       startLiveAudioRelay(); // 2.12.7
       return;
     }
