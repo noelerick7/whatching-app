@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.12';
+const APP_VERSION = '2.14.13';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.12';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.13';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -2214,17 +2214,30 @@ ensureDevicesSettings2100();
 
 
 /* ---------------- Kontak ---------------- */
+function applyPresenceLive(list, since) {
+  // 2.14.13 : yon evènman prezans WS ki rive pandan fetch
+  // HTTP la pa dwe efase pa repons ki pi vye a.
+  if (!state.presenceLive || !Array.isArray(list)) return;
+  for (const item of list) {
+    const p = state.presenceLive[phoneKey(item.phone)];
+    if (p && p.at >= since) { item.online = p.online; item.lastSeen = p.lastSeen; }
+  }
+}
 async function loadContacts() {
+  const startedAt = Date.now();
   const data = await api('/contacts');
   state.contacts = data.contacts;
+  applyPresenceLive(state.contacts, startedAt);
   renderContacts();
   renderApel();
 }
 /* Lis konvèsasyon yo (ekran Chat la) */
 async function loadConversations() {
+  const startedAt = Date.now();
   try {
     const data = await api('/conversations');
     state.conversations = data.conversations || [];
+    applyPresenceLive(state.conversations, startedAt);
   } catch (e) {
     if (e.status === 401) throw e; // sessionExpired() deja okipe l
     // Ansyen sèvè san /conversations : sèvi ak lis kontak yo
@@ -3246,7 +3259,11 @@ $('btn-rec-cancel').addEventListener('click', () => stopRecording(false));
 /* ---------------- WebSocket (tan reyèl) ---------------- */
 function connectWs() {
   if (!state.token) return;
-  if (state.ws && state.ws.readyState === WebSocket.OPEN) return;
+  // 2.14.13 : pa kreye dezyèm sokèt pandan premye a ap konekte
+  // (watchdog + onclose te ka double yo ; ansyen sokèt la ki
+  // fèmen te fè sèvè a wè moun nan offline / koupe relè a).
+  if (state.ws && (state.ws.readyState === WebSocket.OPEN ||
+      state.ws.readyState === WebSocket.CONNECTING)) return;
   clearInterval(state.wsWatchdog);
   state.wsWatchdog = setInterval(() => {
     if (!state.token) return;
@@ -3281,12 +3298,17 @@ function connectWs() {
       // 2.11.8 : WS la rafrechi pwòp kont la + 👑 Admin.
       applyOwnAccount(msg.me || msg);
     } else if (msg.kind === 'presence') {
-      // 2.14.7 : prezans an dirèk — lis yo + konvèsasyon ki louvri a
-      const c = state.contacts.find((x) => x.phone === msg.phone);
+      // 2.14.13 : match ak samePhone (fòma nimewo ka diferan :
+      // +509… vs 509… vs lokal) — egalite egzak la te rate
+      // mizajou yo epi pwen vèt la pa t parèt.
+      if (!state.presenceLive) state.presenceLive = {};
+      state.presenceLive[phoneKey(msg.phone)] = {
+        online: !!msg.online, lastSeen: msg.lastSeen, at: Date.now() };
+      const c = state.contacts.find((x) => samePhone(x.phone, msg.phone));
       if (c) { c.online = msg.online; c.lastSeen = msg.lastSeen; }
-      const conv = state.conversations.find((x) => x.phone === msg.phone);
+      const conv = state.conversations.find((x) => samePhone(x.phone, msg.phone));
       if (conv) { conv.online = msg.online; conv.lastSeen = msg.lastSeen; }
-      if (state.currentPeer && state.currentPeer.phone === msg.phone) {
+      if (state.currentPeer && samePhone(state.currentPeer.phone, msg.phone)) {
         state.currentPeer.online = msg.online;
         state.currentPeer.lastSeen = msg.lastSeen;
         renderChatHeader();
@@ -3493,6 +3515,8 @@ function connectWs() {
     }
   };
   ws.onclose = () => {
+    if (state.ws !== ws) return; // ansyen sokèt, inyore
+    state.ws = null;
     if (!state.token) return;
     setTimeout(connectWs, state.wsRetryMs);
     state.wsRetryMs = Math.min(state.wsRetryMs * 2, 30000);
@@ -3502,6 +3526,17 @@ function connectWs() {
     if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ kind: 'ping' }));
     else clearInterval(ping);
   }, 25000);
+}
+// 2.14.13 : retou an premye plan (Android touye WS an background)
+// = rekonekte touswit + rafrechi prezans, san tann watchdog la.
+if (!window.__neviatalkPresenceFg) {
+  window.__neviatalkPresenceFg = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !state.token) return;
+    connectWs();
+    loadContacts().catch(() => {});
+    loadConversations().catch(() => {});
+  });
 }
 /* 2.3.0 : siyal yo mete an fil si WebSocket la poko louvri
    (egzanp : w aksepte yon apèl depi notifikasyon an epi app la
@@ -3517,9 +3552,18 @@ function queueWs(obj) {
   // 2.14.12 : imaj live la pase pa HTTP si WS la pa louvri
   if (obj && obj.kind === 'live-frame' &&
       !(state.ws && state.ws.readyState === WebSocket.OPEN)) {
+    // 2.14.13 : HTTP pi lou pase WS — yon sèl POST an vòl,
+    // max ~4 imaj/s, drop rès yo (pa anpile).
+    const now = Date.now();
+    if (queueWs.frameHttpBusy ||
+        now - (queueWs.frameHttpAt || 0) < 250) return true;
+    queueWs.frameHttpBusy = true;
+    queueWs.frameHttpAt = now;
     api('/live/' + obj.liveId + '/frame', { method: 'POST',
       body: { data: obj.data, seq: obj.seq, ts: obj.ts,
-        w: obj.w, h: obj.h, source: obj.source } }).catch(() => {});
+        w: obj.w, h: obj.h, source: obj.source } })
+      .catch(() => {})
+      .finally(() => { queueWs.frameHttpBusy = false; });
     return true;
   }
   const text = JSON.stringify(obj);
@@ -9622,8 +9666,9 @@ function ensureLiveFrameImg() {
   return img;
 }
 function requestLiveFrameFallback() {
-  if (!liveIsViewer() || !liveSession.hostPhone ||
-      false) { // 2.14.1 tout live
+  // 2.14.13 : snapshot HTTP a pa bezwen hostPhone — demare
+  // poll la menm si nimewo animatè a manke nan repons lan.
+  if (!liveIsViewer() || false) { // 2.14.1 tout live
     return false;
   }
   const now = Date.now();
@@ -9638,10 +9683,12 @@ function requestLiveFrameFallback() {
     waitNote.classList.remove('hidden');
   }
   console.log('[live-frame] request live=' + liveSession.id);
-  sendWs({ kind: 'live-signal', liveId: liveSession.id,
-    to: liveSession.hostPhone,
-    signal: { type: 'frame-fallback-request',
-      appVersion: APP_VERSION } });
+  if (liveSession.hostPhone) {
+    sendWs({ kind: 'live-signal', liveId: liveSession.id,
+      to: liveSession.hostPhone,
+      signal: { type: 'frame-fallback-request',
+        appVersion: APP_VERSION } });
+  }
   return true;
 }
 function stopLiveFrameFallbackRequest() {
@@ -9815,9 +9862,12 @@ function sendLiveFrameRelayFrame() {
   if (liveFrameRelayBusy || !liveSession ||
       liveSession.role !== 'host' ||
       (liveSession.waiting && liveSession.source === 'video')) return;
+  // 2.14.13 : pa kanpe si WS la fèmen — queueWs voye imaj la
+  // pa HTTP (POST /live/:id/frame). Anvan, return sa a te fè
+  // chemen HTTP 2.14.12 la pa janm rive mache (ekran nwa).
   const ws = state.ws;
-  if (!ws || ws.readyState !== WebSocket.OPEN) return;
-  if ((ws.bufferedAmount || 0) > 256 * 1024) return; // drop
+  if (ws && ws.readyState === WebSocket.OPEN &&
+      (ws.bufferedAmount || 0) > 256 * 1024) return; // drop
   const src = liveRelayDrawable();
   const srcW = src && (src.videoWidth || src.width) || 0;
   const srcH = src && (src.videoHeight || src.height) || 0;
@@ -12892,10 +12942,11 @@ async function joinLive(live) {
     if (hostPhone) {
       sendWs({ kind: 'live-signal', liveId: live.id, to: hostPhone,
         signal: { type: 'join', appVersion: APP_VERSION } });
-      // 2.12.7 : imaj + son sekou touswit (dual ak WebRTC)
-      requestLiveFrameFallback();
       requestLiveAudioFallback(true);
     }
+    // 2.14.13 : imaj sekou (snapshot HTTP) touswit, menm san
+    // hostPhone — sinon ekran an rete nwa san okenn esè.
+    requestLiveFrameFallback();
   } catch (e) {
     cleanupLiveLocal();
     // 2.8.0 : live la deja fini (410 live_ended) -> ekran estatistik
