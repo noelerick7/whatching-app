@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.4';
+const APP_VERSION = '2.14.5';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.4';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.5';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -10659,6 +10659,9 @@ function ensureLiveAdminPanel() {
     '<span class="live-admin-card-icon">🎁</span>' +
     '<strong id="live-admin-gifts-count" data-no-i18n>0</strong>' +
     '<small data-live-admin-label="gifts"></small></div></div>' +
+    '<button type="button" id="btn-live-admin-goto-share" ' +
+    'class="live-admin-goto-share">📡 Pataje live la sou ' +
+    'YouTube ak Facebook</button>' +
     '<div id="live-admin-video-slot"></div>' +
     '<div class="live-admin-actions">' +
     '<button type="button" id="btn-live-admin-manage">' +
@@ -10696,8 +10699,12 @@ function ensureLiveAdminPanel() {
     '<input type="url" id="live-admin-youtube-url" inputmode="url">' +
     '<button type="button" id="btn-live-admin-announce-links">' +
     '<span data-live-admin-label="announceLinks"></span></button>' +
+    '<label class="live-admin-key-label" data-no-i18n>' +
+    '🔵 Kle difizyon Facebook (stream key)</label>' +
     '<input type="password" id="live-admin-fb-stream-key" ' +
     'autocomplete="off">' +
+    '<label class="live-admin-key-label" data-no-i18n>' +
+    '🔴 Kle difizyon YouTube (stream key)</label>' +
     '<input type="password" id="live-admin-yt-stream-key" ' +
     'autocomplete="off">' +
     '<button type="button" id="btn-live-admin-save-keys">' +
@@ -10760,6 +10767,13 @@ function ensureLiveAdminPanel() {
   $('btn-live-admin-notify').addEventListener('click',
     sendLiveAdminNotification);
   $('btn-live-admin-share').addEventListener('click', shareLiveInvite);
+  const gotoShare = $('btn-live-admin-goto-share');
+  if (gotoShare) gotoShare.addEventListener('click', () => {
+    const sec = panel.querySelector('.live-admin-share');
+    if (sec && sec.scrollIntoView) {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
   $('btn-platform-facebook').addEventListener('click',
     () => toggleLivePlatform('facebook'));
   $('btn-platform-youtube').addEventListener('click',
