@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.9';
+const APP_VERSION = '2.14.10';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.9';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.10';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -9736,7 +9736,7 @@ function liveFrameRelayFps() {
   const n = liveSession
     ? Math.max(liveSession.peers.size,
         liveSession.viewerCount || 0) : 0;
-  return n <= 5 ? 10 : n <= 20 ? 8 : 5;
+  return n <= 0 ? 3 : n <= 5 ? 10 : n <= 20 ? 8 : 5;
 }
 function stopLiveFrameRelay() {
   if (liveFrameRelayTimer) clearTimeout(liveFrameRelayTimer);
@@ -9752,11 +9752,9 @@ function startLiveFrameRelay() {
     if (!liveSession || liveSession.role !== 'host' ||
         !liveSession.frameRequesters ||
         !liveSession.frameRequesters.size) return;
-    if ((liveSession.viewerCount || 0) <= 0 &&
-        !(liveSession.peers && liveSession.peers.size)) {
-      liveSession.frameRequesters.delete('__server_relay__');
-      if (!liveSession.frameRequesters.size) return;
-    }
+    // 2.14.10 : relè a kontinye voye imaj pandan tout live la,
+    // menm si kont espektatè a poko mete ajou — konsa imaj la
+    // toujou pare pou espektatè ki fèk antre yo.
     sendLiveFrameRelayFrame();
     liveFrameRelayTimer = setTimeout(tick,
       Math.round(1000 / liveFrameRelayFps()));
@@ -11698,11 +11696,10 @@ function handleLiveViewers(msg) {
     if (liveSession.role === 'host' && (count || 0) > 0)
       hostAutoStartLiveRelay('viewer-joined');
     if (liveSession.role === 'host' && count === 0) {
-      // 2.12.9 : pa gen espektatè ankò, relè sèvè a kanpe.
-      if (liveSession.frameRequesters) {
-        liveSession.frameRequesters.delete('__server_relay__');
-        if (!liveSession.frameRequesters.size) stopLiveFrameRelay();
-      }
+      // 2.14.10 : relè imaj la rete aktif pandan live la (pa kanpe).
+      if (!liveSession.frameRequesters) liveSession.frameRequesters = new Set();
+      liveSession.frameRequesters.add('__server_relay__');
+      startLiveFrameRelay();
       if (liveSession.audioRequesters) {
         liveSession.audioRequesters.delete('__server_relay__');
         if (!liveSession.audioRequesters.size) stopLiveAudioRelay();
