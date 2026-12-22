@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.11';
+const APP_VERSION = '2.14.12';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.11';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.12';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -3246,6 +3246,18 @@ $('btn-rec-cancel').addEventListener('click', () => stopRecording(false));
 /* ---------------- WebSocket (tan reyèl) ---------------- */
 function connectWs() {
   if (!state.token) return;
+  if (state.ws && state.ws.readyState === WebSocket.OPEN) return;
+  clearInterval(state.wsWatchdog);
+  state.wsWatchdog = setInterval(() => {
+    if (!state.token) return;
+    if (!state.ws || state.ws.readyState === WebSocket.CLOSED) connectWs();
+    else if (state.ws.readyState === WebSocket.CONNECTING &&
+        Date.now() - (state.wsStartedAt || 0) > 12000) {
+      try { state.ws.close(); } catch {}
+      connectWs();
+    }
+  }, 10000);
+  state.wsStartedAt = Date.now();
   const ws = new WebSocket(wsUrl());
   state.ws = ws;
   ws.onopen = () => {
@@ -3502,6 +3514,14 @@ function flushWsQueue() {
   }
 }
 function queueWs(obj) {
+  // 2.14.12 : imaj live la pase pa HTTP si WS la pa louvri
+  if (obj && obj.kind === 'live-frame' &&
+      !(state.ws && state.ws.readyState === WebSocket.OPEN)) {
+    api('/live/' + obj.liveId + '/frame', { method: 'POST',
+      body: { data: obj.data, seq: obj.seq, ts: obj.ts,
+        w: obj.w, h: obj.h, source: obj.source } }).catch(() => {});
+    return true;
+  }
   const text = JSON.stringify(obj);
   if (state.ws && state.ws.readyState === WebSocket.OPEN) {
     state.ws.send(text);
