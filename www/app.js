@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.14.7';
+const APP_VERSION = '2.14.8';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.7';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.8';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -2891,6 +2891,16 @@ async function syncPhoneContacts(options = {}) {
 }
 
 /* ---------------- Konvèsasyon ---------------- */
+/* 2.14.8 : kach mesaj pa konvèsasyon — lè w soti epi w retounen,
+   mesaj yo (sitou video yo) parèt touswit, san tann sèvè a. */
+const messageCache = new Map();
+function cacheKeyFor(peer, group) {
+  return group ? 'g:' + group.id : (peer ? 'p:' + peer.phone : null);
+}
+function cacheCurrentMessages() {
+  const key = cacheKeyFor(state.currentPeer, state.currentGroup);
+  if (key) messageCache.set(key, state.messages);
+}
 async function openChat(contact) {
   if (contact && isBlockedPhone(contact.phone)) {
     return toast('Ou bloke ' + personName(contact) +
@@ -2905,7 +2915,7 @@ async function openChat(contact) {
   $('chat-presence-dot').classList.remove('hidden');
   closeEmojiPanel();
   applyWallpaper();
-  state.messages = [];
+  state.messages = messageCache.get('p:' + contact.phone) || [];
   resetCallLog(contact.phone);
   renderChatHeader();
   renderMessages();
@@ -2914,7 +2924,9 @@ async function openChat(contact) {
   loadCallLog(contact.phone); // 2.5.0 : apèl yo nan fil la
   try {
     const data = await api('/messages/' + encodeURIComponent(contact.phone));
+    if (!state.currentPeer || state.currentPeer.phone !== contact.phone) return;
     state.messages = data.messages;
+    cacheCurrentMessages();
     if (state.messages.length) contact.hasHistory = true;
     applyChatGate(contact);
     renderMessages(true);
@@ -2963,8 +2975,11 @@ function messageBodyHtml(m) {
   if (m.type === 'video') {
     // Stil WhatsApp : gwo imaj video a, bouton ▶ nan mitan,
     // dire a anba a goch, lè a + tchèk yo anba a dwat.
+    const vposter = m.id ? (store.get('vthumb_' + m.id, '') || '') : '';
     return '<div class="msg-video-wrap">' +
-      '<video class="msg-video" playsinline preload="metadata" src="' + m.body + '"></video>' +
+      '<video class="msg-video" playsinline preload="metadata"' +
+      (vposter ? ' poster="' + vposter + '"' : '') +
+      ' src="' + m.body + '"></video>' +
       '<button type="button" class="msg-video-play" aria-label="Jwe videyo a">▶</button>' +
       '<span class="msg-video-duration">🎥 --:--</span>' +
       '<span class="msg-video-time">' + escapeHtml(fmtTime(m.createdAt)) +
@@ -3051,6 +3066,22 @@ function renderMessages(scrollBottom) {
         if (t > 0) {
           dur.textContent = '🎥 ' + Math.floor(t / 60) + ':' +
             String(t % 60).padStart(2, '0');
+        }
+        // Sere yon ti imaj video a pou l parèt touswit pwochen fwa
+        if (m.id && !vid.poster) {
+          const capture = () => {
+            try {
+              const cv = document.createElement('canvas');
+              const w = Math.min(320, vid.videoWidth || 320);
+              cv.width = w;
+              cv.height = Math.round(w * (vid.videoHeight || 180) /
+                (vid.videoWidth || 320));
+              cv.getContext('2d').drawImage(vid, 0, 0, cv.width, cv.height);
+              store.set('vthumb_' + m.id, cv.toDataURL('image/jpeg', 0.6));
+            } catch {}
+          };
+          if (vid.readyState >= 2) capture();
+          else vid.addEventListener('loadeddata', capture, { once: true });
         }
       });
       const togglePlay = (e) => {
@@ -6678,7 +6709,7 @@ async function openGroupChat(group) {
   state.currentPeer = null;
   state.currentGroup = group;
   state.groupMembers = [];
-  state.messages = [];
+  state.messages = messageCache.get('g:' + group.id) || [];
   resetCallLog(null); // 2.5.0 : pa gen istorik apèl nan gwoup
   $('btn-call-voice').classList.remove('hidden');
   $('btn-call-video').classList.remove('hidden');
@@ -6701,7 +6732,9 @@ async function openGroupChat(group) {
       state.groupMembers = detail.group.members || [];
       renderChatHeader();
     }
+    if (!state.currentGroup || state.currentGroup.id !== group.id) return;
     state.messages = msgs.messages || [];
+    cacheCurrentMessages();
     renderMessages(true);
     markGroupRead(group.id).then(() => loadGroups().catch(() => {}));
   } catch (e) { toast(e.message); }
