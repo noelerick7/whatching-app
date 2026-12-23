@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.15.2';
+const APP_VERSION = '2.15.3';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.14.17';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.15.3';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -729,6 +729,19 @@ Object.assign(I18N_DICT.zh, {"ap anrejistre yon vwa…": "正在录制语音…"
 Object.assign(I18N_DICT.ja, {"ap anrejistre yon vwa…": "ボイスメッセージを録音中…", "Aktalize app la": "アプリを更新", "Ap verifye aktyalizasyon…": "アップデートを確認中…"});
 Object.assign(I18N_DICT.ko, {"ap anrejistre yon vwa…": "음성 메시지를 녹음 중…", "Aktalize app la": "앱 업데이트", "Ap verifye aktyalizasyon…": "업데이트 확인 중…"});
 Object.assign(I18N_DICT.ru, {"ap anrejistre yon vwa…": "записывает голосовое сообщение…", "Aktalize app la": "Обновить приложение", "Ap verifye aktyalizasyon…": "Проверка обновлений…"});
+/* 2.15.3 nouvo tèks vi prive */
+Object.assign(I18N_DICT.fr, {"Ekspòte done mwen yo": "Exporter mes données", "Efase kont mwen an": "Supprimer mon compte", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK conserve votre nom, numéro, e-mail, messages, statuts et contacts que vous choisissez de partager sur le serveur pour faire fonctionner l'application. Nous ne vendons pas vos données. Vous pouvez exporter vos données ou supprimer votre compte à tout moment ici ; la suppression retire votre compte, vos sessions, vos statuts et vos messages du serveur.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.", "Kont ou a efase.": "Votre compte a été supprimé.", "Done w yo ekspòte ✅": "Vos données ont été exportées ✅"});
+Object.assign(I18N_DICT.en, {"Ekspòte done mwen yo": "Export my data", "Efase kont mwen an": "Delete my account", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK stores your name, number, email, messages, statuses and the contacts you choose to share on the server so the app can work. We do not sell your data. You can export your data or delete your account at any time here; deletion removes your account, sessions, statuses and messages from the server.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Are you sure you want to permanently delete your account? This action cannot be undone.", "Kont ou a efase.": "Your account has been deleted.", "Done w yo ekspòte ✅": "Your data has been exported ✅"});
+Object.assign(I18N_DICT.es, {"Ekspòte done mwen yo": "Exportar mis datos", "Efase kont mwen an": "Eliminar mi cuenta", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK guarda tu nombre, número, correo, mensajes, estados y los contactos que eliges compartir en el servidor para que la app funcione. No vendemos tus datos. Puedes exportar tus datos o eliminar tu cuenta en cualquier momento aquí; la eliminación borra tu cuenta, sesiones, estados y mensajes del servidor.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "¿Seguro que quieres eliminar tu cuenta para siempre? Esta acción no se puede deshacer.", "Kont ou a efase.": "Tu cuenta ha sido eliminada.", "Done w yo ekspòte ✅": "Tus datos han sido exportados ✅"});
+Object.assign(I18N_DICT.pt, {"Ekspòte done mwen yo": "Exportar os meus dados", "Efase kont mwen an": "Eliminar a minha conta", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "O NEVIATALK guarda o teu nome, número, e-mail, mensagens, estados e os contactos que escolhes partilhar no servidor para a app funcionar. Não vendemos os teus dados. Podes exportar os teus dados ou eliminar a tua conta a qualquer momento aqui; a eliminação remove a tua conta, sessões, estados e mensagens do servidor.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Tens a certeza de que queres eliminar a tua conta para sempre? Esta ação não pode ser anulada.", "Kont ou a efase.": "A tua conta foi eliminada.", "Done w yo ekspòte ✅": "Os teus dados foram exportados ✅"});
+Object.assign(I18N_DICT.de, {"Ekspòte done mwen yo": "Meine Daten exportieren", "Efase kont mwen an": "Mein Konto löschen", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK speichert deinen Namen, deine Nummer, E-Mail, Nachrichten, Status und die Kontakte, die du teilst, auf dem Server, damit die App funktioniert. Wir verkaufen deine Daten nicht. Du kannst deine Daten jederzeit hier exportieren oder dein Konto löschen; die Löschung entfernt dein Konto, deine Sitzungen, Status und Nachrichten vom Server.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Bist du sicher, dass du dein Konto endgültig löschen willst? Diese Aktion kann nicht rückgängig gemacht werden.", "Kont ou a efase.": "Dein Konto wurde gelöscht.", "Done w yo ekspòte ✅": "Deine Daten wurden exportiert ✅"});
+Object.assign(I18N_DICT.it, {"Ekspòte done mwen yo": "Esporta i miei dati", "Efase kont mwen an": "Elimina il mio account", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK conserva nome, numero, e-mail, messaggi, stati e i contatti che scegli di condividere sul server per far funzionare l'app. Non vendiamo i tuoi dati. Puoi esportare i tuoi dati o eliminare il tuo account in qualsiasi momento qui; l'eliminazione rimuove account, sessioni, stati e messaggi dal server.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Sei sicuro di voler eliminare definitivamente il tuo account? Questa azione non può essere annullata.", "Kont ou a efase.": "Il tuo account è stato eliminato.", "Done w yo ekspòte ✅": "I tuoi dati sono stati esportati ✅"});
+Object.assign(I18N_DICT.nl, {"Ekspòte done mwen yo": "Mijn gegevens exporteren", "Efase kont mwen an": "Mijn account verwijderen", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK bewaart je naam, nummer, e-mail, berichten, statussen en de contacten die je deelt op de server zodat de app werkt. We verkopen je gegevens niet. Je kunt je gegevens hier altijd exporteren of je account verwijderen; verwijdering haalt je account, sessies, statussen en berichten van de server.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Weet je zeker dat je je account definitief wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.", "Kont ou a efase.": "Je account is verwijderd.", "Done w yo ekspòte ✅": "Je gegevens zijn geëxporteerd ✅"});
+Object.assign(I18N_DICT.ar, {"Ekspòte done mwen yo": "تصدير بياناتي", "Efase kont mwen an": "حذف حسابي", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "يحفظ NEVIATALK اسمك ورقمك وبريدك الإلكتروني ورسائلك وحالاتك وجهات الاتصال التي تختار مشاركتها على الخادم ليعمل التطبيق. نحن لا نبيع بياناتك. يمكنك تصدير بياناتك أو حذف حسابك في أي وقت هنا؛ الحذف يزيل حسابك وجلساتك وحالاتك ورسائلك من الخادم.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "هل أنت متأكد أنك تريد حذف حسابك نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.", "Kont ou a efase.": "تم حذف حسابك.", "Done w yo ekspòte ✅": "تم تصدير بياناتك ✅"});
+Object.assign(I18N_DICT.zh, {"Ekspòte done mwen yo": "导出我的数据", "Efase kont mwen an": "删除我的帐户", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK 会在服务器上保存您的姓名、号码、电子邮件、消息、状态以及您选择共享的联系人，以便应用正常运行。我们不会出售您的数据。您可以随时在此导出数据或删除帐户；删除会从服务器移除您的帐户、会话、状态和消息。", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "您确定要永久删除帐户吗？此操作无法撤销。", "Kont ou a efase.": "您的帐户已删除。", "Done w yo ekspòte ✅": "您的数据已导出 ✅"});
+Object.assign(I18N_DICT.ja, {"Ekspòte done mwen yo": "私のデータをエクスポート", "Efase kont mwen an": "アカウントを削除", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK は、アプリが動作するために、名前、番号、メール、メッセージ、ステータス、共有を選択した連絡先をサーバーに保存します。データを販売することはありません。ここでいつでもデータをエクスポートしたり、アカウントを削除したりできます。削除すると、アカウント、セッション、ステータス、メッセージがサーバーから削除されます。", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "アカウントを完全に削除してもよろしいですか？この操作は元に戻せません。", "Kont ou a efase.": "アカウントが削除されました。", "Done w yo ekspòte ✅": "データがエクスポートされました ✅"});
+Object.assign(I18N_DICT.ko, {"Ekspòte done mwen yo": "내 데이터 내보내기", "Efase kont mwen an": "내 계정 삭제", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK는 앱이 작동하도록 이름, 번호, 이메일, 메시지, 상태 및 공유하기로 선택한 연락처를 서버에 저장합니다. 데이터를 판매하지 않습니다. 여기에서 언제든지 데이터를 내보내거나 계정을 삭제할 수 있으며, 삭제하면 계정, 세션, 상태 및 메시지가 서버에서 제거됩니다.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "계정을 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.", "Kont ou a efase.": "계정이 삭제되었습니다.", "Done w yo ekspòte ✅": "데이터가 내보내졌습니다 ✅"});
+Object.assign(I18N_DICT.ru, {"Ekspòte done mwen yo": "Экспортировать мои данные", "Efase kont mwen an": "Удалить мой аккаунт", "NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.": "NEVIATALK хранит ваше имя, номер, e-mail, сообщения, статусы и контакты, которыми вы делитесь, на сервере, чтобы приложение работало. Мы не продаём ваши данные. Вы можете в любой момент экспортировать данные или удалить аккаунт здесь; удаление убирает аккаунт, сессии, статусы и сообщения с сервера.", "Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.": "Вы уверены, что хотите навсегда удалить аккаунт? Это действие нельзя отменить.", "Kont ou a efase.": "Ваш аккаунт удалён.", "Done w yo ekspòte ✅": "Ваши данные экспортированы ✅"});
 function trText(text) {
   if (!text || currentLang === 'ht') return text;
   const dict = I18N_DICT[currentLang];
@@ -1028,10 +1041,13 @@ function prefillKnownAccount() {
 
 function serverUrl() {
   const saved = store.get('serverUrl', '');
-  return (saved || DEFAULT_SERVER_URL).replace(/\/+$/, '');
+  // 2.15.3 : HTTPS sèlman — yon adrès http:// sere pa janm itilize.
+  const url = (typeof saved === 'string' && /^https:\/\/[^\s]+$/.test(saved.trim()))
+    ? saved.trim() : DEFAULT_SERVER_URL;
+  return url.replace(/\/+$/, '');
 }
 function wsUrl() {
-  return serverUrl().replace(/^http/, 'ws') + '/ws?token=' +
+  return serverUrl().replace(/^https/, 'wss') + '/ws?token=' +
     encodeURIComponent(state.token || '');
 }
 
@@ -1283,10 +1299,26 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+/* 2.15.3 anti-XSS : sèlman data:image|video|audio (mime otorize)
+   an base64, data:application/pdf, https://, blob: lokal ak
+   logo.png ki ka antre nan src/href/poster. Lòt bagay = ''. */
+function safeMediaUrl(url) {
+  const u = typeof url === 'string' ? url.trim() : '';
+  if (!u) return '';
+  if (u === 'logo.png') return u;
+  if (/^blob:[^\s"'<>]+$/.test(u)) return u;
+  if (/^https:\/\/[^\s"'<>]+$/.test(u)) return u;
+  if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(u)) return u;
+  if (/^data:audio\/(webm|mp4|mpeg|ogg)(;codecs=[A-Za-z0-9.,_-]+)?;base64,[A-Za-z0-9+/]+={0,2}$/.test(u)) return u;
+  if (/^data:video\/(mp4|webm)(;codecs=[A-Za-z0-9.,_-]+)?;base64,[A-Za-z0-9+/]+={0,2}$/.test(u)) return u;
+  if (/^data:application\/pdf;base64,[A-Za-z0-9+/]+={0,2}$/.test(u)) return u;
+  return '';
+}
 /* Foto profil la si moun nan genyen, sinon inisyal non li */
 function avatarInner(person) {
-  if (person && person.avatar) {
-    return '<img alt="" src="' + person.avatar + '">';
+  const avatar = person ? safeMediaUrl(person.avatar) : '';
+  if (avatar) {
+    return '<img alt="" src="' + escapeHtml(avatar) + '">';
   }
   return escapeHtml(initials(personName(person)));
 }
@@ -3004,17 +3036,22 @@ function ticksHtml(m) {
 }
 function messageBodyHtml(m) {
   if (m.type === 'image') {
-    return '<img class="msg-img" alt="Foto" src="' + m.body + '">' +
+    const src = safeMediaUrl(m.body);
+    if (!src) return escapeHtml('📷 Foto');
+    return '<img class="msg-img" alt="Foto" src="' + escapeHtml(src) + '">' +
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje foto a">⬇️</button>';
   }
   if (m.type === 'video') {
     // Stil WhatsApp : gwo imaj video a, bouton ▶ nan mitan,
     // dire a anba a goch, lè a + tchèk yo anba a dwat.
-    const vposter = m.id ? (store.get('vthumb_' + m.id, '') || '') : '';
+    const vposter = safeMediaUrl(
+      m.id ? (store.get('vthumb_' + m.id, '') || '') : '');
+    const vsrc = safeMediaUrl(m.body);
+    if (!vsrc) return escapeHtml('🎥 Videyo');
     return '<div class="msg-video-wrap">' +
       '<video class="msg-video" playsinline preload="metadata"' +
-      (vposter ? ' poster="' + vposter + '"' : '') +
-      ' src="' + m.body + '"></video>' +
+      (vposter ? ' poster="' + escapeHtml(vposter) + '"' : '') +
+      ' src="' + escapeHtml(vsrc) + '"></video>' +
       '<button type="button" class="msg-video-play" aria-label="Jwe videyo a">▶</button>' +
       '<span class="msg-video-duration">🎥 --:--</span>' +
       '<span class="msg-video-time">' + escapeHtml(fmtTime(m.createdAt)) +
@@ -3022,14 +3059,19 @@ function messageBodyHtml(m) {
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje videyo a">⬇️</button>';
   }
   if (m.type === 'voice') {
-    return '<audio controls preload="metadata" src="' + m.body + '"></audio>' +
+    const asrc = safeMediaUrl(m.body);
+    if (!asrc) return escapeHtml('🎤 Vwa');
+    return '<audio controls preload="metadata" src="' + escapeHtml(asrc) + '"></audio>' +
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje vwa a">⬇️</button>';
   }
   if (m.type === 'document') {
     let name = 'Dokiman', data = m.body;
     try { const parsed = JSON.parse(m.body); name = parsed.name || name; data = parsed.data; }
     catch {}
-    return '<a class="doc-link" download="' + escapeHtml(name) + '" href="' + data +
+    const docUrl = safeMediaUrl(data);
+    if (!docUrl) return escapeHtml('📄 ' + name);
+    return '<a class="doc-link" download="' + escapeHtml(name) +
+      '" href="' + escapeHtml(docUrl) +
       '">📄 ' + escapeHtml(name) + '</a>' +
       '<button class="msg-download" title="Telechaje" aria-label="Telechaje dokiman an">⬇️</button>';
   }
@@ -5256,19 +5298,19 @@ function renderStatusViewer() {
   } else if (s.type === 'photo') {
     const img = document.createElement('img');
     img.alt = 'Foto estati a';
-    img.src = s.content;
+    img.src = safeMediaUrl(s.content);
     box.appendChild(img);
   } else if (s.type === 'audio') {
     const audio = document.createElement('audio');
     audio.controls = true;
-    audio.src = s.content;
+    audio.src = safeMediaUrl(s.content);
     mediaEl = audio;
     box.appendChild(audio);
   } else {
     const video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
-    video.src = s.content;
+    video.src = safeMediaUrl(s.content);
     mediaEl = video;
     box.appendChild(video);
   }
@@ -5395,7 +5437,7 @@ $('btn-test-ringtone').addEventListener('click', () => {
 });
 $('btn-save-server').addEventListener('click', () => {
   const url = $('set-server-url').value.trim().replace(/\/+$/, '');
-  if (!/^https?:\/\/.+/.test(url)) {
+  if (!/^https:\/\/[^\s]+$/.test(url)) {
     return toast('Adrès la dwe kòmanse ak https://');
   }
   store.set('serverUrl', url);
@@ -5432,9 +5474,48 @@ $('btn-logout').addEventListener('click', async () => {
   toast('Ou dekonekte sou telefòn sa a.');
 });
 
+/* 2.15.3 : vi prive — ekspòte done / efase kont */
+const btnExportData = $('btn-export-data');
+if (btnExportData) btnExportData.addEventListener('click', async () => {
+  try {
+    const data = await api('/me/export');
+    const blob = new Blob([JSON.stringify(data, null, 2)],
+      { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'neviatalk-done-mwen.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(trText('Done w yo ekspòte ✅'));
+  } catch (e) {
+    toast(e.message || 'Erè');
+  }
+});
+const btnDeleteAccount = $('btn-delete-account');
+if (btnDeleteAccount) btnDeleteAccount.addEventListener('click', async () => {
+  if (!confirm(trText(
+    'Ou sèten ou vle efase kont ou a nèt ? Aksyon sa a pa ka defèt.'))) return;
+  try {
+    await api('/account', { method: 'DELETE' });
+    store.del('token'); store.del('me'); store.del('lastActiveAt');
+    store.del('session_id'); store.del('push_token');
+    store.del('push_token_saved');
+    toast(trText('Kont ou a efase.'));
+    setTimeout(() => location.reload(), 900);
+  } catch (e) {
+    toast(e.message || 'Erè');
+  }
+});
+
 /* Aktalizasyon : konpare vèsyon app la ak /app-info sou sèvè a.
    Lè gen yon nouvo vèsyon, itilizatè a telechaje nouvo APK a epi
    li enstale l sou ansyen an : kont li ak done li rete. */
+function validVersion(v) {
+  return typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v);
+}
 function compareVersions(a, b) {
   const pa = String(a || '0').split('.').map((n) => parseInt(n, 10) || 0);
   const pb = String(b || '0').split('.').map((n) => parseInt(n, 10) || 0);
@@ -5445,8 +5526,9 @@ function compareVersions(a, b) {
   return 0;
 }
 function apkDownloadUrl(version) {
+  const v = validVersion(version) ? version : APP_VERSION;
   return 'https://github.com/noelerick7/whatching-app/releases/download/v' +
-    version + '/Whatching.apk';
+    v + '/Whatching.apk';
 }
 let latestVersion = null;
 let latestApkUrl = null;      // 2.8.1 : soti nan repons sèvè a
@@ -5462,16 +5544,16 @@ function validGithubUrl(url) {
 function rememberLatestInfo(info) {
   if (!info) return;
   const v = info.latestVersion || info.version;
-  if (typeof v === 'string' && v) latestVersion = v;
+  if (validVersion(v)) latestVersion = v;
   if (validGithubUrl(info.apkUrl)) latestApkUrl = info.apkUrl;
   if (validGithubUrl(info.releaseUrl)) latestReleaseUrl = info.releaseUrl;
-  if (typeof info.minNativeVersion === 'string') {
+  if (validVersion(info.minNativeVersion)) {
     latestMinNative = info.minNativeVersion;
   }
 }
 function dynamicDownloadLink() {
   return latestReleaseUrl || latestApkUrl ||
-    (latestVersion
+    (validVersion(latestVersion)
       ? 'https://github.com/noelerick7/whatching-app/releases/tag/v' + latestVersion
       : DOWNLOAD_LINK);
 }
@@ -5480,7 +5562,7 @@ function dynamicDownloadLink() {
    apk = chanjman natif egzije enstalasyon ; ota = telechaje an
    background ; current = deja sou dènye vèsyon an. */
 function decideUpdateAction(info, currentVersion, nativeVersion, pendingVersion) {
-  if (!info || !(info.latestVersion || info.version)) return 'offline';
+  if (!info || !validVersion(info.latestVersion || info.version)) return 'offline';
   const latest = info.latestVersion || info.version;
   if (pendingVersion && compareVersions(pendingVersion, currentVersion) > 0 &&
       compareVersions(pendingVersion, latest) >= 0) return 'pending';
@@ -5570,6 +5652,10 @@ async function downloadUpdateAutomatic() {
 let autoUpdateState = store.get('auto_update_state', null) ||
   { version: null, status: 'idle', progress: 0, downloadId: -1,
     attempts: 0, lastTryAt: 0, installerOpenedFor: null };
+if (autoUpdateState.version && !validVersion(autoUpdateState.version)) {
+  autoUpdateState = { version: null, status: 'idle', progress: 0,
+    downloadId: -1, attempts: 0, lastTryAt: 0, installerOpenedFor: null };
+}
 let autoUpdatePollTimer = null;
 let autoUpdateBusy = false;
 function saveAutoUpdateState() { store.set('auto_update_state', autoUpdateState); }
@@ -5579,7 +5665,7 @@ function updaterPlugin() {
 }
 /* Desizyon pi (testab) : kisa aktyalizasyon otomatik la dwe fè ? */
 function decideAutoUpdate(info, currentVersion, state, now) {
-  if (!info || !(info.latestVersion || info.version)) return 'offline';
+  if (!info || !validVersion(info.latestVersion || info.version)) return 'offline';
   const latest = info.latestVersion || info.version;
   if (compareVersions(latest, currentVersion) <= 0) return 'current';
   const st = state || {};
@@ -5832,6 +5918,10 @@ const OTA_URL_PREFIX = 'https://raw.githubusercontent.com/noelerick7/whatching-a
 const OTA_MAX_APP_JS = 3000000;
 const OTA_MAX_STYLE = 600000;
 let otaPendingVersion = store.get('ota_pending_version', null);
+if (otaPendingVersion && !validVersion(otaPendingVersion)) {
+  otaPendingVersion = null;
+  store.del('ota_pending_version');
+}
 /* 2.1.2 : anrejistre dat + lè aktyalizasyon an te aplike sou
    telefòn sa a (lè vèsyon an atant la vin vèsyon k ap mache a). */
 if (otaPendingVersion === APP_VERSION) {
@@ -5879,7 +5969,8 @@ async function otaSha256Hex(text) {
 }
 /* Desizyon OTA pi (testab) : kisa pou n fè ak manifest la ? */
 function otaDecision(manifest, runningVersion, nativeVersion, badVersions, pendingVersion) {
-  if (!manifest || typeof manifest.version !== 'string' || !manifest.files) return 'invalid';
+  if (!manifest || !validVersion(manifest.version) || !manifest.files) return 'invalid';
+  if (manifest.minNativeVersion && !validVersion(manifest.minNativeVersion)) return 'invalid';
   if (compareVersions(manifest.version, runningVersion) <= 0) return 'current';
   if ((badVersions || []).includes(manifest.version)) return 'bad';
   if (manifest.minNativeVersion &&
@@ -5899,7 +5990,7 @@ async function otaCheckAndDownload(manual, onProgress) {
   try {
     const manifest = await fetchUpdateJson('/ota/manifest.json');
     rememberLatestInfo(manifest);
-    if (manifest && manifest.version) {
+    if (manifest && validVersion(manifest.version)) {
       store.set('ota_last_manifest', {
         version: manifest.version,
         updatedAt: manifest.updatedAt || manifest.updatedDate || null,
@@ -6118,7 +6209,7 @@ async function checkUpdate(manual) {
   }
   try {
     const data = await fetchUpdateJson('/app-info');
-    if (!data || !(data.latestVersion || data.version)) {
+    if (!data || !validVersion(data.latestVersion || data.version)) {
       throw new Error('Repons sèvè a pa valab');
     }
     lastUpdateInfo = data;
@@ -6273,8 +6364,9 @@ async function enterApp() {
 
 /* Avatar gwoup/chèn : foto si genyen, sinon emoji a (👥 / 📢) */
 function entityAvatarInner(entity, fallbackEmoji) {
-  if (entity && entity.avatar) {
-    return '<img alt="" src="' + entity.avatar + '">';
+  const avatar = entity ? safeMediaUrl(entity.avatar) : '';
+  if (avatar) {
+    return '<img alt="" src="' + escapeHtml(avatar) + '">';
   }
   return escapeHtml(fallbackEmoji);
 }
@@ -6293,16 +6385,18 @@ function extFromDataUrl(dataUrl, fallback) {
   return map[m[1]] || fallback;
 }
 function downloadData(dataUrl, filename) {
+  const safe = safeMediaUrl(dataUrl);
+  if (!safe) { toast('Fichye sa a pa ka telechaje.'); return; }
   try {
     const a = document.createElement('a');
-    a.href = dataUrl;
+    a.href = safe;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
     toast('Telechajman an kòmanse ⬇️ ' + filename);
   } catch {
-    window.open(dataUrl, '_blank');
+    window.open(safe, '_blank');
   }
 }
 /* Dokiman : body a se JSON { name, data } (fòma ki deja egziste a) */
@@ -6667,9 +6761,9 @@ function applyWallpaper() {
     box.style.backgroundImage = '';
     return;
   }
-  if (wp.type === 'photo' && wp.data) {
+  if (wp.type === 'photo' && safeMediaUrl(wp.data)) {
     box.style.background = '';
-    box.style.backgroundImage = 'url("' + wp.data + '")';
+    box.style.backgroundImage = 'url("' + safeMediaUrl(wp.data) + '")';
     box.style.backgroundSize = 'cover';
     box.style.backgroundPosition = 'center';
   } else {
@@ -7261,13 +7355,19 @@ function renderChannelHeader() {
 }
 function channelPostBodyHtml(post) {
   if (post.type === 'photo') {
-    return '<img class="msg-img" alt="Foto" src="' + post.content + '">';
+    const src = safeMediaUrl(post.content);
+    return src ? '<img class="msg-img" alt="Foto" src="' + escapeHtml(src) + '">'
+      : escapeHtml('📷 Foto');
   }
   if (post.type === 'video') {
-    return '<video class="msg-video" controls playsinline src="' + post.content + '"></video>';
+    const src = safeMediaUrl(post.content);
+    return src ? '<video class="msg-video" controls playsinline src="' + escapeHtml(src) + '"></video>'
+      : escapeHtml('🎥 Videyo');
   }
   if (post.type === 'audio') {
-    return '<audio controls preload="metadata" src="' + post.content + '"></audio>';
+    const src = safeMediaUrl(post.content);
+    return src ? '<audio controls preload="metadata" src="' + escapeHtml(src) + '"></audio>'
+      : escapeHtml('🎤 Audio');
   }
   return escapeHtml(post.content || '').replace(/\n/g, '<br>');
 }
@@ -13164,7 +13264,7 @@ function renderLiveMiniPlayer() {
         '<li class="live-float-row' +
         (i === livePlaylistIndex ? ' active' : '') + '">' +
         '<video class="live-float-thumb" preload="metadata" muted ' +
-        'playsinline src="' + escapeHtml(item.url) + '"></video>' +
+        'playsinline src="' + escapeHtml(safeMediaUrl(item.url)) + '"></video>' +
         '<button type="button" class="live-float-name" ' +
         'data-float-action="play" data-float-index="' + i + '" ' +
         'data-no-i18n>' + (i + 1) + '. ' + escapeHtml(item.name) +
@@ -17786,8 +17886,8 @@ function renderAdminStats() {
 /* Foto profil itilizatè a (admin) : URL la pase nan escapeHtml
    anvan l antre nan atribi src la ; sinon inisyal non an. */
 function adminAvatarInner(user) {
-  const avatar = user && typeof user.avatar === 'string' ? user.avatar : '';
-  if (/^(data:image\/|https:\/\/|logo\.png$)/.test(avatar)) {
+  const avatar = user ? safeMediaUrl(user.avatar) : '';
+  if (avatar) {
     return '<img alt="" src="' + escapeHtml(avatar) + '">';
   }
   return escapeHtml(initials(personName(user)));
@@ -18427,9 +18527,7 @@ function shopOpenBadgeHtml(business) {
       escapeHtml(trText('🔴 Fèmen kounye a')) + '</span>';
 }
 function shopSafeImgSrc(src) {
-  const s = typeof src === 'string' ? src.trim() : '';
-  if (/^data:image\//i.test(s) || /^https?:\/\//i.test(s)) return s;
-  return '';
+  return safeMediaUrl(src);
 }
 function shopImgHtml(src, className, fallbackEmoji) {
   const safe = shopSafeImgSrc(src);
@@ -19858,8 +19956,7 @@ let pushListenersReady = false;
 let pushRegistrationStarted = false;
 let lastPushRegisterAt = 0;
 let pendingDeepLink = null;
-let pushAutoAcceptCallId = null;
-let pushAutoAcceptGroupId = null;
+// 2.15.3 : pa gen auto-accept deep link ankò (gade handleDeepLink).
 
 function pushPlugin() {
   const cap = window.Capacitor;
@@ -20229,11 +20326,6 @@ async function checkPendingCalls() {
       ? 'Apèl videyo ap antre…' : 'Apèl vwa ap antre…';
     $('incoming-call').classList.remove('hidden');
     startRingtone(call.from);
-    if (pushAutoAcceptCallId &&
-        String(pushAutoAcceptCallId) === String(call.callId)) {
-      pushAutoAcceptCallId = null;
-      $('btn-accept').click();
-    }
     return;
   }
   const invite = data && data.groupInvite;
@@ -20245,11 +20337,6 @@ async function checkPendingCalls() {
       video: invite.video,
       participants: invite.participants || [],
     });
-    if (pushAutoAcceptGroupId &&
-        String(pushAutoAcceptGroupId) === String(invite.groupId)) {
-      pushAutoAcceptGroupId = null;
-      $('btn-accept-group').click();
-    }
   }
 }
 
@@ -20263,28 +20350,11 @@ function handleDeepLink(url) {
   const host = parsed.hostname;
   const path = parsed.pathname.replace(/^\/+/, '');
   const params = parsed.searchParams;
-  if (host === 'call') {
-    if (path === 'accept') {
-      pushAutoAcceptCallId = params.get('callId');
-      checkPendingCalls().catch(() => {});
-    } else if (path === 'decline') {
-      declinePendingCall(params.get('callId')).catch(() => {});
-      if (state.call && !state.call.outgoing) endCall(false);
-      toast('Apèl la refize.');
-    } else {
-      checkPendingCalls().catch(() => {});
-    }
-  } else if (host === 'group-call') {
-    if (path === 'accept') {
-      pushAutoAcceptGroupId = params.get('groupId');
-      checkPendingCalls().catch(() => {});
-    } else if (path === 'decline') {
-      declinePendingGroupInvite(params.get('groupId')).catch(() => {});
-      if (pendingGroupInvite) clearGroupInvite();
-      toast('Apèl gwoup la refize.');
-    } else {
-      checkPendingCalls().catch(() => {});
-    }
+  if (host === 'call' || host === 'group-call') {
+    // 2.15.3 SEKIRITE : yon deep link accept/decline pa janm
+    // aksepte ni refize apèl la otomatikman — li montre ekran
+    // apèl k ap antre a sèlman, moun nan peze Aksepte/Refize.
+    checkPendingCalls().catch(() => {});
   } else if (host === 'chat') {
     openChatFromPush({
       chatPhone: decodeURIComponent(path),

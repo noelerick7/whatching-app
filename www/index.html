@@ -330,7 +330,7 @@ html.auth-register .auth-name-field { display: block !important; }
   <header class="topbar">
     <button id="btn-back-settings" class="icon-btn" aria-label="Retounen">←</button>
     <div class="topbar-title">Anviwònman</div>
-    <span id="settings-version" class="settings-version" data-no-i18n>v2.14.1</span>
+    <span id="settings-version" class="settings-version" data-no-i18n>v2.15.3</span>
   </header>
   <div class="settings-body">
 
@@ -357,6 +357,9 @@ html.auth-register .auth-name-field { display: block !important; }
       </span>
       <input type="checkbox" id="set-autodelete" class="switch">
     </label>
+    <p class="settings-note">NEVIATALK sere non, nimewo, email, mesaj, estati ak kontak ou chwazi pataje yo sou sèvè a pou app la ka mache. Nou pa vann done w yo. Ou ka ekspòte done w yo oswa efase kont ou a nenpòt lè isit la ; efasman an retire kont ou, sesyon w yo, estati w yo ak mesaj ou yo sou sèvè a.</p>
+    <button id="btn-export-data" class="btn-secondary btn-block">Ekspòte done mwen yo</button>
+    <button id="btn-delete-account" class="btn-danger btn-block">Efase kont mwen an</button>
 
     <h2>Kontak</h2>
     <label class="switch-row">
@@ -1152,7 +1155,7 @@ html.auth-register .auth-name-field { display: block !important; }
    Si bundle la pa demare byen (erè oswa siyal boot_ok absan),
    nou make vèsyon an "bad", efase l, epi retounen sou APK a. */
 (function () {
-  var BUNDLED_VERSION = '2.15.2'; // 2.14.17 : ansyen bundle OTA pa janm kouvri nouvo APK a
+  var BUNDLED_VERSION = '2.15.3'; // 2.14.17 : ansyen bundle OTA pa janm kouvri nouvo APK a
   window.__NEVIATALK_NATIVE_VERSION__ = BUNDLED_VERSION;
   function cmp(a, b) {
     var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');
@@ -1209,17 +1212,18 @@ html.auth-register .auth-name-field { display: block !important; }
     }).catch(function () {});
   }
   // Rollback : demaraj OTA anvan an pa t janm siyalen boot_ok.
+  function validVersion(v) { return typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v); }
   var attempt = lsRaw('ota_boot_attempt');
   var bootOk = lsRaw('ota_boot_ok');
-  if (attempt && attempt !== bootOk && cmp(attempt, BUNDLED_VERSION) > 0) {
+  if (attempt && validVersion(attempt) && attempt !== bootOk && cmp(attempt, BUNDLED_VERSION) > 0) {
     markBad(attempt);
   }
   var pending = lsJson('ota_pending_version', null);
   var active = lsJson('ota_active_version', null);
   var bad = badList();
   var candidate = null;
-  if (pending && cmp(pending, BUNDLED_VERSION) > 0 && bad.indexOf(pending) === -1) candidate = pending;
-  else if (active && cmp(active, BUNDLED_VERSION) > 0 && bad.indexOf(active) === -1) candidate = active;
+  if (pending && validVersion(pending) && cmp(pending, BUNDLED_VERSION) > 0 && bad.indexOf(pending) === -1) candidate = pending;
+  else if (active && validVersion(active) && cmp(active, BUNDLED_VERSION) > 0 && bad.indexOf(active) === -1) candidate = active;
   if (!candidate) { loadBundled(); return; }
   idbGet('bundle:' + candidate).then(function (rec) {
     if (!rec || rec.version !== candidate || !rec.appJs ||
