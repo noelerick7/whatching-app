@@ -10,7 +10,7 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.15.1';
+const APP_VERSION = '2.15.2';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
@@ -718,6 +718,17 @@ Object.assign(I18N_DICT.zh, {"Chwazi kamera a": "选择摄像头", "🤳 Kamera 
 Object.assign(I18N_DICT.ja, {"Chwazi kamera a": "カメラを選んでください", "🤳 Kamera devan": "🤳 前面カメラ", "📷 Kamera dèyè": "📷 背面カメラ", "🔄 Chanje kamera": "🔄 カメラ切替", "Kamera devan an aktif 🤳": "前面カメラが有効です 🤳", "Kamera dèyè a aktif 📷": "背面カメラが有効です 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "今はカメラを切り替えられません。現在のカメラでライブを続けます。", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "この端末ではそのカメラは使えません。もう一方を選んでください。"});
 Object.assign(I18N_DICT.ko, {"Chwazi kamera a": "카메라 선택", "🤳 Kamera devan": "🤳 전면 카메라", "📷 Kamera dèyè": "📷 후면 카메라", "🔄 Chanje kamera": "🔄 카메라 전환", "Kamera devan an aktif 🤳": "전면 카메라 켜짐 🤳", "Kamera dèyè a aktif 📷": "후면 카메라 켜짐 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "지금은 카메라를 바꿀 수 없어요. 현재 카메라로 라이브가 계속돼요.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "이 기기에서는 그 카메라를 쓸 수 없어요. 다른 카메라를 선택하세요."});
 Object.assign(I18N_DICT.ru, {"Chwazi kamera a": "Выберите камеру", "🤳 Kamera devan": "🤳 Фронтальная камера", "📷 Kamera dèyè": "📷 Основная камера", "🔄 Chanje kamera": "🔄 Сменить камеру", "Kamera devan an aktif 🤳": "Фронтальная камера включена 🤳", "Kamera dèyè a aktif 📷": "Основная камера включена 📷", "Pa ka chanje kamera a kounye a. Live la kontinye ak kamera aktyèl la.": "Сейчас нельзя сменить камеру. Эфир продолжается с текущей камерой.", "Kamera sa a pa disponib sou aparèy sa a. Chwazi lòt kamera a.": "Эта камера недоступна на устройстве. Выберите другую."});
+/* 2.15.2 nouvo tèks */
+Object.assign(I18N_DICT.de, {"ap anrejistre yon vwa…": "nimmt eine Sprachnachricht auf…", "Aktalize app la": "App aktualisieren", "Ap verifye aktyalizasyon…": "Suche nach Updates…"});
+Object.assign(I18N_DICT.it, {"ap anrejistre yon vwa…": "sta registrando un vocale…", "Aktalize app la": "Aggiorna l'app", "Ap verifye aktyalizasyon…": "Controllo aggiornamenti…"});
+Object.assign(I18N_DICT.es, {"ap anrejistre yon vwa…": "está grabando un audio…", "Aktalize app la": "Actualizar la app", "Ap verifye aktyalizasyon…": "Buscando actualizaciones…"});
+Object.assign(I18N_DICT.pt, {"ap anrejistre yon vwa…": "está gravando um áudio…", "Aktalize app la": "Atualizar o app", "Ap verifye aktyalizasyon…": "Verificando atualizações…"});
+Object.assign(I18N_DICT.nl, {"ap anrejistre yon vwa…": "is een spraakbericht aan het opnemen…", "Aktalize app la": "App bijwerken", "Ap verifye aktyalizasyon…": "Controleren op updates…"});
+Object.assign(I18N_DICT.ar, {"ap anrejistre yon vwa…": "يسجّل رسالة صوتية…", "Aktalize app la": "تحديث التطبيق", "Ap verifye aktyalizasyon…": "جارٍ التحقق من التحديثات…"});
+Object.assign(I18N_DICT.zh, {"ap anrejistre yon vwa…": "正在录制语音…", "Aktalize app la": "更新应用", "Ap verifye aktyalizasyon…": "正在检查更新…"});
+Object.assign(I18N_DICT.ja, {"ap anrejistre yon vwa…": "ボイスメッセージを録音中…", "Aktalize app la": "アプリを更新", "Ap verifye aktyalizasyon…": "アップデートを確認中…"});
+Object.assign(I18N_DICT.ko, {"ap anrejistre yon vwa…": "음성 메시지를 녹음 중…", "Aktalize app la": "앱 업데이트", "Ap verifye aktyalizasyon…": "업데이트 확인 중…"});
+Object.assign(I18N_DICT.ru, {"ap anrejistre yon vwa…": "записывает голосовое сообщение…", "Aktalize app la": "Обновить приложение", "Ap verifye aktyalizasyon…": "Проверка обновлений…"});
 function trText(text) {
   if (!text || currentLang === 'ht') return text;
   const dict = I18N_DICT[currentLang];
@@ -3174,18 +3185,30 @@ composer.addEventListener('input', () => {
   clearTimeout(state.typingTimer);
   state.typingTimer = setTimeout(() => sendTyping(false), 1800);
 });
-function sendTyping(typing) {
+function sendTyping(typing, activity) {
+  const act = activity || 'typing';
   if (state.ws && state.ws.readyState === WebSocket.OPEN && state.currentGroup) {
     state.ws.send(JSON.stringify({
-      kind: 'group-typing', groupId: state.currentGroup.id, typing,
+      kind: 'group-typing', groupId: state.currentGroup.id, typing, activity: act,
     }));
     return;
   }
   if (state.ws && state.ws.readyState === WebSocket.OPEN && state.currentPeer) {
     state.ws.send(JSON.stringify({
-      kind: 'typing', to: state.currentPeer.phone, typing,
+      kind: 'typing', to: state.currentPeer.phone, typing, activity: act,
     }));
   }
+}
+function showPeerActivity(activity, who) {
+  const rec = activity === 'recording';
+  $('typing-bubble').classList.remove('hidden');
+  $('typing-bubble').dataset.activity = rec ? 'recording' : 'typing';
+  $('chat-status').textContent = (who ? who + ' ' : '') +
+    trText(rec ? 'ap anrejistre yon vwa…' : 'ap ekri…');
+  clearTimeout(state.peerTypingTimer);
+  state.peerTypingTimer = setTimeout(() => {
+    $('typing-bubble').classList.add('hidden'); renderChatHeader();
+  }, 4000);
 }
 $('btn-send').addEventListener('click', () => {
   const text = composer.value.trim();
@@ -3238,6 +3261,7 @@ $('btn-voice').addEventListener('click', async () => {
     recorder.ondataavailable = (e) => { if (e.data.size) recChunks.push(e.data); };
     recorder.onstop = () => stream.getTracks().forEach((t) => t.stop());
     recorder.start();
+    sendTyping(true, 'recording');
     recStartedAt = Date.now();
     $('recording-bar').classList.remove('hidden');
     recTimer = setInterval(() => {
@@ -3249,6 +3273,7 @@ $('btn-voice').addEventListener('click', async () => {
   }
 });
 function stopRecording(send) {
+  sendTyping(false, 'recording');
   if (!recorder) return;
   clearInterval(recTimer);
   $('recording-bar').classList.add('hidden');
@@ -3331,8 +3356,9 @@ function connectWs() {
       renderChats();
       renderApel();
     } else if (msg.kind === 'typing') {
-      if (state.currentPeer && msg.from === state.currentPeer.phone) {
-        $('typing-bubble').classList.toggle('hidden', !msg.typing);
+      if (state.currentPeer && samePhone(msg.from, state.currentPeer.phone)) {
+        if (msg.typing) { showPeerActivity(msg.activity); } else { $('typing-bubble').classList.add('hidden'); renderChatHeader(); }
+        if (false) $('typing-bubble').classList.toggle('hidden', !msg.typing);
         $('chat-status').textContent = msg.typing
           ? 'ap ekri…'
           : (state.currentPeer.online ? 'An liy' : fmtLastSeen(state.currentPeer.lastSeen));
@@ -3408,7 +3434,9 @@ function connectWs() {
       if (state.currentGroup && String(state.currentGroup.id) === String(msg.groupId)) {
         const member = state.groupMembers.find((x) => x.phone === msg.from);
         const who = member ? personName(member) : contactName(msg.from);
-        $('typing-bubble').classList.toggle('hidden', !msg.typing);
+        if (msg.typing) showPeerActivity(msg.activity, who);
+        else { $('typing-bubble').classList.add('hidden'); renderChatHeader(); }
+        if (false) $('typing-bubble').classList.toggle('hidden', !msg.typing);
         $('chat-status').textContent = msg.typing
           ? who + ' ap ekri…'
           : (state.currentGroup.memberCount || 0) + ' manm';
@@ -10146,8 +10174,8 @@ function toggleLiveViewerSound() {
      2s (pi vye yo drop sèlman si l depase 2s). */
 /* LIVE-AUDIO-PURE-START (teste pa test-live-audio.js) */
 const LIVE_AUDIO_GAIN = 1.2;
-const LIVE_AUDIO_MAX_AHEAD_S = 2;
-const LIVE_AUDIO_LEAD_S = 0.06;
+const LIVE_AUDIO_MAX_AHEAD_S = 1.6;
+const LIVE_AUDIO_LEAD_S = 0.8; // 2.15.2 jitter buffer ~0.8s: son an pa koupe sou ti reta rezo
 function livePcmDecode(bytes) {
   const n = Math.floor(bytes.byteLength / 2);
   const view = new DataView(bytes.buffer, bytes.byteOffset, n * 2);
@@ -10181,7 +10209,7 @@ function livePcmResample(samples, inRate, outRate) {
    reset} — reset=true vle di timeline la te derive epi sous
    ki te pwograme yo dwe kanpe. Pa janm drop chunk la. */
 function liveAudioPlan(now, nextAt, duration) {
-  if (!nextAt || nextAt < now - 0.25 ||
+  if (!nextAt || nextAt < now + 0.15 ||
       nextAt - now > LIVE_AUDIO_MAX_AHEAD_S) {
     const start = now + LIVE_AUDIO_LEAD_S;
     return { start, nextAt: start + duration, reset: !!nextAt };
@@ -10641,9 +10669,9 @@ function startLivePcmRelay(relay, opts) {
           input[Math.floor(i)]));
         acc.push(v < 0 ? v * 32768 : v * 32767);
       }
-      while (acc.length >= 2000) {
-        const chunk = acc.splice(0, 2000);
-        const buf = new ArrayBuffer(4000);
+      while (acc.length >= 1600) { // 2.15.2 chunk 100ms
+        const chunk = acc.splice(0, 1600);
+        const buf = new ArrayBuffer(3200);
         const view = new DataView(buf);
         let sum = 0;
         for (let i = 0; i < chunk.length; i++) {
@@ -10653,7 +10681,7 @@ function startLivePcmRelay(relay, opts) {
         const rms = Math.sqrt(sum / chunk.length);
         sendLiveAudioChunk('pcm', bytesToB64(buf),
           { sampleRate:targetRate, seq:++relay.seq,
-            segment:relay.segment, durationMs:125 });
+            segment:relay.segment, durationMs:100 });
         relay.sent++;
         if (relay.sent === 1 || relay.sent % 40 === 0) {
           console.log('[live-diag] host audio chunks=' +
@@ -20133,9 +20161,10 @@ async function initPushNotifications(manual) {
           importance: 5, visibility: 1, vibration: true,
         });
         await plugin.createChannel({
-          id: 'neviatalk_messages', name: 'Mesaj NEVIATALK',
+          id: 'neviatalk_messages_v2', name: 'Mesaj NEVIATALK',
           description: 'Nouvo mesaj ak anons NEVIATALK',
-          importance: 4, visibility: 1, vibration: true,
+          importance: 5, visibility: 1, vibration: true,
+          sound: 'default',
         });
       } catch {}
     }
@@ -20724,3 +20753,25 @@ try {
   localStorage.setItem('whatching_ota_boot_ok', APP_VERSION);
   window.__OTA_BOOT_OK__ = APP_VERSION;
 } catch (e) {}
+
+/* 2.15.2 : ekran rete eveye + bouton aktyalize konvèsasyon */
+let wakeLockObj=null;
+async function acquireWakeLock(){
+  if(store.get('keep_screen_awake',true)===false) return;
+  try{ if(navigator.wakeLock && !wakeLockObj){
+    wakeLockObj=await navigator.wakeLock.request('screen');
+    wakeLockObj.addEventListener('release',()=>{wakeLockObj=null;});
+  }}catch{}
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) acquireWakeLock(); });
+document.addEventListener('click',()=>acquireWakeLock(),{once:true});
+acquireWakeLock();
+function addUpdateButtons2152(){
+  const mk=(id)=>{const b=document.createElement('button');b.id=id;b.textContent='🔄 '+trText('Aktalize app la');
+    b.addEventListener('click',()=>{toast(trText('Ap verifye aktyalizasyon…'));checkUpdate(true);});return b;};
+  const chatHead=document.querySelector('#screen-contacts .topbar');
+  if(chatHead && !$('btn-update-chat')){const b=mk('btn-update-chat');b.className='icon-btn';b.title=trText('Aktalize app la');chatHead.appendChild(b);}
+  const menu=$('chat-menu');
+  if(menu && !$('chat-menu-update')){const b=mk('chat-menu-update');b.setAttribute('role','menuitem');menu.appendChild(b);}
+}
+setTimeout(addUpdateButtons2152,500);
