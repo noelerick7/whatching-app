@@ -10,11 +10,11 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.15.3';
+const APP_VERSION = '2.15.4';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
-const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.15.3';
+const DOWNLOAD_LINK = 'https://github.com/noelerick7/whatching-app/releases/tag/v2.15.4';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -768,7 +768,7 @@ function i18nSkipNode(node) {
   return !el || !!el.closest(I18N_SKIP);
 }
 function applyI18n(root) {
-  if (!root) return;
+  if (!root || currentLang==='ht') return; // 2.15.4 Kreyòl = pa gen travay i18n sou chak rann
   i18nApplying = true;
   try {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -2274,12 +2274,14 @@ function applyPresenceLive(list, since) {
   if (!state.presenceLive || !Array.isArray(list)) return;
   for (const item of list) {
     const p = state.presenceLive[phoneKey(item.phone)];
-    if (p && p.at >= since) { item.online = p.online; item.lastSeen = p.lastSeen; }
+    if (p && p.at >= since - 120000) { item.online = p.online; item.lastSeen = p.lastSeen; } // 2.15.4 WS pi fre pase HTTP
   }
 }
+let _loadContactsSeq=0,_loadConvSeq=0;
 async function loadContacts() {
-  const startedAt = Date.now();
+  const seq=++_loadContactsSeq; const startedAt = Date.now();
   const data = await api('/contacts');
+  if(seq!==_loadContactsSeq) return; // repons vye
   state.contacts = data.contacts;
   applyPresenceLive(state.contacts, startedAt);
   renderContacts();
@@ -2287,9 +2289,10 @@ async function loadContacts() {
 }
 /* Lis konvèsasyon yo (ekran Chat la) */
 async function loadConversations() {
-  const startedAt = Date.now();
+  const seq=++_loadConvSeq; const startedAt = Date.now();
   try {
     const data = await api('/conversations');
+    if(seq!==_loadConvSeq) return;
     state.conversations = data.conversations || [];
     applyPresenceLive(state.conversations, startedAt);
   } catch (e) {
@@ -3393,10 +3396,14 @@ function connectWs() {
         state.currentPeer.lastSeen = msg.lastSeen;
         renderChatHeader();
       }
+      // 2.15.4 : tout lis moun + sèlman ekran vizib la re-rann
+      try{const lists=[state.contacts,state.conversations,(window.discoverState||{}).people,state.friends,state.followers,state.following];for(const L of lists){if(Array.isArray(L))for(const x of L)if(x&&samePhone(x.phone,msg.phone)){x.online=!!msg.online;x.lastSeen=msg.lastSeen;}}}catch{}
       if (!c && !conv) loadContacts().catch(() => {});
-      renderContacts();
-      renderChats();
-      renderApel();
+      const scr=document.documentElement.dataset.activeScreen||'';
+      if(scr==='screen-contacts')renderContacts();
+      else if(scr==='screen-chats')renderChats();
+      else if(scr==='screen-apel')renderApel();
+      else { /* dot yo ap mete ajou lè ekran an louvri via presenceLive */ }
     } else if (msg.kind === 'typing') {
       if (state.currentPeer && samePhone(msg.from, state.currentPeer.phone)) {
         if (msg.typing) { showPeerActivity(msg.activity); } else { $('typing-bubble').classList.add('hidden'); renderChatHeader(); }
@@ -10098,7 +10105,7 @@ function sendLiveFrameRelayFrame() {
         liveSession.stream.getVideoTracks &&
         liveSession.stream.getVideoTracks()[0];
       if (track && window.ImageCapture && !liveFrameRelayBusy) {
-        liveFrameRelayBusy = true;
+        liveFrameRelayBusy = true; setTimeout(()=>{liveFrameRelayBusy=false;},1500); // 2.15.4 anti-blokaj
         const liveId2 = liveSession.id;
         new ImageCapture(track).grabFrame().then((bmp) => {
           liveFrameRelayBusy = false;
@@ -10152,7 +10159,7 @@ function sendLiveFrameRelayFrame() {
   if (!ctx) return;
   try { ctx.drawImage(src, 0, 0, w, h); } catch { return; }
   if (!liveFrameRelayCanvas.toBlob) return;
-  liveFrameRelayBusy = true;
+  liveFrameRelayBusy = true; setTimeout(()=>{liveFrameRelayBusy=false;},1500); // 2.15.4 anti-blokaj
   const liveId = liveSession.id;
   liveFrameRelayCanvas.toBlob(async (blob) => {
     liveFrameRelayBusy = false;
@@ -10274,8 +10281,8 @@ function toggleLiveViewerSound() {
      2s (pi vye yo drop sèlman si l depase 2s). */
 /* LIVE-AUDIO-PURE-START (teste pa test-live-audio.js) */
 const LIVE_AUDIO_GAIN = 1.2;
-const LIVE_AUDIO_MAX_AHEAD_S = 1.6;
-const LIVE_AUDIO_LEAD_S = 0.8; // 2.15.2 jitter buffer ~0.8s: son an pa koupe sou ti reta rezo
+const LIVE_AUDIO_MAX_AHEAD_S = 2.5;
+const LIVE_AUDIO_LEAD_S = 0.3; // 2.15.4 lead kout, max ahead laj: burst pa janm efase son pwograme
 function livePcmDecode(bytes) {
   const n = Math.floor(bytes.byteLength / 2);
   const view = new DataView(bytes.buffer, bytes.byteOffset, n * 2);
@@ -10309,10 +10316,15 @@ function livePcmResample(samples, inRate, outRate) {
    reset} — reset=true vle di timeline la te derive epi sous
    ki te pwograme yo dwe kanpe. Pa janm drop chunk la. */
 function liveAudioPlan(now, nextAt, duration) {
-  if (!nextAt || nextAt < now + 0.15 ||
-      nextAt - now > LIVE_AUDIO_MAX_AHEAD_S) {
+  if (!nextAt) { const start = now + LIVE_AUDIO_LEAD_S;
+    return { start, nextAt: start + duration, reset: false }; }
+  if (nextAt - now > LIVE_AUDIO_MAX_AHEAD_S) {
     const start = now + LIVE_AUDIO_LEAD_S;
-    return { start, nextAt: start + duration, reset: !!nextAt };
+    return { start, nextAt: start + duration, reset: true };
+  }
+  if (nextAt < now + 0.05) { // underrun: reprann vit, pa kanpe sous yo, pa gen gwo silans
+    const start = now + 0.05;
+    return { start, nextAt: start + duration, reset: false };
   }
   const start = Math.max(now + 0.02, nextAt);
   return { start, nextAt: start + duration, reset: false };
@@ -10367,7 +10379,7 @@ function flushLiveAudioQueue() {
   for (const c of p.queue) {
     total += (c.bytes.byteLength / 2) / (c.sampleRate || 16000);
   }
-  while (p.queue.length && total > LIVE_AUDIO_MAX_AHEAD_S) {
+  while (p.queue.length && total > 0.7) { // 2.15.4 flush limite
     const c = p.queue.shift();
     total -= (c.bytes.byteLength / 2) / (c.sampleRate || 16000);
   }
@@ -10429,6 +10441,8 @@ function handleLiveAudio(msg) {
   if (!liveIsViewer() || !liveSession ||
       String(liveSession.id) !== String(msg.liveId) ||
       typeof msg.data !== 'string' || !msg.data) return;
+  // 2.15.4 dedupe/reorder guard pa segment+seq
+  if (msg.seq != null) { const seg=String(msg.segment||''); if(liveSession._audioSeg!==seg){liveSession._audioSeg=seg;liveSession._audioSeq=-1;} const sq=Number(msg.seq); if(sq<=liveSession._audioSeq) return; liveSession._audioSeq=sq; }
   const first = !liveSession.audioRelayActive;
   liveSession.audioRelayActive = true;
   liveSession.audioCount = (liveSession.audioCount || 0) + 1;
@@ -18309,7 +18323,7 @@ async function loadDiscover(reset) {
     if (discoverState.q) params.set('q', discoverState.q);
     const data = await api('/discover?' + params.toString());
     const people = data.people || [];
-    discoverState.people = reset ? people : [...discoverState.people, ...people];
+    discoverState.people = reset ? people : [...discoverState.people, ...people]; applyPresenceLive(discoverState.people,0);
     discoverState.offset += people.length;
     discoverState.hasMore = !!data.hasMore;
     renderDiscover();
