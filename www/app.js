@@ -10,7 +10,7 @@
    (li sere nan localStorage epi li pase anvan valè sa a).
    ============================================================ */
 const DEFAULT_SERVER_URL = 'https://whatching-server.onrender.com';
-const APP_VERSION = '2.15.0';
+const APP_VERSION = '2.15.1';
 /* 2.8.1 : lyen sekou sèlman. Lyen pataj/telechajman an soti nan
    repons sèvè a (latestVersion/apkUrl/releaseUrl) depi verifikasyon
    aktyalizasyon an fèt, pou l pa janm rete sou yon ansyen vèsyon. */
@@ -98,6 +98,17 @@ I18N_DICT.zh = {"Pataje ekran an mache nan app la : Android ap mande w pèmisyon
 I18N_DICT.ja = {"Pataje ekran an mache nan app la : Android ap mande w pèmisyon, epi ekran telefòn ou a ap pase an dirèk (apeprè 720p, 10 imaj pa segonn ; son anndan telefòn nan pa pase, men mikwo w la ka pase).": "画面共有はアプリで使えます：Android が許可を求め、スマホ画面がライブ配信されます（約720p、毎秒10フレーム；スマホ内部の音は流れませんが、マイクは流れます）。", "Pataje ekran an pa disponib sou aparèy sa a. Enstale dènye APK NEVIATALK la epi eseye ankò.": "このデバイスでは画面共有できません。最新の NEVIATALK APK をインストールして再試行してください。", "Pataje ekran an pa ka kòmanse sou aparèy sa a. Eseye ankò, oswa chwazi kamera a.": "このデバイスでは画面共有を開始できません。再試行するか、カメラを選んでください。", "Pataje ekran an pa disponib sou aparèy sa a. Enstale dènye APK NEVIATALK la pou l mache nan app la, oswa itilize yon navigatè òdinatè (Chrome/Edge).": "このデバイスでは画面共有できません。アプリで使えるよう最新の NEVIATALK APK をインストールするか、パソコンのブラウザ（Chrome/Edge）を使ってください。", "0 chwazi / 10":"0 件選択中 / 10","0 manm chwazi":"0 人のメンバーを選択中","Abòne":"フォロワー","Adrès sèvè NEVIATALK la":"NEVIATALK サーバーアドレス","Ajoute estati":"ステータスを追加","Ajoute kontak":"連絡先を追加","Ajoute kontak la":"連絡先を追加","Aktalizasyon":"アップデート","Anile":"キャンセル","Anrejistre adrès la":"アドレスを保存","Anrejistre lyen yo":"リンクを保存","Anrejistre sonri a":"着信音を保存","Anviwònman":"設定","Ap chaje estati yo…":"ステータスを読み込み中…","Ap chaje…":"読み込み中…","Ap sone…":"呼び出し中…","Ap verifye abòne w yo…":"フォロワーを確認中…","Apre ›":"次へ ›","Apèl":"通話","Apèl ap antre…":"着信中…","Apèl gwoup":"グループ通話","Apèl gwoup ap antre…":"グループ着信中…","Apèl konferans ak manm gwoup la — maksimòm 4 moun.":"グループメンバーとの会議通話 — 最大4人。","Apèl videyo":"ビデオ通話","Apèl vwa":"音声通話","Audio":"オーディオ","Chanje adrès sa a sèlman si administratè a ba w yon lòt. Apre w anrejistre l, app la ap rekòmanse.":"管理者から別のアドレスを渡された場合のみ変更してください。保存後、アプリが再起動します。","Chanje nimewo a":"番号を変更","Chwazi jiska 10 moun oswa gwoup.":"最大10人またはグループを選択してください。","Chèn li yo":"相手のチャンネル","Dekonekte":"ログアウト","Dekouvri epi swiv chèn yo":"チャンネルを見つけてフォロー","Deskripsyon":"説明","Di sa chèn nan ye…":"チャンネルの説明を入力…","Diskisyon":"チャット","Efase":"削除","Efase estati a":"ステータスを削除","Efase tout bagay apre 24 èdtan":"24時間後にすべて削除","Egzanp : +509 3456 7890":"例：+509 3456 7890","Egzanp : Fanmi an":"例：家族","Egzanp : Marie":"例：Marie","Egzanp : Nouvèl NEVIATALK":"例：NEVIATALK ニュース","Egzanp : Pale sou fanmi an":"例：家族について話す","Egzanp : RICKS":"例：RICKS","Egzanp : non@egzanp.com":"例：name@example.com","Ekri estati ou a isit la…":"ここにステータスを入力…","Ekri yon mesaj…":"メッセージを入力…","Ekri yon piblikasyon…":"投稿を入力…","Email ou":"あなたのメールアドレス","Emoji":"絵文字","Enfòmasyon gwoup":"グループ情報","Estati":"ステータス","Estati foto":"写真ステータス","Fini live la":"ライブを終了","Fond ekran":"壁紙","Fond ekran : pa defo":"壁紙：デフォルト","Fond sa a pou tout konvèsasyon yo. Ou ka mete yon fond espesyal pou yon sèl konvèsasyon nan meni ⋮ anndan konvèsasyon an.":"この壁紙はすべての会話に適用されます。会話内の ⋮ メニューから、特定の会話だけに専用の壁紙を設定できます。","Foto":"写真","Foto a soti nan galri telefòn ou. Gade l anvan w pibliye l.":"写真はスマホのギャラリーから取得されます。投稿する前に確認してください。","Foto profil ou parèt bò non ou nan kontak yo, nan konvèsasyon yo ak nan estati yo. Ou ka chanje l lè w vle.":"プロフィール写真は、連絡先・会話・ステータスで名前の横に表示されます。いつでも変更できます。","Fèmen":"閉じる","Fèmen emoji yo":"絵文字を閉じる","Kite apèl la":"通話を退出","Kite gwoup la":"グループを退出","Konfidansyalite":"プライバシー","Konfime epi kreye kont mwen":"確認してアカウントを作成","Konsènan":"アプリについて","Kont mwen an":"マイアカウント","Kontak":"連絡先","Koupe kamera a":"カメラをオフ","Koupe mikwo a":"マイクをミュート","Kreye chèn nan":"チャンネルを作成","Kreye gwoup la":"グループを作成","Kòd konfimasyon":"確認コード","Kòd konfimasyon an ap rive nan email ou a.":"確認コードがメールに届きます。","L ap swiv":"フォロー中","Live NEVIATALK ak live moun w ap swiv yo":"NEVIATALK ライブとフォロー中の人のライブ","Live NEVIATALK la pase dirèkteman depi telefòn ou (maksimòm 10 espektatè). Pou plis moun, fè live la sou YouTube/Facebook epi pataje lyen an isit la.":"NEVIATALK ライブはスマホから直接配信されます（最大10人の視聴者）。もっと多くの人に見てもらうには、YouTube/Facebook でライブを行い、ここでリンクを共有してください。","Live YouTube/Facebook la fèt nan app YouTube oswa Facebook la. NEVIATALK sèvi pou w anonse l epi pataje lyen an ak abòne w yo (nan chèn ou a ak nan estati w).":"YouTube/Facebook ライブは YouTube または Facebook アプリで行います。NEVIATALK は告知と、フォロワーへのリンク共有（チャンネルとステータス内）に使います。","Live k ap fèt kounye a":"配信中のライブ","Live la fèt nan app YouTube oswa Facebook la ; NEVIATALK anonse l epi pataje lyen an ak abòne w yo.":"ライブは YouTube または Facebook アプリで行います。NEVIATALK は告知とフォロワーへのリンク共有に使います。","Live pa m (NEVIATALK)":"マイライブ（NEVIATALK）","Lyen live Facebook mwen":"私の Facebook ライブリンク","Lyen live YouTube mwen":"私の YouTube ライブリンク","Lè w aktive l, app la ap chèche nan kontak telefòn ou yo moun ki deja gen kont NEVIATALK, epi y ap parèt nan lis kontak yo ak non ou sove pou yo a.":"オンにすると、アプリがスマホの連絡先の中から NEVIATALK アカウントを持っている人を探し、保存した名前で連絡先リストに表示します。","Maksimòm 4 moun":"最大4人","Manm yo":"メンバー","Meni":"メニュー","Meni konvèsasyon":"会話メニュー","Mesaj":"メッセージ","Mesaj vokal":"音声メッセージ","Mesaj yo efase otomatikman sou sèvè a apre 24 èdtan.":"メッセージは24時間後にサーバーから自動的に削除されます。","Moun ki gen NEVIATALK":"NEVIATALK のユーザー","Moun sa a poko gen chèn.":"この人にはまだチャンネルがありません。","Navigasyon prensipal":"メインナビゲーション","Nimewo telefòn li":"相手の電話番号","Nimewo telefòn ou":"あなたの電話番号","Non chèn nan":"チャンネル名","Non gwoup la":"グループ名","Non moun nan":"相手の名前","Non ou":"あなたの名前","Nou voye yon kòd 6 chif nan email ou a. Antre l isit la :":"6桁のコードをメールに送信しました。ここに入力してください：","Nouvo chèn":"新しいチャンネル","Nouvo mesaj":"新しいメッセージ","Ou ka mete yon sonri espesyal pou chak kontak tou : louvri konvèsasyon an, peze ⋮, epi « 🔔 Sonri kontak sa a ».":"連絡先ごとに専用の着信音も設定できます：会話を開き、⋮ をタップして「🔔 この連絡先の着信音」を選択してください。","Ou poko mete PIN.":"まだ PIN を設定していません。","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Diskisyon an ; ou bezwen PIN lan pou w wè yo.":"PIN とロックされた会話のリストはこのスマホにのみ保存されます。ロックされた会話はチャットリストに表示されません。見るには PIN が必要です。","Pa gen anyen ki koresponn ak rechèch la.":"検索に一致するものがありません。","Pa gen kontak ki koresponn ak rechèch la.":"検索に一致する連絡先がありません。","Pa gen konvèsasyon verouye.":"ロックされた会話はありません。","Pa gen live k ap fèt kounye a nan moun w ap swiv yo.":"フォロー中の人の配信中のライブはありません。","Pale ak moun ki gen menm app la : tèks, vwa, imaj, dokiman, apèl videyo.":"同じアプリを持つ人と話しましょう：テキスト、音声、画像、ファイル、ビデオ通話。","Paramèt sèvè a":"サーバー設定","Peze bouton an pou w anrejistre vwa w. Ou ka koute l anvan w pibliye l.":"ボタンをタップして声を録音してください。投稿前に聞くことができます。","Peze bouton vèt la lè w pare, telechaje fichye a, epi enstale l. Kont ou ak mesaj ou yo ap rete.":"準備ができたら緑のボタンをタップし、ファイルをダウンロードしてインストールしてください。アカウントとメッセージは残ります。","Peze long sou tèks la pou w seleksyone pati ou vle a, epi kopye l.":"テキストを長押しして必要な部分を選択し、コピーしてください。","Peze « Verifye aktyalizasyon » pou w wè si gen nouvo vèsyon.":"「アップデートを確認」をタップして、新しいバージョンがあるか確認してください。","Pibliye":"投稿","Pibliye estati a":"ステータスを投稿","Pibliye foto, videyo oswa audio":"写真、動画、またはオーディオを投稿","Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Tout moun ki gen NEVIATALK ap wè l, epi l ap disparèt otomatikman apre 24 èdtan.":"テキスト、写真、オーディオ、動画のステータスを投稿できます（写真と動画はギャラリーから）。NEVIATALK の全員が見ることができ、24時間後に自動的に消えます。","Poko gen chèn. Kreye premye chèn nan !":"まだチャンネルがありません。最初のチャンネルを作成しましょう！","Poko gen chèn. Peze ➕ anlè a pou w kreye premye chèn nan !":"まだチャンネルがありません。上部の ➕ をタップして最初のチャンネルを作成しましょう！","Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"まだチャットがありません。右下の緑のボタンをタップして新しいメッセージを始めるか、友達を NEVIATALK に招待してください。","Poko gen estati. Pibliye premye estati pa w la !":"まだステータスがありません。最初のステータスを投稿しましょう！","Poko gen kontak pou w rele. Lè lòt moun enskri sou NEVIATALK, y ap parèt isit la ak bouton apèl yo.":"まだ通話できる連絡先がありません。他の人が NEVIATALK に登録すると、通話ボタン付きでここに表示されます。","Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.":"まだ他の登録ユーザーがいません。友達を招待して NEVIATALK をインストールし、電話番号で登録してもらいましょう — 自動的にここに表示されます。","Poko gen moun ki wè estati sa a.":"まだ誰もこのステータスを見ていません。","Poko gen piblikasyon nan chèn sa a.":"このチャンネルにはまだ投稿がありません。","Profil":"プロフィール","Profil mwen":"マイプロフィール","Rafrechi":"更新","Rakwoché":"通話を終了","Refize":"拒否","Rele yon kontak an vwa oswa videyo":"連絡先に音声またはビデオで電話","Reponn":"応答","Retire PIN lan":"PIN を削除","Retire fond la":"壁紙を削除","Retire foto a":"写真を削除","Retire sonri espesyal la":"専用着信音を削除","Retounen":"戻る","Sa w vle di a":"伝えたいこと","Se mèt chèn nan sèlman ki ka pibliye isit la. Ou menm, ou ka li piblikasyon yo.":"ここに投稿できるのはチャンネルの所有者だけです。あなたは投稿を読むことができます。","Sinkronize kontak telefòn mwen":"スマホの連絡先を同期","Son an lè w ap rele epi lè yon apèl ap antre.":"電話をかけるときと着信時の音です。","Son apèl":"通話音","Son pèsonèl la sere sou telefòn sa a sèlman.":"個人の音はこのスマホにのみ保存されます。","Soneri apèl":"着信音","Sonri pa defo : Klasik":"デフォルトの着信音：クラシック","Suiv":"フォロー","Swiv chèn yo pou w resevwa piblikasyon yo, oswa kreye pwòp chèn pa w.":"チャンネルをフォローして投稿を受け取るか、自分のチャンネルを作成してください。","Sèvè a":"サーバー","Telechaje":"ダウンロード","Telechaje estati a":"ステータスをダウンロード","Teste son an":"音をテスト","Tit live la":"ライブのタイトル","Tout kontak ou yo deja nan gwoup la.":"あなたの連絡先は全員すでにグループに入っています。","Transfere":"転送","Tèks":"テキスト","Verifye aktyalizasyon":"アップデートを確認","Vibre pandan l ap sone":"鳴っている間バイブレーション","Videyo":"動画","Videyo a soti nan galri telefòn ou (limit ~8 Mo). Gade l anvan w pibliye l.":"動画はスマホのギャラリーから取得されます（上限約8 MB）。投稿前に確認してください。","Voye":"送信","Voye foto oswa dokiman":"写真またはファイルを送信","Voye kòd konfimasyon an":"確認コードを送信","Voye vwa a":"音声を送信","Yo ap reverouye lè w fèmen app la":"アプリを閉じると再びロックされます","Yo disparèt apre 24 èdtan":"24時間後に消えます","— ap anrejistre…":"— 録音中…","‹ Anvan":"‹ 前へ","↪️ Transfere":"↪️ 転送","↪️ Transfere bay…":"↪️ 転送先…","⚙️ Anviwònman":"⚙️ 設定","⚙️ Mete lyen YouTube/Facebook mwen yo":"⚙️ YouTube/Facebook リンクを設定","✏️ Estati tèks":"✏️ テキストステータス","➕ Ajoute kontak":"➕ 連絡先を追加","➕ Ajoute manm":"➕ メンバーを追加","➕ Nouvo chèn":"➕ 新しいチャンネル","➡️ Moun m ap swiv":"➡️ フォロー中の人","⬇️ Mete ajou kounye a":"⬇️ 今すぐアップデート","⬇️ Telechaje":"⬇️ ダウンロード","⭕ Estati":"⭕ ステータス","🆕 Nouvo vèsyon disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.":"🆕 新しいバージョンがあります。準備ができたらアップデートできます — 待っている間もアプリは通常通り使えます。","🎤 Estati audio":"🎤 オーディオステータス","🎬 Estati videyo":"🎬 動画ステータス","🎵 Chwazi son pa m (fichye audio, 1 Mo maksimòm)":"🎵 自分の音を選択（オーディオファイル、最大1 MB）","👁 0 moun wè l":"👁 0人が見ました","👁 Moun ki wè estati a":"👁 ステータスを見た人","👤 Profil kontak la":"👤 連絡先プロフィール","👥 Abòne m yo":"👥 私のフォロワー","👥 Enfòmasyon gwoup":"👥 グループ情報","👥 Kontak":"👥 連絡先","👥 Nouvo gwoup":"👥 新しいグループ","💬 Voye mesaj":"💬 メッセージを送信","📋 Kopye":"📋 コピー","📋 Kopye tout tèks la":"📋 テキストをすべてコピー","📞 Apèl gwoup vwa (maksimòm 4 moun)":"📞 グループ音声通話（最大4人）","📢 Chèn":"📢 チャンネル","📢 Nouvo chèn":"📢 新しいチャンネル","📤 Pataje live Facebook mwen":"📤 Facebook ライブを共有","📤 Pataje live YouTube mwen":"📤 YouTube ライブを共有","📤 Pataje lyen telechajman an":"📤 ダウンロードリンクを共有","📷 Chanje foto chèn nan":"📷 チャンネル写真を変更","📷 Chanje foto gwoup la":"📷 グループ写真を変更","📷 Chanje foto profil":"📷 プロフィール写真を変更","📷 Estati foto":"📷 写真ステータス","📷 Mete foto pa m":"📷 自分の写真を設定","📷 Profil mwen":"📷 マイプロフィール","📹 Apèl gwoup videyo (maksimòm 4 moun)":"📹 グループビデオ通話（最大4人）","🔍 Chèche kontak…":"🔍 連絡先を検索…","🔍 Chèche…":"🔍 検索…","🔒 Konvèsasyon verouye":"🔒 ロックされた会話","🔒 Mete PIN":"🔒 PIN を設定","🔒 PIN":"🔒 PIN","🔒 Verouye konvèsasyon":"🔒 会話をロック","🔔 Chwazi sonri pa defo a":"🔔 デフォルトの着信音を選択","🔔 Sonri":"🔔 着信音","🔔 Sonri kontak sa a":"🔔 この連絡先の着信音","🔤 Seleksyone tèks":"🔤 テキストを選択","🔴 Kòmanse anrejistre":"🔴 録音を開始","🔴 Kòmanse live":"🔴 ライブを開始","🔴 Live":"🔴 ライブ","🔴 Live YouTube / Facebook":"🔴 YouTube / Facebook ライブ","🔴 Live — kòmanse oswa gade yon live":"🔴 ライブ — 開始または視聴","🖼️ Chanje fond ekran":"🖼️ 壁紙を変更","🖼️ Fond ekran":"🖼️ 壁紙","🗑️ Efase":"🗑️ 削除","😊 Emoji":"😊 絵文字","🚪 Kite gwoup la":"🚪 グループを退出"," (maksimòm 4 moun)…":"（最大4人）…"," (ou)":"（あなた）"," abòne":" 人のフォロワー"," abòne obligatwa)":" 人のフォロワーが必要です）"," abòne pou live NEVIATALK":" 人のフォロワーで NEVIATALK ライブ"," abòne pou w fè live dirèkteman ":" 人のフォロワーで直接ライブ "," abòne. Antretan, ou ka fè live sou YouTube/Facebook epi pataje lyen an isit la.":" 人のフォロワー。その間、YouTube/Facebook でライブを行い、ここでリンクを共有できます。"," ajoute nan gwoup la ✅":" がグループに追加されました ✅"," ajoute nan kontak ou yo ✅":" が連絡先に追加されました ✅"," antre nan apèl gwoup la.":" がグループ通話に参加しました。"," antre nan live la 🔴":" がライブに参加しました 🔴"," ap ekri…":" 入力中…"," ap envite w nan yon apèl gwoup ":" がグループ通話に招待しています "," ap fè live : ":" がライブ配信中："," chwazi / 10":" 件選択中 / 10"," disponib — peze bouton vèt la lè w pare.":" が利用可能です — 準備ができたら緑のボタンをタップしてください。"," disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.":" が利用可能です。準備ができたらアップデートできます — 待っている間もアプリは通常通り使えます。"," espektatè":" 人の視聴者"," espektatè · maksimòm ":" 人の視聴者 · 最大 "," espektatè).":" 人の視聴者）。"," estati · ":" 件のステータス · "," kite apèl gwoup la.":" がグループ通話を退出しました。"," kontak jwenn sou NEVIATALK.":" 件の連絡先が NEVIATALK で見つかりました。"," kontak telefòn ou gen kont NEVIATALK deja — ":" 件のスマホ連絡先がすでに NEVIATALK アカウントを持っています — "," kontak telefòn ou sou NEVIATALK.":" 件のスマホ連絡先が NEVIATALK にいます。"," konvèsasyon verouye (sou telefòn sa a sèlman).":" 件のロックされた会話（このスマホのみ）。"," kounye a ! Vin gade : ":" ！見に来てください："," koupe.":" オフ。"," kòmanse suiv ou !":" があなたをフォローし始めました！"," la pa valab. Verifye l nan Anviwònman.":" は無効です。設定で確認してください。"," la.":"。"," manm":" 人のメンバー"," manm chwazi":" 人のメンバーを選択中"," minit":"分前"," moun ap swiv":" 人をフォロー中"," moun ap swiv · ":" 人をフォロー中 · "," moun l ap swiv":" 人をフォロー中"," moun wè estati sa a":" 人がこのステータスを見ました"," moun wè l":" 人が見ました"," moun · maksimòm 4 moun":" 人 · 最大4人"," moun/gwoup ✅":" 人/グループ ✅"," nan gwoup ":" グループ「"," nan gwoup la":"」内"," nan gwoup la ?":" グループ内ですか？"," nan yon gwoup":" グループ内"," ou a anvan (Anviwònman → 🔴 Live YouTube/Facebook).":"を先に設定してください（設定 → 🔴 YouTube/Facebook ライブ）。"," ou a pataje (":" を共有しました（"," pa ka antre : apèl la plen (maksimòm 4 moun).":" は参加できません：通話が満員です（最大4人）。"," pa pase.":" はつながりませんでした。"," poko gen kont NEVIATALK ak nimewo sa a. ":" はまだこの番号で NEVIATALK アカウントを持っていません。 "," refize apèl gwoup la.":" がグループ通話を拒否しました。"," rele w. Peze ▶ pou w teste yon son.":" が電話をかけています。▶ をタップして音をテストしてください。"," retire nan gwoup la.":" がグループから削除されました。"," retire nan kontak ou yo.":" が連絡先から削除されました。"," segonn.":" 秒。"," · Dènye modifikasyon : ":" · 最終変更："," · ap tann lòt manm yo…":" · 他のメンバーを待っています…"," » kreye ✅":"」を作成しました ✅"," » la ?":"」ですか？"," » la deverouye 🔓":"」のロックを解除しました 🔓"," » la verouye 🔒 Li pa ap parèt nan lis Diskisyon an.":"」をロックしました 🔒 チャットリストには表示されません。"," » la ✅":"」 ✅"," » la.":"」。"," èdtan":"時間前"," — peze pou w gade":" — タップして視聴","<br>Dènye vèsyon an : <strong>":"<br>最新バージョン：<strong>","<br>Ou gen dènye vèsyon an ✅":"<br>最新バージョンを使用中です ✅","<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la lè w pare.":"<br>🆕 新しいバージョンがあります！準備ができたら大きな緑のボタン「今すぐアップデート」をタップしてください。","Adrès la dwe kòmanse ak https://":"アドレスは https:// で始まる必要があります","Adrès sèvè a anrejistre. App la ap rekòmanse…":"サーバーアドレスを保存しました。アプリが再起動します…","Aktive : mesaj yo ap efase apre 24 èdtan.":"オン：メッセージは24時間後に削除されます。","An liy":"オンライン","Anrejistre vwa w anvan.":"先に声を録音してください。","Anrejistreman an vid. Eseye ankò.":"録音が空です。もう一度お試しください。","Antre PIN 4 chif ou a.":"4桁の PIN を入力してください。","Antre kòd 6 chif la isit la. Si w poko resevwa l, ":"ここに6桁のコードを入力してください。まだ届いていない場合は、","Antre menm PIN lan ankò pou w konfime.":"確認のため、同じ PIN をもう一度入力してください。","Ap anrejistre foto a…":"写真を保存中…","Ap envite manm gwoup la… (maksimòm 4 moun)":"グループメンバーを招待中…（最大4人）","Ap konekte ak live ":"ライブに接続中 ","Ap konekte…":"接続中…","Ap konfime…":"確認中…","Ap kreye chèn nan…":"チャンネルを作成中…","Ap kreye gwoup la…":"グループを作成中…","Ap kòmanse live la…":"ライブを開始中…","Ap pibliye…":"投稿中…","Ap transfere…":"転送中…","Ap verifye…":"確認中…","Ap voye kòd la…":"コードを送信中…","Apèl gwoup la anile.":"グループ通話がキャンセルされました。","Apèl gwoup la plen (maksimòm 4 moun).":"グループ通話は満員です（最大4人）。","Apèl gwoup videyo (maksimòm 4 moun)":"グループビデオ通話（最大4人）","Apèl gwoup vwa (maksimòm 4 moun)":"グループ音声通話（最大4人）","Apèl la anile.":"通話がキャンセルされました。","Apèl la fini.":"通話が終了しました。","Apèl la koupe.":"通話が切断されました。","Apèl videyo ak ":"ビデオ通話：","Apèl videyo ap antre…":"ビデオ着信中…","Apèl vwa ak ":"音声通話：","Apèl vwa ap antre…":"音声着信中…","Ble fonse":"濃い青","Byenveni sou NEVIATALK, ":"NEVIATALK へようこそ、","Chwazi omwen yon manm pou gwoup la.":"グループのメンバーを少なくとも1人選んでください。","Chwazi omwen yon moun oswa yon gwoup.":"少なくとも1人または1つのグループを選んでください。","Chwazi yon PIN 4 chif. Li sere sou telefòn sa a sèlman.":"4桁の PIN を選んでください。このスマホにのみ保存されます。","Chwazi yon fichye audio (mp3, ogg, wav…).":"オーディオファイルを選んでください（mp3、ogg、wav…）。","Chwazi yon fichye videyo nan galri a.":"ギャラリーから動画ファイルを選んでください。","Chwazi yon foto (imaj) nan galri a.":"ギャラリーから写真（画像）を選んでください。","Chwazi yon foto (imaj) pou foto profil la.":"プロフィール写真用の写真（画像）を選んでください。","Chwazi yon foto (imaj).":"写真（画像）を選んでください。","Chwazi yon foto anvan.":"先に写真を選んでください。","Chwazi yon foto, yon videyo oswa yon audio.":"写真、動画、またはオーディオを選んでください。","Chwazi yon videyo anvan.":"先に動画を選んでください。","Chèn NEVIATALK":"NEVIATALK チャンネル","Chèn « ":"チャンネル「","Dans":"ダンス","De PIN yo pa menm. Rekòmanse.":"2つの PIN が一致しません。最初からやり直してください。","Deverouye ":"ロック解除：","Deverouye gwoup sa a":"このグループのロックを解除","Deverouye konvèsasyon sa a":"この会話のロックを解除","Deverouye pou sesyon sa a — peze pou w wè yo":"このセッションではロック解除済み — タップして表示","Dezaktive : mesaj yo ap rete.":"オフ：メッセージは残ります。","Dokiman":"ファイル","Dènye fwa li te la : ":"最終接続：","Dènye fwa li te la : —":"最終接続：—","Ekri email ou — se la kòd konfimasyon an ap rive.":"メールアドレスを入力してください — 確認コードがそこに届きます。","Ekri non chèn nan anvan.":"先にチャンネル名を入力してください。","Ekri non gwoup la anvan.":"先にグループ名を入力してください。","Ekri non moun nan ak yon nimewo telefòn ki valab.":"相手の名前と有効な電話番号を入力してください。","Ekri non ou ak nimewo telefòn ou.":"あなたの名前と電話番号を入力してください。","Ekri yon tèks pou estati a anvan.":"先にステータスのテキストを入力してください。","Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).":"メールアドレスが無効です。確認してもう一度お試しください（例：name@example.com）。","Emoji ":"絵文字 ","Enstale NEVIATALK pou nou ka pale an tan reyèl : ":"NEVIATALK をインストールして、リアルタイムで話しましょう：","Envite yo enstale app la !":"アプリのインストールに招待しましょう！","Erè sèvè (":"サーバーエラー（","Estati a efase.":"ステータスを削除しました。","Estati audio a twò long (limit ~2 Mo). Anrejistre yon pi kout.":"オーディオステータスが長すぎます（上限約2 MB）。もっと短く録音してください。","Estati mwen":"マイステータス","Estati ou a pibliye ✅ Li ap disparèt apre 24 èdtan.":"ステータスを投稿しました ✅ 24時間後に消えます。","Fichye a twò gwo (limit 8 Mo).":"ファイルが大きすぎます（上限8 MB）。","Fichye audio a twò gwo (limit 1 Mo). Chwazi yon son ki pi kout.":"オーディオファイルが大きすぎます（上限1 MB）。もっと短い音を選んでください。","Fichye pa w — sere sou telefòn sa a sèlman":"あなたのファイル — このスマホにのみ保存","Fond ekran (tout konvèsasyon) : ":"壁紙（すべての会話）：","Fond ekran an chanje 🖼️":"壁紙を変更しました 🖼️","Fond la retire.":"壁紙を削除しました。","Fond sa a pou konvèsasyon sa a sèlman.":"この壁紙はこの会話のみに適用されます。","Fond sa a pou tout konvèsasyon yo.":"この壁紙はすべての会話に適用されます。","Foto a twò gwo pou sere kòm fond ekran. Chwazi yon pi piti.":"写真が大きすぎて壁紙にできません。もっと小さいものを選んでください。","Foto chèn nan chanje ✅":"チャンネル写真を変更しました ✅","Foto chèn nan retire.":"チャンネル写真を削除しました。","Foto estati a":"ステータス写真","Foto gwoup la chanje ✅":"グループ写真を変更しました ✅","Foto gwoup la retire.":"グループ写真を削除しました。","Foto profil la retire.":"プロフィール写真を削除しました。","Foto profil ou chanje ✅ Tout kontak ou yo ap wè l.":"プロフィール写真を変更しました ✅ すべての連絡先に表示されます。","Foto sa a pa ka li. Chwazi yon lòt foto.":"この写真を読み取れません。別の写真を選んでください。","Gade":"視聴","Gwoup":"グループ","Gwoup « ":"グループ「","Itilizatè NEVIATALK":"NEVIATALK ユーザー","Kamera a koupe.":"カメラがオフになりました。","Kamera a louvri.":"カメラがオンになりました。","Kamera/mikwo a pa disponib.":"カメラ/マイクが利用できません。","Kamera/mikwo a pa disponib. Bay app la pèmisyon yo pou live la.":"カメラ/マイクが利用できません。ライブのためにアプリに権限を与えてください。","Kamera/mikwo a pa disponib. Bay app la pèmisyon yo.":"カメラ/マイクが利用できません。アプリに権限を与えてください。","Kite live la":"ライブを退出","Klasik":"クラシック","Klasik (pa defo)":"クラシック（デフォルト）","Klòch":"ベル","Koneksyon ak ":"接続：","Konekte":"接続済み","Konekte anvan pou w chanje foto profil ou.":"プロフィール写真を変更するには先にログインしてください。","Konekte anvan.":"先にログインしてください。","Kontak mwen yo":"私の連絡先","Kontak telefòn mwen":"私のスマホ連絡先","Konvèsasyon verouye (":"ロックされた会話（","Konvèsasyon « ":"会話「","Kopye":"コピー","Koute anrejistreman an, epi peze « Pibliye estati a » si l bon.":"録音を聞いて、よければ「ステータスを投稿」をタップしてください。","Kòd konfimasyon an voye.":"確認コードを送信しました。","Kòd la dwe gen 6 chif.":"コードは6桁である必要があります。","Kòd la voye nan email ou a 📧":"コードをメールに送信しました 📧","Live ":"ライブ ","Live la fini.":"ライブが終了しました。","Live la plen (maksimòm ":"ライブは満員です（最大 ","Live mwen":"マイライブ","Live mwen sou ":"私のライブ：","Lyen ":"リンク ","Lyen Facebook la pa valab (egzanp : https://facebook.com/…/videos/…).":"Facebook リンクが無効です（例：https://facebook.com/…/videos/…）。","Lyen YouTube la pa valab (egzanp : https://youtube.com/live/…).":"YouTube リンクが無効です（例：https://youtube.com/live/…）。","Lyen an kopye — kole l nan yon mesaj pou voye l.":"リンクをコピーしました — メッセージに貼り付けて送信してください。","Lyen live yo anrejistre ✅":"ライブリンクを保存しました ✅","Lyen telechajman an : ":"ダウンロードリンク：","Melodi dous":"やさしいメロディー","Mesaj la efase.":"メッセージを削除しました。","Mesaj la transfere bay ":"メッセージを転送しました：","Mesaj vokal la twò long.":"音声メッセージが長すぎます。","Mete lyen live ":"ライブリンクを設定 ","Mete yon PIN 4 chif anvan pou w ka verouye konvèsasyon.":"会話をロックするには、先に4桁の PIN を設定してください。","Mikwo a koupe.":"マイクがミュートになりました。","Mikwo a louvri.":"マイクがオンになりました。","Mikwo a pa disponib. Bay app la pèmisyon mikwo a nan paramèt telefòn ou, epi eseye ankò.":"マイクが利用できません。スマホの設定でアプリにマイク権限を与えて、もう一度お試しください。","Mikwo a pa disponib. Bay app la pèmisyon mikwo a.":"マイクが利用できません。アプリにマイク権限を与えてください。","Nou voye kòd la nan email ou a (":"コードをメールに送信しました（","Nouvo mesaj de ":"新しいメッセージ：","Nouvo mesaj 🔒":"新しいメッセージ 🔒","Nouvo vèsyon ":"新しいバージョン ","Nwit":"夜","Okenn kontak telefòn ou poko gen kont NEVIATALK. ":"スマホの連絡先の中で、まだ誰も NEVIATALK アカウントを持っていません。 ","Ou an live 🔴 Abòne w yo ap resevwa anons la.":"ライブ配信中です 🔴 フォロワーに通知が届きます。","Ou ap suiv ":"フォローしました：","Ou ap suiv chèn « ":"チャンネルをフォローしました「","Ou bezwen ":"あと ","Ou bezwen 500 abòne pou live NEVIATALK.":"NEVIATALK ライブには500人のフォロワーが必要です。","Ou deja nan yon apèl oswa yon live.":"すでに通話またはライブ中です。","Ou dekonekte.":"ログアウトしました。","Ou gen dènye vèsyon an (":"最新バージョンを使用中です（","Ou ka transfere bay 10 moun maksimòm":"最大10人まで転送できます","Ou kite apèl gwoup la.":"グループ通話を退出しました。","Ou kite gwoup la.":"グループを退出しました。","Ou kite live la.":"ライブを退出しました。","Ou pa nan gwoup sa a ankò.":"もうこのグループのメンバーではありません。","Ou pa t itilize NEVIATALK depi 30 jou. Enskri ankò pou kontinye.":"30日間 NEVIATALK を使用していません。続けるには再登録してください。","Ou poko konekte.":"まだログインしていません。","Ou poko mete PIN. Ale nan Anviwònman → 🔒 Verouye konvèsasyon.":"まだ PIN を設定していません。設定 → 🔒 会話をロック へ進んでください。","Ou refize pèmisyon kontak yo. Pou sinkronize, bay NEVIATALK ":"連絡先の権限を拒否しました。同期するには NEVIATALK に ","Ou sispann suiv ":"フォローを解除しました：","Ou sispann suiv chèn « ":"チャンネルのフォローを解除しました「","Ou sèten ou vle efase mesaj sa a ?":"このメッセージを削除してもよろしいですか？","Ou sèten ou vle efase piblikasyon sa a ?":"この投稿を削除してもよろしいですか？","Ou sèten ou vle kite gwoup « ":"グループを退出してもよろしいですか「","Ouvri":"開く","PIN aktif · ":"PIN 有効 · ","PIN lan chanje 🔒":"PIN を変更しました 🔒","PIN lan mete 🔒":"PIN を設定しました 🔒","PIN lan pa bon. Eseye ankò (":"PIN が間違っています。もう一度お試しください（","PIN lan pa bon. Rete tann ":"PIN が間違っています。お待ちください ","PIN lan retire. Konvèsasyon yo pa verouye ankò.":"PIN を削除しました。会話のロックは解除されました。","Pa gen diskisyon ki koresponn ak rechèch la.":"検索に一致するチャットがありません。","Pa gen lòt manm nan gwoup la pou w rele.":"グループ内に電話できる他のメンバーがいません。","Pa ka jwenn sèvè a (":"サーバーに接続できません（","Pa ka kopye tèks la.":"テキストをコピーできません。","Pa ka pataje live la kounye a. Verifye koneksyon w.":"今はライブを共有できません。接続を確認してください。","Pa ka sere sonri a sou telefòn nan (espas plen ?).":"スマホに着信音を保存できません（空き容量不足？）。","Pa ka verifye abòne w yo kounye a.":"今はフォロワーを確認できません。","Pa ka verifye aktyalizasyon an : ":"アップデートを確認できません：","Pa w":"あなたのもの","Patisipan : ":"参加者：","Peze epi antre PIN ou pou w wè yo":"タップして PIN を入力して表示","Piblikasyon an efase.":"投稿を削除しました。","Piblikasyon an parèt nan chèn nan ✅":"投稿がチャンネルに表示されました ✅","Poko ap swiv pèsonn. Louvri profil yon kontak epi peze « Suiv ».":"まだ誰もフォローしていません。連絡先プロフィールを開いて「フォロー」をタップしてください。","Poko gen abòne. Pataje NEVIATALK ak zanmi w yo pou yo suiv ou !":"まだフォロワーがいません。友達に NEVIATALK を共有してフォローしてもらいましょう！","Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ":"まだチャットがありません。右下の緑のボタンをタップして開始 ","Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi ":"まだ他の登録ユーザーがいません。友達を招待して NEVIATALK をインストールし、","Pwason":"魚","Retire ":"削除：","Retire PIN lan ? Tout konvèsasyon verouye yo ap deverouye.":"PIN を削除しますか？ロックされた会話はすべて解除されます。","Retire chwa a (retounen sou Klasik)":"選択を削除（クラシックに戻す）","Retire kontak la":"連絡先を削除","Retire sonri espesyal la (retounen sou pa defo a)":"専用着信音を削除（デフォルトに戻す）","Ritm":"リズム","Se nimewo pa w sa a — ou pa bezwen ajoute tèt ou.":"これはあなた自身の番号です — 自分を追加する必要はありません。","Sesyon w ekspire. Enskri ankò pou kontinye.":"セッションが期限切れです。続けるには再登録してください。","Sinkronizasyon an pa mache : ":"同期が動作していません：","Sinkronizasyon fini : ":"同期完了：","Sinkronizasyon fini : okenn kontak ou poko sou NEVIATALK.":"同期完了：連絡先の中でまだ誰も NEVIATALK にいません。","Sinkronizasyon kontak la dezaktive.":"連絡先の同期をオフにしました。","Sinkronizasyon kontak la mache sèlman nan app Android la, ":"連絡先の同期は Android アプリでのみ動作し、","Sispann suiv":"フォロー解除","Sispann tès la":"テストを停止","Solèy kouche":"夕日","Solèy leve":"日の出","Son an pare — peze « Anrejistre sonri a ». Li sere sou telefòn sa a sèlman.":"音の準備ができました — 「着信音を保存」をタップしてください。このスマホにのみ保存されます。","Son entegre NEVIATALK":"NEVIATALK 内蔵サウンド","Son pa m":"私の音","Son sa a ap sone lè ":"次の人が電話したときに鳴ります：","Son sa a ap sone pou tout apèl ki pa gen sonri espesyal. Peze ▶ pou w teste yon son.":"専用着信音のないすべての通話でこの音が鳴ります。▶ をタップして音をテストしてください。","Sonri a anrejistre : ":"着信音を保存しました：","Sonri espesyal la retire — apèl kontak sa a ap itilize sonri pa defo a.":"専用着信音を削除しました — この連絡先の通話ではデフォルトの着信音が使われます。","Sonri pa defo : ":"デフォルトの着信音：","Sonri pa defo a retounen sou Klasik.":"デフォルトの着信音はクラシックに戻りました。","Suiv an retou":"フォローバック","Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :":"受信箱（と迷惑メール）を確認して、ここに6桁のコードを入力してください：","Telechajman an kòmanse ⬇️ ":"ダウンロードを開始しました ⬇️ ","Telechajman nouvo vèsyon an ap kòmanse…":"新しいバージョンのダウンロードが始まります…","Telefòn nan pa gen ase espas pou sere son sa a. Chwazi yon pi piti.":"スマホにこの音を保存する空き容量がありません。もっと小さいものを選んでください。","Telefòn/navigatè sa a pa sipòte PIN sekirize a.":"このスマホ/ブラウザは安全な PIN に対応していません。","Teste ":"テスト：","Ti pwen":"ドット","Tout itilizatè NEVIATALK":"すべての NEVIATALK ユーザー","Transfere bay ":"転送先：","Transfè a pa mache. Eseye ankò.":"転送できませんでした。もう一度お試しください。","Twòp PIN ki pa bon. Rete tann ":"PIN の間違いが多すぎます。お待ちください ","Verifye koneksyon entènèt ou ak adrès sèvè a nan Anviwònman.":"インターネット接続と、設定内のサーバーアドレスを確認してください。","Verifye koneksyon w epi peze ↻ anlè a.":"接続を確認して、上部の ↻ をタップしてください。","Videyo a pa ka li. Chwazi yon lòt videyo.":"動画を読み取れません。別の動画を選んでください。","Videyo a twò gwo (limit ~8 Mo). Chwazi yon pi kout.":"動画が大きすぎます（上限約8 MB）。もっと短いものを選んでください。","Voye lyen telechajman an ba li pou l enstale app la epi enskri : ":"ダウンロードリンクを送って、アプリをインストールして登録してもらいましょう：","Vyolèt":"紫","Vèsyon ou genyen an : <strong>":"あなたのバージョン：<strong>","Vèt fonse":"濃い緑","Wouj fonse":"濃い赤","Wè profil ":"プロフィールを表示：","Yon moun":"誰か","Yè":"昨日","anons live":"ライブのお知らせ","ap ekri…":"入力中…","chèn ou a":"あなたのチャンネル","enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.":"電話番号で登録すれば — 自動的にここに表示されます。","estati w":"あなたのステータス","foto pa w":"あなたの写真","gen ":"","jodi a ":"今日 ","kounye a":"今","mande administratè a ba w kòd la.":"管理者にコードを聞いてください。","pa defo":"デフォルト","pa nan navigatè a. Enstale APK NEVIATALK la pou w itilize l.":"ブラウザでは使えません。NEVIATALK APK をインストールして使ってください。","pèmisyon li kontak telefòn ou yo lè l mande w.":"求められたときに、スマホの連絡先を読む権限を与えてください。","pèsonalize":"カスタム","solèy":"太陽","sou NEVIATALK. Ou manke ":" NEVIATALK で。あと ","yo nan seksyon « Kontak telefòn mwen » an.":" 「私のスマホ連絡先」セクションにあります。","yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"新しいメッセージを始めるか、友達を NEVIATALK に招待してください。","⏹️ Sispann anrejistreman an":"⏹️ 録音を停止","⚽ Aktivite":"⚽ アクティビティ","✅ Ou ka fè live sou NEVIATALK ! Ekri yon tit epi peze « Kòmanse live ».":"✅ NEVIATALK でライブできます！タイトルを入力して「ライブを開始」をタップしてください。","✏️ Tèks":"✏️ テキスト","❤️ Senbòl":"❤️ シンボル","➡️ Moun l ap swiv":"➡️ フォロー中","⬇️ Mete ajou kounye a (vèsyon ":"⬇️ 今すぐアップデート（バージョン ","🆕 Nouvo vèsyon ":"🆕 新しいバージョン ","🍔 Manje":"🍔 食べ物","🎤 Audio":"🎤 オーディオ","🎤 Vwa":"🎤 音声","🎬 Videyo":"🎬 動画","🐶 Bèt/Nati":"🐶 動物/自然","👋 Moun":"👋 人","👥 Abòne":"👥 フォロワー","👥 Gwoup · ":"👥 グループ · ","💡 Objè":"💡 物","📄 Dokiman":"📄 ファイル","📷 Foto":"📷 写真","🔒 Chanje PIN":"🔒 PIN を変更","🔒 Retire PIN":"🔒 PIN を削除","🔓 Deverouye konvèsasyon":"🔓 会話のロックを解除","🔔 Sonri ":"🔔 着信音 ","🔔 Sonri pa defo":"🔔 デフォルトの着信音","🔴 An dirèk — ":"🔴 ライブ中 — ","🔴 Kòmanse live (":"🔴 ライブを開始（","🔴 Mwen an live sou ":"🔴 ライブ配信中：","😀 Figi":"😀 顔","🚗 Vwayaj":"🚗 旅行","30 jou":"30日","Admin":"管理者","Facebook":"Facebook","Live":"ライブ","NEVIATALK":"NEVIATALK","YouTube":"YouTube","🌐 Lang":"🌐 言語","Lang app la":"アプリの言語","Chwazi lang ou vle app la pale a. Chanjman an fèt touswit, san w pa bezwen rekòmanse app la.":"アプリで使う言語を選んでください。変更はすぐに反映され、アプリを再起動する必要はありません。","NEVIATALK vèsyon 1.7.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.7.2 : paramèt lang (Kreyòl Ayisyen, Français, English) nan Anviwònman. Anvan : sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK バージョン 1.7.2 — 同じアプリを持つ人とリアルタイムで話せます。1.7.2 の新機能：設定内の言語設定（Kreyòl Ayisyen、Français、English）。以前の機能：名前のみ表示、連絡先ごとの着信音、グループ通話、会話ロック、フォロワー、ライブ。",") ✅ Kòmanse live la nan app ":") ✅ 次のアプリでライブを開始：","Telechaje dokiman an":"ファイルをダウンロード","Telechaje foto a":"写真をダウンロード","Telechaje vwa a":"音声をダウンロード","Efase piblikasyon an":"投稿を削除","🔒 Gwoup verouye":"🔒 ロックされたグループ","Li":"既読","Rive":"配信済み","NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK バージョン 1.8.0 — 同じアプリを持つ人とリアルタイムで話せます。1.8.0 の新機能：連絡先のブロックとブラックリスト、ステータスのプライバシー、ステータスの再共有とメンション、15分以内のメッセージ編集、テキストフォントとアプリの色。以前の機能：NEVIATALK ロゴ、言語設定、名前のみ表示、連絡先ごとの着信音、グループ通話、会話ロック、フォロワー、ライブ。","🚫 Bloke kontak la":"🚫 連絡先をブロック","✅ Debloke kontak la":"✅ ブロックを解除","🚫 Lis nwa":"🚫 ブラックリスト","Debloke":"ブロック解除","🚫 Mesaj kache":"🚫 非表示のメッセージ","Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.":"ブロックした人は、あなたにメッセージや電話ができなくなり、連絡先やチャットにも表示されなくなります。","Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.":"グループでは、ブロックした人のメッセージはあなたの画面でのみ非表示になります。他のメンバーには引き続き表示されます。","Poko gen moun ou bloke.":"まだ誰もブロックしていません。","Wè epi debloke moun ou te bloke yo.":"ブロックした人を見て、ブロックを解除できます。"," moun bloke":" 人をブロック中","Bloke ":"ブロック："," ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.":"？この人はあなたにメッセージや電話ができなくなり、連絡先やチャットにも表示されなくなります。グループでは、その人のメッセージはあなたの画面で非表示になります。設定 → 🚫 ブラックリスト からいつでもブロックを解除できます。","Debloke ":"ブロック解除："," ? Moun sa a ap ka voye w mesaj epi rele w ankò.":"？この人は再びあなたにメッセージや電話ができるようになります。","Ou bloke ":"ブロックしました：","Ou debloke ":"ブロックを解除しました：",". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.":"。設定 → 🚫 ブラックリスト でブロックを解除すると、再び話せるようになります。","👁 Vi prive estati":"👁 ステータスのプライバシー","👁 Vi prive estati : ":"👁 ステータスのプライバシー：","👁 Odyans : ":"👁 公開範囲：","Chwazi odyans estati a":"ステータスの公開範囲を選択","Tout moun":"全員","Eksepte...":"…を除く","Sèlman...":"…のみ","Tout moun ki gen NEVIATALK ka wè estati w yo.":"NEVIATALK の全員があなたのステータスを見ることができます。","Sèlman kontak ou yo ka wè estati w yo.":"あなたの連絡先だけがステータスを見ることができます。","Tout moun eksepte moun ou chwazi yo.":"選んだ人を除く全員。","Sèlman moun ou chwazi yo ka wè estati w yo.":"選んだ人だけがあなたのステータスを見ることができます。","Chwazi ki moun ki ka wè estati w yo.":"誰がステータスを見られるか選んでください。","Eksepte ":"除外：","Sèlman ":"のみ："," kontak":" 件の連絡先","Eksepte moun sa yo":"これらの人を除く","Sèlman moun sa yo":"これらの人のみ","Moun ou chwazi yo pa ap wè estati w yo.":"選んだ人はあなたのステータスを見られません。","Sèlman moun ou chwazi yo ap wè estati w yo.":"選んだ人だけがあなたのステータスを見ます。","Chwazi omwen yon kontak pou « Sèlman... ».":"「…のみ」には少なくとも1人の連絡先を選んでください。","Vi prive estati a anrejistre ✅":"ステータスのプライバシーを保存しました ✅","Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.":"テキスト、写真、オーディオ、動画のステータスを投稿できます（写真と動画はギャラリーから）。プライバシーボタンで見られる人を選んでください。24時間後に自動的に消えます。","@ Mansyone":"@ メンション","Mansyone nan estati a":"ステータスでメンション","Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.":"メンションしたい連絡先とグループを選んでください。通知が届きます。","Retire mansyon an":"メンションを削除"," mansyone w nan estati li 📣":" がステータスであなたをメンションしました 📣"," mansyone gwoup ":" がグループをメンションしました："," nan estati li 📣":" ステータスで 📣","Gwoup sa a pa disponib.":"このグループは利用できません。","↪️ Repataje":"↪️ 再共有","↪️ Repataje depi":"↪️ 再共有元","Estati a repataje ✅ Li parèt nan estati pa w kounye a.":"ステータスを再共有しました ✅ あなたのステータスに表示されています。","Ap repataje…":"再共有中…","✏️ Modifye":"✏️ 編集","✏️ Modifye mesaj la":"✏️ メッセージを編集","Ou ka modifye yon mesaj pandan 15 minit apre w voye l.":"送信後15分以内であればメッセージを編集できます。","15 minit yo pase : ou pa ka modifye mesaj sa a ankò.":"15分が過ぎました：このメッセージはもう編集できません。","Anrejistre":"保存","Ap anrejistre…":"保存中…","Mesaj la pa ka vid.":"メッセージは空にできません。","Mesaj la modifye ✅":"メッセージを編集しました ✅","modifye":"編集済み","🔤 Polis":"🔤 フォント","Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.":"お気に入りのフォントと文字サイズを選んでください。アプリ全体に適用されます。","Defò":"デフォルト","Serif":"セリフ","Monospace":"等幅","Awondi":"丸み","Elegan":"エレガント","Gwosè tèks":"文字サイズ","Gwosè tèks : Ti":"文字サイズ：小","Gwosè tèks : Nòmal":"文字サイズ：標準","Gwosè tèks : Gwo":"文字サイズ：大","Bonjou ! Sa a se yon egzanp tèks NEVIATALK.":"こんにちは！これは NEVIATALK のテキスト例です。","🎨 Koulè app la":"🎨 アプリの色","Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.":"スマホキーボード自体の色はスマホの設定によります。ここでは、メッセージ入力バーも含め、NEVIATALK の色を変更します。","Mov":"紫","Vèt":"緑","Ble":"青","Woz":"ピンク","Oranj":"オレンジ","Wouj":"赤","Fini":"完了"," chwazi":" 件選択中","Peyi ou":"あなたの国","Peyi moun nan":"相手の国","Kòd peyi a":"国番号","Egzanp : +351":"例：+351","Egzanp : 3456 7890":"例：3456 7890","Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.":"どの国からでも、番号とメールアドレスで登録できます。国を選んで、国番号なしで番号を入力してください。すでに + 付きの完全な番号を入力している場合は、そのまま使います。","Ou ka ajoute yon moun depi nenpòt peyi ak nimewo li. Chwazi peyi moun nan, epi ekri nimewo li san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.":"どの国の人でも、その人の番号で追加できます。相手の国を選んで、国番号なしで番号を入力してください。すでに + 付きの完全な番号を入力している場合は、そのまま使います。","Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.":"選んだ国に合った有効な電話番号を入力してください。","Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.":"国番号（例：+351）と有効な電話番号を入力してください。","Ekri non moun nan ak yon nimewo telefòn ki valab pou peyi w chwazi a.":"相手の名前と、選んだ国に合った有効な電話番号を入力してください。","Ekri kòd peyi a (egzanp : +351) epi nimewo moun nan.":"国番号（例：+351）と相手の番号を入力してください。","NEVIATALK vèsyon 1.8.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.1 : enskripsyon entènasyonal ak selektè peyi, pou moun nan tout peyi yo itilize nimewo ak email yo. Anvan : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK バージョン 1.8.1 — 同じアプリを持つ人とリアルタイムでチャットできます。1.8.1 の新機能：国選択付きの国際登録により、どの国の人も自分の番号とメールアドレスを使えます。以前の機能：連絡先のブロックとブラックリスト、ステータスのプライバシー、ステータスの再共有とメンション、15分以内のメッセージ編集、テキストフォント、アプリの色、NEVIATALK ロゴ、言語設定、名前のみ表示、連絡先ごとの着信音、グループ通話、会話ロック、フォロワー、ライブ。","NEVIATALK vèsyon 1.9.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.0 : 13 lang — Kreyòl Ayisyen (pa defo), Français, English, Español, Português, Deutsch, Italiano, Nederlands, العربية, 中文, 日本語, 한국어, Русский — chak moun ka mete app la nan lang rejyon li. Anvan : enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK バージョン 1.9.0 — 同じアプリを持つ人とリアルタイムでチャットできます。1.9.0 の新機能：13言語 — Kreyòl Ayisyen（デフォルト）、Français、English、Español、Português、Deutsch、Italiano、Nederlands、العربية、中文、日本語、한국어、Русский — 誰でもアプリを自分の地域の言語に設定できます。以前の機能：国選択付きの国際登録、連絡先のブロックとブラックリスト、ステータスのプライバシー、ステータスの再共有とメンション、15分以内のメッセージ編集、テキストフォント、アプリの色、NEVIATALK ロゴ、名前のみ表示、連絡先ごとの着信音、グループ通話、会話ロック、フォロワー、ライブ。"};
 I18N_DICT.ko = {"Pataje ekran an mache nan app la : Android ap mande w pèmisyon, epi ekran telefòn ou a ap pase an dirèk (apeprè 720p, 10 imaj pa segonn ; son anndan telefòn nan pa pase, men mikwo w la ka pase).": "화면 공유는 앱에서 작동합니다: Android가 권한을 요청하고 휴대폰 화면이 라이브로 방송됩니다(약 720p, 초당 10프레임; 휴대폰 내부 소리는 전달되지 않지만 마이크는 가능합니다).", "Pataje ekran an pa disponib sou aparèy sa a. Enstale dènye APK NEVIATALK la epi eseye ankò.": "이 기기에서는 화면 공유를 사용할 수 없습니다. 최신 NEVIATALK APK를 설치하고 다시 시도하세요.", "Pataje ekran an pa ka kòmanse sou aparèy sa a. Eseye ankò, oswa chwazi kamera a.": "이 기기에서는 화면 공유를 시작할 수 없습니다. 다시 시도하거나 카메라를 선택하세요.", "Pataje ekran an pa disponib sou aparèy sa a. Enstale dènye APK NEVIATALK la pou l mache nan app la, oswa itilize yon navigatè òdinatè (Chrome/Edge).": "이 기기에서는 화면 공유를 사용할 수 없습니다. 앱에서 작동하도록 최신 NEVIATALK APK를 설치하거나 컴퓨터 브라우저(Chrome/Edge)를 사용하세요.", "0 chwazi / 10":"0개 선택됨 / 10","0 manm chwazi":"멤버 0명 선택됨","Abòne":"팔로워","Adrès sèvè NEVIATALK la":"NEVIATALK 서버 주소","Ajoute estati":"상태 추가","Ajoute kontak":"연락처 추가","Ajoute kontak la":"연락처 추가하기","Aktalizasyon":"업데이트","Anile":"취소","Anrejistre adrès la":"주소 저장","Anrejistre lyen yo":"링크 저장","Anrejistre sonri a":"벨소리 저장","Anviwònman":"설정","Ap chaje estati yo…":"상태 불러오는 중…","Ap chaje…":"불러오는 중…","Ap sone…":"벨이 울리는 중…","Ap verifye abòne w yo…":"팔로워 확인 중…","Apre ›":"다음 ›","Apèl":"통화","Apèl ap antre…":"수신 통화…","Apèl gwoup":"그룹 통화","Apèl gwoup ap antre…":"그룹 통화 수신 중…","Apèl konferans ak manm gwoup la — maksimòm 4 moun.":"그룹 멤버와의 회의 통화 — 최대 4명.","Apèl videyo":"영상 통화","Apèl vwa":"음성 통화","Audio":"오디오","Chanje adrès sa a sèlman si administratè a ba w yon lòt. Apre w anrejistre l, app la ap rekòmanse.":"관리자님이 다른 주소를 알려줄 때만 이 주소를 바꾸세요. 저장하면 앱이 다시 시작돼요.","Chanje nimewo a":"번호 변경","Chwazi jiska 10 moun oswa gwoup.":"최대 10명의 사람이나 그룹을 선택하세요.","Chèn li yo":"이 사람의 채널","Dekonekte":"로그아웃","Dekouvri epi swiv chèn yo":"채널을 찾아 팔로우하기","Deskripsyon":"설명","Di sa chèn nan ye…":"채널을 소개해 주세요…","Diskisyon":"채팅","Efase":"삭제","Efase estati a":"상태 삭제","Efase tout bagay apre 24 èdtan":"24시간 후 모두 삭제","Egzanp : +509 3456 7890":"예: +509 3456 7890","Egzanp : Fanmi an":"예: 우리 가족","Egzanp : Marie":"예: Marie","Egzanp : Nouvèl NEVIATALK":"예: NEVIATALK 뉴스","Egzanp : Pale sou fanmi an":"예: 가족 이야기","Egzanp : RICKS":"예: RICKS","Egzanp : non@egzanp.com":"예: name@example.com","Ekri estati ou a isit la…":"여기에 상태를 써 주세요…","Ekri yon mesaj…":"메시지를 입력하세요…","Ekri yon piblikasyon…":"게시물을 입력하세요…","Email ou":"내 이메일","Emoji":"이모지","Enfòmasyon gwoup":"그룹 정보","Estati":"상태","Estati foto":"사진 상태","Fini live la":"라이브 종료","Fond ekran":"채팅 배경","Fond ekran : pa defo":"채팅 배경: 기본","Fond sa a pou tout konvèsasyon yo. Ou ka mete yon fond espesyal pou yon sèl konvèsasyon nan meni ⋮ anndan konvèsasyon an.":"이 배경은 모든 대화에 적용돼요. 대화 안의 ⋮ 메뉴에서 한 대화에만 특별한 배경을 설정할 수도 있어요.","Foto":"사진","Foto a soti nan galri telefòn ou. Gade l anvan w pibliye l.":"휴대폰 갤러리에서 가져온 사진이에요. 게시하기 전에 확인해 보세요.","Foto profil ou parèt bò non ou nan kontak yo, nan konvèsasyon yo ak nan estati yo. Ou ka chanje l lè w vle.":"프로필 사진은 연락처, 대화, 상태에서 이름 옆에 표시돼요. 언제든 바꿀 수 있어요.","Fèmen":"닫기","Fèmen emoji yo":"이모지 닫기","Kite apèl la":"통화 나가기","Kite gwoup la":"그룹 나가기","Konfidansyalite":"개인정보","Konfime epi kreye kont mwen":"확인하고 내 계정 만들기","Konsènan":"정보","Kont mwen an":"내 계정","Kontak":"연락처","Koupe kamera a":"카메라 끄기","Koupe mikwo a":"마이크 음소거","Kreye chèn nan":"채널 만들기","Kreye gwoup la":"그룹 만들기","Kòd konfimasyon":"인증 코드","Kòd konfimasyon an ap rive nan email ou a.":"인증 코드가 이메일로 도착할 거예요.","L ap swiv":"팔로잉","Live NEVIATALK ak live moun w ap swiv yo":"NEVIATALK 라이브와 팔로우하는 사람들의 라이브","Live NEVIATALK la pase dirèkteman depi telefòn ou (maksimòm 10 espektatè). Pou plis moun, fè live la sou YouTube/Facebook epi pataje lyen an isit la.":"NEVIATALK 라이브는 휴대폰에서 바로 방송돼요 (최대 시청자 10명). 더 많은 사람에게는 YouTube/Facebook에서 라이브를 하고 링크를 여기에 공유하세요.","Live YouTube/Facebook la fèt nan app YouTube oswa Facebook la. NEVIATALK sèvi pou w anonse l epi pataje lyen an ak abòne w yo (nan chèn ou a ak nan estati w).":"YouTube/Facebook 라이브는 YouTube나 Facebook 앱에서 해요. NEVIATALK에서는 라이브를 알리고 팔로워에게 링크를 공유해요 (내 채널과 내 상태에서).","Live k ap fèt kounye a":"지금 진행 중인 라이브","Live la fèt nan app YouTube oswa Facebook la ; NEVIATALK anonse l epi pataje lyen an ak abòne w yo.":"라이브는 YouTube나 Facebook 앱에서 해요. NEVIATALK에서는 라이브를 알리고 팔로워에게 링크를 공유해요.","Live pa m (NEVIATALK)":"내 라이브 (NEVIATALK)","Lyen live Facebook mwen":"내 Facebook 라이브 링크","Lyen live YouTube mwen":"내 YouTube 라이브 링크","Lè w aktive l, app la ap chèche nan kontak telefòn ou yo moun ki deja gen kont NEVIATALK, epi y ap parèt nan lis kontak yo ak non ou sove pou yo a.":"켜면 앱이 휴대폰 연락처에서 이미 NEVIATALK 계정이 있는 사람을 찾아, 저장한 이름으로 연락처 목록에 표시해요.","Maksimòm 4 moun":"최대 4명","Manm yo":"멤버","Meni":"메뉴","Meni konvèsasyon":"대화 메뉴","Mesaj":"메시지","Mesaj vokal":"음성 메시지","Mesaj yo efase otomatikman sou sèvè a apre 24 èdtan.":"메시지는 24시간 후 서버에서 자동으로 삭제돼요.","Moun ki gen NEVIATALK":"NEVIATALK을 사용하는 사람들","Moun sa a poko gen chèn.":"이 사람은 아직 채널이 없어요.","Navigasyon prensipal":"주요 탐색","Nimewo telefòn li":"상대방 전화번호","Nimewo telefòn ou":"내 전화번호","Non chèn nan":"채널 이름","Non gwoup la":"그룹 이름","Non moun nan":"상대방 이름","Non ou":"내 이름","Nou voye yon kòd 6 chif nan email ou a. Antre l isit la :":"6자리 코드를 이메일로 보냈어요. 여기에 입력하세요:","Nouvo chèn":"새 채널","Nouvo mesaj":"새 메시지","Ou ka mete yon sonri espesyal pou chak kontak tou : louvri konvèsasyon an, peze ⋮, epi « 🔔 Sonri kontak sa a ».":"연락처마다 특별한 벨소리를 설정할 수도 있어요: 대화를 열고 ⋮를 누른 다음 «🔔 이 연락처의 벨소리»를 누르세요.","Ou poko mete PIN.":"아직 PIN을 설정하지 않았어요.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Diskisyon an ; ou bezwen PIN lan pou w wè yo.":"PIN과 잠긴 대화 목록은 이 휴대폰에만 저장돼요. 잠긴 대화는 채팅 목록에 표시되지 않아요. 보려면 PIN이 필요해요.","Pa gen anyen ki koresponn ak rechèch la.":"검색과 일치하는 항목이 없어요.","Pa gen kontak ki koresponn ak rechèch la.":"검색과 일치하는 연락처가 없어요.","Pa gen konvèsasyon verouye.":"잠긴 대화가 없어요.","Pa gen live k ap fèt kounye a nan moun w ap swiv yo.":"팔로우하는 사람들 중 지금 라이브 중인 사람이 없어요.","Pale ak moun ki gen menm app la : tèks, vwa, imaj, dokiman, apèl videyo.":"같은 앱을 사용하는 사람들과 이야기하세요: 텍스트, 음성, 이미지, 문서, 영상 통화.","Paramèt sèvè a":"서버 설정","Peze bouton an pou w anrejistre vwa w. Ou ka koute l anvan w pibliye l.":"버튼을 눌러 목소리를 녹음하세요. 게시하기 전에 들어볼 수 있어요.","Peze bouton vèt la lè w pare, telechaje fichye a, epi enstale l. Kont ou ak mesaj ou yo ap rete.":"준비되면 초록색 버튼을 누르고, 파일을 다운로드한 다음 설치하세요. 계정과 메시지는 그대로 남아요.","Peze long sou tèks la pou w seleksyone pati ou vle a, epi kopye l.":"텍스트를 길게 눌러 원하는 부분을 선택한 다음 복사하세요.","Peze « Verifye aktyalizasyon » pou w wè si gen nouvo vèsyon.":"«업데이트 확인»을 눌러 새 버전이 있는지 확인하세요.","Pibliye":"게시","Pibliye estati a":"상태 게시","Pibliye foto, videyo oswa audio":"사진, 동영상 또는 오디오 게시","Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Tout moun ki gen NEVIATALK ap wè l, epi l ap disparèt otomatikman apre 24 èdtan.":"텍스트, 사진, 오디오 또는 동영상 상태를 게시하세요 (사진과 동영상은 갤러리에서 가져와요). NEVIATALK을 사용하는 모두가 볼 수 있고, 24시간 후 자동으로 사라져요.","Poko gen chèn. Kreye premye chèn nan !":"아직 채널이 없어요. 첫 채널을 만들어 보세요!","Poko gen chèn. Peze ➕ anlè a pou w kreye premye chèn nan !":"아직 채널이 없어요. 위의 ➕를 눌러 첫 채널을 만들어 보세요!","Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"아직 채팅이 없어요. 오른쪽 아래 초록색 버튼을 눌러 새 메시지를 시작하거나, 친구들을 초대해 NEVIATALK을 설치하게 하세요.","Poko gen estati. Pibliye premye estati pa w la !":"아직 상태가 없어요. 내 첫 상태를 게시해 보세요!","Poko gen kontak pou w rele. Lè lòt moun enskri sou NEVIATALK, y ap parèt isit la ak bouton apèl yo.":"아직 통화할 연락처가 없어요. 다른 사람들이 NEVIATALK에 가입하면 통화 버튼과 함께 여기에 표시돼요.","Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.":"아직 가입한 다른 사람이 없어요. 친구들을 초대해 NEVIATALK을 설치하고 전화번호로 가입하게 하세요 — 여기에 자동으로 표시돼요.","Poko gen moun ki wè estati sa a.":"아직 아무도 이 상태를 보지 않았어요.","Poko gen piblikasyon nan chèn sa a.":"이 채널에는 아직 게시물이 없어요.","Profil":"프로필","Profil mwen":"내 프로필","Rafrechi":"새로고침","Rakwoché":"통화 종료","Refize":"거절","Rele yon kontak an vwa oswa videyo":"연락처에게 음성 또는 영상 통화하기","Reponn":"받기","Retire PIN lan":"PIN 제거","Retire fond la":"배경 제거","Retire foto a":"사진 제거","Retire sonri espesyal la":"특별 벨소리 제거","Retounen":"뒤로","Sa w vle di a":"하고 싶은 말","Se mèt chèn nan sèlman ki ka pibliye isit la. Ou menm, ou ka li piblikasyon yo.":"채널 주인만 여기에 게시할 수 있어요. 게시물은 읽을 수 있어요.","Sinkronize kontak telefòn mwen":"내 휴대폰 연락처 동기화","Son an lè w ap rele epi lè yon apèl ap antre.":"전화를 걸 때와 전화가 올 때 나는 소리예요.","Son apèl":"통화 소리","Son pèsonèl la sere sou telefòn sa a sèlman.":"개인 소리는 이 휴대폰에만 저장돼요.","Soneri apèl":"통화 벨소리","Sonri pa defo : Klasik":"기본 벨소리: 클래식","Suiv":"팔로우","Swiv chèn yo pou w resevwa piblikasyon yo, oswa kreye pwòp chèn pa w.":"채널을 팔로우해 게시물을 받거나, 내 채널을 만들어 보세요.","Sèvè a":"서버","Telechaje":"다운로드","Telechaje estati a":"상태 다운로드","Teste son an":"소리 테스트","Tit live la":"라이브 제목","Tout kontak ou yo deja nan gwoup la.":"모든 연락처가 이미 그룹에 있어요.","Transfere":"전달","Tèks":"텍스트","Verifye aktyalizasyon":"업데이트 확인","Vibre pandan l ap sone":"벨이 울릴 때 진동","Videyo":"동영상","Videyo a soti nan galri telefòn ou (limit ~8 Mo). Gade l anvan w pibliye l.":"휴대폰 갤러리에서 가져온 동영상입니다 (제한 ~8MB). 게시하기 전에 확인해 보세요.","Voye":"보내기","Voye foto oswa dokiman":"사진 또는 문서 보내기","Voye kòd konfimasyon an":"인증 코드 보내기","Voye vwa a":"음성 보내기","Yo ap reverouye lè w fèmen app la":"앱을 닫으면 다시 잠겨요","Yo disparèt apre 24 èdtan":"24시간 후 사라져요","— ap anrejistre…":"— 녹음 중…","‹ Anvan":"‹ 이전","↪️ Transfere":"↪️ 전달","↪️ Transfere bay…":"↪️ 전달 대상…","⚙️ Anviwònman":"⚙️ 설정","⚙️ Mete lyen YouTube/Facebook mwen yo":"⚙️ 내 YouTube/Facebook 링크 설정","✏️ Estati tèks":"✏️ 텍스트 상태","➕ Ajoute kontak":"➕ 연락처 추가","➕ Ajoute manm":"➕ 멤버 추가","➕ Nouvo chèn":"➕ 새 채널","➡️ Moun m ap swiv":"➡️ 내가 팔로우하는 사람들","⬇️ Mete ajou kounye a":"⬇️ 지금 업데이트","⬇️ Telechaje":"⬇️ 다운로드","⭕ Estati":"⭕ 상태","🆕 Nouvo vèsyon disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.":"🆕 새 버전을 사용할 수 있어요. 준비되면 업데이트하세요 — 기다리는 동안 앱은 평소대로 계속 작동해요.","🎤 Estati audio":"🎤 오디오 상태","🎬 Estati videyo":"🎬 동영상 상태","🎵 Chwazi son pa m (fichye audio, 1 Mo maksimòm)":"🎵 내 소리 선택 (오디오 파일, 최대 1MB)","👁 0 moun wè l":"👁 0명이 봤어요","👁 Moun ki wè estati a":"👁 상태를 본 사람들","👤 Profil kontak la":"👤 연락처 프로필","👥 Abòne m yo":"👥 내 팔로워","👥 Enfòmasyon gwoup":"👥 그룹 정보","👥 Kontak":"👥 연락처","👥 Nouvo gwoup":"👥 새 그룹","💬 Voye mesaj":"💬 메시지 보내기","📋 Kopye":"📋 복사","📋 Kopye tout tèks la":"📋 전체 텍스트 복사","📞 Apèl gwoup vwa (maksimòm 4 moun)":"📞 그룹 음성 통화 (최대 4명)","📢 Chèn":"📢 채널","📢 Nouvo chèn":"📢 새 채널","📤 Pataje live Facebook mwen":"📤 내 Facebook 라이브 공유","📤 Pataje live YouTube mwen":"📤 내 YouTube 라이브 공유","📤 Pataje lyen telechajman an":"📤 다운로드 링크 공유","📷 Chanje foto chèn nan":"📷 채널 사진 변경","📷 Chanje foto gwoup la":"📷 그룹 사진 변경","📷 Chanje foto profil":"📷 프로필 사진 변경","📷 Estati foto":"📷 사진 상태","📷 Mete foto pa m":"📷 내 사진 설정","📷 Profil mwen":"📷 내 프로필","📹 Apèl gwoup videyo (maksimòm 4 moun)":"📹 그룹 영상 통화 (최대 4명)","🔍 Chèche kontak…":"🔍 연락처 검색…","🔍 Chèche…":"🔍 검색…","🔒 Konvèsasyon verouye":"🔒 잠긴 대화","🔒 Mete PIN":"🔒 PIN 설정","🔒 PIN":"🔒 PIN","🔒 Verouye konvèsasyon":"🔒 대화 잠그기","🔔 Chwazi sonri pa defo a":"🔔 기본 벨소리 선택","🔔 Sonri":"🔔 벨소리","🔔 Sonri kontak sa a":"🔔 이 연락처의 벨소리","🔤 Seleksyone tèks":"🔤 텍스트 선택","🔴 Kòmanse anrejistre":"🔴 녹음 시작","🔴 Kòmanse live":"🔴 라이브 시작","🔴 Live":"🔴 라이브","🔴 Live YouTube / Facebook":"🔴 YouTube / Facebook 라이브","🔴 Live — kòmanse oswa gade yon live":"🔴 라이브 — 라이브 시작하거나 보기","🖼️ Chanje fond ekran":"🖼️ 채팅 배경 변경","🖼️ Fond ekran":"🖼️ 채팅 배경","🗑️ Efase":"🗑️ 삭제","😊 Emoji":"😊 이모지","🚪 Kite gwoup la":"🚪 그룹 나가기"," (maksimòm 4 moun)…":" (최대 4명)…"," (ou)":" (나)"," abòne":"명의 팔로워"," abòne obligatwa)":"명의 팔로워 필요)"," abòne pou live NEVIATALK":"명의 팔로워가 NEVIATALK 라이브에 필요해요"," abòne pou w fè live dirèkteman ":"명의 팔로워가 있어야 바로 라이브를 할 수 있어요 "," abòne. Antretan, ou ka fè live sou YouTube/Facebook epi pataje lyen an isit la.":"명의 팔로워가 필요해요. 그동안 YouTube/Facebook에서 라이브를 하고 링크를 여기에 공유할 수 있어요."," ajoute nan gwoup la ✅":"님이 그룹에 추가됐어요 ✅"," ajoute nan kontak ou yo ✅":"님이 연락처에 추가됐어요 ✅"," antre nan apèl gwoup la.":"님이 그룹 통화에 참여했어요."," antre nan live la 🔴":"님이 라이브에 참여했어요 🔴"," ap ekri…":"님이 입력 중…"," ap envite w nan yon apèl gwoup ":"님이 그룹 통화에 초대했어요 "," ap fè live : ":"님이 라이브 중이에요: "," chwazi / 10":"개 선택됨 / 10"," disponib — peze bouton vèt la lè w pare.":" 사용 가능 — 준비되면 초록색 버튼을 누르세요."," disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.":" 사용 가능해요. 준비되면 업데이트하세요 — 기다리는 동안 앱은 평소대로 계속 작동해요."," espektatè":"명의 시청자"," espektatè · maksimòm ":"명의 시청자 · 최대 "," espektatè).":"명의 시청자)."," estati · ":"개의 상태 · "," kite apèl gwoup la.":"님이 그룹 통화를 나갔어요."," kontak jwenn sou NEVIATALK.":"개의 연락처를 NEVIATALK에서 찾았어요."," kontak telefòn ou gen kont NEVIATALK deja — ":"개의 휴대폰 연락처에 이미 NEVIATALK 계정이 있어요 — "," kontak telefòn ou sou NEVIATALK.":"개의 휴대폰 연락처가 NEVIATALK에 있어요."," konvèsasyon verouye (sou telefòn sa a sèlman).":"개의 잠긴 대화 (이 휴대폰에만)."," kounye a ! Vin gade : ":" 지금 라이브 중이에요! 보러 오세요: "," koupe.":" 꺼졌어요."," kòmanse suiv ou !":"님이 팔로우하기 시작했어요!"," la pa valab. Verifye l nan Anviwònman.":"은(는) 유효하지 않아요. 설정에서 확인하세요."," la.":"."," manm":"명의 멤버"," manm chwazi":"명의 멤버 선택됨"," minit":"분 전"," moun ap swiv":"명 팔로잉"," moun ap swiv · ":"명 팔로잉 · "," moun l ap swiv":"명 팔로잉"," moun wè estati sa a":"명이 이 상태를 봤어요"," moun wè l":"명이 봤어요"," moun · maksimòm 4 moun":"명 · 최대 4명"," moun/gwoup ✅":"명/그룹 ✅"," nan gwoup ":" 그룹에서 "," nan gwoup la":" 그룹에서"," nan gwoup la ?":" 그룹에서?"," nan yon gwoup":" 그룹에서"," ou a anvan (Anviwònman → 🔴 Live YouTube/Facebook).":" 링크를 먼저 설정하세요 (설정 → 🔴 YouTube/Facebook 라이브)."," ou a pataje (":" 공유됨 ("," pa ka antre : apèl la plen (maksimòm 4 moun).":"님은 참여할 수 없어요: 통화가 가득 찼어요 (최대 4명)."," pa pase.":" 통화가 연결되지 않았어요."," poko gen kont NEVIATALK ak nimewo sa a. ":"님은 이 번호로 아직 NEVIATALK 계정이 없어요. "," refize apèl gwoup la.":"님이 그룹 통화를 거절했어요."," rele w. Peze ▶ pou w teste yon son.":"님이 전화하고 있어요. ▶를 눌러 소리를 테스트하세요."," retire nan gwoup la.":"님이 그룹에서 제거됐어요."," retire nan kontak ou yo.":"님이 연락처에서 제거됐어요."," segonn.":"초."," · Dènye modifikasyon : ":" · 마지막 수정: "," · ap tann lòt manm yo…":" · 다른 멤버를 기다리는 중…"," » kreye ✅":"» 생성됨 ✅"," » la ?":"»요?"," » la deverouye 🔓":"» 잠금 해제됨 🔓"," » la verouye 🔒 Li pa ap parèt nan lis Diskisyon an.":"» 잠김 🔒 채팅 목록에 표시되지 않아요."," » la ✅":"» ✅"," » la.":"»."," èdtan":"시간 전"," — peze pou w gade":" — 눌러서 보기","<br>Dènye vèsyon an : <strong>":"<br>최신 버전: <strong>","<br>Ou gen dènye vèsyon an ✅":"<br>최신 버전을 사용 중이에요 ✅","<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la lè w pare.":"<br>🆕 새 버전이 있어요! 준비되면 큰 초록색 «지금 업데이트» 버튼을 누르세요.","Adrès la dwe kòmanse ak https://":"주소는 https://로 시작해야 해요","Adrès sèvè a anrejistre. App la ap rekòmanse…":"서버 주소가 저장됐어요. 앱이 다시 시작돼요…","Aktive : mesaj yo ap efase apre 24 èdtan.":"켜짐: 메시지는 24시간 후 삭제돼요.","An liy":"온라인","Anrejistre vwa w anvan.":"먼저 목소리를 녹음하세요.","Anrejistreman an vid. Eseye ankò.":"녹음이 비어 있어요. 다시 시도하세요.","Antre PIN 4 chif ou a.":"4자리 PIN을 입력하세요.","Antre kòd 6 chif la isit la. Si w poko resevwa l, ":"여기에 6자리 코드를 입력하세요. 아직 받지 못했다면, ","Antre menm PIN lan ankò pou w konfime.":"확인을 위해 같은 PIN을 다시 입력하세요.","Ap anrejistre foto a…":"사진 저장 중…","Ap envite manm gwoup la… (maksimòm 4 moun)":"그룹 멤버 초대 중… (최대 4명)","Ap konekte ak live ":"라이브에 연결 중 ","Ap konekte…":"연결 중…","Ap konfime…":"확인 중…","Ap kreye chèn nan…":"채널 만드는 중…","Ap kreye gwoup la…":"그룹 만드는 중…","Ap kòmanse live la…":"라이브 시작 중…","Ap pibliye…":"게시 중…","Ap transfere…":"전달 중…","Ap verifye…":"확인 중…","Ap voye kòd la…":"코드 보내는 중…","Apèl gwoup la anile.":"그룹 통화가 취소됐어요.","Apèl gwoup la plen (maksimòm 4 moun).":"그룹 통화가 가득 찼어요 (최대 4명).","Apèl gwoup videyo (maksimòm 4 moun)":"그룹 영상 통화 (최대 4명)","Apèl gwoup vwa (maksimòm 4 moun)":"그룹 음성 통화 (최대 4명)","Apèl la anile.":"통화가 취소됐어요.","Apèl la fini.":"통화가 종료됐어요.","Apèl la koupe.":"통화가 끊겼어요.","Apèl videyo ak ":"영상 통화: ","Apèl videyo ap antre…":"영상 통화 수신 중…","Apèl vwa ak ":"음성 통화: ","Apèl vwa ap antre…":"음성 통화 수신 중…","Ble fonse":"진한 파랑","Byenveni sou NEVIATALK, ":"NEVIATALK에 오신 것을 환영해요, ","Chwazi omwen yon manm pou gwoup la.":"그룹 멤버를 한 명 이상 선택하세요.","Chwazi omwen yon moun oswa yon gwoup.":"사람이나 그룹을 하나 이상 선택하세요.","Chwazi yon PIN 4 chif. Li sere sou telefòn sa a sèlman.":"4자리 PIN을 선택하세요. 이 휴대폰에만 저장돼요.","Chwazi yon fichye audio (mp3, ogg, wav…).":"오디오 파일(mp3, ogg, wav…)을 선택하세요.","Chwazi yon fichye videyo nan galri a.":"갤러리에서 동영상 파일을 선택하세요.","Chwazi yon foto (imaj) nan galri a.":"갤러리에서 사진(이미지)을 선택하세요.","Chwazi yon foto (imaj) pou foto profil la.":"프로필 사진으로 쓸 사진(이미지)을 선택하세요.","Chwazi yon foto (imaj).":"사진(이미지)을 선택하세요.","Chwazi yon foto anvan.":"먼저 사진을 선택하세요.","Chwazi yon foto, yon videyo oswa yon audio.":"사진, 동영상 또는 오디오를 선택하세요.","Chwazi yon videyo anvan.":"먼저 동영상을 선택하세요.","Chèn NEVIATALK":"NEVIATALK 채널","Chèn « ":"채널 «","Dans":"댄스","De PIN yo pa menm. Rekòmanse.":"두 PIN이 일치하지 않아요. 다시 시작하세요.","Deverouye ":"잠금 해제: ","Deverouye gwoup sa a":"이 그룹 잠금 해제","Deverouye konvèsasyon sa a":"이 대화 잠금 해제","Deverouye pou sesyon sa a — peze pou w wè yo":"이 세션 동안 잠금 해제됨 — 눌러서 보기","Dezaktive : mesaj yo ap rete.":"꺼짐: 메시지가 그대로 남아요.","Dokiman":"문서","Dènye fwa li te la : ":"마지막 접속: ","Dènye fwa li te la : —":"마지막 접속: —","Ekri email ou — se la kòd konfimasyon an ap rive.":"이메일을 입력하세요 — 인증 코드가 그곳으로 도착해요.","Ekri non chèn nan anvan.":"먼저 채널 이름을 입력하세요.","Ekri non gwoup la anvan.":"먼저 그룹 이름을 입력하세요.","Ekri non moun nan ak yon nimewo telefòn ki valab.":"상대방 이름과 유효한 전화번호를 입력하세요.","Ekri non ou ak nimewo telefòn ou.":"이름과 전화번호를 입력하세요.","Ekri yon tèks pou estati a anvan.":"먼저 상태 텍스트를 입력하세요.","Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).":"이메일이 유효하지 않아요. 확인하고 다시 시도하세요 (예: name@example.com).","Emoji ":"이모지 ","Enstale NEVIATALK pou nou ka pale an tan reyèl : ":"NEVIATALK을 설치하면 실시간으로 이야기할 수 있어요: ","Envite yo enstale app la !":"앱 설치를 초대하세요!","Erè sèvè (":"서버 오류 (","Estati a efase.":"상태가 삭제됐어요.","Estati audio a twò long (limit ~2 Mo). Anrejistre yon pi kout.":"오디오 상태가 너무 길어요 (제한 ~2MB). 더 짧게 녹음하세요.","Estati mwen":"내 상태","Estati ou a pibliye ✅ Li ap disparèt apre 24 èdtan.":"상태가 게시됐어요 ✅ 24시간 후 사라져요.","Fichye a twò gwo (limit 8 Mo).":"파일이 너무 커요 (제한 8MB).","Fichye audio a twò gwo (limit 1 Mo). Chwazi yon son ki pi kout.":"오디오 파일이 너무 커요 (제한 1MB). 더 짧은 소리를 선택하세요.","Fichye pa w — sere sou telefòn sa a sèlman":"내 파일 — 이 휴대폰에만 저장됨","Fond ekran (tout konvèsasyon) : ":"채팅 배경 (모든 대화): ","Fond ekran an chanje 🖼️":"채팅 배경이 변경됐어요 🖼️","Fond la retire.":"배경이 제거됐어요.","Fond sa a pou konvèsasyon sa a sèlman.":"이 배경은 이 대화에만 적용돼요.","Fond sa a pou tout konvèsasyon yo.":"이 배경은 모든 대화에 적용돼요.","Foto a twò gwo pou sere kòm fond ekran. Chwazi yon pi piti.":"사진이 너무 커서 채팅 배경으로 저장할 수 없어요. 더 작은 사진을 선택하세요.","Foto chèn nan chanje ✅":"채널 사진이 변경됐어요 ✅","Foto chèn nan retire.":"채널 사진이 제거됐어요.","Foto estati a":"상태 사진","Foto gwoup la chanje ✅":"그룹 사진이 변경됐어요 ✅","Foto gwoup la retire.":"그룹 사진이 제거됐어요.","Foto profil la retire.":"프로필 사진이 제거됐어요.","Foto profil ou chanje ✅ Tout kontak ou yo ap wè l.":"프로필 사진이 변경됐어요 ✅ 모든 연락처가 볼 수 있어요.","Foto sa a pa ka li. Chwazi yon lòt foto.":"이 사진을 읽을 수 없어요. 다른 사진을 선택하세요.","Gade":"보기","Gwoup":"그룹","Gwoup « ":"그룹 «","Itilizatè NEVIATALK":"NEVIATALK 사용자","Kamera a koupe.":"카메라가 꺼졌어요.","Kamera a louvri.":"카메라가 켜졌어요.","Kamera/mikwo a pa disponib.":"카메라/마이크를 사용할 수 없어요.","Kamera/mikwo a pa disponib. Bay app la pèmisyon yo pou live la.":"카메라/마이크를 사용할 수 없어요. 라이브를 위해 앱에 권한을 주세요.","Kamera/mikwo a pa disponib. Bay app la pèmisyon yo.":"카메라/마이크를 사용할 수 없어요. 앱에 권한을 주세요.","Kite live la":"라이브 나가기","Klasik":"클래식","Klasik (pa defo)":"클래식 (기본)","Klòch":"종","Koneksyon ak ":"연결: ","Konekte":"연결됨","Konekte anvan pou w chanje foto profil ou.":"프로필 사진을 바꾸려면 먼저 로그인하세요.","Konekte anvan.":"먼저 로그인하세요.","Kontak mwen yo":"내 연락처","Kontak telefòn mwen":"내 휴대폰 연락처","Konvèsasyon verouye (":"잠긴 대화 (","Konvèsasyon « ":"대화 «","Kopye":"복사","Koute anrejistreman an, epi peze « Pibliye estati a » si l bon.":"녹음을 들어보고, 괜찮으면 «상태 게시»를 누르세요.","Kòd konfimasyon an voye.":"인증 코드가 전송됐어요.","Kòd la dwe gen 6 chif.":"코드는 6자리여야 해요.","Kòd la voye nan email ou a 📧":"코드가 이메일로 전송됐어요 📧","Live ":"라이브 ","Live la fini.":"라이브가 종료됐어요.","Live la plen (maksimòm ":"라이브가 가득 찼어요 (최대 ","Live mwen":"내 라이브","Live mwen sou ":"내 라이브: ","Lyen ":"링크 ","Lyen Facebook la pa valab (egzanp : https://facebook.com/…/videos/…).":"Facebook 링크가 유효하지 않아요 (예: https://facebook.com/…/videos/…).","Lyen YouTube la pa valab (egzanp : https://youtube.com/live/…).":"YouTube 링크가 유효하지 않아요 (예: https://youtube.com/live/…).","Lyen an kopye — kole l nan yon mesaj pou voye l.":"링크가 복사됐어요 — 메시지에 붙여넣어 보내세요.","Lyen live yo anrejistre ✅":"라이브 링크가 저장됐어요 ✅","Lyen telechajman an : ":"다운로드 링크: ","Melodi dous":"부드러운 멜로디","Mesaj la efase.":"메시지가 삭제됐어요.","Mesaj la transfere bay ":"메시지 전달 대상: ","Mesaj vokal la twò long.":"음성 메시지가 너무 길어요.","Mete lyen live ":"라이브 링크 설정: ","Mete yon PIN 4 chif anvan pou w ka verouye konvèsasyon.":"대화를 잠그려면 먼저 4자리 PIN을 설정하세요.","Mikwo a koupe.":"마이크가 음소거됐어요.","Mikwo a louvri.":"마이크가 켜졌어요.","Mikwo a pa disponib. Bay app la pèmisyon mikwo a nan paramèt telefòn ou, epi eseye ankò.":"마이크를 사용할 수 없어요. 휴대폰 설정에서 앱에 마이크 권한을 주고 다시 시도하세요.","Mikwo a pa disponib. Bay app la pèmisyon mikwo a.":"마이크를 사용할 수 없어요. 앱에 마이크 권한을 주세요.","Nou voye kòd la nan email ou a (":"코드를 이메일로 보냈어요 (","Nouvo mesaj de ":"새 메시지 보낸 사람: ","Nouvo mesaj 🔒":"새 메시지 🔒","Nouvo vèsyon ":"새 버전 ","Nwit":"밤","Okenn kontak telefòn ou poko gen kont NEVIATALK. ":"휴대폰 연락처 중 아직 NEVIATALK 계정이 있는 사람이 없어요. ","Ou an live 🔴 Abòne w yo ap resevwa anons la.":"라이브 중이에요 🔴 팔로워에게 알림이 갈 거예요.","Ou ap suiv ":"팔로우 중: ","Ou ap suiv chèn « ":"채널 팔로우 중 «","Ou bezwen ":"필요한 팔로워: ","Ou bezwen 500 abòne pou live NEVIATALK.":"NEVIATALK 라이브를 하려면 팔로워 500명이 필요해요.","Ou deja nan yon apèl oswa yon live.":"이미 통화나 라이브 중이에요.","Ou dekonekte.":"로그아웃됐어요.","Ou gen dènye vèsyon an (":"최신 버전을 사용 중이에요 (","Ou ka transfere bay 10 moun maksimòm":"최대 10명에게 전달할 수 있어요","Ou kite apèl gwoup la.":"그룹 통화를 나갔어요.","Ou kite gwoup la.":"그룹을 나갔어요.","Ou kite live la.":"라이브를 나갔어요.","Ou pa nan gwoup sa a ankò.":"더 이상 이 그룹에 없어요.","Ou pa t itilize NEVIATALK depi 30 jou. Enskri ankò pou kontinye.":"30일 동안 NEVIATALK을 사용하지 않았어요. 계속하려면 다시 가입하세요.","Ou poko konekte.":"아직 로그인하지 않았어요.","Ou poko mete PIN. Ale nan Anviwònman → 🔒 Verouye konvèsasyon.":"아직 PIN을 설정하지 않았어요. 설정 → 🔒 대화 잠그기로 가세요.","Ou refize pèmisyon kontak yo. Pou sinkronize, bay NEVIATALK ":"연락처 권한을 거부했어요. 동기화하려면 NEVIATALK에 ","Ou sispann suiv ":"팔로우 취소: ","Ou sispann suiv chèn « ":"채널 팔로우 취소 «","Ou sèten ou vle efase mesaj sa a ?":"이 메시지를 삭제하시겠어요?","Ou sèten ou vle efase piblikasyon sa a ?":"이 게시물을 삭제하시겠어요?","Ou sèten ou vle kite gwoup « ":"그룹을 나가시겠어요 «","Ouvri":"열기","PIN aktif · ":"PIN 사용 중 · ","PIN lan chanje 🔒":"PIN이 변경됐어요 🔒","PIN lan mete 🔒":"PIN이 설정됐어요 🔒","PIN lan pa bon. Eseye ankò (":"PIN이 틀렸어요. 다시 시도하세요 (","PIN lan pa bon. Rete tann ":"PIN이 틀렸어요. 기다려 주세요 ","PIN lan retire. Konvèsasyon yo pa verouye ankò.":"PIN이 제거됐어요. 대화가 더 이상 잠기지 않아요.","Pa gen diskisyon ki koresponn ak rechèch la.":"검색과 일치하는 채팅이 없어요.","Pa gen lòt manm nan gwoup la pou w rele.":"통화할 다른 그룹 멤버가 없어요.","Pa ka jwenn sèvè a (":"서버에 연결할 수 없어요 (","Pa ka kopye tèks la.":"텍스트를 복사할 수 없어요.","Pa ka pataje live la kounye a. Verifye koneksyon w.":"지금 라이브를 공유할 수 없어요. 연결을 확인하세요.","Pa ka sere sonri a sou telefòn nan (espas plen ?).":"벨소리를 휴대폰에 저장할 수 없어요 (공간이 가득 찼나요?).","Pa ka verifye abòne w yo kounye a.":"지금 팔로워를 확인할 수 없어요.","Pa ka verifye aktyalizasyon an : ":"업데이트를 확인할 수 없어요: ","Pa w":"내 것","Patisipan : ":"참가자: ","Peze epi antre PIN ou pou w wè yo":"눌러서 PIN을 입력하면 볼 수 있어요","Piblikasyon an efase.":"게시물이 삭제됐어요.","Piblikasyon an parèt nan chèn nan ✅":"게시물이 채널에 표시돼요 ✅","Poko ap swiv pèsonn. Louvri profil yon kontak epi peze « Suiv ».":"아직 아무도 팔로우하지 않아요. 연락처 프로필을 열고 «팔로우»를 누르세요.","Poko gen abòne. Pataje NEVIATALK ak zanmi w yo pou yo suiv ou !":"아직 팔로워가 없어요. 친구들과 NEVIATALK을 공유해 팔로우하게 하세요!","Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ":"아직 채팅이 없어요. 오른쪽 아래 초록색 버튼을 눌러 ","Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi ":"아직 가입한 다른 사람이 없어요. 친구들을 초대해 NEVIATALK을 설치하고 ","Pwason":"물고기","Retire ":"제거: ","Retire PIN lan ? Tout konvèsasyon verouye yo ap deverouye.":"PIN을 제거하시겠어요? 잠긴 모든 대화가 잠금 해제돼요.","Retire chwa a (retounen sou Klasik)":"선택 제거 (클래식으로 돌아가기)","Retire kontak la":"연락처 제거","Retire sonri espesyal la (retounen sou pa defo a)":"특별 벨소리 제거 (기본으로 돌아가기)","Ritm":"리듬","Se nimewo pa w sa a — ou pa bezwen ajoute tèt ou.":"내 번호예요 — 자신을 추가할 필요가 없어요.","Sesyon w ekspire. Enskri ankò pou kontinye.":"세션이 만료됐어요. 계속하려면 다시 가입하세요.","Sinkronizasyon an pa mache : ":"동기화가 작동하지 않아요: ","Sinkronizasyon fini : ":"동기화 완료: ","Sinkronizasyon fini : okenn kontak ou poko sou NEVIATALK.":"동기화 완료: 연락처 중 아직 NEVIATALK에 있는 사람이 없어요.","Sinkronizasyon kontak la dezaktive.":"연락처 동기화가 꺼졌어요.","Sinkronizasyon kontak la mache sèlman nan app Android la, ":"연락처 동기화는 Android 앱에서만 작동해요, ","Sispann suiv":"팔로우 취소","Sispann tès la":"테스트 중지","Solèy kouche":"일몰","Solèy leve":"일출","Son an pare — peze « Anrejistre sonri a ». Li sere sou telefòn sa a sèlman.":"소리가 준비됐어요 — «벨소리 저장»을 누르세요. 이 휴대폰에만 저장돼요.","Son entegre NEVIATALK":"NEVIATALK 내장 소리","Son pa m":"내 소리","Son sa a ap sone lè ":"이 소리가 울리는 경우: ","Son sa a ap sone pou tout apèl ki pa gen sonri espesyal. Peze ▶ pou w teste yon son.":"이 소리는 특별 벨소리가 없는 모든 통화에서 울려요. ▶를 눌러 소리를 테스트하세요.","Sonri a anrejistre : ":"벨소리가 저장됐어요: ","Sonri espesyal la retire — apèl kontak sa a ap itilize sonri pa defo a.":"특별 벨소리가 제거됐어요 — 이 연락처의 통화에는 기본 벨소리가 사용돼요.","Sonri pa defo : ":"기본 벨소리: ","Sonri pa defo a retounen sou Klasik.":"기본 벨소리가 클래식으로 돌아갔어요.","Suiv an retou":"맞팔로우","Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :":"받은편지함(스팸 포함)을 확인한 다음 여기에 6자리 코드를 입력하세요:","Telechajman an kòmanse ⬇️ ":"다운로드가 시작됐어요 ⬇️ ","Telechajman nouvo vèsyon an ap kòmanse…":"새 버전 다운로드가 시작될 거예요…","Telefòn nan pa gen ase espas pou sere son sa a. Chwazi yon pi piti.":"휴대폰에 이 소리를 저장할 공간이 부족해요. 더 작은 소리를 선택하세요.","Telefòn/navigatè sa a pa sipòte PIN sekirize a.":"이 휴대폰/브라우저는 보안 PIN을 지원하지 않아요.","Teste ":"테스트: ","Ti pwen":"점","Tout itilizatè NEVIATALK":"모든 NEVIATALK 사용자","Transfere bay ":"전달 대상: ","Transfè a pa mache. Eseye ankò.":"전달이 작동하지 않았어요. 다시 시도하세요.","Twòp PIN ki pa bon. Rete tann ":"틀린 PIN이 너무 많아요. 기다려 주세요 ","Verifye koneksyon entènèt ou ak adrès sèvè a nan Anviwònman.":"설정에서 인터넷 연결과 서버 주소를 확인하세요.","Verifye koneksyon w epi peze ↻ anlè a.":"연결을 확인하고 위의 ↻를 누르세요.","Videyo a pa ka li. Chwazi yon lòt videyo.":"동영상을 읽을 수 없어요. 다른 동영상을 선택하세요.","Videyo a twò gwo (limit ~8 Mo). Chwazi yon pi kout.":"동영상이 너무 커요 (제한 ~8MB). 더 짧은 동영상을 선택하세요.","Voye lyen telechajman an ba li pou l enstale app la epi enskri : ":"다운로드 링크를 보내 앱을 설치하고 가입하게 하세요: ","Vyolèt":"보라색","Vèsyon ou genyen an : <strong>":"내 버전: <strong>","Vèt fonse":"진한 초록","Wouj fonse":"진한 빨강","Wè profil ":"프로필 보기: ","Yon moun":"누군가","Yè":"어제","anons live":"라이브 공지","ap ekri…":"입력 중…","chèn ou a":"내 채널","enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.":"전화번호로 가입하게 하세요 — 여기에 자동으로 표시돼요.","estati w":"내 상태","foto pa w":"내 사진","gen ":"","jodi a ":"오늘 ","kounye a":"지금","mande administratè a ba w kòd la.":"관리자에게 코드를 달라고 하세요.","pa defo":"기본","pa nan navigatè a. Enstale APK NEVIATALK la pou w itilize l.":"브라우저에서는 안 돼요. 사용하려면 NEVIATALK APK를 설치하세요.","pèmisyon li kontak telefòn ou yo lè l mande w.":"요청할 때 휴대폰 연락처를 읽을 권한을 주세요.","pèsonalize":"맞춤","solèy":"태양","sou NEVIATALK. Ou manke ":" NEVIATALK에서요. 부족한 팔로워: ","yo nan seksyon « Kontak telefòn mwen » an.":" «내 휴대폰 연락처» 섹션에 있어요.","yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"새 메시지를 시작하거나, 친구들을 초대해 NEVIATALK을 설치하게 하세요.","⏹️ Sispann anrejistreman an":"⏹️ 녹음 중지","⚽ Aktivite":"⚽ 활동","✅ Ou ka fè live sou NEVIATALK ! Ekri yon tit epi peze « Kòmanse live ».":"✅ NEVIATALK에서 라이브를 할 수 있어요! 제목을 쓰고 «라이브 시작»을 누르세요.","✏️ Tèks":"✏️ 텍스트","❤️ Senbòl":"❤️ 기호","➡️ Moun l ap swiv":"➡️ 팔로잉","⬇️ Mete ajou kounye a (vèsyon ":"⬇️ 지금 업데이트 (버전 ","🆕 Nouvo vèsyon ":"🆕 새 버전 ","🍔 Manje":"🍔 음식","🎤 Audio":"🎤 오디오","🎤 Vwa":"🎤 음성","🎬 Videyo":"🎬 동영상","🐶 Bèt/Nati":"🐶 동물/자연","👋 Moun":"👋 사람","👥 Abòne":"👥 팔로워","👥 Gwoup · ":"👥 그룹 · ","💡 Objè":"💡 사물","📄 Dokiman":"📄 문서","📷 Foto":"📷 사진","🔒 Chanje PIN":"🔒 PIN 변경","🔒 Retire PIN":"🔒 PIN 제거","🔓 Deverouye konvèsasyon":"🔓 대화 잠금 해제","🔔 Sonri ":"🔔 벨소리 ","🔔 Sonri pa defo":"🔔 기본 벨소리","🔴 An dirèk — ":"🔴 라이브 중 — ","🔴 Kòmanse live (":"🔴 라이브 시작 (","🔴 Mwen an live sou ":"🔴 라이브 중이에요: ","😀 Figi":"😀 얼굴","🚗 Vwayaj":"🚗 여행","30 jou":"30일","Admin":"관리자","Facebook":"Facebook","Live":"라이브","NEVIATALK":"NEVIATALK","YouTube":"YouTube","🌐 Lang":"🌐 언어","Lang app la":"앱 언어","Chwazi lang ou vle app la pale a. Chanjman an fèt touswit, san w pa bezwen rekòmanse app la.":"앱에서 사용할 언어를 선택하세요. 앱을 다시 시작하지 않아도 바로 적용돼요.","NEVIATALK vèsyon 1.7.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.7.2 : paramèt lang (Kreyòl Ayisyen, Français, English) nan Anviwònman. Anvan : sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK 버전 1.7.2 — 같은 앱을 사용하는 사람들과 실시간으로 이야기하세요. 1.7.2의 새로운 기능: 설정의 언어 설정 (Kreyòl Ayisyen, Français, English). 이전 기능: 이름만 표시, 연락처별 벨소리, 그룹 통화, 잠긴 대화, 팔로워와 라이브.",") ✅ Kòmanse live la nan app ":") ✅ 다음 앱에서 라이브를 시작하세요: ","Telechaje dokiman an":"문서 다운로드","Telechaje foto a":"사진 다운로드","Telechaje vwa a":"음성 다운로드","Efase piblikasyon an":"게시물 삭제","🔒 Gwoup verouye":"🔒 잠긴 그룹","Li":"읽음","Rive":"전달됨","NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK 버전 1.8.0 — 같은 앱을 사용하는 사람들과 실시간으로 이야기하세요. 1.8.0의 새로운 기능: 연락처 차단과 차단 목록, 상태 개인정보, 상태에서 다시 공유와 멘션, 15분 동안 메시지 수정, 텍스트 글꼴과 앱 색상. 이전 기능: NEVIATALK 로고, 언어 설정, 이름만 표시, 연락처별 벨소리, 그룹 통화, 잠긴 대화, 팔로워와 라이브.","🚫 Bloke kontak la":"🚫 연락처 차단","✅ Debloke kontak la":"✅ 연락처 차단 해제","🚫 Lis nwa":"🚫 차단 목록","Debloke":"차단 해제","🚫 Mesaj kache":"🚫 숨겨진 메시지","Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.":"차단한 사람은 메시지를 보내거나 전화할 수 없고, 연락처와 채팅 목록에 더 이상 표시되지 않아요.","Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.":"그룹에서는 차단한 사람의 메시지가 내 화면에서만 숨겨져요. 다른 멤버는 계속 볼 수 있어요.","Poko gen moun ou bloke.":"아직 차단한 사람이 없어요.","Wè epi debloke moun ou te bloke yo.":"차단한 사람을 보고 차단 해제하세요."," moun bloke":"명 차단됨","Bloke ":"차단: "," ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.":"님을 차단하시겠어요? 이 사람은 더 이상 메시지를 보내거나 전화할 수 없고, 연락처와 채팅 목록에 표시되지 않아요. 그룹에서는 이 사람의 메시지가 내 화면에서 숨겨져요. 설정 → 🚫 차단 목록에서 언제든 차단 해제할 수 있어요.","Debloke ":"차단 해제: "," ? Moun sa a ap ka voye w mesaj epi rele w ankò.":"님의 차단을 해제하시겠어요? 이 사람은 다시 메시지를 보내고 전화할 수 있어요.","Ou bloke ":"차단했어요: ","Ou debloke ":"차단 해제했어요: ",". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.":". 다시 이야기하려면 설정 → 🚫 차단 목록에서 차단 해제하세요.","👁 Vi prive estati":"👁 상태 개인정보","👁 Vi prive estati : ":"👁 상태 개인정보: ","👁 Odyans : ":"👁 공개 범위: ","Chwazi odyans estati a":"상태 공개 범위 선택","Tout moun":"모두","Eksepte...":"제외...","Sèlman...":"다음 사람만...","Tout moun ki gen NEVIATALK ka wè estati w yo.":"NEVIATALK을 사용하는 모두가 내 상태를 볼 수 있어요.","Sèlman kontak ou yo ka wè estati w yo.":"내 연락처만 내 상태를 볼 수 있어요.","Tout moun eksepte moun ou chwazi yo.":"선택한 사람을 제외한 모두예요.","Sèlman moun ou chwazi yo ka wè estati w yo.":"선택한 사람만 내 상태를 볼 수 있어요.","Chwazi ki moun ki ka wè estati w yo.":"내 상태를 볼 수 있는 사람을 선택하세요.","Eksepte ":"제외: ","Sèlman ":"다음 사람만: "," kontak":"개 연락처","Eksepte moun sa yo":"이 사람들 제외","Sèlman moun sa yo":"이 사람들만","Moun ou chwazi yo pa ap wè estati w yo.":"선택한 사람들은 내 상태를 볼 수 없어요.","Sèlman moun ou chwazi yo ap wè estati w yo.":"선택한 사람들만 내 상태를 볼 수 있어요.","Chwazi omwen yon kontak pou « Sèlman... ».":"«다음 사람만...»을 위해 연락처를 한 명 이상 선택하세요.","Vi prive estati a anrejistre ✅":"상태 개인정보가 저장됐어요 ✅","Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.":"텍스트, 사진, 오디오 또는 동영상 상태를 게시하세요 (사진과 동영상은 갤러리에서 가져와요). 개인정보 버튼으로 볼 수 있는 사람을 선택하세요. 24시간 후 자동으로 사라져요.","@ Mansyone":"@ 멘션","Mansyone nan estati a":"상태에서 멘션","Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.":"멘션할 연락처와 그룹을 선택하세요. 알림을 받게 돼요.","Retire mansyon an":"멘션 제거"," mansyone w nan estati li 📣":"님이 상태에서 나를 멘션했어요 📣"," mansyone gwoup ":"님이 상태에서 그룹을 멘션했어요: "," nan estati li 📣":" 📣","Gwoup sa a pa disponib.":"이 그룹을 사용할 수 없어요.","↪️ Repataje":"↪️ 다시 공유","↪️ Repataje depi":"↪️ 다시 공유한 출처","Estati a repataje ✅ Li parèt nan estati pa w kounye a.":"상태가 다시 공유됐어요 ✅ 이제 내 상태에 표시돼요.","Ap repataje…":"다시 공유 중…","✏️ Modifye":"✏️ 수정","✏️ Modifye mesaj la":"✏️ 메시지 수정","Ou ka modifye yon mesaj pandan 15 minit apre w voye l.":"메시지를 보낸 후 15분 동안 수정할 수 있어요.","15 minit yo pase : ou pa ka modifye mesaj sa a ankò.":"15분이 지났어요: 이 메시지를 더 이상 수정할 수 없어요.","Anrejistre":"저장","Ap anrejistre…":"저장 중…","Mesaj la pa ka vid.":"메시지는 비어 있을 수 없어요.","Mesaj la modifye ✅":"메시지가 수정됐어요 ✅","modifye":"수정됨","🔤 Polis":"🔤 글꼴","Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.":"좋아하는 글꼴과 텍스트 크기를 선택하세요. 앱 전체에 적용돼요.","Defò":"기본","Serif":"세리프","Monospace":"고정폭","Awondi":"둥근","Elegan":"우아한","Gwosè tèks":"텍스트 크기","Gwosè tèks : Ti":"텍스트 크기: 작게","Gwosè tèks : Nòmal":"텍스트 크기: 보통","Gwosè tèks : Gwo":"텍스트 크기: 크게","Bonjou ! Sa a se yon egzanp tèks NEVIATALK.":"안녕하세요! NEVIATALK 텍스트 예시예요.","🎨 Koulè app la":"🎨 앱 색상","Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.":"휴대폰 키보드 색상 자체는 휴대폰 설정에 따라 달라요. 여기서는 메시지를 쓰는 바를 포함해 NEVIATALK의 색상을 바꿔요.","Mov":"보라색","Vèt":"초록색","Ble":"파란색","Woz":"분홍색","Oranj":"주황색","Wouj":"빨간색","Fini":"완료"," chwazi":"개 선택됨","Peyi ou":"내 국가","Peyi moun nan":"상대방 국가","Kòd peyi a":"국가 코드","Egzanp : +351":"예: +351","Egzanp : 3456 7890":"예: 3456 7890","Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.":"어느 나라에서든 번호와 이메일로 가입할 수 있어요. 국가를 선택한 다음 국가 코드 없이 번호를 입력하세요. 이미 +와 함께 전체 번호를 입력했다면 그대로 존중할게요.","Ou ka ajoute yon moun depi nenpòt peyi ak nimewo li. Chwazi peyi moun nan, epi ekri nimewo li san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.":"어느 나라의 사람이든 번호로 추가할 수 있어요. 상대방 국가를 선택한 다음 국가 코드 없이 번호를 입력하세요. 이미 +와 함께 전체 번호를 입력했다면 그대로 존중할게요.","Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.":"선택한 국가에 맞는 유효한 전화번호를 입력하세요.","Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.":"국가 코드(예: +351)와 유효한 전화번호를 입력하세요.","Ekri non moun nan ak yon nimewo telefòn ki valab pou peyi w chwazi a.":"상대방 이름과 선택한 국가에 맞는 유효한 전화번호를 입력하세요.","Ekri kòd peyi a (egzanp : +351) epi nimewo moun nan.":"국가 코드(예: +351)와 상대방 번호를 입력하세요.","NEVIATALK vèsyon 1.8.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.1 : enskripsyon entènasyonal ak selektè peyi, pou moun nan tout peyi yo itilize nimewo ak email yo. Anvan : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK 버전 1.8.1 — 같은 앱을 사용하는 사람들과 실시간으로 이야기하세요. 1.8.1의 새로운 기능: 국가 선택기가 있는 국제 가입으로 모든 나라의 사람들이 번호와 이메일을 사용할 수 있어요. 이전 기능: 연락처 차단과 차단 목록, 상태 개인정보, 상태에서 다시 공유와 멘션, 15분 동안 메시지 수정, 텍스트 글꼴, 앱 색상, NEVIATALK 로고, 언어 설정, 이름만 표시, 연락처별 벨소리, 그룹 통화, 잠긴 대화, 팔로워와 라이브.","NEVIATALK vèsyon 1.9.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.0 : 13 lang — Kreyòl Ayisyen (pa defo), Français, English, Español, Português, Deutsch, Italiano, Nederlands, العربية, 中文, 日本語, 한국어, Русский — chak moun ka mete app la nan lang rejyon li. Anvan : enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK 버전 1.9.0 — 같은 앱을 사용하는 사람들과 실시간으로 이야기하세요. 1.9.0의 새로운 기능: 13개 언어 — Kreyòl Ayisyen (기본), Français, English, Español, Português, Deutsch, Italiano, Nederlands, العربية, 中文, 日本語, 한국어, Русский — 누구나 앱을 자기 지역의 언어로 설정할 수 있어요. 이전 기능: 국가 선택기가 있는 국제 가입, 연락처 차단과 차단 목록, 상태 개인정보, 상태에서 다시 공유와 멘션, 15분 동안 메시지 수정, 텍스트 글꼴, 앱 색상, NEVIATALK 로고, 이름만 표시, 연락처별 벨소리, 그룹 통화, 잠긴 대화, 팔로워와 라이브."};
 I18N_DICT.ru = {"Pataje ekran an mache nan app la : Android ap mande w pèmisyon, epi ekran telefòn ou a ap pase an dirèk (apeprè 720p, 10 imaj pa segonn ; son anndan telefòn nan pa pase, men mikwo w la ka pase).": "Демонстрация экрана работает в приложении: Android запросит разрешение, и экран телефона будет транслироваться в прямом эфире (около 720p, 10 кадров в секунду; внутренний звук телефона не передаётся, а микрофон — да).", "Pataje ekran an pa disponib sou aparèy sa a. Enstale dènye APK NEVIATALK la epi eseye ankò.": "Демонстрация экрана недоступна на этом устройстве. Установите последний APK NEVIATALK и попробуйте снова.", "Pataje ekran an pa ka kòmanse sou aparèy sa a. Eseye ankò, oswa chwazi kamera a.": "Демонстрация экрана не может начаться на этом устройстве. Попробуйте снова или выберите камеру.", "Pataje ekran an pa disponib sou aparèy sa a. Enstale dènye APK NEVIATALK la pou l mache nan app la, oswa itilize yon navigatè òdinatè (Chrome/Edge).": "Демонстрация экрана недоступна на этом устройстве. Установите последний APK NEVIATALK, чтобы она работала в приложении, или используйте браузер на компьютере (Chrome/Edge).", "0 chwazi / 10":"Выбрано: 0 / 10","0 manm chwazi":"Выбрано участников: 0","Abòne":"Подписчики","Adrès sèvè NEVIATALK la":"Адрес сервера NEVIATALK","Ajoute estati":"Добавить статус","Ajoute kontak":"Добавить контакт","Ajoute kontak la":"Добавить контакт","Aktalizasyon":"Обновление","Anile":"Отмена","Anrejistre adrès la":"Сохранить адрес","Anrejistre lyen yo":"Сохранить ссылки","Anrejistre sonri a":"Сохранить мелодию","Anviwònman":"Настройки","Ap chaje estati yo…":"Загрузка статусов…","Ap chaje…":"Загрузка…","Ap sone…":"Звонок…","Ap verifye abòne w yo…":"Проверка подписчиков…","Apre ›":"Далее ›","Apèl":"Звонки","Apèl ap antre…":"Входящий звонок…","Apèl gwoup":"Групповой звонок","Apèl gwoup ap antre…":"Входящий групповой звонок…","Apèl konferans ak manm gwoup la — maksimòm 4 moun.":"Конференц-звонок с участниками группы — максимум 4 человека.","Apèl videyo":"Видеозвонок","Apèl vwa":"Голосовой звонок","Audio":"Аудио","Chanje adrès sa a sèlman si administratè a ba w yon lòt. Apre w anrejistre l, app la ap rekòmanse.":"Меняй этот адрес, только если администратор дал тебе другой. После сохранения приложение перезапустится.","Chanje nimewo a":"Изменить номер","Chwazi jiska 10 moun oswa gwoup.":"Выбери до 10 человек или групп.","Chèn li yo":"Каналы этого человека","Dekonekte":"Выйти","Dekouvri epi swiv chèn yo":"Найти и подписаться на каналы","Deskripsyon":"Описание","Di sa chèn nan ye…":"Расскажи о канале…","Diskisyon":"Чаты","Efase":"Удалить","Efase estati a":"Удалить статус","Efase tout bagay apre 24 èdtan":"Удалять всё через 24 часа","Egzanp : +509 3456 7890":"Пример: +509 3456 7890","Egzanp : Fanmi an":"Пример: Семья","Egzanp : Marie":"Пример: Marie","Egzanp : Nouvèl NEVIATALK":"Пример: Новости NEVIATALK","Egzanp : Pale sou fanmi an":"Пример: Разговоры о семье","Egzanp : RICKS":"Пример: RICKS","Egzanp : non@egzanp.com":"Пример: name@example.com","Ekri estati ou a isit la…":"Напиши свой статус здесь…","Ekri yon mesaj…":"Напиши сообщение…","Ekri yon piblikasyon…":"Напиши публикацию…","Email ou":"Твой email","Emoji":"Эмодзи","Enfòmasyon gwoup":"Информация о группе","Estati":"Статус","Estati foto":"Фотостатус","Fini live la":"Завершить эфир","Fond ekran":"Обои чата","Fond ekran : pa defo":"Обои чата: по умолчанию","Fond sa a pou tout konvèsasyon yo. Ou ka mete yon fond espesyal pou yon sèl konvèsasyon nan meni ⋮ anndan konvèsasyon an.":"Эти обои применяются ко всем чатам. Особые обои для одного чата можно задать в меню ⋮ внутри чата.","Foto":"Фото","Foto a soti nan galri telefòn ou. Gade l anvan w pibliye l.":"Фото из галереи твоего телефона. Посмотри его перед публикацией.","Foto profil ou parèt bò non ou nan kontak yo, nan konvèsasyon yo ak nan estati yo. Ou ka chanje l lè w vle.":"Твоё фото профиля показывается рядом с именем в контактах, чатах и статусах. Его можно менять в любое время.","Fèmen":"Закрыть","Fèmen emoji yo":"Закрыть эмодзи","Kite apèl la":"Покинуть звонок","Kite gwoup la":"Покинуть группу","Konfidansyalite":"Конфиденциальность","Konfime epi kreye kont mwen":"Подтвердить и создать мой аккаунт","Konsènan":"О приложении","Kont mwen an":"Мой аккаунт","Kontak":"Контакты","Koupe kamera a":"Выключить камеру","Koupe mikwo a":"Выключить микрофон","Kreye chèn nan":"Создать канал","Kreye gwoup la":"Создать группу","Kòd konfimasyon":"Код подтверждения","Kòd konfimasyon an ap rive nan email ou a.":"Код подтверждения придёт на твой email.","L ap swiv":"Подписки","Live NEVIATALK ak live moun w ap swiv yo":"Эфиры NEVIATALK и эфиры людей, на которых ты подписан","Live NEVIATALK la pase dirèkteman depi telefòn ou (maksimòm 10 espektatè). Pou plis moun, fè live la sou YouTube/Facebook epi pataje lyen an isit la.":"Эфир NEVIATALK идёт прямо с твоего телефона (максимум 10 зрителей). Для большего числа людей веди эфир на YouTube/Facebook и поделись ссылкой здесь.","Live YouTube/Facebook la fèt nan app YouTube oswa Facebook la. NEVIATALK sèvi pou w anonse l epi pataje lyen an ak abòne w yo (nan chèn ou a ak nan estati w).":"Эфир YouTube/Facebook проходит в приложении YouTube или Facebook. NEVIATALK нужен, чтобы анонсировать его и делиться ссылкой с подписчиками (в твоём канале и статусе).","Live k ap fèt kounye a":"Эфиры, которые идут сейчас","Live la fèt nan app YouTube oswa Facebook la ; NEVIATALK anonse l epi pataje lyen an ak abòne w yo.":"Эфир проходит в приложении YouTube или Facebook; NEVIATALK анонсирует его и делится ссылкой с твоими подписчиками.","Live pa m (NEVIATALK)":"Мой эфир (NEVIATALK)","Lyen live Facebook mwen":"Ссылка на мой эфир в Facebook","Lyen live YouTube mwen":"Ссылка на мой эфир в YouTube","Lè w aktive l, app la ap chèche nan kontak telefòn ou yo moun ki deja gen kont NEVIATALK, epi y ap parèt nan lis kontak yo ak non ou sove pou yo a.":"Когда ты включаешь это, приложение ищет в контактах телефона людей, у которых уже есть аккаунт NEVIATALK, и они появляются в списке контактов с именем, под которым ты их сохранил.","Maksimòm 4 moun":"Максимум 4 человека","Manm yo":"Участники","Meni":"Меню","Meni konvèsasyon":"Меню чата","Mesaj":"Сообщение","Mesaj vokal":"Голосовое сообщение","Mesaj yo efase otomatikman sou sèvè a apre 24 èdtan.":"Сообщения автоматически удаляются с сервера через 24 часа.","Moun ki gen NEVIATALK":"Люди в NEVIATALK","Moun sa a poko gen chèn.":"У этого человека пока нет канала.","Navigasyon prensipal":"Главная навигация","Nimewo telefòn li":"Номер телефона собеседника","Nimewo telefòn ou":"Твой номер телефона","Non chèn nan":"Название канала","Non gwoup la":"Название группы","Non moun nan":"Имя человека","Non ou":"Твоё имя","Nou voye yon kòd 6 chif nan email ou a. Antre l isit la :":"Мы отправили 6-значный код на твой email. Введи его здесь:","Nouvo chèn":"Новый канал","Nouvo mesaj":"Новое сообщение","Ou ka mete yon sonri espesyal pou chak kontak tou : louvri konvèsasyon an, peze ⋮, epi « 🔔 Sonri kontak sa a ».":"Можно также задать особую мелодию для каждого контакта: открой чат, нажми ⋮, затем «🔔 Мелодия этого контакта».","Ou poko mete PIN.":"Ты ещё не задал PIN.","PIN lan ak lis konvèsasyon verouye yo sere sou telefòn sa a sèlman. Konvèsasyon verouye yo pa parèt nan lis Diskisyon an ; ou bezwen PIN lan pou w wè yo.":"PIN и список заблокированных чатов хранятся только на этом телефоне. Заблокированные чаты не показываются в списке чатов; чтобы их увидеть, нужен PIN.","Pa gen anyen ki koresponn ak rechèch la.":"Ничего не соответствует поиску.","Pa gen kontak ki koresponn ak rechèch la.":"Нет контактов, соответствующих поиску.","Pa gen konvèsasyon verouye.":"Нет заблокированных чатов.","Pa gen live k ap fèt kounye a nan moun w ap swiv yo.":"Сейчас никто из тех, на кого ты подписан, не ведёт эфир.","Pale ak moun ki gen menm app la : tèks, vwa, imaj, dokiman, apèl videyo.":"Общайся с людьми, у которых то же приложение: текст, голос, изображения, документы, видеозвонки.","Paramèt sèvè a":"Настройки сервера","Peze bouton an pou w anrejistre vwa w. Ou ka koute l anvan w pibliye l.":"Нажми кнопку, чтобы записать голос. Перед публикацией можно послушать.","Peze bouton vèt la lè w pare, telechaje fichye a, epi enstale l. Kont ou ak mesaj ou yo ap rete.":"Когда будешь готов, нажми зелёную кнопку, скачай файл и установи его. Твой аккаунт и сообщения останутся.","Peze long sou tèks la pou w seleksyone pati ou vle a, epi kopye l.":"Нажми и удерживай текст, чтобы выбрать нужную часть, затем скопируй её.","Peze « Verifye aktyalizasyon » pou w wè si gen nouvo vèsyon.":"Нажми «Проверить обновление», чтобы узнать, есть ли новая версия.","Pibliye":"Опубликовать","Pibliye estati a":"Опубликовать статус","Pibliye foto, videyo oswa audio":"Опубликовать фото, видео или аудио","Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Tout moun ki gen NEVIATALK ap wè l, epi l ap disparèt otomatikman apre 24 èdtan.":"Опубликуй текстовый, фото-, аудио- или видеостатус (фото и видео — из галереи). Его увидят все в NEVIATALK, а через 24 часа он исчезнет автоматически.","Poko gen chèn. Kreye premye chèn nan !":"Пока нет каналов. Создай первый канал!","Poko gen chèn. Peze ➕ anlè a pou w kreye premye chèn nan !":"Пока нет каналов. Нажми ➕ вверху, чтобы создать первый канал!","Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"Пока нет чатов. Нажми зелёную кнопку внизу справа, чтобы начать новое сообщение, или пригласи друзей установить NEVIATALK.","Poko gen estati. Pibliye premye estati pa w la !":"Пока нет статусов. Опубликуй свой первый статус!","Poko gen kontak pou w rele. Lè lòt moun enskri sou NEVIATALK, y ap parèt isit la ak bouton apèl yo.":"Пока нет контактов для звонка. Когда другие люди зарегистрируются в NEVIATALK, они появятся здесь с кнопками звонка.","Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.":"Пока нет других зарегистрированных людей. Пригласи друзей установить NEVIATALK и зарегистрироваться по номеру телефона — они появятся здесь автоматически.","Poko gen moun ki wè estati sa a.":"Этот статус пока никто не видел.","Poko gen piblikasyon nan chèn sa a.":"В этом канале пока нет публикаций.","Profil":"Профиль","Profil mwen":"Мой профиль","Rafrechi":"Обновить","Rakwoché":"Завершить звонок","Refize":"Отклонить","Rele yon kontak an vwa oswa videyo":"Позвонить контакту голосом или по видео","Reponn":"Ответить","Retire PIN lan":"Убрать PIN","Retire fond la":"Убрать обои","Retire foto a":"Убрать фото","Retire sonri espesyal la":"Убрать особую мелодию","Retounen":"Назад","Sa w vle di a":"Что ты хочешь сказать","Se mèt chèn nan sèlman ki ka pibliye isit la. Ou menm, ou ka li piblikasyon yo.":"Публиковать здесь может только владелец канала. Ты можешь читать публикации.","Sinkronize kontak telefòn mwen":"Синхронизировать мои контакты телефона","Son an lè w ap rele epi lè yon apèl ap antre.":"Звук, когда ты звонишь и когда звонят тебе.","Son apèl":"Звук звонка","Son pèsonèl la sere sou telefòn sa a sèlman.":"Личный звук хранится только на этом телефоне.","Soneri apèl":"Мелодия звонка","Sonri pa defo : Klasik":"Мелодия по умолчанию: Классическая","Suiv":"Подписаться","Swiv chèn yo pou w resevwa piblikasyon yo, oswa kreye pwòp chèn pa w.":"Подписывайся на каналы, чтобы получать их публикации, или создай свой канал.","Sèvè a":"Сервер","Telechaje":"Скачать","Telechaje estati a":"Скачать статус","Teste son an":"Проверить звук","Tit live la":"Название эфира","Tout kontak ou yo deja nan gwoup la.":"Все твои контакты уже в группе.","Transfere":"Переслать","Tèks":"Текст","Verifye aktyalizasyon":"Проверить обновление","Vibre pandan l ap sone":"Вибрировать при звонке","Videyo":"Видео","Videyo a soti nan galri telefòn ou (limit ~8 Mo). Gade l anvan w pibliye l.":"Видео из галереи твоего телефона (лимит ~8 МБ). Посмотри его перед публикацией.","Voye":"Отправить","Voye foto oswa dokiman":"Отправить фото или документ","Voye kòd konfimasyon an":"Отправить код подтверждения","Voye vwa a":"Отправить голосовое","Yo ap reverouye lè w fèmen app la":"Они снова заблокируются при закрытии приложения","Yo disparèt apre 24 èdtan":"Они исчезают через 24 часа","— ap anrejistre…":"— запись…","‹ Anvan":"‹ Назад","↪️ Transfere":"↪️ Переслать","↪️ Transfere bay…":"↪️ Переслать…","⚙️ Anviwònman":"⚙️ Настройки","⚙️ Mete lyen YouTube/Facebook mwen yo":"⚙️ Задать мои ссылки YouTube/Facebook","✏️ Estati tèks":"✏️ Текстовый статус","➕ Ajoute kontak":"➕ Добавить контакт","➕ Ajoute manm":"➕ Добавить участника","➕ Nouvo chèn":"➕ Новый канал","➡️ Moun m ap swiv":"➡️ Люди, на которых я подписан","⬇️ Mete ajou kounye a":"⬇️ Обновить сейчас","⬇️ Telechaje":"⬇️ Скачать","⭕ Estati":"⭕ Статус","🆕 Nouvo vèsyon disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.":"🆕 Доступна новая версия. Можешь обновить, когда будешь готов, — приложение продолжит работать как обычно, пока ты ждёшь.","🎤 Estati audio":"🎤 Аудиостатус","🎬 Estati videyo":"🎬 Видеостатус","🎵 Chwazi son pa m (fichye audio, 1 Mo maksimòm)":"🎵 Выбрать мой звук (аудиофайл, максимум 1 МБ)","👁 0 moun wè l":"👁 Посмотрели: 0","👁 Moun ki wè estati a":"👁 Кто видел статус","👤 Profil kontak la":"👤 Профиль контакта","👥 Abòne m yo":"👥 Мои подписчики","👥 Enfòmasyon gwoup":"👥 Информация о группе","👥 Kontak":"👥 Контакты","👥 Nouvo gwoup":"👥 Новая группа","💬 Voye mesaj":"💬 Отправить сообщение","📋 Kopye":"📋 Копировать","📋 Kopye tout tèks la":"📋 Копировать весь текст","📞 Apèl gwoup vwa (maksimòm 4 moun)":"📞 Групповой голосовой звонок (максимум 4 человека)","📢 Chèn":"📢 Каналы","📢 Nouvo chèn":"📢 Новый канал","📤 Pataje live Facebook mwen":"📤 Поделиться моим эфиром в Facebook","📤 Pataje live YouTube mwen":"📤 Поделиться моим эфиром в YouTube","📤 Pataje lyen telechajman an":"📤 Поделиться ссылкой для скачивания","📷 Chanje foto chèn nan":"📷 Изменить фото канала","📷 Chanje foto gwoup la":"📷 Изменить фото группы","📷 Chanje foto profil":"📷 Изменить фото профиля","📷 Estati foto":"📷 Фотостатус","📷 Mete foto pa m":"📷 Поставить моё фото","📷 Profil mwen":"📷 Мой профиль","📹 Apèl gwoup videyo (maksimòm 4 moun)":"📹 Групповой видеозвонок (максимум 4 человека)","🔍 Chèche kontak…":"🔍 Поиск контактов…","🔍 Chèche…":"🔍 Поиск…","🔒 Konvèsasyon verouye":"🔒 Заблокированные чаты","🔒 Mete PIN":"🔒 Задать PIN","🔒 PIN":"🔒 PIN","🔒 Verouye konvèsasyon":"🔒 Заблокировать чат","🔔 Chwazi sonri pa defo a":"🔔 Выбрать мелодию по умолчанию","🔔 Sonri":"🔔 Мелодия звонка","🔔 Sonri kontak sa a":"🔔 Мелодия этого контакта","🔤 Seleksyone tèks":"🔤 Выбрать текст","🔴 Kòmanse anrejistre":"🔴 Начать запись","🔴 Kòmanse live":"🔴 Начать эфир","🔴 Live":"🔴 Эфир","🔴 Live YouTube / Facebook":"🔴 Эфир YouTube / Facebook","🔴 Live — kòmanse oswa gade yon live":"🔴 Эфир — начать или смотреть эфир","🖼️ Chanje fond ekran":"🖼️ Изменить обои чата","🖼️ Fond ekran":"🖼️ Обои чата","🗑️ Efase":"🗑️ Удалить","😊 Emoji":"😊 Эмодзи","🚪 Kite gwoup la":"🚪 Покинуть группу"," (maksimòm 4 moun)…":" (максимум 4 человека)…"," (ou)":" (ты)"," abòne":" подписчиков"," abòne obligatwa)":" подписчиков требуется)"," abòne pou live NEVIATALK":" подписчиков для эфира NEVIATALK"," abòne pou w fè live dirèkteman ":" подписчиков, чтобы вести эфир напрямую "," abòne. Antretan, ou ka fè live sou YouTube/Facebook epi pataje lyen an isit la.":" подписчиков. Тем временем ты можешь вести эфир на YouTube/Facebook и поделиться ссылкой здесь."," ajoute nan gwoup la ✅":" добавлен(а) в группу ✅"," ajoute nan kontak ou yo ✅":" добавлен(а) в твои контакты ✅"," antre nan apèl gwoup la.":" присоединился(ась) к групповому звонку."," antre nan live la 🔴":" присоединился(ась) к эфиру 🔴"," ap ekri…":" печатает…"," ap envite w nan yon apèl gwoup ":" приглашает тебя в групповой звонок "," ap fè live : ":" ведёт эфир: "," chwazi / 10":" выбрано / 10"," disponib — peze bouton vèt la lè w pare.":" доступна — нажми зелёную кнопку, когда будешь готов."," disponib. Ou ka mete ajou lè w pare — app la ap kontinye mache nòmalman pandan w ap tann.":" доступна. Можешь обновить, когда будешь готов, — приложение продолжит работать как обычно, пока ты ждёшь."," espektatè":" зрителей"," espektatè · maksimòm ":" зрителей · максимум "," espektatè).":" зрителей)."," estati · ":" статусов · "," kite apèl gwoup la.":" покинул(а) групповой звонок."," kontak jwenn sou NEVIATALK.":" контактов найдено в NEVIATALK."," kontak telefòn ou gen kont NEVIATALK deja — ":" твоих контактов телефона уже имеют аккаунт NEVIATALK — "," kontak telefòn ou sou NEVIATALK.":" твоих контактов телефона в NEVIATALK."," konvèsasyon verouye (sou telefòn sa a sèlman).":" заблокированных чатов (только на этом телефоне)."," kounye a ! Vin gade : ":" сейчас! Заходи посмотреть: "," koupe.":" выключен(а)."," kòmanse suiv ou !":" подписался(ась) на тебя!"," la pa valab. Verifye l nan Anviwònman.":" недействительна. Проверь её в Настройках."," la.":"."," manm":" участников"," manm chwazi":" участников выбрано"," minit":" мин. назад"," moun ap swiv":" подписок"," moun ap swiv · ":" подписок · "," moun l ap swiv":" подписок"," moun wè estati sa a":" человек видели этот статус"," moun wè l":" человек видели"," moun · maksimòm 4 moun":" человек · максимум 4 человека"," moun/gwoup ✅":" человек/групп ✅"," nan gwoup ":" в группе "," nan gwoup la":" в группе"," nan gwoup la ?":" в группе?"," nan yon gwoup":" в группе"," ou a anvan (Anviwònman → 🔴 Live YouTube/Facebook).":" сначала (Настройки → 🔴 Эфир YouTube/Facebook)."," ou a pataje (":" поделено ("," pa ka antre : apèl la plen (maksimòm 4 moun).":" не может присоединиться: звонок заполнен (максимум 4 человека)."," pa pase.":" не прошёл."," poko gen kont NEVIATALK ak nimewo sa a. ":" пока не имеет аккаунта NEVIATALK с этим номером. "," refize apèl gwoup la.":" отклонил(а) групповой звонок."," rele w. Peze ▶ pou w teste yon son.":" звонит тебе. Нажми ▶, чтобы проверить звук."," retire nan gwoup la.":" удалён(а) из группы."," retire nan kontak ou yo.":" удалён(а) из твоих контактов."," segonn.":" секунд."," · Dènye modifikasyon : ":" · Последнее изменение: "," · ap tann lòt manm yo…":" · ожидание других участников…"," » kreye ✅":"» создан ✅"," » la ?":"» ?"," » la deverouye 🔓":"» разблокирован 🔓"," » la verouye 🔒 Li pa ap parèt nan lis Diskisyon an.":"» заблокирован 🔒 Он не будет показываться в списке чатов."," » la ✅":"» ✅"," » la.":"»."," èdtan":" ч. назад"," — peze pou w gade":" — нажми, чтобы посмотреть","<br>Dènye vèsyon an : <strong>":"<br>Последняя версия: <strong>","<br>Ou gen dènye vèsyon an ✅":"<br>У тебя последняя версия ✅","<br>🆕 Gen yon nouvo vèsyon ! Peze gwo bouton vèt « Mete ajou kounye a » la lè w pare.":"<br>🆕 Есть новая версия! Нажми большую зелёную кнопку «Обновить сейчас», когда будешь готов.","Adrès la dwe kòmanse ak https://":"Адрес должен начинаться с https://","Adrès sèvè a anrejistre. App la ap rekòmanse…":"Адрес сервера сохранён. Приложение перезапустится…","Aktive : mesaj yo ap efase apre 24 èdtan.":"Включено: сообщения будут удаляться через 24 часа.","An liy":"В сети","Anrejistre vwa w anvan.":"Сначала запиши голос.","Anrejistreman an vid. Eseye ankò.":"Запись пустая. Попробуй ещё раз.","Antre PIN 4 chif ou a.":"Введи свой 4-значный PIN.","Antre kòd 6 chif la isit la. Si w poko resevwa l, ":"Введи 6-значный код здесь. Если ты его ещё не получил, ","Antre menm PIN lan ankò pou w konfime.":"Введи тот же PIN ещё раз для подтверждения.","Ap anrejistre foto a…":"Сохранение фото…","Ap envite manm gwoup la… (maksimòm 4 moun)":"Приглашение участников группы… (максимум 4 человека)","Ap konekte ak live ":"Подключение к эфиру ","Ap konekte…":"Подключение…","Ap konfime…":"Подтверждение…","Ap kreye chèn nan…":"Создание канала…","Ap kreye gwoup la…":"Создание группы…","Ap kòmanse live la…":"Запуск эфира…","Ap pibliye…":"Публикация…","Ap transfere…":"Пересылка…","Ap verifye…":"Проверка…","Ap voye kòd la…":"Отправка кода…","Apèl gwoup la anile.":"Групповой звонок отменён.","Apèl gwoup la plen (maksimòm 4 moun).":"Групповой звонок заполнен (максимум 4 человека).","Apèl gwoup videyo (maksimòm 4 moun)":"Групповой видеозвонок (максимум 4 человека)","Apèl gwoup vwa (maksimòm 4 moun)":"Групповой голосовой звонок (максимум 4 человека)","Apèl la anile.":"Звонок отменён.","Apèl la fini.":"Звонок завершён.","Apèl la koupe.":"Звонок оборвался.","Apèl videyo ak ":"Видеозвонок с ","Apèl videyo ap antre…":"Входящий видеозвонок…","Apèl vwa ak ":"Голосовой звонок с ","Apèl vwa ap antre…":"Входящий голосовой звонок…","Ble fonse":"Тёмно-синий","Byenveni sou NEVIATALK, ":"Добро пожаловать в NEVIATALK, ","Chwazi omwen yon manm pou gwoup la.":"Выбери хотя бы одного участника для группы.","Chwazi omwen yon moun oswa yon gwoup.":"Выбери хотя бы одного человека или группу.","Chwazi yon PIN 4 chif. Li sere sou telefòn sa a sèlman.":"Выбери 4-значный PIN. Он хранится только на этом телефоне.","Chwazi yon fichye audio (mp3, ogg, wav…).":"Выбери аудиофайл (mp3, ogg, wav…).","Chwazi yon fichye videyo nan galri a.":"Выбери видеофайл из галереи.","Chwazi yon foto (imaj) nan galri a.":"Выбери фото (изображение) из галереи.","Chwazi yon foto (imaj) pou foto profil la.":"Выбери фото (изображение) для фото профиля.","Chwazi yon foto (imaj).":"Выбери фото (изображение).","Chwazi yon foto anvan.":"Сначала выбери фото.","Chwazi yon foto, yon videyo oswa yon audio.":"Выбери фото, видео или аудио.","Chwazi yon videyo anvan.":"Сначала выбери видео.","Chèn NEVIATALK":"Канал NEVIATALK","Chèn « ":"Канал «","Dans":"Танец","De PIN yo pa menm. Rekòmanse.":"Два PIN не совпадают. Начни заново.","Deverouye ":"Разблокировать ","Deverouye gwoup sa a":"Разблокировать эту группу","Deverouye konvèsasyon sa a":"Разблокировать этот чат","Deverouye pou sesyon sa a — peze pou w wè yo":"Разблокировано на эту сессию — нажми, чтобы посмотреть","Dezaktive : mesaj yo ap rete.":"Выключено: сообщения останутся.","Dokiman":"Документ","Dènye fwa li te la : ":"Был(а) в сети: ","Dènye fwa li te la : —":"Был(а) в сети: —","Ekri email ou — se la kòd konfimasyon an ap rive.":"Напиши свой email — туда придёт код подтверждения.","Ekri non chèn nan anvan.":"Сначала напиши название канала.","Ekri non gwoup la anvan.":"Сначала напиши название группы.","Ekri non moun nan ak yon nimewo telefòn ki valab.":"Напиши имя человека и действительный номер телефона.","Ekri non ou ak nimewo telefòn ou.":"Напиши своё имя и номер телефона.","Ekri yon tèks pou estati a anvan.":"Сначала напиши текст для статуса.","Email la pa valab. Verifye l epi eseye ankò (egzanp : non@egzanp.com).":"Email недействителен. Проверь его и попробуй ещё раз (пример: name@example.com).","Emoji ":"Эмодзи ","Enstale NEVIATALK pou nou ka pale an tan reyèl : ":"Установи NEVIATALK, чтобы мы могли общаться в реальном времени: ","Envite yo enstale app la !":"Пригласи их установить приложение!","Erè sèvè (":"Ошибка сервера (","Estati a efase.":"Статус удалён.","Estati audio a twò long (limit ~2 Mo). Anrejistre yon pi kout.":"Аудиостатус слишком длинный (лимит ~2 МБ). Запиши короче.","Estati mwen":"Мой статус","Estati ou a pibliye ✅ Li ap disparèt apre 24 èdtan.":"Твой статус опубликован ✅ Он исчезнет через 24 часа.","Fichye a twò gwo (limit 8 Mo).":"Файл слишком большой (лимит 8 МБ).","Fichye audio a twò gwo (limit 1 Mo). Chwazi yon son ki pi kout.":"Аудиофайл слишком большой (лимит 1 МБ). Выбери звук покороче.","Fichye pa w — sere sou telefòn sa a sèlman":"Твой файл — хранится только на этом телефоне","Fond ekran (tout konvèsasyon) : ":"Обои чата (все чаты): ","Fond ekran an chanje 🖼️":"Обои чата изменены 🖼️","Fond la retire.":"Обои убраны.","Fond sa a pou konvèsasyon sa a sèlman.":"Эти обои только для этого чата.","Fond sa a pou tout konvèsasyon yo.":"Эти обои для всех чатов.","Foto a twò gwo pou sere kòm fond ekran. Chwazi yon pi piti.":"Фото слишком большое, чтобы сохранить его как обои чата. Выбери поменьше.","Foto chèn nan chanje ✅":"Фото канала изменено ✅","Foto chèn nan retire.":"Фото канала убрано.","Foto estati a":"Фото статуса","Foto gwoup la chanje ✅":"Фото группы изменено ✅","Foto gwoup la retire.":"Фото группы убрано.","Foto profil la retire.":"Фото профиля убрано.","Foto profil ou chanje ✅ Tout kontak ou yo ap wè l.":"Твоё фото профиля изменено ✅ Его увидят все твои контакты.","Foto sa a pa ka li. Chwazi yon lòt foto.":"Это фото нельзя прочитать. Выбери другое фото.","Gade":"Смотреть","Gwoup":"Группа","Gwoup « ":"Группа «","Itilizatè NEVIATALK":"Пользователь NEVIATALK","Kamera a koupe.":"Камера выключена.","Kamera a louvri.":"Камера включена.","Kamera/mikwo a pa disponib.":"Камера/микрофон недоступны.","Kamera/mikwo a pa disponib. Bay app la pèmisyon yo pou live la.":"Камера/микрофон недоступны. Дай приложению разрешения для эфира.","Kamera/mikwo a pa disponib. Bay app la pèmisyon yo.":"Камера/микрофон недоступны. Дай приложению разрешения.","Kite live la":"Покинуть эфир","Klasik":"Классическая","Klasik (pa defo)":"Классическая (по умолчанию)","Klòch":"Колокольчик","Koneksyon ak ":"Соединение с ","Konekte":"Подключено","Konekte anvan pou w chanje foto profil ou.":"Сначала войди, чтобы изменить фото профиля.","Konekte anvan.":"Сначала войди.","Kontak mwen yo":"Мои контакты","Kontak telefòn mwen":"Мои контакты телефона","Konvèsasyon verouye (":"Заблокированные чаты (","Konvèsasyon « ":"Чат «","Kopye":"Копировать","Koute anrejistreman an, epi peze « Pibliye estati a » si l bon.":"Послушай запись и нажми «Опубликовать статус», если всё хорошо.","Kòd konfimasyon an voye.":"Код подтверждения отправлен.","Kòd la dwe gen 6 chif.":"Код должен состоять из 6 цифр.","Kòd la voye nan email ou a 📧":"Код отправлен на твой email 📧","Live ":"Эфир ","Live la fini.":"Эфир завершён.","Live la plen (maksimòm ":"Эфир заполнен (максимум ","Live mwen":"Мой эфир","Live mwen sou ":"Мой эфир на ","Lyen ":"Ссылка ","Lyen Facebook la pa valab (egzanp : https://facebook.com/…/videos/…).":"Ссылка Facebook недействительна (пример: https://facebook.com/…/videos/…).","Lyen YouTube la pa valab (egzanp : https://youtube.com/live/…).":"Ссылка YouTube недействительна (пример: https://youtube.com/live/…).","Lyen an kopye — kole l nan yon mesaj pou voye l.":"Ссылка скопирована — вставь её в сообщение, чтобы отправить.","Lyen live yo anrejistre ✅":"Ссылки на эфир сохранены ✅","Lyen telechajman an : ":"Ссылка для скачивания: ","Melodi dous":"Мягкая мелодия","Mesaj la efase.":"Сообщение удалено.","Mesaj la transfere bay ":"Сообщение переслано: ","Mesaj vokal la twò long.":"Голосовое сообщение слишком длинное.","Mete lyen live ":"Задать ссылку на эфир ","Mete yon PIN 4 chif anvan pou w ka verouye konvèsasyon.":"Сначала задай 4-значный PIN, чтобы блокировать чаты.","Mikwo a koupe.":"Микрофон выключен.","Mikwo a louvri.":"Микрофон включён.","Mikwo a pa disponib. Bay app la pèmisyon mikwo a nan paramèt telefòn ou, epi eseye ankò.":"Микрофон недоступен. Дай приложению разрешение на микрофон в настройках телефона и попробуй ещё раз.","Mikwo a pa disponib. Bay app la pèmisyon mikwo a.":"Микрофон недоступен. Дай приложению разрешение на микрофон.","Nou voye kòd la nan email ou a (":"Мы отправили код на твой email (","Nouvo mesaj de ":"Новое сообщение от ","Nouvo mesaj 🔒":"Новое сообщение 🔒","Nouvo vèsyon ":"Новая версия ","Nwit":"Ночь","Okenn kontak telefòn ou poko gen kont NEVIATALK. ":"Ни у кого из твоих контактов телефона пока нет аккаунта NEVIATALK. ","Ou an live 🔴 Abòne w yo ap resevwa anons la.":"Ты в эфире 🔴 Твои подписчики получат анонс.","Ou ap suiv ":"Ты подписан на ","Ou ap suiv chèn « ":"Ты подписан на канал «","Ou bezwen ":"Тебе нужно ","Ou bezwen 500 abòne pou live NEVIATALK.":"Для эфира NEVIATALK нужно 500 подписчиков.","Ou deja nan yon apèl oswa yon live.":"Ты уже в звонке или в эфире.","Ou dekonekte.":"Ты вышел из аккаунта.","Ou gen dènye vèsyon an (":"У тебя последняя версия (","Ou ka transfere bay 10 moun maksimòm":"Можно переслать максимум 10 людям","Ou kite apèl gwoup la.":"Ты покинул групповой звонок.","Ou kite gwoup la.":"Ты покинул группу.","Ou kite live la.":"Ты покинул эфир.","Ou pa nan gwoup sa a ankò.":"Тебя больше нет в этой группе.","Ou pa t itilize NEVIATALK depi 30 jou. Enskri ankò pou kontinye.":"Ты не пользовался NEVIATALK 30 дней. Зарегистрируйся снова, чтобы продолжить.","Ou poko konekte.":"Ты ещё не вошёл.","Ou poko mete PIN. Ale nan Anviwònman → 🔒 Verouye konvèsasyon.":"Ты ещё не задал PIN. Перейди в Настройки → 🔒 Заблокировать чат.","Ou refize pèmisyon kontak yo. Pou sinkronize, bay NEVIATALK ":"Ты отклонил разрешение на контакты. Для синхронизации дай NEVIATALK ","Ou sispann suiv ":"Ты отписался от ","Ou sispann suiv chèn « ":"Ты отписался от канала «","Ou sèten ou vle efase mesaj sa a ?":"Ты уверен, что хочешь удалить это сообщение?","Ou sèten ou vle efase piblikasyon sa a ?":"Ты уверен, что хочешь удалить эту публикацию?","Ou sèten ou vle kite gwoup « ":"Ты уверен, что хочешь покинуть группу «","Ouvri":"Открыть","PIN aktif · ":"PIN активен · ","PIN lan chanje 🔒":"PIN изменён 🔒","PIN lan mete 🔒":"PIN задан 🔒","PIN lan pa bon. Eseye ankò (":"PIN неверный. Попробуй ещё раз (","PIN lan pa bon. Rete tann ":"PIN неверный. Подожди ","PIN lan retire. Konvèsasyon yo pa verouye ankò.":"PIN убран. Чаты больше не заблокированы.","Pa gen diskisyon ki koresponn ak rechèch la.":"Нет чатов, соответствующих поиску.","Pa gen lòt manm nan gwoup la pou w rele.":"В группе нет других участников для звонка.","Pa ka jwenn sèvè a (":"Не удаётся связаться с сервером (","Pa ka kopye tèks la.":"Не удаётся скопировать текст.","Pa ka pataje live la kounye a. Verifye koneksyon w.":"Сейчас нельзя поделиться эфиром. Проверь соединение.","Pa ka sere sonri a sou telefòn nan (espas plen ?).":"Не удаётся сохранить мелодию на телефоне (память заполнена?).","Pa ka verifye abòne w yo kounye a.":"Сейчас нельзя проверить твоих подписчиков.","Pa ka verifye aktyalizasyon an : ":"Не удаётся проверить обновление: ","Pa w":"Твоё","Patisipan : ":"Участники: ","Peze epi antre PIN ou pou w wè yo":"Нажми и введи PIN, чтобы их увидеть","Piblikasyon an efase.":"Публикация удалена.","Piblikasyon an parèt nan chèn nan ✅":"Публикация появляется в канале ✅","Poko ap swiv pèsonn. Louvri profil yon kontak epi peze « Suiv ».":"Ты пока ни на кого не подписан. Открой профиль контакта и нажми «Подписаться».","Poko gen abòne. Pataje NEVIATALK ak zanmi w yo pou yo suiv ou !":"Пока нет подписчиков. Поделись NEVIATALK с друзьями, чтобы они подписались на тебя!","Poko gen diskisyon. Peze bouton vèt la anba a dwat pou w kòmanse ":"Пока нет чатов. Нажми зелёную кнопку внизу справа, чтобы начать ","Poko gen lòt moun enskri. Envite zanmi w yo enstale NEVIATALK epi ":"Пока нет других зарегистрированных людей. Пригласи друзей установить NEVIATALK и ","Pwason":"Рыба","Retire ":"Убрать ","Retire PIN lan ? Tout konvèsasyon verouye yo ap deverouye.":"Убрать PIN? Все заблокированные чаты будут разблокированы.","Retire chwa a (retounen sou Klasik)":"Убрать выбор (вернуться к Классической)","Retire kontak la":"Убрать контакт","Retire sonri espesyal la (retounen sou pa defo a)":"Убрать особую мелодию (вернуться к мелодии по умолчанию)","Ritm":"Ритм","Se nimewo pa w sa a — ou pa bezwen ajoute tèt ou.":"Это твой собственный номер — себя добавлять не нужно.","Sesyon w ekspire. Enskri ankò pou kontinye.":"Твоя сессия истекла. Зарегистрируйся снова, чтобы продолжить.","Sinkronizasyon an pa mache : ":"Синхронизация не работает: ","Sinkronizasyon fini : ":"Синхронизация завершена: ","Sinkronizasyon fini : okenn kontak ou poko sou NEVIATALK.":"Синхронизация завершена: никого из твоих контактов пока нет в NEVIATALK.","Sinkronizasyon kontak la dezaktive.":"Синхронизация контактов выключена.","Sinkronizasyon kontak la mache sèlman nan app Android la, ":"Синхронизация контактов работает только в приложении Android, ","Sispann suiv":"Отписаться","Sispann tès la":"Остановить проверку","Solèy kouche":"Закат","Solèy leve":"Рассвет","Son an pare — peze « Anrejistre sonri a ». Li sere sou telefòn sa a sèlman.":"Звук готов — нажми «Сохранить мелодию». Он хранится только на этом телефоне.","Son entegre NEVIATALK":"Встроенный звук NEVIATALK","Son pa m":"Мой звук","Son sa a ap sone lè ":"Этот звук будет звучать, когда ","Son sa a ap sone pou tout apèl ki pa gen sonri espesyal. Peze ▶ pou w teste yon son.":"Этот звук будет звучать для всех звонков без особой мелодии. Нажми ▶, чтобы проверить звук.","Sonri a anrejistre : ":"Мелодия сохранена: ","Sonri espesyal la retire — apèl kontak sa a ap itilize sonri pa defo a.":"Особая мелодия убрана — для звонков этого контакта будет использоваться мелодия по умолчанию.","Sonri pa defo : ":"Мелодия по умолчанию: ","Sonri pa defo a retounen sou Klasik.":"Мелодия по умолчанию снова Классическая.","Suiv an retou":"Подписаться в ответ","Tcheke bwat resepsyon w (ak Spam), epi antre kòd 6 chif la isit la :":"Проверь входящие (и Спам), затем введи 6-значный код здесь:","Telechajman an kòmanse ⬇️ ":"Скачивание началось ⬇️ ","Telechajman nouvo vèsyon an ap kòmanse…":"Скачивание новой версии скоро начнётся…","Telefòn nan pa gen ase espas pou sere son sa a. Chwazi yon pi piti.":"На телефоне не хватает места для этого звука. Выбери поменьше.","Telefòn/navigatè sa a pa sipòte PIN sekirize a.":"Этот телефон/браузер не поддерживает защищённый PIN.","Teste ":"Проверить ","Ti pwen":"Точки","Tout itilizatè NEVIATALK":"Все пользователи NEVIATALK","Transfere bay ":"Переслать: ","Transfè a pa mache. Eseye ankò.":"Пересылка не сработала. Попробуй ещё раз.","Twòp PIN ki pa bon. Rete tann ":"Слишком много неверных PIN. Подожди ","Verifye koneksyon entènèt ou ak adrès sèvè a nan Anviwònman.":"Проверь подключение к интернету и адрес сервера в Настройках.","Verifye koneksyon w epi peze ↻ anlè a.":"Проверь соединение и нажми ↻ вверху.","Videyo a pa ka li. Chwazi yon lòt videyo.":"Видео нельзя прочитать. Выбери другое видео.","Videyo a twò gwo (limit ~8 Mo). Chwazi yon pi kout.":"Видео слишком большое (лимит ~8 МБ). Выбери покороче.","Voye lyen telechajman an ba li pou l enstale app la epi enskri : ":"Отправь ему ссылку для скачивания, чтобы он установил приложение и зарегистрировался: ","Vyolèt":"Фиолетовый","Vèsyon ou genyen an : <strong>":"Твоя версия: <strong>","Vèt fonse":"Тёмно-зелёный","Wouj fonse":"Тёмно-красный","Wè profil ":"Посмотреть профиль ","Yon moun":"Кто-то","Yè":"Вчера","anons live":"анонс эфира","ap ekri…":"печатает…","chèn ou a":"твой канал","enskri ak nimewo telefòn yo — y ap parèt isit la otomatikman.":"зарегистрироваться по номеру телефона — они появятся здесь автоматически.","estati w":"твой статус","foto pa w":"твоё фото","gen ":"","jodi a ":"сегодня ","kounye a":"сейчас","mande administratè a ba w kòd la.":"попроси код у администратора.","pa defo":"по умолчанию","pa nan navigatè a. Enstale APK NEVIATALK la pou w itilize l.":"не в браузере. Установи APK NEVIATALK, чтобы пользоваться этим.","pèmisyon li kontak telefòn ou yo lè l mande w.":"разрешение читать контакты твоего телефона, когда оно попросит.","pèsonalize":"своя","solèy":"солнце","sou NEVIATALK. Ou manke ":" в NEVIATALK. Тебе не хватает ","yo nan seksyon « Kontak telefòn mwen » an.":" в разделе «Мои контакты телефона».","yon nouvo mesaj, oswa envite zanmi w yo enstale NEVIATALK.":"новое сообщение или пригласи друзей установить NEVIATALK.","⏹️ Sispann anrejistreman an":"⏹️ Остановить запись","⚽ Aktivite":"⚽ Активности","✅ Ou ka fè live sou NEVIATALK ! Ekri yon tit epi peze « Kòmanse live ».":"✅ Ты можешь вести эфир в NEVIATALK! Напиши название и нажми «Начать эфир».","✏️ Tèks":"✏️ Текст","❤️ Senbòl":"❤️ Символы","➡️ Moun l ap swiv":"➡️ Подписки","⬇️ Mete ajou kounye a (vèsyon ":"⬇️ Обновить сейчас (версия ","🆕 Nouvo vèsyon ":"🆕 Новая версия ","🍔 Manje":"🍔 Еда","🎤 Audio":"🎤 Аудио","🎤 Vwa":"🎤 Голос","🎬 Videyo":"🎬 Видео","🐶 Bèt/Nati":"🐶 Животные/Природа","👋 Moun":"👋 Люди","👥 Abòne":"👥 Подписчики","👥 Gwoup · ":"👥 Группа · ","💡 Objè":"💡 Предметы","📄 Dokiman":"📄 Документ","📷 Foto":"📷 Фото","🔒 Chanje PIN":"🔒 Изменить PIN","🔒 Retire PIN":"🔒 Убрать PIN","🔓 Deverouye konvèsasyon":"🔓 Разблокировать чат","🔔 Sonri ":"🔔 Мелодия ","🔔 Sonri pa defo":"🔔 Мелодия по умолчанию","🔴 An dirèk — ":"🔴 В эфире — ","🔴 Kòmanse live (":"🔴 Начать эфир (","🔴 Mwen an live sou ":"🔴 Я в эфире на ","😀 Figi":"😀 Лица","🚗 Vwayaj":"🚗 Путешествия","30 jou":"30 дней","Admin":"Админ","Facebook":"Facebook","Live":"Эфир","NEVIATALK":"NEVIATALK","YouTube":"YouTube","🌐 Lang":"🌐 Язык","Lang app la":"Язык приложения","Chwazi lang ou vle app la pale a. Chanjman an fèt touswit, san w pa bezwen rekòmanse app la.":"Выбери язык, на котором будет говорить приложение. Изменение применяется сразу, без перезапуска приложения.","NEVIATALK vèsyon 1.7.2 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.7.2 : paramèt lang (Kreyòl Ayisyen, Français, English) nan Anviwònman. Anvan : sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK версия 1.7.2 — общайся в реальном времени с людьми, у которых то же приложение. Новое в 1.7.2: настройка языка (Kreyòl Ayisyen, Français, English) в Настройках. Ранее: показываются только имена, мелодия для каждого контакта, групповые звонки, заблокированные чаты, подписчики и эфиры.",") ✅ Kòmanse live la nan app ":") ✅ Начни эфир в приложении ","Telechaje dokiman an":"Скачать документ","Telechaje foto a":"Скачать фото","Telechaje vwa a":"Скачать голосовое","Efase piblikasyon an":"Удалить публикацию","🔒 Gwoup verouye":"🔒 Заблокированная группа","Li":"Прочитано","Rive":"Доставлено","NEVIATALK vèsyon 1.8.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.0 : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks ak koulè app la. Anvan : logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK версия 1.8.0 — общайся в реальном времени с людьми, у которых то же приложение. Новое в 1.8.0: блокировка контактов и чёрный список, конфиденциальность статуса, повторные публикации и упоминания в статусах, редактирование сообщений в течение 15 минут, шрифт текста и цвет приложения. Ранее: логотип NEVIATALK, настройки языка, показываются только имена, мелодия для каждого контакта, групповые звонки, заблокированные чаты, подписчики и эфиры.","🚫 Bloke kontak la":"🚫 Заблокировать контакт","✅ Debloke kontak la":"✅ Разблокировать контакт","🚫 Lis nwa":"🚫 Чёрный список","Debloke":"Разблокировать","🚫 Mesaj kache":"🚫 Скрытое сообщение","Moun ou bloke yo pa ka voye w mesaj ni rele w, epi yo pa parèt nan lis kontak ak diskisyon w yo ankò.":"Люди, которых ты заблокировал, больше не могут писать или звонить тебе и больше не появляются в твоих контактах и чатах.","Nan gwoup yo, mesaj moun ou bloke yo ap kache nan ekran pa w sèlman ; lòt manm yo ap kontinye wè yo.":"В группах сообщения заблокированных тобой людей скрыты только на твоём экране; другие участники продолжат их видеть.","Poko gen moun ou bloke.":"Ты пока никого не заблокировал.","Wè epi debloke moun ou te bloke yo.":"Посмотри и разблокируй людей, которых ты заблокировал."," moun bloke":" заблокировано","Bloke ":"Заблокировать "," ? Moun sa a pa ap ka voye w mesaj ni rele w ankò, epi li pa ap parèt nan lis kontak ak diskisyon w yo. Nan gwoup yo, mesaj li yo ap kache nan ekran pa w. Ou ka debloke l nenpòt lè nan Anviwònman → 🚫 Lis nwa.":"? Этот человек больше не сможет писать или звонить тебе и больше не будет появляться в твоих контактах и чатах. В группах его сообщения будут скрыты на твоём экране. Ты можешь разблокировать его в любое время в Настройки → 🚫 Чёрный список.","Debloke ":"Разблокировать "," ? Moun sa a ap ka voye w mesaj epi rele w ankò.":"? Этот человек снова сможет писать и звонить тебе.","Ou bloke ":"Ты заблокировал ","Ou debloke ":"Ты разблокировал ",". Debloke l nan Anviwònman → 🚫 Lis nwa pou w pale avè l ankò.":". Разблокируй его в Настройки → 🚫 Чёрный список, чтобы снова с ним общаться.","👁 Vi prive estati":"👁 Конфиденциальность статуса","👁 Vi prive estati : ":"👁 Конфиденциальность статуса: ","👁 Odyans : ":"👁 Аудитория: ","Chwazi odyans estati a":"Выбрать аудиторию статуса","Tout moun":"Все","Eksepte...":"Кроме...","Sèlman...":"Только...","Tout moun ki gen NEVIATALK ka wè estati w yo.":"Все, у кого есть NEVIATALK, могут видеть твои статусы.","Sèlman kontak ou yo ka wè estati w yo.":"Только твои контакты могут видеть твои статусы.","Tout moun eksepte moun ou chwazi yo.":"Все, кроме выбранных тобой людей.","Sèlman moun ou chwazi yo ka wè estati w yo.":"Только выбранные тобой люди могут видеть твои статусы.","Chwazi ki moun ki ka wè estati w yo.":"Выбери, кто может видеть твои статусы.","Eksepte ":"Кроме ","Sèlman ":"Только "," kontak":" контакт(ов)","Eksepte moun sa yo":"Кроме этих людей","Sèlman moun sa yo":"Только эти люди","Moun ou chwazi yo pa ap wè estati w yo.":"Выбранные тобой люди не будут видеть твои статусы.","Sèlman moun ou chwazi yo ap wè estati w yo.":"Только выбранные тобой люди будут видеть твои статусы.","Chwazi omwen yon kontak pou « Sèlman... ».":"Выбери хотя бы один контакт для «Только...».","Vi prive estati a anrejistre ✅":"Конфиденциальность статуса сохранена ✅","Pibliye yon estati tèks, foto, audio oswa videyo (foto ak videyo soti nan galri a). Chwazi ki moun ki ka wè l ak bouton Vi prive a, epi l ap disparèt otomatikman apre 24 èdtan.":"Опубликуй текстовый, фото-, аудио- или видеостатус (фото и видео — из галереи). Выбери, кто может его видеть, кнопкой конфиденциальности, а через 24 часа он исчезнет автоматически.","@ Mansyone":"@ Упомянуть","Mansyone nan estati a":"Упоминание в статусе","Chwazi kontak ak gwoup ou vle mansyone yo. Y ap resevwa yon notifikasyon.":"Выбери контакты и группы, которые хочешь упомянуть. Они получат уведомление.","Retire mansyon an":"Убрать упоминание"," mansyone w nan estati li 📣":" упомянул(а) тебя в своём статусе 📣"," mansyone gwoup ":" упомянул(а) группу "," nan estati li 📣":" в своём статусе 📣","Gwoup sa a pa disponib.":"Эта группа недоступна.","↪️ Repataje":"↪️ Поделиться снова","↪️ Repataje depi":"↪️ Повторная публикация от","Estati a repataje ✅ Li parèt nan estati pa w kounye a.":"Статус опубликован снова ✅ Теперь он появляется в твоих статусах.","Ap repataje…":"Повторная публикация…","✏️ Modifye":"✏️ Изменить","✏️ Modifye mesaj la":"✏️ Изменить сообщение","Ou ka modifye yon mesaj pandan 15 minit apre w voye l.":"Сообщение можно редактировать в течение 15 минут после отправки.","15 minit yo pase : ou pa ka modifye mesaj sa a ankò.":"15 минут прошли: это сообщение больше нельзя редактировать.","Anrejistre":"Сохранить","Ap anrejistre…":"Сохранение…","Mesaj la pa ka vid.":"Сообщение не может быть пустым.","Mesaj la modifye ✅":"Сообщение изменено ✅","modifye":"изменено","🔤 Polis":"🔤 Шрифт","Chwazi polis ak gwosè tèks ou pi renmen an. Li aplike nan tout app la.":"Выбери любимый шрифт и размер текста. Это применяется ко всему приложению.","Defò":"По умолчанию","Serif":"С засечками","Monospace":"Моноширинный","Awondi":"Округлый","Elegan":"Элегантный","Gwosè tèks":"Размер текста","Gwosè tèks : Ti":"Размер текста: маленький","Gwosè tèks : Nòmal":"Размер текста: обычный","Gwosè tèks : Gwo":"Размер текста: большой","Bonjou ! Sa a se yon egzanp tèks NEVIATALK.":"Привет! Это пример текста NEVIATALK.","🎨 Koulè app la":"🎨 Цвет приложения","Koulè klavye telefòn nan menm depann de paramèt telefòn ou; isit la w chanje koulè NEVIATALK la, enkli ba kote w ekri mesaj la.":"Цвет клавиатуры телефона зависит от настроек твоего телефона; здесь ты меняешь цвет NEVIATALK, включая панель, где пишешь сообщения.","Mov":"Фиолетовый","Vèt":"Зелёный","Ble":"Синий","Woz":"Розовый","Oranj":"Оранжевый","Wouj":"Красный","Fini":"Готово"," chwazi":" выбрано","Peyi ou":"Твоя страна","Peyi moun nan":"Страна собеседника","Kòd peyi a":"Код страны","Egzanp : +351":"Пример: +351","Egzanp : 3456 7890":"Пример: 3456 7890","Ou ka enskri depi nenpòt peyi ak nimewo w ak email ou. Chwazi peyi w, epi ekri nimewo w san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.":"Ты можешь зарегистрироваться из любой страны по своему номеру и email. Выбери свою страну, затем введи номер без кода страны. Если ты уже ввёл полный номер с +, мы сохраним его как есть.","Ou ka ajoute yon moun depi nenpòt peyi ak nimewo li. Chwazi peyi moun nan, epi ekri nimewo li san kòd peyi a. Si w deja ekri nimewo konplè a ak +, n ap respekte l.":"Ты можешь добавить человека из любой страны по его номеру. Выбери страну собеседника, затем введи его номер без кода страны. Если ты уже ввёл полный номер с +, мы сохраним его как есть.","Ekri yon nimewo telefòn ki valab pou peyi w chwazi a.":"Введи действительный номер телефона для выбранной страны.","Ekri kòd peyi a (egzanp : +351) epi yon nimewo telefòn ki valab.":"Введи код страны (пример: +351) и действительный номер телефона.","Ekri non moun nan ak yon nimewo telefòn ki valab pou peyi w chwazi a.":"Введи имя человека и действительный номер телефона для выбранной страны.","Ekri kòd peyi a (egzanp : +351) epi nimewo moun nan.":"Введи код страны (пример: +351) и номер собеседника.","NEVIATALK vèsyon 1.8.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.8.1 : enskripsyon entènasyonal ak selektè peyi, pou moun nan tout peyi yo itilize nimewo ak email yo. Anvan : bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, paramèt lang, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK версия 1.8.1 — общайся в реальном времени с людьми, у которых то же приложение. Новое в 1.8.1: международная регистрация с выбором страны, чтобы люди в каждой стране могли использовать свой номер и email. Ранее: блокировка контактов и чёрный список, конфиденциальность статуса, повторные публикации и упоминания в статусах, редактирование сообщений в течение 15 минут, шрифт текста, цвет приложения, логотип NEVIATALK, настройки языка, показываются только имена людей, мелодия для каждого контакта, групповые звонки, заблокированные чаты, подписчики и эфиры.","NEVIATALK vèsyon 1.9.0 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.0 : 13 lang — Kreyòl Ayisyen (pa defo), Français, English, Español, Português, Deutsch, Italiano, Nederlands, العربية, 中文, 日本語, 한국어, Русский — chak moun ka mete app la nan lang rejyon li. Anvan : enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK версия 1.9.0 — общайся в реальном времени с людьми, у которых то же приложение. Новое в 1.9.0: 13 языков — Kreyòl Ayisyen (по умолчанию), Français, English, Español, Português, Deutsch, Italiano, Nederlands, العربية, 中文, 日本語, 한국어, Русский — каждый может установить приложение на языке своего региона. Ранее: международная регистрация с выбором страны, блокировка контактов и чёрный список, конфиденциальность статуса, повторные публикации и упоминания в статусах, редактирование сообщений в течение 15 минут, шрифт текста, цвет приложения, логотип NEVIATALK, показываются только имена людей, мелодия для каждого контакта, групповые звонки, заблокированные чаты, подписчики и эфиры."};
+/* 2.15.1 : parite i18n — 2 kle sa yo te manke nan 10 lang */
+Object.assign(I18N_DICT.es, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "No has usado NEVIATALK desde hace 30 días. Vuelve a iniciar sesión para continuar.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Tu sesión ha caducado. Vuelve a iniciar sesión para continuar."});
+Object.assign(I18N_DICT.pt, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Você não usa o NEVIATALK há 30 dias. Entre novamente para continuar.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Sua sessão expirou. Entre novamente para continuar."});
+Object.assign(I18N_DICT.de, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Du hast NEVIATALK seit 30 Tagen nicht genutzt. Melde dich erneut an, um fortzufahren.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Deine Sitzung ist abgelaufen. Melde dich erneut an, um fortzufahren."});
+Object.assign(I18N_DICT.it, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Non usi NEVIATALK da 30 giorni. Accedi di nuovo per continuare.", "Sesyon w ekspire. Rekonekte pou kontinye.": "La tua sessione è scaduta. Accedi di nuovo per continuare."});
+Object.assign(I18N_DICT.nl, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Je hebt NEVIATALK al 30 dagen niet gebruikt. Log opnieuw in om door te gaan.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Je sessie is verlopen. Log opnieuw in om door te gaan."});
+Object.assign(I18N_DICT.ar, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "لم تستخدم NEVIATALK منذ 30 يومًا. سجّل الدخول مجددًا للمتابعة.", "Sesyon w ekspire. Rekonekte pou kontinye.": "انتهت جلستك. سجّل الدخول مجددًا للمتابعة."});
+Object.assign(I18N_DICT.zh, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "你已 30 天未使用 NEVIATALK。请重新登录以继续。", "Sesyon w ekspire. Rekonekte pou kontinye.": "你的会话已过期。请重新登录以继续。"});
+Object.assign(I18N_DICT.ja, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "30日間NEVIATALKを使用していません。続けるには再度ログインしてください。", "Sesyon w ekspire. Rekonekte pou kontinye.": "セッションの有効期限が切れました。続けるには再度ログインしてください。"});
+Object.assign(I18N_DICT.ko, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "30일 동안 NEVIATALK를 사용하지 않았습니다. 계속하려면 다시 로그인하세요.", "Sesyon w ekspire. Rekonekte pou kontinye.": "세션이 만료되었습니다. 계속하려면 다시 로그인하세요."});
+Object.assign(I18N_DICT.ru, {"Ou pa t itilize NEVIATALK depi 30 jou. Rekonekte pou kontinye.": "Вы не пользовались NEVIATALK 30 дней. Войдите снова, чтобы продолжить.", "Sesyon w ekspire. Rekonekte pou kontinye.": "Ваша сессия истекла. Войдите снова, чтобы продолжить."});
 /* 1.9.1 : nouvo tèks (yon sèl kont pa email) */
 Object.assign(I18N_DICT.fr, {"Yon sèl kont pa email.":"Un seul compte par email.","Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa enskri ak nimewo kont ou a.":"Cet email a déjà un compte NEVIATALK. Utilisez un autre email, ou inscrivez-vous avec le numéro de votre compte.","NEVIATALK vèsyon 1.9.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.1 : yon sèl kont pa email — yon moun pa ka ouvri plizyè kont ak menm email la. Anvan : 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK version 1.9.1 — discutez en temps réel avec les personnes qui ont la même application. Nouveauté 1.9.1 : un seul compte par email — impossible d'ouvrir plusieurs comptes avec le même email. Avant : 13 langues (créole haïtien par défaut), inscription internationale avec sélecteur de pays, blocage de contacts et liste noire, confidentialité des statuts, repartage et mentions dans les statuts, modification des messages pendant 15 minutes, police de texte, couleur de l'application, logo NEVIATALK, seuls les noms des personnes s'affichent, sonnerie par contact, appels de groupe, conversations verrouillées, abonnés et directs."});
 Object.assign(I18N_DICT.en, {"Yon sèl kont pa email.":"One account per email.","Email sa a deja gen yon kont NEVIATALK. Itilize yon lòt email, oswa enskri ak nimewo kont ou a.":"This email already has a NEVIATALK account. Use another email, or register with your account's phone number.","NEVIATALK vèsyon 1.9.1 — pale an tan reyèl ak moun ki gen menm app la. Nouvo nan 1.9.1 : yon sèl kont pa email — yon moun pa ka ouvri plizyè kont ak menm email la. Anvan : 13 lang (Kreyòl Ayisyen pa defo), enskripsyon entènasyonal ak selektè peyi, bloke kontak ak lis nwa, vi prive estati, repataje ak mansyone nan estati, modifye mesaj pandan 15 minit, polis tèks, koulè app la, logo NEVIATALK, sèlman non moun yo parèt, sonri pa kontak, apèl gwoup, konvèsasyon verouye, abòne ak live.":"NEVIATALK version 1.9.1 — chat in real time with people who have the same app. New in 1.9.1: one account per email — you cannot open several accounts with the same email. Before: 13 languages (Haitian Creole by default), international registration with a country selector, contact blocking and blacklist, status privacy, resharing and mentions in statuses, editing messages for 15 minutes, text font, app color, NEVIATALK logo, only people's names are shown, ringtone per contact, group calls, locked conversations, followers and live."});
@@ -3279,13 +3290,15 @@ function connectWs() {
   state.ws = ws;
   ws.onopen = () => {
     state.wsRetryMs = 1000;
-    // 2.14.9 : rafrechi prezans (pwen vèt) chak 30 segonn
+    // 2.15.1 : prezans an tan reyèl vini via WS ; poll HTTP la
+    // se sèlman yon filet sekirite — 60s, epi pa lè app la kache
+    // (li te chaje kontak+konvèsasyon chak 30s san rete).
     clearInterval(state.presenceTimer);
     state.presenceTimer = setInterval(() => {
-      if (!state.token) return;
+      if (!state.token || document.hidden) return;
       loadContacts().catch(() => {});
       loadConversations().catch(() => {});
-    }, 30000);
+    }, 60000);
     flushWsQueue(); // 2.3.0 : siyal an atant (repons apèl depi notifikasyon)
     loadContacts().catch(() => {});
     loadConversations().catch(() => {});
@@ -9561,7 +9574,8 @@ function ensureLiveViewerVideoPlaying(force) {
     // 2) Videyo a ap jwe : demute pou son an pase. Si demute a
     // mete l an poz (politique autoplay), remete muted epi rejwe ;
     // son an ap aktive sou premye tape itilizatè a (kontwòl yo).
-    if (v.muted && !liveSession.viewerUserMuted) {
+    if (v.muted && !liveSession.viewerUserMuted &&
+        !liveSession.audioRelayActive) { // 2.15.1 pa doub son PCM
       v.muted = false;
       try { await v.play(); } catch {}
       if (v.paused) {
@@ -9581,14 +9595,16 @@ function ensureLiveViewerVideoPlaying(force) {
 function liveViewerGestureUnmute() {
   if (!liveIsViewer() || !liveSession) return;
   liveSession.viewerUserMuted = false;
-  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!liveAudioPlayback.ctx){liveAudioPlayback.ctx=new AC();liveAudioPlayback.gain=liveAudioPlayback.ctx.createGain();liveAudioPlayback.gain.gain.value=1.4;liveAudioPlayback.gain.connect(liveAudioPlayback.ctx.destination);}if(liveAudioPlayback.ctx)liveAudioPlayback.ctx.resume();}catch{}
+  ensureLiveAudioPlayback(); resumeLiveAudioRelay(); // 2.15.1
   requestLiveAudioFallback(true);
   resumeLiveAudioRelay(); // 2.12.7
   const v = $('live-video');
   if (!v) return;
   liveSession.viewerUserMuted = false;
   if (v.muted || v.paused) {
-    v.muted = false;
+    // 2.15.1 : si relè PCM la aktif, son an pase via WebAudio ;
+    // videyo a rete muted pou pa gen doub son.
+    v.muted = !!liveSession.audioRelayActive;
     liveSession.viewerNeedsGestureUnmute = false;
     v.play().catch(() => ensureLiveViewerVideoPlaying(true));
   }
@@ -9698,6 +9714,7 @@ function requestLiveFrameFallback() {
   ensureLiveFrameImg(); startLiveSnapshotPoll();
   const waitNote = $('live-frame-note');
   if (waitNote && !liveSession.frameReceivedAt) {
+    liveSession.frameNoteHidden = false;
     waitNote.textContent = trText('Ap tann imaj live la…');
     waitNote.classList.remove('hidden');
   }
@@ -9737,7 +9754,7 @@ function startLiveSnapshotPoll(){
         if(d&&d.hasFrame&&d.data)handleLiveFrame({liveId:liveSession.id,data:d.data,seq:d.seq,viaSnapshot:true});
       }catch{}
     }
-    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,2500);
+    if(liveIsViewer())liveSnapshotTimer=setTimeout(tick,4000); // 2.15.1
   };
   liveSnapshotTimer=setTimeout(tick,2000);
 }
@@ -9747,6 +9764,11 @@ function handleLiveFrame(msg) {
       typeof msg.data !== 'string' || !msg.data) return;
   const img = ensureLiveFrameImg();
   if (!img) return;
+  // 2.15.1 : inyore imaj ki rive an reta / snapshot ki pi vye
+  // pase dènye imaj WS la (yo te fè imaj la sote an aryè).
+  if (msg.seq && liveSession.lastFrameSeq &&
+      Number(msg.seq) <= liveSession.lastFrameSeq) return;
+  if (msg.seq) liveSession.lastFrameSeq = Number(msg.seq);
   if (!liveSession.frameReceivedAt) console.log('[live-frame] first frame seq=' + (msg.seq||0));
   liveSession.frameReceivedAt = Date.now();
   if (!msg.viaSnapshot) liveSession.wsFrameAt = Date.now();
@@ -9773,10 +9795,11 @@ function handleLiveFrame(msg) {
         if(!bmp){bmp=await new Promise((res,rej)=>{const im=new Image();const u=URL.createObjectURL(blob);im.onload=()=>{URL.revokeObjectURL(u);res(im);};im.onerror=(e)=>{URL.revokeObjectURL(u);rej(e);};im.src=u;});}
         const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight;
         if(bw&&bh){
-          if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
-          const cctx=cv.getContext('2d',{alpha:false});
-          if(cctx)cctx.drawImage(bmp,0,0,bw,bh);
-          cv.classList.remove('hidden');img.classList.add('hidden');
+          if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;cv._ctx=null;}
+          if(!cv._ctx)cv._ctx=cv.getContext('2d',{alpha:false});
+          if(cv._ctx)cv._ctx.drawImage(bmp,0,0,bw,bh);
+          if(cv.classList.contains('hidden'))cv.classList.remove('hidden');
+          if(!img.classList.contains('hidden'))img.classList.add('hidden');
           const back=$('live-frame-fallback-2');if(back)back.classList.add('hidden');
         }
         if(bmp.close)try{bmp.close();}catch{}
@@ -9786,8 +9809,11 @@ function handleLiveFrame(msg) {
     draw();
   }
   liveSession.frameFallbackAt = Date.now();
-  const note = $('live-frame-note');
-  if (note) { note.classList.add('hidden'); note.classList.remove('big-tap'); }
+  if (!liveSession.frameNoteHidden) {
+    liveSession.frameNoteHidden = true;
+    const note = $('live-frame-note');
+    if (note) { note.classList.add('hidden'); note.classList.remove('big-tap'); }
+  }
 }
 function hostAutoStartLiveRelay(reason) {
   if (!liveSession || liveSession.role !== 'host' ||
@@ -9847,13 +9873,23 @@ let liveFrameRelayTimer = null;
 let liveFrameRelayBusy = false;
 let liveFrameRelaySeq = 0;
 let liveFrameRelayCanvas = null;
+function liveWsBuffered() {
+  return state.ws && state.ws.readyState === WebSocket.OPEN
+    ? (state.ws.bufferedAmount || 0) : 0;
+}
 function liveFrameRelayFps() {
-  // 2.14.17 : 6fps lè buffer ba (imaj dous), 3fps lè l wo.
-  const buf=state.ws&&state.ws.readyState===WebSocket.OPEN?(state.ws.bufferedAmount||0):0;
-  if(buf>96*1024)return 2;
-  if(buf>48*1024)return 3;
-  if(buf>24*1024)return 4;
-  return 6;
+  // 2.15.1 : 8fps (448x252) lè buffer ba, desann otomatikman
+  // lè uplink la plen — son an (42Ko/s) toujou pase anvan imaj.
+  const buf = liveWsBuffered();
+  if (buf > 192 * 1024) return 2;
+  if (buf > 96 * 1024) return 3;
+  if (buf > 48 * 1024) return 5;
+  if (buf > 24 * 1024) return 6;
+  return 8;
+}
+function liveFrameQuality() {
+  // 2.15.1 : q0.38 nòmal, q0.30 lè buffer la wo (imaj pi lejè).
+  return liveWsBuffered() > 48 * 1024 ? 0.30 : 0.38;
 }
 function stopLiveFrameRelay() {
   if (liveFrameRelayTimer) clearTimeout(liveFrameRelayTimer);
@@ -9917,7 +9953,7 @@ function sendLiveFrameRelayFrame() {
   // chemen HTTP 2.14.12 la pa janm rive mache (ekran nwa).
   const ws = state.ws;
   if (ws && ws.readyState === WebSocket.OPEN &&
-      (ws.bufferedAmount || 0) > 64 * 1024) return; // drop
+      (ws.bufferedAmount || 0) > 96 * 1024) return; // drop adaptatif
   const src = liveRelayDrawable();
   const srcW = src && (src.videoWidth || src.width) || 0;
   const srcH = src && (src.videoHeight || src.height) || 0;
@@ -9959,7 +9995,7 @@ function sendLiveFrameRelayFrame() {
               ts: Date.now(), w: liveFrameRelayCanvas.width,
               h: liveFrameRelayCanvas.height,
               appVersion: APP_VERSION, data: btoa(bin) });
-          }, 'image/jpeg', 0.4);
+          }, 'image/jpeg', liveFrameQuality());
         }).catch(() => { liveFrameRelayBusy = false; });
       }
     } catch {}
@@ -9995,7 +10031,7 @@ function sendLiveFrameRelayFrame() {
     if (!blob || !liveSession || liveSession.id !== liveId ||
         liveSession.role !== 'host') return;
     if ((state.ws && state.ws.bufferedAmount || 0) >
-        64 * 1024) return; // drop frame, kite plas pou son, pa anpile
+        96 * 1024) return; // drop frame, kite plas pou son, pa anpile
     try {
       const buf = new Uint8Array(await blob.arrayBuffer());
       let bin = '';
@@ -10008,7 +10044,7 @@ function sendLiveFrameRelayFrame() {
         seq: ++liveFrameRelaySeq, ts: Date.now(), w, h,
         appVersion: APP_VERSION, data: btoa(bin) });
     } catch {}
-  }, 'image/jpeg', 0.4);
+  }, 'image/jpeg', liveFrameQuality());
 }
 
 /* 2.12.7 : RELÈ SON SEKOU live ofisyèl la (tout sous yo, 2.12.9).
@@ -10053,15 +10089,23 @@ function liveAudioRelayNeedsGesture() {
   return !!(liveSession && liveSession.audioRelayGestureNeeded &&
     !liveSession.viewerUserMuted);
 }
+let liveAudioButtonState = '';
 function updateLiveAudioButton() {
   const b = $('btn-live-viewer-sound'); if (!b) return;
   const muted = !!(liveSession && liveSession.viewerUserMuted);
+  const needs = liveAudioRelayNeedsGesture() ||
+    !!(liveSession && liveSession.viewerNeedsGestureUnmute);
+  // 2.15.1 : pa touche DOM la si eta a pa chanje (li te rele
+  // sou chak chunk son, 8 fwa pa segonn).
+  const key = (muted ? 'm' : 'u') + (needs ? 'g' : '');
+  if (key === liveAudioButtonState &&
+      b.textContent === (muted ? '🔇' : '🔊')) return;
+  liveAudioButtonState = key;
   b.textContent = muted ? '🔇' : '🔊';
   b.setAttribute('aria-label', trText(muted ?
     'Aktive son an' : 'Koupe son an'));
   b.setAttribute('aria-pressed', muted ? 'true' : 'false');
-  b.classList.toggle('needs-gesture', liveAudioRelayNeedsGesture() ||
-    !!(liveSession && liveSession.viewerNeedsGestureUnmute));
+  b.classList.toggle('needs-gesture', needs);
 }
 function toggleLiveViewerSound() {
   if (!liveSession) return;
@@ -10076,22 +10120,142 @@ function toggleLiveViewerSound() {
   if (v) v.muted = liveSession.viewerUserMuted ||
     !!liveSession.audioRelayActive;
   if (liveAudioPlayback.gain) liveAudioPlayback.gain.gain.value =
-    liveSession.viewerUserMuted ? 0 : 1;
+    liveSession.viewerUserMuted ? 0 : LIVE_AUDIO_GAIN;
   if (liveAudioPlayback.audio) liveAudioPlayback.audio.muted =
     !!liveSession.viewerUserMuted;
   if (!liveSession.viewerUserMuted) resumeLiveAudioRelay();
   updateLiveAudioButton(); renderLiveViewerPanel();
 }
+/* 2.15.1 : SCHEDULER SON ESPEKTATÈ A REFE.
+   Kòz pwoblèm nan : ansyen kòd la te drop tout chunk depi
+   nextAt te >0.6s devan currentTime. Apre yon queue flush
+   (16 chunk = 2s pwograme yon kou) oswa yon ti reta rezo,
+   nextAt rete >0.6s devan pandan lontan epi prèske tout
+   chunk yo te drop — son an te parèt absan/koupe malgre
+   sèvè a te relè yo. Kounye a :
+   - pa janm drop yon chunk pou reta <2s ;
+   - si nextAt derive (an aryè, oswa >2s devan), nou reset
+     timeline la sou currentTime+0.06 epi nou kanpe sous ki
+     te deja pwograme yo (pa gen doub son) ;
+   - PCM 16kHz la resample MANYÈLMAN sou ctx.sampleRate la
+     (48kHz sou pifò telefòn) epi buffer a kreye sou menm
+     rate la — pa gen depandans sou resampling WebView la ;
+   - gain 1.2 pa defo, unmuted pa defo (viewerUserMuted=false
+     depi join nan), resume sou join + visibility + tape ;
+   - queue a flush lè ctx la vin running, li kenbe maksimòm
+     2s (pi vye yo drop sèlman si l depase 2s). */
+/* LIVE-AUDIO-PURE-START (teste pa test-live-audio.js) */
+const LIVE_AUDIO_GAIN = 1.2;
+const LIVE_AUDIO_MAX_AHEAD_S = 2;
+const LIVE_AUDIO_LEAD_S = 0.06;
+function livePcmDecode(bytes) {
+  const n = Math.floor(bytes.byteLength / 2);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, n * 2);
+  const out = new Float32Array(n);
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const v = view.getInt16(i * 2, true) / 32768; // Int16 LE
+    out[i] = v; sum += v * v;
+  }
+  return { samples: out, rms: n ? Math.sqrt(sum / n) : 0 };
+}
+function livePcmResample(samples, inRate, outRate) {
+  if (!samples.length || !inRate || !outRate || inRate === outRate) {
+    return samples;
+  }
+  const outLen = Math.max(1,
+    Math.round(samples.length * outRate / inRate));
+  const out = new Float32Array(outLen);
+  const ratio = inRate / outRate;
+  for (let i = 0; i < outLen; i++) {
+    const pos = i * ratio;
+    const j = Math.floor(pos);
+    const frac = pos - j;
+    const a = samples[j];
+    const b = j + 1 < samples.length ? samples[j + 1] : a;
+    out[i] = a + (b - a) * frac;
+  }
+  return out;
+}
+/* Deside ki lè chunk la dwe jwe. Retounen {start, nextAt,
+   reset} — reset=true vle di timeline la te derive epi sous
+   ki te pwograme yo dwe kanpe. Pa janm drop chunk la. */
+function liveAudioPlan(now, nextAt, duration) {
+  if (!nextAt || nextAt < now - 0.25 ||
+      nextAt - now > LIVE_AUDIO_MAX_AHEAD_S) {
+    const start = now + LIVE_AUDIO_LEAD_S;
+    return { start, nextAt: start + duration, reset: !!nextAt };
+  }
+  const start = Math.max(now + 0.02, nextAt);
+  return { start, nextAt: start + duration, reset: false };
+}
+/* LIVE-AUDIO-PURE-END */
 const liveAudioPlayback = { ctx:null, gain:null, nextAt:0,
   audio:null, mse:null, sourceBuffer:null, queue:[], format:null,
-  segment:null };
+  segment:null, sources:[], played:0, resets:0, lastRms:0,
+  resumeAt:0 };
+function ensureLiveAudioPlayback() {
+  const p = liveAudioPlayback;
+  if (p.ctx) {
+    if (p.gain) p.gain.gain.value =
+      (liveSession && liveSession.viewerUserMuted)
+        ? 0 : LIVE_AUDIO_GAIN;
+    return p;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try {
+    p.ctx = new AC();
+    p.gain = p.ctx.createGain();
+    p.gain.gain.value =
+      (liveSession && liveSession.viewerUserMuted)
+        ? 0 : LIVE_AUDIO_GAIN;
+    // Compresseur : gain 1.2 a pa dwe clip sou vwa fò yo.
+    if (p.ctx.createDynamicsCompressor) {
+      const comp = p.ctx.createDynamicsCompressor();
+      p.gain.connect(comp); comp.connect(p.ctx.destination);
+    } else p.gain.connect(p.ctx.destination);
+    p.nextAt = 0; p.sources = [];
+    console.log('[live-audio] viewer ctx rate=' +
+      p.ctx.sampleRate + ' state=' + p.ctx.state +
+      ' gain=' + p.gain.gain.value);
+  } catch { p.ctx = null; p.gain = null; return null; }
+  return p;
+}
+function stopLiveAudioSources() {
+  const p = liveAudioPlayback;
+  for (const src of p.sources || []) {
+    try { src.onended = null; src.stop(); } catch {}
+    try { src.disconnect(); } catch {}
+  }
+  p.sources = []; p.nextAt = 0;
+}
+function flushLiveAudioQueue() {
+  const p = liveAudioPlayback;
+  if (!p.ctx || p.ctx.state !== 'running' || !p.queue.length) return;
+  // Kenbe maksimòm 2s nan queue a : pi vye yo drop sèlman
+  // si total la depase 2s (chunk 125ms = 16 maksimòm).
+  let total = 0;
+  for (const c of p.queue) {
+    total += (c.bytes.byteLength / 2) / (c.sampleRate || 16000);
+  }
+  while (p.queue.length && total > LIVE_AUDIO_MAX_AHEAD_S) {
+    const c = p.queue.shift();
+    total -= (c.bytes.byteLength / 2) / (c.sampleRate || 16000);
+  }
+  const q = p.queue.splice(0);
+  for (const c of q) playLivePcmChunk(c.bytes, c.sampleRate);
+}
 function stopLiveAudioPlayback() {
   const p = liveAudioPlayback;
+  stopLiveAudioSources();
   if (p.audio) { try { p.audio.pause(); } catch {}
     try { URL.revokeObjectURL(p.audio.src); } catch {} }
   if (p.ctx) { try { p.ctx.close(); } catch {} }
   Object.assign(p, { ctx:null, gain:null, nextAt:0, audio:null,
-    mse:null, sourceBuffer:null, queue:[], format:null, segment:null });
+    mse:null, sourceBuffer:null, queue:[], format:null,
+    segment:null, sources:[], played:0, resets:0, lastRms:0 });
+  liveAudioButtonState = '';
   if (liveSession) { liveSession.audioRelayActive = false;
     liveSession.audioRelayGestureNeeded = false; }
 }
@@ -10099,20 +10263,29 @@ function resumeLiveAudioRelay() {
   const p = liveAudioPlayback; let ok = true;
   if (p.ctx && p.ctx.state === 'suspended') {
     ok = false;
-    p.ctx.resume().then(() => {
-      if (liveSession) { liveSession.audioRelayGestureNeeded = false;
-        liveSession.viewerNeedsGestureUnmute = false; }
-      updateLiveAudioButton(); renderLiveViewerPanel();
-    }).catch(() => {});
+    // Pa rele resume() sou chak chunk : maksimòm 1 fwa/500ms.
+    const now = Date.now();
+    if (now - (p.resumeAt || 0) > 500) {
+      p.resumeAt = now;
+      p.ctx.resume().then(() => {
+        if (liveSession) {
+          liveSession.audioRelayGestureNeeded = false;
+          liveSession.viewerNeedsGestureUnmute = false;
+        }
+        flushLiveAudioQueue(); updateLiveAudioButton();
+      }).catch(() => {});
+    }
+  } else if (p.ctx && p.ctx.state === 'running') {
+    flushLiveAudioQueue();
   }
   if (p.audio && p.audio.paused) {
     p.audio.muted = !!(liveSession && liveSession.viewerUserMuted);
     p.audio.play().then(() => {
       if (liveSession) liveSession.audioRelayGestureNeeded = false;
-      renderLiveViewerPanel();
+      updateLiveAudioButton();
     }).catch(() => {
       if (liveSession) liveSession.audioRelayGestureNeeded = true;
-      renderLiveViewerPanel();
+      updateLiveAudioButton();
     });
   }
   if (liveSession) liveSession.audioRelayGestureNeeded = !ok &&
@@ -10128,45 +10301,67 @@ function handleLiveAudio(msg) {
   if (!liveIsViewer() || !liveSession ||
       String(liveSession.id) !== String(msg.liveId) ||
       typeof msg.data !== 'string' || !msg.data) return;
-  liveSession.audioRelayActive = true; liveSession.audioCount=(liveSession.audioCount||0)+1;
+  const first = !liveSession.audioRelayActive;
+  liveSession.audioRelayActive = true;
+  liveSession.audioCount = (liveSession.audioCount || 0) + 1;
   liveSession.audioFallbackAt = Date.now();
-  const v = $('live-video'); if (v) v.muted = true; // pa doub son
+  // 2.15.1 : DOM sèlman lè eta a chanje (premye chunk) — pa
+  // sou chak chunk (8/s te ralanti app la).
+  if (first) {
+    const v = $('live-video'); if (v) v.muted = true; // pa doub son
+    updateLiveAudioButton();
+  }
   let bytes; try { bytes = b64ToBytes(msg.data); } catch { return; }
   if (msg.format === 'pcm') playLivePcmChunk(bytes,
     Number(msg.sampleRate) || 16000);
   else playLiveOpusChunk(bytes, msg);
-  updateLiveAudioButton();
 }
 function playLivePcmChunk(bytes, sampleRate) {
-  const p = liveAudioPlayback;
-  if (!p.ctx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    p.ctx = new AC(); p.gain = p.ctx.createGain();
-    p.gain.gain.value = liveSession.viewerUserMuted ? 0 : 1;
-    p.gain.connect(p.ctx.destination); p.nextAt = 0;
+  const p = ensureLiveAudioPlayback();
+  if (!p || !bytes || bytes.byteLength < 2) return;
+  if (p.ctx.state !== 'running') {
+    if (liveSession) liveSession.audioRelayGestureNeeded =
+      !liveSession.viewerUserMuted;
+    p.queue.push({ bytes, sampleRate });
+    if (p.queue.length > 32) p.queue.splice(0, p.queue.length - 32);
+    resumeLiveAudioRelay();
+    return;
   }
-  if (p.ctx.state === 'suspended') {
-    liveSession.audioRelayGestureNeeded = true;
-    p.ctx.resume().then(() => {
-      liveSession.audioRelayGestureNeeded = false;
-      renderLiveViewerPanel();
-    }).catch(() => {}); renderLiveViewerPanel();
+  if (liveSession && liveSession.audioRelayGestureNeeded) {
+    liveSession.audioRelayGestureNeeded = false;
+    updateLiveAudioButton();
   }
-  if(p.ctx.state!=='running'){p.queue.push({bytes,sampleRate});if(p.queue.length>16)p.queue.splice(0,p.queue.length-16);unlockLiveAudio();return;}
-  if(p.nextAt && p.nextAt-p.ctx.currentTime>0.6)return; // drop reta, pa kole
-  const n = Math.floor(bytes.byteLength / 2);
-  const view = new DataView(bytes.buffer, bytes.byteOffset, n*2);
-  const buf = p.ctx.createBuffer(1, n, sampleRate);
-  const ch = buf.getChannelData(0);
-  for (let i=0;i<n;i++) ch[i] = view.getInt16(i*2, true) / 32768;
+  const decoded = livePcmDecode(bytes);
+  p.lastRms = decoded.rms;
+  const outRate = p.ctx.sampleRate;
+  const samples = livePcmResample(decoded.samples,
+    sampleRate || 16000, outRate);
+  const buf = p.ctx.createBuffer(1, samples.length, outRate);
+  buf.getChannelData(0).set(samples);
+  const plan = liveAudioPlan(p.ctx.currentTime, p.nextAt,
+    buf.duration);
+  if (plan.reset) {
+    stopLiveAudioSources(); p.resets++;
+    console.log('[live-audio] viewer scheduler reset #' + p.resets +
+      ' ctx=' + p.ctx.state + ' rate=' + outRate);
+  }
   const src = p.ctx.createBufferSource(); src.buffer = buf;
   src.connect(p.gain);
-  const start = Math.max(p.ctx.currentTime + 0.08, p.nextAt || 0);
-  // Si nou an reta plis pase 1.5s, sote devan (senkro apwoksimatif).
-  p.nextAt = (start - p.ctx.currentTime > 1.5) ?
-    p.ctx.currentTime + 0.08 : start;
-  src.start(p.nextAt); p.nextAt += buf.duration;
+  p.sources.push(src);
+  src.onended = () => {
+    const i = p.sources.indexOf(src);
+    if (i >= 0) p.sources.splice(i, 1);
+  };
+  try { src.start(plan.start); } catch { return; }
+  p.nextAt = plan.nextAt;
+  p.played++;
+  if (p.played % 40 === 0) {
+    console.log('[live-diag] viewer audio played=' + p.played +
+      ' rms=' + decoded.rms.toFixed(4) +
+      ' ctx=' + p.ctx.state + ' rate=' + outRate +
+      ' ahead=' + (p.nextAt - p.ctx.currentTime).toFixed(2) +
+      ' resets=' + p.resets + ' queue=' + p.queue.length);
+  }
 }
 function resetLiveMse(mime, segment) {
   const p = liveAudioPlayback;
@@ -10253,6 +10448,88 @@ function sendLiveAudioChunk(format, data, extra) {
   sendWs(Object.assign({ kind:'live-audio', liveId:liveSession.id,
     format, ts:Date.now(), appVersion:APP_VERSION, data }, extra||{}));
 }
+/* 2.15.1 : RELÈ SON ANIMATÈ A — RMS + FALLBACK OTOMATIK.
+   Si RMS la rete prèske 0 pandan 3 segonn pandan sous la ta
+   dwe gen son (videyo galri a ap jwe, oswa mikwo a aktive),
+   nou chanje sous kaptire a otomatikman :
+     etap 0 : tras odiyo stream aktyèl la (captureStream/mikwo)
+     etap 1 : galri sèlman — createMediaElementSource sou
+              eleman videyo a dirèkteman (captureStream ka bay
+              yon tras an silans sou Android WebView)
+     etap 2 : mikwo a (getUserMedia) — dènye sekou
+   Chak etap eseye yon sèl fwa pa live ; log yo di RMS la ak
+   etap la pou nou ka wè ki sous ki mache sou telefòn nan. */
+let liveGalleryElementAudio = null; // {el, ctx, source} pèsistan
+function liveGalleryElementSource() {
+  const el = $('live-file-video');
+  if (!el) return null;
+  const cache = liveGalleryElementAudio;
+  if (cache && cache.el === el && cache.ctx &&
+      cache.ctx.state !== 'closed') return cache;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try {
+    const ctx = new AC();
+    const source = ctx.createMediaElementSource(el);
+    // Animatè a kontinye tande videyo a lokalman ; branch
+    // relè a konekte apa sou menm source la. ctx sa a pa
+    // janm fèmen (createMediaElementSource se yon sèl fwa
+    // pa eleman, epi fèmen l ta touye son eleman an nèt).
+    const monitor = ctx.createGain(); monitor.gain.value = 1;
+    source.connect(monitor); monitor.connect(ctx.destination);
+    el.muted = false; el.volume = 1;
+    liveGalleryElementAudio = { el, ctx, source };
+    console.log('[live-audio] host gallery element source ctx=' +
+      ctx.state + ' rate=' + ctx.sampleRate);
+    return liveGalleryElementAudio;
+  } catch (e) {
+    console.log('[live-audio] element source failed: ' +
+      (e && e.message));
+    return null;
+  }
+}
+function liveHostShouldHaveAudio() {
+  if (!liveSession || liveSession.waiting) return false;
+  if (liveSession.source === 'video' ||
+      liveSession.source === 'file' ||
+      liveSession.source === 'gallery') {
+    const el = $('live-file-video');
+    return !!(el && !el.paused && !el.ended &&
+      el.readyState >= 2 && el.volume > 0);
+  }
+  return true; // kamera/ekran : mikwo a ta dwe bay son
+}
+function checkLiveHostAudioSilence(relay, rms) {
+  relay.lastRms = rms;
+  if (rms >= 25) { // ~-62dBFS : gen son reyèl
+    relay.silentSince = 0; relay.heardAudio = true;
+    return;
+  }
+  if (!liveHostShouldHaveAudio()) { relay.silentSince = 0; return; }
+  const now = Date.now();
+  if (!relay.silentSince) { relay.silentSince = now; return; }
+  if (now - relay.silentSince < 3000 || relay.fallbackBusy) return;
+  const gallery = liveSession &&
+    (liveSession.source === 'video' ||
+     liveSession.source === 'file' ||
+     liveSession.source === 'gallery');
+  const cur = relay.stage || 0;
+  const next = gallery && cur < 1 ? 1 : cur < 2 ? 2 : 99;
+  console.log('[live-audio] host RMS silent 3s rms=' +
+    Math.round(rms) + ' stage ' + cur + '->' + next +
+    ' source=' + (liveSession && liveSession.source));
+  if (next === 99) { relay.silentSince = 0; relay.stage = 99;
+    if (liveSession) liveSession.audioRelayStage = 99; return; }
+  relay.fallbackBusy = true;
+  if (liveSession) liveSession.audioRelayStage = next;
+  restartLiveAudioRelay('rms-silent-stage-' + next);
+}
+function restartLiveAudioRelay(reason) {
+  if (!liveSession || liveSession.role !== 'host') return false;
+  console.log('[live-audio] host relay restart ' + (reason || ''));
+  stopLiveAudioRelay();
+  return startLiveAudioRelay();
+}
 function stopLiveAudioRelay() {
   const r = liveAudioRelay; liveAudioRelay = null;
   if (!r) return;
@@ -10260,107 +10537,210 @@ function stopLiveAudioRelay() {
     try { r.recorder.stop(); } catch {}
   }
   if (r.processor) { try { r.processor.disconnect(); } catch {} }
-  if (r.source) { try { r.source.disconnect(); } catch {} }
+  if (r.sourceNode && r.disconnectSource) {
+    try { r.sourceNode.disconnect(); } catch {}
+  } else if (r.sourceNode && r.processor) {
+    // Element source pèsistan : koupe sèlman branch relè a.
+    try { r.sourceNode.disconnect(r.processor); } catch {}
+  }
+  if (r.micStream) {
+    for (const t of r.micStream.getTracks()) {
+      try { t.stop(); } catch {}
+    }
+  }
+  if (r.workletUrl) { try { URL.revokeObjectURL(r.workletUrl); }
+    catch {} }
   if (r.resumeTimer) clearInterval(r.resumeTimer);
-  if (r.ctx) { try { r.ctx.close(); } catch {} }
+  if (r.ctx && r.ownsCtx) { try { r.ctx.close(); } catch {} }
   // 2.12.9 : PA efase audioRequesters isit la — startLiveAudioRelay
   // rele stop anvan l rekòmanse, epi efase demann yo te touye
   // son an (sendLiveAudioChunk te wè 0 demann epi l drop tout).
-  // Demann yo efase nan cleanupLiveLocal / lè yo vin vid.
 }
 function startLiveAudioRelay() {
   if (!liveSession || liveSession.role !== 'host' ||
       !liveSession.audioRequesters || !liveSession.audioRequesters.size)
-    return false; // 2.14.16 tout live, pa sèlman ofisyèl
-  const format = 'pcm'; // 2.14.16 PCM toujou, san MSE/opus
-  if (liveAudioRelay && liveAudioRelay.format === format &&
-      liveAudioRelay.liveId === liveSession.id) {
-    // Nouvo espektatè opus : rekòmanse segman an pou init la.
-    if (format === 'opus' && liveAudioRelay.restart) liveAudioRelay.restart();
+    return false;
+  if (liveAudioRelay && liveAudioRelay.liveId === liveSession.id) {
     return true;
   }
   stopLiveAudioRelay();
-  const stream = liveGalleryAudioStream();
-  if (!stream) return false;
-  const relay = { format, liveId:liveSession.id, seq:0,
-    segment:Date.now() };
+  const stage = liveSession.audioRelayStage || 0;
+  const relay = { format:'pcm', liveId:liveSession.id, seq:0,
+    segment:Date.now(), stage, sent:0, silentSince:0,
+    heardAudio:false, fallbackBusy:false, lastRms:0 };
   liveAudioRelay = relay;
-  if (format === 'opus' && window.MediaRecorder) {
-    let mime = '';
-    for (const m of ['audio/webm;codecs=opus','audio/webm',
-        'audio/mp4']) {
-      try { if (MediaRecorder.isTypeSupported(m)) { mime=m; break; } }
-      catch {}
+  const gallery = liveSession.source === 'video' ||
+    liveSession.source === 'file' ||
+    liveSession.source === 'gallery';
+  // Etap 1 (oswa element source la deja kreye : itilize l
+  // touswit, captureStream la ka an silans apre sa).
+  if (gallery && (stage === 1 || liveGalleryElementAudio)) {
+    const elSrc = liveGalleryElementSource();
+    if (elSrc) {
+      relay.stage = 1; liveSession.audioRelayStage = 1;
+      return startLivePcmRelay(relay,
+        { ctx: elSrc.ctx, node: elSrc.source, ownsCtx:false });
     }
-    if (mime) {
-      const startRecorder = () => {
-        if (liveAudioRelay !== relay) return;
-        relay.segment = Date.now(); let first = true;
-        try {
-          relay.recorder = new MediaRecorder(stream,
-            { mimeType:mime, audioBitsPerSecond:64000 });
-        } catch { relay.format='pcm'; startLivePcmRelay(relay, stream); return; }
-        relay.recorder.ondataavailable = async (e) => {
-          if (!e.data || !e.data.size) return;
-          try { sendLiveAudioChunk('opus',
-            bytesToB64(await e.data.arrayBuffer()),
-            { mime: mime.replace('codecs=','codecs="') +
-                (mime.includes('codecs=') ? '"' : ''),
-              seq:++relay.seq, segment:relay.segment,
-              init:first, durationMs:500 }); first=false; } catch {}
-        };
-        try { relay.recorder.start(500); } catch {}
-      };
-      relay.restart = () => {
-        if (relay.recorder && relay.recorder.state !== 'inactive') {
-          relay.recorder.onstop = startRecorder;
-          try { relay.recorder.stop(); } catch { startRecorder(); }
-        } else startRecorder();
-      };
-      startRecorder(); return true;
+    if (stage === 1) { // element source echwe : ale mikwo
+      liveSession.audioRelayStage = 2; relay.stage = 2;
     }
   }
-  relay.format = 'pcm';
-  return startLivePcmRelay(relay, stream);
+  if (relay.stage === 2 || stage === 2) {
+    relay.stage = 2;
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      console.log('[live-audio] host mic fallback unavailable');
+      liveSession.audioRelayStage = 99; return false;
+    }
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation:true, noiseSuppression:true },
+      video:false,
+    }).then((mic) => {
+      if (liveAudioRelay !== relay) {
+        for (const t of mic.getTracks()) { try { t.stop(); }
+          catch {} }
+        return;
+      }
+      relay.micStream = mic;
+      console.log('[live-audio] host mic fallback stream ok');
+      startLivePcmRelay(relay, { stream: mic });
+    }).catch((e) => {
+      console.log('[live-audio] host mic fallback denied: ' +
+        (e && e.message));
+      if (liveSession) liveSession.audioRelayStage = 99;
+      if (liveAudioRelay === relay) liveAudioRelay = null;
+    });
+    return true;
+  }
+  const stream = liveGalleryAudioStream();
+  if (!stream) {
+    // Pa gen tras ditou : si galri, eseye element source la ;
+    // sinon mikwo a (etap 2) olye nou rete an silans.
+    console.log('[live-audio] host no audio track, fallback');
+    liveSession.audioRelayStage = gallery ? 1 : 2;
+    liveAudioRelay = null;
+    return startLiveAudioRelay();
+  }
+  return startLivePcmRelay(relay, { stream });
 }
-function startLivePcmRelay(relay, stream) {
+function startLivePcmRelay(relay, opts) {
   const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return false;
+  if (!AC && !opts.ctx) return false;
   try {
-    relay.ctx = new AC();
-    relay.source = relay.ctx.createMediaStreamSource(stream);
-    relay.processor = relay.ctx.createScriptProcessor(2048,1,1);
+    relay.ctx = opts.ctx || new AC();
+    relay.ownsCtx = !opts.ctx;
+    relay.sourceNode = opts.node ||
+      relay.ctx.createMediaStreamSource(opts.stream);
+    relay.disconnectSource = !opts.node;
     const targetRate = 16000; let acc = [];
-    relay.processor.onaudioprocess = (e) => {
+    const handleSamples = (input) => {
       if (liveAudioRelay !== relay) return;
-      const input = e.inputBuffer.getChannelData(0);
       const ratio = relay.ctx.sampleRate / targetRate;
-      for (let i=0;i<input.length;i+=ratio) {
-        const v = Math.max(-1,Math.min(1,input[Math.floor(i)]));
-        acc.push(v < 0 ? v*32768 : v*32767);
+      for (let i = 0; i < input.length; i += ratio) {
+        const v = Math.max(-1, Math.min(1,
+          input[Math.floor(i)]));
+        acc.push(v < 0 ? v * 32768 : v * 32767);
       }
       while (acc.length >= 2000) {
-        const chunk = acc.splice(0,2000);
+        const chunk = acc.splice(0, 2000);
         const buf = new ArrayBuffer(4000);
         const view = new DataView(buf);
-        chunk.forEach((v,i)=>view.setInt16(i*2,v,true));
+        let sum = 0;
+        for (let i = 0; i < chunk.length; i++) {
+          view.setInt16(i * 2, chunk[i], true); // Int16 LE
+          sum += chunk[i] * chunk[i];
+        }
+        const rms = Math.sqrt(sum / chunk.length);
         sendLiveAudioChunk('pcm', bytesToB64(buf),
           { sampleRate:targetRate, seq:++relay.seq,
             segment:relay.segment, durationMs:125 });
-        relay.sent=(relay.sent||0)+1; if(relay.sent%40===0){let rms=0;chunk.forEach(v=>rms+=v*v);console.log('[live-diag] host audio chunks='+relay.sent+' rms='+Math.round(Math.sqrt(rms/chunk.length))+' ctx='+relay.ctx.state+' wsBuf='+(state.ws?state.ws.bufferedAmount:-1));}
+        relay.sent++;
+        if (relay.sent === 1 || relay.sent % 40 === 0) {
+          console.log('[live-diag] host audio chunks=' +
+            relay.sent + ' rms=' + Math.round(rms) +
+            ' stage=' + relay.stage + ' ctx=' + relay.ctx.state +
+            ' rate=' + relay.ctx.sampleRate +
+            ' wsBuf=' + (state.ws ? state.ws.bufferedAmount : -1));
+        }
+        checkLiveHostAudioSilence(relay, rms);
+        if (liveAudioRelay !== relay) return; // fallback restart
       }
     };
-    const mute = relay.ctx.createGain(); mute.gain.value = 0;
-    relay.source.connect(relay.processor);
-    relay.processor.connect(mute); mute.connect(relay.ctx.destination);
-    if (relay.ctx.state === 'suspended') relay.ctx.resume().catch(()=>{});
-    relay.resumeTimer=setInterval(()=>{if(liveAudioRelay===relay&&relay.ctx.state==='suspended')relay.ctx.resume().catch(()=>{});},1000);
-    relay.ctx.onstatechange = () => {
-      if (liveAudioRelay === relay && relay.ctx.state === 'suspended')
-        relay.ctx.resume().catch(()=>{});
+    const connectProcessor = (processor) => {
+      if (liveAudioRelay !== relay || relay.processor) return;
+      relay.processor = processor;
+      const mute = relay.ctx.createGain(); mute.gain.value = 0;
+      relay.sourceNode.connect(processor);
+      processor.connect(mute); mute.connect(relay.ctx.destination);
+      console.log('[live-audio] host PCM start stage=' +
+        relay.stage + ' ctx=' + relay.ctx.state +
+        ' rate=' + relay.ctx.sampleRate +
+        ' via=' + (relay.viaWorklet ? 'worklet' : 'script'));
     };
-    console.log('[live-audio] host PCM start ctx=' + relay.ctx.state +
-      ' rate=' + relay.ctx.sampleRate);
+    const useScriptProcessor = () => {
+      if (liveAudioRelay !== relay || relay.processor) return;
+      try {
+        const proc = relay.ctx.createScriptProcessor(2048, 1, 1);
+        proc.onaudioprocess = (e) =>
+          handleSamples(e.inputBuffer.getChannelData(0));
+        relay.viaWorklet = false;
+        connectProcessor(proc);
+      } catch {}
+    };
+    // 2.15.1 : AudioWorklet an premye (ScriptProcessor deprecated
+    // epi li ka pa bay son sou kèk WebView), fallback otomatik
+    // si worklet la echwe oswa li pran >1.5s.
+    const useWorkletNode = () => {
+      if (liveAudioRelay !== relay || relay.processor) return;
+      const node = new AudioWorkletNode(relay.ctx,
+        'neviatalk-pcm');
+      node.port.onmessage = (e) => handleSamples(e.data);
+      relay.viaWorklet = true;
+      connectProcessor(node);
+    };
+    if (relay.ctx._neviatalkWorkletReady &&
+        window.AudioWorkletNode) {
+      try { useWorkletNode(); } catch { useScriptProcessor(); }
+    } else if (relay.ctx.audioWorklet &&
+        relay.ctx.audioWorklet.addModule && window.AudioWorkletNode) {
+      try {
+        // Buffer 2048 echantiyon anndan worklet la : ~23 mesaj/s
+        // olye 375 mesaj/s a 128 echantiyon.
+        const code = 'class N extends AudioWorkletProcessor{' +
+          'constructor(){super();this.b=[];}' +
+          'process(i){const c=i[0]&&i[0][0];if(c){' +
+          'for(let j=0;j<c.length;j++)this.b.push(c[j]);' +
+          'if(this.b.length>=2048){' +
+          'this.port.postMessage(Float32Array.from(' +
+          'this.b.splice(0,2048)));}}return true;}}' +
+          "registerProcessor('neviatalk-pcm',N);";
+        relay.workletUrl = URL.createObjectURL(
+          new Blob([code], { type:'application/javascript' }));
+        const timer = setTimeout(useScriptProcessor, 1500);
+        relay.ctx.audioWorklet.addModule(relay.workletUrl)
+          .then(() => {
+            clearTimeout(timer);
+            relay.ctx._neviatalkWorkletReady = true;
+            useWorkletNode();
+          }).catch(() => { clearTimeout(timer);
+            useScriptProcessor(); });
+      } catch { useScriptProcessor(); }
+    } else useScriptProcessor();
+    if (relay.ctx.state === 'suspended') {
+      relay.ctx.resume().catch(() => {});
+    }
+    relay.resumeTimer = setInterval(() => {
+      if (liveAudioRelay === relay &&
+          relay.ctx.state === 'suspended') {
+        relay.ctx.resume().catch(() => {});
+      }
+    }, 3000); // 2.15.1 : 1s -> 3s (mwens travay background)
+    relay.ctx.onstatechange = () => {
+      if (liveAudioRelay === relay &&
+          relay.ctx.state === 'suspended') {
+        relay.ctx.resume().catch(() => {});
+      }
+    };
     return true;
   } catch { return false; }
 }
@@ -11708,7 +12088,8 @@ function applyLivePreviewMode() {
   video.dataset.liveRole = host ? 'host' : 'viewer';
   video.dataset.liveFit = liveDisplayFit;
 }
-function updateLiveHud() {
+let liveHudHeavyAt = 0;
+function updateLiveHud(forceHeavy) {
   const hud = ensureLiveHud();
   const source = liveSession ? (liveSession.source || 'camera') : 'camera';
   const host = !!(liveSession && liveSession.role === 'host');
@@ -11735,6 +12116,13 @@ function updateLiveHud() {
     duration.textContent = formatLiveDuration(Date.now() - started);
   }
   hud.classList.toggle('hidden', !liveSession);
+  // 2.15.1 : dire a rafrechi chak segonn (lejè), men gwo
+  // render yo (stats/admin/controls/watchdog) chak 4 segonn
+  // sèlman — yo te fèt chak segonn epi yo te ralanti app la
+  // pandan live la. Apèl dirèk yo fòse render la.
+  const nowMs = Date.now();
+  if (forceHeavy === false && nowMs - liveHudHeavyAt < 4000) return;
+  liveHudHeavyAt = nowMs;
   liveViewerWatchdog(); // 2.12.4 ekran nwa -> renegosyasyon
   applyLivePreviewMode();
   renderLiveDisplayControls(); // 2.9.4
@@ -11744,7 +12132,7 @@ function updateLiveHud() {
 function startLiveHudTimer() {
   if (liveHudTimer) clearInterval(liveHudTimer);
   updateLiveHud();
-  liveHudTimer = setInterval(updateLiveHud, 1000);
+  liveHudTimer = setInterval(() => updateLiveHud(false), 1000);
 }
 function stopLiveHudTimer() {
   if (liveHudTimer) clearInterval(liveHudTimer);
@@ -12152,8 +12540,8 @@ function renderLiveStats() {
   }
 }
 /* Rafrechi estatistik yo depi sèvè a detanzantan (anplis WS la) :
-   animatè ofisyèl chak 10s, espektatè ofisyèl chak 15s (pou l
-   wè fen emisyon an menm si WS live-ended la rate). */
+   2.15.1 animatè ofisyèl chak 20s, espektatè ofisyèl chak 30s
+   (WS la pote chanjman yo an tan reyèl ; poll la se sekou). */
 let liveStatsPollTimer = null;
 let liveStatsPollBusy = false;
 function stopLiveStatsPolling() {
@@ -12164,9 +12552,10 @@ function startLiveStatsPolling() {
   stopLiveStatsPolling();
   if (!liveSession || !liveSession.official) return;
   const session = liveSession;
-  const delay = session.role === 'host' ? 10000 : 15000;
+  const delay = session.role === 'host' ? 20000 : 30000;
   liveStatsPollTimer = setInterval(async () => {
-    if (liveSession !== session || liveStatsPollBusy) return;
+    if (liveSession !== session || liveStatsPollBusy ||
+        document.hidden) return;
     liveStatsPollBusy = true;
     try {
       const data = await api('/live/' + encodeURIComponent(session.id));
@@ -12916,6 +13305,7 @@ async function startLive() {
       commentsEnabled: live.commentsEnabled,
       giftsEnabled: live.giftsEnabled,
       fullscreenEnabled: live.fullscreenEnabled,
+      audioRelayStage: 0, // 2.15.1 fallback son rekòmanse a 0
     };
     const video = $('live-video');
     video.muted = true;
@@ -12947,7 +13337,23 @@ async function startLive() {
 }
 
 document.addEventListener('pointerdown',()=>{if(liveIsViewer())unlockLiveAudio();if(liveAudioRelay&&liveAudioRelay.ctx&&liveAudioRelay.ctx.state==='suspended')liveAudioRelay.ctx.resume().catch(()=>{});},true);
-function unlockLiveAudio(){try{const p=liveAudioPlayback;if(!p.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;p.ctx=new AC();p.gain=p.ctx.createGain();p.gain.gain.value=1;p.gain.connect(p.ctx.destination);p.nextAt=0;}if(p.ctx.state==='suspended')p.ctx.resume().then(()=>{if(p.queue&&p.queue.length){const q=p.queue.splice(0);q.forEach(c=>playLivePcmChunk(c.bytes,c.sampleRate));}}).catch(()=>{});}catch{}}
+function unlockLiveAudio() {
+  // 2.15.1 : kreye ctx la sou jès la (join/tape), gain 1.2
+  // unmuted pa defo, resume + flush queue a.
+  if (!ensureLiveAudioPlayback()) return;
+  resumeLiveAudioRelay();
+}
+// 2.15.1 : lè app la retounen an devan, resume son an
+// (espektatè) oswa relè a (animatè) epi flush queue a —
+// ctx la konn rete suspended apre background.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !liveSession) return;
+  if (liveIsViewer()) unlockLiveAudio();
+  if (liveAudioRelay && liveAudioRelay.ctx &&
+      liveAudioRelay.ctx.state === 'suspended') {
+    liveAudioRelay.ctx.resume().catch(() => {});
+  }
+});
 async function joinLive(live) {
   unlockLiveAudio(); // join tap = gesture, son otomatik san mesaj
   if (!live || live.id == null) return toast('Live la pa disponib ankò.');
@@ -12978,6 +13384,7 @@ async function joinLive(live) {
     giftCount: live.giftCount || 0, status: live.status || 'live',
     hostName: live.hostName || live.name || '',
     name: live.name || live.hostName || '',
+    viewerUserMuted: false, // 2.15.1 son aktive pa defo
     waiting: !!live.waiting, waitingSince: live.waitingSince || null,
     waitingReason: live.waitingReason || null,
     options: live.options || null,
@@ -13019,6 +13426,7 @@ async function joinLive(live) {
       'Kite live la');
     initLiveInteract(); // 2.7.0 : kè/kòmantè/kado
     // 2.15.0 single transport: server relay only, no WebRTC live
+    unlockLiveAudio(); // 2.15.1 resume sou join (jès la) + flush
     requestLiveAudioFallback(true); // 2.14.16 son depi antre
     // 2.14.16 : imaj sekou (snapshot HTTP) touswit, menm san
     // hostPhone — sinon ekran an rete nwa san okenn esè.
@@ -14560,6 +14968,9 @@ async function refreshLiveCaptureAfterPlaylistChange(seq) {
       if (preview.paused) preview.play().catch(() => {});
     }
     syncLiveFloatVideo();
+    // 2.15.1 : tras odiyo a chanje — relè a te kole sou ansyen
+    // tras la (an silans). Rekòmanse l sou nouvo sous la.
+    if (liveAudioRelay) restartLiveAudioRelay('playlist-change');
     return true;
   }
   let newStream;
@@ -15021,16 +15432,12 @@ async function switchLiveSource(source) {
   video.srcObject = newStream;
   ensureLiveHostPreview(); // 2.12.9
   attachLiveScreenEnded(newStream, session);
-  // 2.12.9 : relè imaj/son an swiv nouvo sous la touswit.
-  if (session.official &&
-      ((session.viewerCount || 0) > 0 ||
-       (session.frameRequesters && session.frameRequesters.size) ||
-       (session.audioRequesters && session.audioRequesters.size))) {
-    const savedAudioRequesters = session.audioRequesters;
-    stopLiveAudioRelay(); // ansyen stream la pa valab ankò
-    session.audioRequesters = savedAudioRequesters;
-    hostAutoStartLiveRelay('source-switch-' + source);
-  }
+  // 2.12.9/2.15.1 : relè imaj/son an swiv nouvo sous la
+  // touswit, etap fallback son an rekòmanse a 0 pou nouvo
+  // sous la (tout live, pa sèlman ofisyèl).
+  session.audioRelayStage = 0;
+  stopLiveAudioRelay(); // ansyen stream la pa valab ankò
+  hostAutoStartLiveRelay('source-switch-' + source);
   moveLiveFileVideo(source === 'video');
   updateLiveHud();
   if (oldStream && oldStream !== newStream) stopLiveStream(oldStream);
