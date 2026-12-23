@@ -18,7 +18,7 @@ import android.os.Build;
  */
 public final class NeviatalkChannels {
     public static final String CALLS = "neviatalk_calls";
-    public static final String MESSAGES = "neviatalk_messages";
+    public static final String MESSAGES = "neviatalk_messages_v2";
 
     private NeviatalkChannels() {}
 
@@ -75,6 +75,16 @@ public final class NeviatalkChannels {
         messages.setDescription("Nouvo mesaj ak anons NEVIATALK");
         messages.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
         messages.enableVibration(true);
+        messages.setVibrationPattern(new long[] {0, 250, 150, 250});
+        Uri msgSound = RingtoneManager.getDefaultUri(
+            RingtoneManager.TYPE_NOTIFICATION);
+        if (msgSound != null) {
+            AudioAttributes attrs = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build();
+            messages.setSound(msgSound, attrs);
+        }
         manager.createNotificationChannel(messages);
     }
 }
